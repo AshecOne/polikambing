@@ -236,8 +236,8 @@ function Lembar({ s, suku, pertama, nilai, lanjut, habis }: {
         <svg viewBox="0 0 80 80"><path class="nd-garis" d="M12 16H68M12 40H68M12 64H68" /><path class="nd-bentuk" d={jalur(bentuk(t, false).map(([x, y]) => [16 + x * 48, 16 + (5 - y) * 12]))} /></svg>
       </button>)}
     </div> : salah ? <div class="nd-banding">
-      {bisaGambar && <button class={`tbl garis ${bunyi === 'kamu' ? 'nd-nyala' : ''}`} onClick={() => void main(kunciSuku, 'kamu')}>yang kamu gambar</button>}
-      <button class="tbl garis nd-btl" onClick={dengar}>yang benar</button>
+      {bisaGambar && <button class={`tbl garis ${bunyi === 'kamu' ? 'nd-nyala' : ''}`} onClick={() => void main(kunciSuku, 'kamu')}>Dengar gambarmu</button>}
+      <button class="tbl garis nd-btl" onClick={dengar}>Dengar yang benar</button>
     </div> : <div class="nd-banding" />}
 
     <p class="nd-ket" aria-live="polite">{periksa

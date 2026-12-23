@@ -1,4 +1,5 @@
 import './rapor.css';
+import { h } from 'preact';
 import { useState } from 'preact/hooks';
 import type { PropsHal } from '../app';
 import type { Jurus, Level } from '../inti/tipe';
@@ -33,6 +34,7 @@ export function Rapor({ ke }: PropsHal) {
       {tempel !== null && <div><textarea id="cadangan" rows={4} value={tempel} onInput={e => setT(e.currentTarget.value)} aria-label="Teks cadangan" /><button class="tbl" disabled={!tempel} onClick={() => { try { imporTeks(tempel); setP('Cadangan dipulihkan.'); setT(null); } catch { setP('Teks itu bukan cadangan Empat Nada.'); } }}>Pulihkan</button></div>}
       {pesan && <p role="status">{pesan}</p>}
     </div>
+    {/* hanya muncul bila dibuka sebagai artifact di claude.ai */ h('claude-share' as 'div', {})}
     <h2 class="t2">Dari mana materinya</h2>
     <p class="ct">Semua kata, kalimat, audio, dan pola diambil dari sumber terbuka. <button class="taut" onClick={() => ke('sumber')}>Lihat daftar sumber dan lisensi</button></p>
   </main>;
