@@ -13,7 +13,7 @@ export function Tanda({ jenis, class: c = '', warna }: { jenis: 'centang' | 'sil
     lingkar: ['M33 6 C12 1 2 16 4 28 C7 47 36 50 45 33 C52 17 36 3 20 7'],
     garis: ['M2 27 C16 23 32 29 48 24'],
   }[jenis];
-  return <svg class={`td ${c}`} viewBox="0 0 50 50" style={warna && { stroke: warna }} aria-hidden="true">{d.map(x => <path key={x} d={x} pathLength={1} />)}</svg>;
+  return <svg class={`td ${c}`} viewBox="0 0 50 50" preserveAspectRatio={jenis === 'lingkar' || jenis === 'garis' ? 'none' : undefined} style={warna && { stroke: warna }} aria-hidden="true">{d.map(x => <path key={x} d={x} pathLength={1} />)}</svg>;
 }
 
 export function PilihLevel({ nilai, ganti, semua = true }: { nilai: Lingkup; ganti: (l: Lingkup) => void; semua?: boolean }) {

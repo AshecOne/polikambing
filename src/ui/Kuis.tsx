@@ -1,5 +1,5 @@
 import './kuis.css';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Soal } from '../inti/soal';
 import { catat, catatJurus } from '../inti/simpan';
 import { sfx } from '../inti/bunyi';
@@ -20,11 +20,12 @@ export function TeksSoal({ s, isi }: { s: Extract<Soal, { teks?: unknown }>; isi
 export function KuisSoal({ s, saat, catatan = true }: { s: Soal; saat: (benar: boolean) => void; catatan?: boolean }) {
   const [p, setP] = useState<number | null>(null);
   const [n, setN] = useState<boolean | null>(null);
-  useEffect(() => { setP(null); setN(null); }, [s]);
+  const tm = useRef(0);
+  useEffect(() => { setP(null); setN(null); return () => clearTimeout(tm.current); }, [s]);
   const nilai = (ok: boolean) => {
     setN(ok); ok ? sfx.benar() : sfx.salah();
     if (catatan) { if (s.ref.length === 1) catat(s.ref[0], ok, s.b === 'dengar' ? 'dengar' : s.b === 'tulis' ? 'tulis' : 'arti'); else catatJurus(s.b === 'dengar' ? 'dengar' : 'baca', ok); }
-    if (ok && s.j === 'pilih' && !s.bahas) setTimeout(() => saat(true), 750);
+    if (ok && s.j === 'pilih' && !s.bahas) tm.current = window.setTimeout(() => saat(true), 750);
   };
   const tunggu = n !== null && !(n && s.j === 'pilih' && !s.bahas);
   const k = s.ref[0];
