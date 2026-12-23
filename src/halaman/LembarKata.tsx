@@ -11,7 +11,7 @@ import { Hanzi } from '../ui/Hanzi';
 import { KuisSoal } from '../ui/Kuis';
 import { Hasil } from '../ui/Hasil';
 
-type Langkah = { j: 'kenal'; k: Kata } | { j: 'soal'; s: Soal; k: Kata; ulang?: boolean };
+type Langkah = { j: 'kenal'; k: Kata } | { j: 'soal'; s: Soal; k: Kata; ulang?: number };
 const BARIS = 5;
 
 /** Satu bab kosakata: tiap baris 5 kata dikenalkan (hanzi menulis dirinya), lalu langsung diuji. */
@@ -22,9 +22,11 @@ export function LembarKata({ bab, keluar }: { bab: Bab; keluar: () => void }) {
   const [total, setT] = useState(1);
   const [h, setH] = useState<HasilMain | null>(null);
   const benar = useRef<Kata[]>([]), salah = useRef<Kata[]>([]);
+  const kolam = useRef<Kata[]>([]);
 
   const mulai = () => {
     void muatLevel(bab.l).then(d => {
+      kolam.current = d.kata;
       const baru = kata.filter(k => !tinta(k.i)), pakai = baru.length ? baru : acak(kata).slice(0, 12), L: Langkah[] = [];
       const soal = (k: Kata, n: number): Soal => {
         const m = k.au ? n % 3 : (n % 2) + 1;
@@ -58,7 +60,9 @@ export function LembarKata({ bab, keluar }: { bab: Bab; keluar: () => void }) {
         : <KuisSoal key={ke} s={x.s} catatan={false} saat={ok => {
           if (!x.ulang) { catat(x.k, ok, x.s.b === 'dengar' ? 'dengar' : 'arti'); (ok ? benar : salah).current.push(x.k); }
           let b = antre;
-          if (!ok) { b = [...antre, { j: 'soal', k: x.k, ulang: true, s: { ...x.s } }]; setA(b); setT(b.length); }
+          // salah: kata yang sama kembali di akhir dengan bentuk soal lain, paling banyak dua kali
+          const n = (x.ulang ?? 0) + 1;
+          if (!ok && n <= 2) { b = [...antre, { j: 'soal', k: x.k, ulang: n, s: n % 2 ? soalHanzi(x.k, kolam.current) : soalArti(x.k, kolam.current) }]; setA(b); setT(b.length); }
           maju(b);
         }} />}
     </main></>;

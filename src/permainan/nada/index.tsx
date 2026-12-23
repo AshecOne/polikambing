@@ -130,7 +130,7 @@ function Lembar({ s, suku, pertama, nilai, lanjut, habis }: {
       const semua = p.flat(), rataSt = semua.reduce((a, q) => a + q[1], 0) / semua.length;
       const target = s.nada.map((t, i) => t === 5 ? tinggiNetral(s.nada[i - 1]) : bentuk(t, i < n - 1).reduce((a, q) => a + q[1], 0) / bentuk(t, i < n - 1).length);
       const rataT = p.reduce((a, q, i) => a + target[i] * q.length, 0) / semua.length;
-      setAsli(p.map((q, i) => { const [a, b] = dalam(i); return q.map(([x, st]) => [a + x * (b - a), Y(Math.max(.6, Math.min(5.4, rataT + (st - rataSt) / 3)))] as Titik); }));
+      setAsli(p.map((q, i) => { const [a, b] = dalam(i); return (s.nada[i] === 5 ? [] : q).map(([x, st]) => [a + x * (b - a), Y(Math.max(.6, Math.min(5.4, rataT + (st - rataSt) / 3)))] as Titik); }));
     }).catch(() => {});
     clearTimeout(tunda.current);
     tunda.current = window.setTimeout(async () => {

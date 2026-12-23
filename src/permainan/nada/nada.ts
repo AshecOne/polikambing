@@ -15,9 +15,10 @@ export interface Soal {
 }
 
 const DASAR = ['ma', 'ba', 'da', 'ta', 'ti', 'li', 'ge', 'he', 'na', 'bi', 'yi', 'wu', 'yu', 'ji', 'qi', 'xi', 'shi', 'zhi', 'fa', 'la'];
-const TANDA: Record<string, string> = { a: 'āáǎà', e: 'ēéěè', i: 'īíǐì', o: 'ōóǒò', u: 'ūúǔù' };
+const TANDA: Record<string, string> = { a: 'āáǎà', e: 'ēéěè', i: 'īíǐì', o: 'ōóǒò', u: 'ūúǔù', ü: 'ǖǘǚǜ' };
 function beriNada(s: string, t: number) {
-  const v = s.includes('a') ? 'a' : s.includes('e') ? 'e' : s.includes('ou') ? 'o' : [...s].reverse().find(c => 'iou'.includes(c))!;
+  const v = s.includes('a') ? 'a' : s.includes('e') ? 'e' : s.includes('ou') ? 'o' : [...s].reverse().find(c => 'iouü'.includes(c));
+  if (!v) return s;
   return s.replace(v, TANDA[v][t - 1]);
 }
 
