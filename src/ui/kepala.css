@@ -1,0 +1,7 @@
+.kpl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:calc(var(--u)*.5);row-gap:calc(var(--u)*.5);margin-bottom:calc(var(--u)*.5)}
+.kpl .logo{font:500 26px/calc(var(--u)*1) var(--kai);min-height:44px}
+.kpl .logo span{color:var(--g)}
+.kpl .plv{flex-basis:auto}
+:root[data-theme=dark] .kpl .g-biru{--g:#8ea4ff}:root[data-theme=dark] .kpl .g-hijau{--g:#4cc795}:root[data-theme=dark] .kpl .g-hitam{--g:#dcdad3}:root[data-theme=dark] .kpl .g-merah{--g:#ff7b78}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kpl .g-biru{--g:#8ea4ff}:root:not([data-theme=light]) .kpl .g-hijau{--g:#4cc795}:root:not([data-theme=light]) .kpl .g-hitam{--g:#dcdad3}:root:not([data-theme=light]) .kpl .g-merah{--g:#ff7b78}}
+@media(min-width:760px){.kpl{flex-wrap:nowrap}.kpl .logo{order:0}.kpl .plv{order:1;margin:0 auto}.kpl .taut{order:2}}

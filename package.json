@@ -1,0 +1,23 @@
+{
+  "name": "tutor-mandarin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Empat Nada: belajar Mandarin HSK 1-6 di atas buku kotak, untuk penutur bahasa Indonesia",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "cek": "tsc --noEmit"
+  },
+  "dependencies": {
+    "hanzi-writer": "^3.7.3",
+    "preact": "^11.3.0",
+    "ts-fsrs": "^5.4.2"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

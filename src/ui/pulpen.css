@@ -1,0 +1,17 @@
+.pulpen{position:fixed;z-index:30;left:50%;translate:-50% 0;bottom:max(10px,env(safe-area-inset-bottom));width:min(620px,100vw - 12px);height:60px;display:flex;align-items:stretch;
+  filter:drop-shadow(0 5px 5px rgb(20 24 40/.22))}
+.pulpen .ujung{width:26px;flex:none;margin:9px 0;background:linear-gradient(#f4f5f7,#fff 25%,#c9ccd3 70%,#a9adb6);clip-path:polygon(100% 0,100% 100%,34% 64%,0 53%,0 47%,34% 36%);position:relative}
+.pulpen .ujung::before{content:'';position:absolute;left:0;top:44%;width:7px;height:12%;background:var(--tin)}
+.pulpen .cincin{width:7px;flex:none;margin:6px 0;background:linear-gradient(#e6e8ec,#fff 25%,#b6bac3 75%,#8f949f)}
+.pulpen .badan{flex:1;display:grid;grid-template-columns:repeat(4,1fr);margin:4px 0;background:linear-gradient(#e9edf2,#fdfefe 22%,#f1f4f7 60%,#cfd6de);color:#22242b;padding-left:8px}
+.pulpen button{position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font-weight:600;font-size:15px;color:var(--g)}
+.pulpen button b{margin-left:5px;font-size:12px;line-height:17px;display:inline-block;padding:0 5px;background:var(--g);color:#fff;border-radius:3px;vertical-align:1px}
+/* tuas penggeser */
+.pulpen i{position:absolute;top:7px;right:12%;width:52%;height:11px;border-radius:3px 5px 5px 3px;background:linear-gradient(color-mix(in srgb,var(--g) 70%,#fff),var(--g) 45%,color-mix(in srgb,var(--g) 78%,#000));box-shadow:0 0 0 2px #dfe4ea,0 2px 2px 1px rgb(0 0 0/.16);transition:translate .16s cubic-bezier(.3,1.6,.5,1),height .12s}
+.pulpen button[aria-current]{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--g) 16%,transparent) 62%)}
+.pulpen button[aria-current] i{translate:-46% 0;height:8px;top:9px}
+.pulpen .topi{width:14px;flex:none;margin:6px 0;border-radius:0 9px 9px 0;background:linear-gradient(#e6e8ec,#fff 25%,#b6bac3 75%,#8f949f)}
+.g-biru{--g:#2444c8}.g-hijau{--g:#0a7a52}.g-hitam{--g:#24262c}.g-merah{--g:#cf2730}
+:root[data-theme=dark] .pulpen{filter:drop-shadow(0 6px 8px rgb(0 0 0/.6)) brightness(.86)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pulpen{filter:drop-shadow(0 6px 8px rgb(0 0 0/.6)) brightness(.86)}}
+@media(max-width:400px){.pulpen button{font-size:14px}}

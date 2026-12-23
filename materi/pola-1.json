@@ -1,0 +1,1879 @@
+[
+ {
+  "id": "1-36",
+  "ids": [
+   "1-36"
+  ],
+  "level": 1,
+  "judul": "是: menghubungkan kata benda",
+  "pola": [
+   "Subjek",
+   "是",
+   "Kata benda"
+  ],
+  "inti": "是 (seperti \"adalah\") menyambungkan dua kata benda, misalnya untuk memperkenalkan orang atau benda.",
+  "awas": "Jangan memakai 是 setiap kali ingin berkata \"itu/adalah\": di depan kata sifat, 是 umumnya tidak dipakai.",
+  "contoh": [
+   {
+    "zh": "他是我的老师。",
+    "id": "Dia guru saya."
+   },
+   {
+    "zh": "这是他的书。",
+    "id": "Ini bukunya."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【一36】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Connecting nouns with \"shi\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGUN7RX"
+   }
+  ]
+ },
+ {
+  "id": "1-09",
+  "ids": [
+   "1-09",
+   "1-30",
+   "1-35"
+  ],
+  "level": 1,
+  "judul": "很, 太, 真 di depan kata sifat",
+  "pola": [
+   "Subjek",
+   "很",
+   "Kata sifat"
+  ],
+  "inti": "Kata sifat bisa langsung menjadi predikat tanpa 是, biasanya didahului kata derajat seperti 很. 太 berarti \"terlalu\" atau \"sangat\" dan sering berpasangan dengan 了.",
+  "awas": "\"Kamar itu bersih\" bukan 房间是干净; pakai 房间很干净. 很 di sini sering tidak terasa berarti \"sangat\".",
+  "contoh": [
+   {
+    "zh": "房间很干净。",
+    "id": "Kamarnya bersih."
+   },
+   {
+    "zh": "那个本子很好看。",
+    "id": "Buku tulis itu bagus."
+   },
+   {
+    "zh": "今天太热了！",
+    "id": "Hari ini panas sekali!"
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【一09】【一30】【一35】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Simple \"noun + adjective\" sentences",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG17BLH"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"excessively\" with \"tai\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG8HVFN"
+   }
+  ]
+ },
+ {
+  "id": "1-14",
+  "ids": [
+   "1-14"
+  ],
+  "level": 1,
+  "judul": "不 dan 没: dua cara menyangkal",
+  "pola": [
+   "Subjek",
+   "不/没",
+   "Kata kerja",
+   "Objek"
+  ],
+  "inti": "不 menyangkal kebiasaan, keadaan, atau hal sekarang dan nanti. 没(有) menyangkal kejadian yang belum atau tidak terjadi di masa lalu, dan menyangkal 有.",
+  "awas": "\"Tidak\" tidak selalu 不: \"tidak punya\" adalah 没有, bukan 不有.",
+  "contoh": [
+   {
+    "zh": "今天不热。",
+    "id": "Hari ini tidak panas."
+   },
+   {
+    "zh": "你别进来。",
+    "id": "Kamu jangan masuk."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【一14】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Standard negation with \"bu\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGIPYFV"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Negation of past actions with \"meiyou\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGAUCXK"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Comparing \"bu\" and \"mei\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGRJ1BI"
+   }
+  ]
+ },
+ {
+  "id": "1-37",
+  "ids": [
+   "1-37"
+  ],
+  "level": 1,
+  "judul": "有: punya dan ada",
+  "pola": [
+   "Subjek",
+   "有",
+   "Objek"
+  ],
+  "inti": "有 menyatakan milik (\"punya\"). Dengan kata tempat di depan, 有 berarti \"ada\". Bentuk sangkalnya 没有.",
+  "awas": "Sangkalan 有 selalu 没有, tidak pernah 不有.",
+  "contoh": [
+   {
+    "zh": "我有很多书。",
+    "id": "Saya punya banyak buku."
+   },
+   {
+    "zh": "他没有哥哥。",
+    "id": "Dia tidak punya kakak laki-laki."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【一37】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing possession with \"you\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGOOCVO"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing existence with \"you\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG04ZCI"
+   }
+  ]
+ },
+ {
+  "id": "1-20",
+  "ids": [
+   "1-20",
+   "1-27"
+  ],
+  "level": 1,
+  "judul": "的: milik dan penjelas",
+  "pola": [
+   "Pemilik/Penjelas",
+   "的",
+   "Kata benda"
+  ],
+  "inti": "的 diletakkan setelah pemilik atau penjelas, lalu disusul kata benda yang dijelaskan.",
+  "awas": "Urutannya terbalik dari bahasa Indonesia: \"bajumu\" menjadi 你的衣服, pemilik dulu baru bendanya.",
+  "contoh": [
+   {
+    "zh": "你的衣服很好看。",
+    "id": "Bajumu bagus."
+   },
+   {
+    "zh": "新书包很好看。",
+    "id": "Tas sekolah baru itu bagus."
+   },
+   {
+    "zh": "他在看中文书。",
+    "id": "Dia sedang membaca buku bahasa Mandarin."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【一20】【一27】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing possession with \"de\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGUHQD2"
+   }
+  ]
+ },
+ {
+  "id": "1-45",
+  "ids": [
+   "1-45",
+   "1-33"
+  ],
+  "level": 1,
+  "judul": "吗: pertanyaan ya/tidak",
+  "pola": [
+   "Subjek",
+   "Kata kerja/Kata sifat",
+   "Objek",
+   "吗"
+  ],
+  "inti": "Tambahkan 吗 di akhir kalimat pernyataan untuk menjadikannya pertanyaan ya/tidak. Urutan kata tidak berubah.",
+  "awas": "吗 ada di akhir, bukan di awal seperti \"apakah\".",
+  "contoh": [
+   {
+    "zh": "他是老师吗？",
+    "id": "Apakah dia guru?"
+   },
+   {
+    "zh": "这包子好吃吗？",
+    "id": "Apakah bakpao ini enak?"
+   },
+   {
+    "zh": "那儿现在热吗？",
+    "id": "Apakah di sana sekarang panas?"
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【一45】【一33】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Yes-no questions with \"ma\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGQ2AZA"
+   }
+  ]
+ },
+ {
+  "id": "1-46",
+  "ids": [
+   "1-46",
+   "1-04"
+  ],
+  "level": 1,
+  "judul": "Kata tanya tetap di tempat jawabannya",
+  "pola": [
+   "Subjek",
+   "Kata kerja",
+   "Kata tanya"
+  ],
+  "inti": "Kata tanya seperti 谁, 什么, 哪儿, 多少 diletakkan di posisi jawabannya. Urutan kalimat tanya sama dengan kalimat pernyataan.",
+  "awas": "Jangan memindahkan kata tanya ke depan hanya karena dalam percakapan Indonesia bisa begitu, dan jangan tambahkan 吗.",
+  "contoh": [
+   {
+    "zh": "你哥哥多大？",
+    "id": "Berapa umur kakak laki-lakimu?"
+   },
+   {
+    "zh": "车上有多少个人？",
+    "id": "Ada berapa orang di dalam mobil?"
+   },
+   {
+    "zh": "你们班有多少个学生？",
+    "id": "Ada berapa murid di kelas kalian?"
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【一46】【一04】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Placement of question words",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGJQPSC"
+   }
+  ]
+ },
+ {
+  "id": "1-08",
+  "ids": [
+   "1-08",
+   "1-05",
+   "1-29"
+  ],
+  "level": 1,
+  "judul": "Kata bantu bilangan 个, 本",
+  "pola": [
+   "Angka",
+   "个/本",
+   "Kata benda"
+  ],
+  "inti": "Di antara angka dan kata benda harus ada kata bantu bilangan. 个 paling umum; benda tertentu punya pasangan sendiri, misalnya 本 untuk buku tulis.",
+  "awas": "Bahasa Indonesia boleh berkata \"dua buku\"; Mandarin tidak boleh melewatkan kata bantu bilangan.",
+  "contoh": [
+   {
+    "zh": "你好，我要两个本子。",
+    "id": "Halo, saya mau dua buku tulis."
+   },
+   {
+    "zh": "我买一个面包。",
+    "id": "Saya membeli sebuah roti."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【一08】【一05】【一29】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Measure word \"ge\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGI0T9S"
+   }
+  ]
+ },
+ {
+  "id": "1-16",
+  "ids": [
+   "1-16"
+  ],
+  "level": 1,
+  "judul": "在 + tempat sebelum kata kerja",
+  "pola": [
+   "Subjek",
+   "在",
+   "Tempat",
+   "Kata kerja",
+   "Objek"
+  ],
+  "inti": "Tempat berlangsungnya kegiatan dinyatakan dengan 在 + tempat, diletakkan setelah subjek dan sebelum kata kerja.",
+  "awas": "\"Belajar di Beijing\" menjadi 在北京学: keterangan tempat mendahului kata kerja.",
+  "contoh": [
+   {
+    "zh": "哥哥在北京学中文。",
+    "id": "Kakak laki-laki belajar bahasa Mandarin di Beijing."
+   },
+   {
+    "zh": "他在手机上看电影。",
+    "id": "Dia menonton film di ponsel."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【一16】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Indicating location with \"zai\" before verbs",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGX0Z0N"
+   }
+  ]
+ },
+ {
+  "id": "1-02",
+  "ids": [
+   "1-02",
+   "1-03"
+  ],
+  "level": 1,
+  "judul": "想, 要, 会, 能 sebelum kata kerja",
+  "pola": [
+   "Subjek",
+   "想/要/会/能",
+   "Kata kerja",
+   "Objek"
+  ],
+  "inti": "想 berarti ingin (lebih halus), 要 berarti mau atau akan, 会 bisa karena belajar, 能 mampu atau memungkinkan. Semuanya di depan kata kerja.",
+  "awas": "\"Bisa\" terbagi dua: keterampilan hasil belajar pakai 会, kemampuan atau kesempatan pakai 能.",
+  "contoh": [
+   {
+    "zh": "我不会说中文。",
+    "id": "Saya tidak bisa berbahasa Mandarin."
+   },
+   {
+    "zh": "明天你能来吗？",
+    "id": "Besok kamu bisa datang?"
+   },
+   {
+    "zh": "我想学中文。",
+    "id": "Saya ingin belajar bahasa Mandarin."
+   },
+   {
+    "zh": "他要去书店。",
+    "id": "Dia mau pergi ke toko buku."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【一02】【一03】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"would like to\" with \"xiang\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGT97VF"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Wanting to do something with \"yao\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGXVEAR"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing a learned skill with \"hui\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGRHM0E"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing ability or possibility with \"neng\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG9PQ40"
+   }
+  ]
+ },
+ {
+  "id": "1-13",
+  "ids": [
+   "1-13",
+   "1-10"
+  ],
+  "level": 1,
+  "judul": "也 dan 都 sebelum kata kerja",
+  "pola": [
+   "Subjek",
+   "也/都",
+   "Kata kerja",
+   "Objek"
+  ],
+  "inti": "也 (\"juga\") dan 都 (\"semua\") berada setelah subjek dan sebelum kata kerja atau kata sifat.",
+  "awas": "Jangan menaruh 也 di akhir kalimat atau 都 di depan subjek; keduanya berada setelah subjek.",
+  "contoh": [
+   {
+    "zh": "他是学生，我也是学生。",
+    "id": "Dia pelajar, saya juga pelajar."
+   },
+   {
+    "zh": "他要去上海，还要去北京。",
+    "id": "Dia mau ke Shanghai, juga mau ke Beijing."
+   },
+   {
+    "zh": "同学们都很认真。",
+    "id": "Teman-teman sekelas semuanya sungguh-sungguh."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【一13】【一10】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: The \"also\" adverb \"ye\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGG25MD"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: The \"all\" adverb \"dou\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG9YK09"
+   }
+  ]
+ },
+ {
+  "id": "1-48",
+  "ids": [
+   "1-48"
+  ],
+  "level": 1,
+  "judul": "Tanya \"A不A\"",
+  "pola": [
+   "Subjek",
+   "Kata kerja/Kata sifat",
+   "不",
+   "Kata kerja/Kata sifat"
+  ],
+  "inti": "Ulangi kata kerja atau kata sifat dalam bentuk positif lalu negatif untuk bertanya, seperti \"mahal atau tidak?\".",
+  "awas": "Bentuk ini sudah pertanyaan, jadi tidak perlu 吗.",
+  "contoh": [
+   {
+    "zh": "这本书贵不贵？",
+    "id": "Buku ini mahal tidak?"
+   },
+   {
+    "zh": "电影好看不好看？",
+    "id": "Filmnya bagus tidak?"
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【一48】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Affirmative-negative question",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGZH7K3"
+   }
+  ]
+ },
+ {
+  "id": "1-47",
+  "ids": [
+   "1-47",
+   "1-19"
+  ],
+  "level": 1,
+  "judul": "还是: memilih \"A atau B?\"",
+  "pola": [
+   "Pilihan A",
+   "还是",
+   "Pilihan B"
+  ],
+  "inti": "还是 dipakai dalam pertanyaan yang menawarkan pilihan. Penanya mengharapkan salah satu pilihan sebagai jawaban.",
+  "awas": "\"Atau\" dalam pertanyaan pilihan adalah 还是; jangan tambahkan 吗.",
+  "contoh": [
+   {
+    "zh": "你喝茶还是喝水？",
+    "id": "Kamu mau minum teh atau air?"
+   },
+   {
+    "zh": "她妈妈是老师还是医生？",
+    "id": "Ibunya guru atau dokter?"
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【一47】【一19】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Offering choices with \"haishi\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGA8NIB"
+   }
+  ]
+ },
+ {
+  "id": "1-42",
+  "ids": [
+   "1-42",
+   "1-11"
+  ],
+  "level": 1,
+  "judul": "正在/在: sedang",
+  "pola": [
+   "Subjek",
+   "正在/在",
+   "Kata kerja",
+   "Objek"
+  ],
+  "inti": "在 atau 正在 sebelum kata kerja menandai kegiatan yang sedang berlangsung; 正在 sedikit lebih menekankan \"saat ini juga\".",
+  "awas": "在 punya dua peran: diikuti tempat artinya \"di\", diikuti kata kerja artinya \"sedang\".",
+  "contoh": [
+   {
+    "zh": "外边正在下雨。",
+    "id": "Di luar sedang hujan."
+   },
+   {
+    "zh": "孩子在睡觉，你别说话。",
+    "id": "Anak sedang tidur, kamu jangan bicara."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【一42】【一11】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing actions in progress with \"zai\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG846EA"
+   }
+  ]
+ },
+ {
+  "id": "1-21",
+  "ids": [
+   "1-21",
+   "1-41"
+  ],
+  "level": 1,
+  "judul": "了: tindakan sudah selesai",
+  "pola": [
+   "Subjek",
+   "Kata kerja",
+   "了",
+   "Angka",
+   "Objek"
+  ],
+  "inti": "了 setelah kata kerja menandai tindakan yang sudah selesai. Sangkalannya 没 + kata kerja, tanpa 了.",
+  "awas": "了 bukan penanda waktu lampau, melainkan penanda selesai. Jangan menulis 没买了.",
+  "contoh": [
+   {
+    "zh": "他买了两个面包。",
+    "id": "Dia membeli dua roti."
+   },
+   {
+    "zh": "他没买面包。",
+    "id": "Dia tidak membeli roti."
+   },
+   {
+    "zh": "我写了两个汉字。",
+    "id": "Saya sudah menulis dua karakter Han."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【一21】【一41】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing completion with \"le\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGAGDCQ"
+   }
+  ]
+ },
+ {
+  "id": "1-18",
+  "ids": [
+   "1-18",
+   "1-38"
+  ],
+  "level": 1,
+  "judul": "比: lebih ... daripada",
+  "pola": [
+   "A",
+   "比",
+   "B",
+   "Kata sifat"
+  ],
+  "inti": "Untuk membandingkan: A 比 B + kata sifat, artinya A lebih ... daripada B.",
+  "awas": "比 B diletakkan sebelum kata sifat, dan jangan pakai 很: bukan 比我很高.",
+  "contoh": [
+   {
+    "zh": "哥哥比弟弟高。",
+    "id": "Kakak laki-laki lebih tinggi daripada adik laki-laki."
+   },
+   {
+    "zh": "这个手机比那个贵。",
+    "id": "Ponsel ini lebih mahal daripada yang itu."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【一18】【一38】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Basic comparisons with \"bi\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG8SI2K"
+   }
+  ]
+ },
+ {
+  "id": "2-04",
+  "ids": [
+   "2-04"
+  ],
+  "level": 2,
+  "judul": "Kata kerja diulang: 看看, 想一想",
+  "pola": [
+   "Subjek",
+   "Kata kerja",
+   "一",
+   "Kata kerja",
+   "Objek"
+  ],
+  "inti": "Kata kerja diulang (AA, A一A, A了A) berarti melakukan sebentar atau mencoba, dengan nada santai.",
+  "awas": "Artinya bukan \"berkali-kali\", melainkan \"sebentar\" atau \"coba\".",
+  "contoh": [
+   {
+    "zh": "我能用用你的手机吗？",
+    "id": "Boleh saya pinjam ponselmu sebentar?"
+   },
+   {
+    "zh": "你想一想这个字的意思。",
+    "id": "Coba kamu pikirkan arti karakter ini."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【二04】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Reduplication of verbs",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGYC77J"
+   }
+  ]
+ },
+ {
+  "id": "2-32",
+  "ids": [
+   "2-32",
+   "2-71"
+  ],
+  "level": 2,
+  "judul": "过: pernah",
+  "pola": [
+   "Subjek",
+   "Kata kerja",
+   "过",
+   "Objek"
+  ],
+  "inti": "过 setelah kata kerja menyatakan pengalaman: pernah dilakukan, tanpa menyebut kapan persisnya. Sangkalannya 没 + kata kerja + 过.",
+  "awas": "\"Belum pernah\" tetap memakai 过: 我没去过, bukan 我不去过.",
+  "contoh": [
+   {
+    "zh": "我去过一次中国。",
+    "id": "Saya pernah sekali ke Tiongkok."
+   },
+   {
+    "zh": "我没去过中国。",
+    "id": "Saya belum pernah ke Tiongkok."
+   },
+   {
+    "zh": "我吃过饺子。",
+    "id": "Saya pernah makan jiaozi."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【二32】【二71】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing experiences with \"guo\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGQGV3P"
+   }
+  ]
+ },
+ {
+  "id": "2-33",
+  "ids": [
+   "2-33",
+   "2-70"
+  ],
+  "level": 2,
+  "judul": "着: keadaan yang terus berlangsung",
+  "pola": [
+   "Subjek",
+   "Kata kerja",
+   "着"
+  ],
+  "inti": "着 setelah kata kerja menunjukkan keadaan yang bertahan, misalnya pintu dalam keadaan tertutup atau lampu tetap menyala. Sangkalannya dengan 没.",
+  "awas": "Bedakan: 在 untuk kegiatan yang sedang dilakukan, 着 untuk keadaan.",
+  "contoh": [
+   {
+    "zh": "门关着。",
+    "id": "Pintunya tertutup."
+   },
+   {
+    "zh": "电视开着呢。",
+    "id": "Televisinya menyala."
+   },
+   {
+    "zh": "灯一直亮着。",
+    "id": "Lampunya terus menyala."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【二33】【二70】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Aspect particle \"zhe\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGOIDEO"
+   }
+  ]
+ },
+ {
+  "id": "2-81",
+  "ids": [
+   "2-81"
+  ],
+  "level": 2,
+  "judul": "要/快要……了: sebentar lagi",
+  "pola": [
+   "Subjek",
+   "快要/就要",
+   "Kata kerja",
+   "了"
+  ],
+  "inti": "要, 快要, atau 就要 bersama 了 di akhir kalimat menyatakan sesuatu akan segera terjadi.",
+  "awas": "了 di sini tidak berarti \"sudah\"; kejadiannya justru belum terjadi.",
+  "contoh": [
+   {
+    "zh": "要下雨了。",
+    "id": "Sebentar lagi hujan."
+   },
+   {
+    "zh": "我们快要放假了。",
+    "id": "Kita sebentar lagi libur."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【二81】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"about to happen\" with \"le\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGNGEU8"
+   }
+  ]
+ },
+ {
+  "id": "2-31",
+  "ids": [
+   "2-31",
+   "2-51"
+  ],
+  "level": 2,
+  "judul": "得: menilai cara atau tingkat",
+  "pola": [
+   "Subjek",
+   "Kata kerja",
+   "得",
+   "Kata sifat"
+  ],
+  "inti": "得 setelah kata kerja diikuti penjelasan bagaimana atau seberapa jauh tindakan itu dilakukan.",
+  "awas": "\"Berlari dengan cepat\" menjadi 跑得很快: penilaiannya di belakang kata kerja.",
+  "contoh": [
+   {
+    "zh": "她跑得很快。",
+    "id": "Dia berlari dengan cepat."
+   },
+   {
+    "zh": "我们玩儿得很高兴。",
+    "id": "Kami bermain dengan gembira."
+   },
+   {
+    "zh": "她篮球打得很不错。",
+    "id": "Dia pandai bermain basket."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【二31】【二51】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Degree complement",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG79STE"
+   }
+  ]
+ },
+ {
+  "id": "2-49",
+  "ids": [
+   "2-49"
+  ],
+  "level": 2,
+  "judul": "Komplemen hasil: 写错, 做完",
+  "pola": [
+   "Subjek",
+   "Kata kerja",
+   "错/懂/完",
+   "Objek"
+  ],
+  "inti": "Kata hasil ditempel langsung setelah kata kerja untuk menunjukkan akibat tindakan, misalnya 错 (salah), 懂 (paham), 完 (selesai).",
+  "awas": "Sangkalannya memakai 没: 没看懂, bukan 不看懂.",
+  "contoh": [
+   {
+    "zh": "你写错了两个汉字。",
+    "id": "Kamu salah menulis dua karakter Han."
+   },
+   {
+    "zh": "这个句子我没看懂。",
+    "id": "Kalimat ini tidak saya pahami."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【二49】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Result complements",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGNNMST"
+   }
+  ]
+ },
+ {
+  "id": "2-60",
+  "ids": [
+   "2-60"
+  ],
+  "level": 2,
+  "judul": "是……的: menekankan rincian",
+  "pola": [
+   "Subjek",
+   "是",
+   "Waktu/Tempat/Cara",
+   "Kata kerja",
+   "的"
+  ],
+  "inti": "Untuk kejadian yang sudah diketahui terjadi, 是……的 menyorot kapan, di mana, bagaimana, atau oleh siapa.",
+  "awas": "Jika yang ditanyakan rinciannya, pakai 是……的, bukan sekadar menambahkan 了.",
+  "contoh": [
+   {
+    "zh": "我是昨天到北京的。",
+    "id": "Saya tiba di Beijing kemarin."
+   },
+   {
+    "zh": "他是在网上买的手机。",
+    "id": "Dia membeli ponsel itu secara daring."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【二60】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: The \"shi... de\" construction for emphasizing details",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGE662E"
+   }
+  ]
+ },
+ {
+  "id": "2-25",
+  "ids": [
+   "2-25",
+   "2-26"
+  ],
+  "level": 2,
+  "judul": "给 dan 对 + orang + kata kerja",
+  "pola": [
+   "Subjek",
+   "给/对",
+   "Orang",
+   "Kata kerja",
+   "Objek"
+  ],
+  "inti": "给 (untuk, kepada) dan 对 (kepada, terhadap) membentuk frasa dengan orang yang dituju, umumnya diletakkan sebelum kata kerja.",
+  "awas": "\"Menelepon pacar\" menjadi 给女朋友打电话: orangnya disebut sebelum kata kerja.",
+  "contoh": [
+   {
+    "zh": "我晚上要给女朋友打电话。",
+    "id": "Malam ini saya mau menelepon pacar perempuan saya."
+   },
+   {
+    "zh": "这件事你对他说了吗？",
+    "id": "Hal ini sudah kamu katakan kepadanya?"
+   },
+   {
+    "zh": "她对顾客非常热情。",
+    "id": "Dia sangat ramah kepada pelanggan."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【二25】【二26】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"for\" with \"gei\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGLHAV3"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Using \"dui\" with verbs",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG8ICO9"
+   }
+  ]
+ },
+ {
+  "id": "2-27",
+  "ids": [
+   "2-27"
+  ],
+  "level": 2,
+  "judul": "离: jarak dari",
+  "pola": [
+   "Tempat A",
+   "离",
+   "Tempat B",
+   "远/近"
+  ],
+  "inti": "A 离 B + jarak menyatakan seberapa jauh A dari B, dalam ruang maupun waktu.",
+  "awas": "Urutannya bukan \"jauh dari stasiun\": sebut 离车站 dulu, baru 远.",
+  "contoh": [
+   {
+    "zh": "这儿离车站有点儿远。",
+    "id": "Tempat ini agak jauh dari stasiun."
+   },
+   {
+    "zh": "现在离放假有一个星期的时间。",
+    "id": "Sekarang tinggal seminggu lagi menuju liburan."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【二27】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing distance with \"li\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGI96BQ"
+   }
+  ]
+ },
+ {
+  "id": "2-58",
+  "ids": [
+   "2-58",
+   "2-53"
+  ],
+  "level": 2,
+  "judul": "比 + selisihnya",
+  "pola": [
+   "A",
+   "比",
+   "B",
+   "Kata sifat",
+   "Selisih"
+  ],
+  "inti": "Besar selisih diletakkan setelah kata sifat: angka, 一些, atau 一点儿; untuk \"jauh lebih\" pakai 多了 atau 得多.",
+  "awas": "\"Dua tahun lebih tua\" menjadi 大两岁: selisih di belakang kata sifat.",
+  "contoh": [
+   {
+    "zh": "姐姐比我大两岁。",
+    "id": "Kakak perempuan saya dua tahun lebih tua daripada saya."
+   },
+   {
+    "zh": "房间外边比里边凉快一些。",
+    "id": "Di luar kamar agak lebih sejuk daripada di dalam."
+   },
+   {
+    "zh": "昨天很热，今天凉快一点儿。",
+    "id": "Kemarin panas sekali, hari ini agak sejuk."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【二58】【二53】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Basic comparisons with \"bi\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG8SI2K"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"much more\" in comparisons",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG6KUS5"
+   }
+  ]
+ },
+ {
+  "id": "2-59",
+  "ids": [
+   "2-59"
+  ],
+  "level": 2,
+  "judul": "跟……一样: sama dengan",
+  "pola": [
+   "A",
+   "跟",
+   "B",
+   "一样"
+  ],
+  "inti": "A 跟 B 一样 menyatakan A sama dengan B; kata sifat bisa ditambahkan setelah 一样.",
+  "awas": "Jangan memakai 比 bersama 一样.",
+  "contoh": [
+   {
+    "zh": "我的爱好跟姐姐一样。",
+    "id": "Hobi saya sama dengan kakak perempuan saya."
+   },
+   {
+    "zh": "他的想法跟我相同。",
+    "id": "Pemikirannya sama dengan saya."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【二59】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Basic comparisons with \"yiyang\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGC06N0"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Basic comparisons with \"bi\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG8SI2K"
+   }
+  ]
+ },
+ {
+  "id": "2-56",
+  "ids": [
+   "2-56"
+  ],
+  "level": 2,
+  "judul": "Kalimat keberadaan: tempat di depan",
+  "pola": [
+   "Tempat",
+   "Kata kerja",
+   "着",
+   "Angka",
+   "Kata benda"
+  ],
+  "inti": "Untuk melaporkan apa yang ada di suatu tempat: sebut tempat dulu, lalu kata kerja + 着, lalu bendanya.",
+  "awas": "Tidak perlu 在 di awal; kalimat langsung dibuka dengan tempat.",
+  "contoh": [
+   {
+    "zh": "桌子上放着一本词典。",
+    "id": "Di atas meja ada sebuah kamus."
+   },
+   {
+    "zh": "教室前边站着一位老师。",
+    "id": "Di depan ruang kelas berdiri seorang guru."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【二56】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Alternative existential sentences",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGAC619"
+   }
+  ]
+ },
+ {
+  "id": "2-44",
+  "ids": [
+   "2-44"
+  ],
+  "level": 2,
+  "judul": "越来越: makin lama makin",
+  "pola": [
+   "Subjek",
+   "越来越",
+   "Kata sifat/Kata kerja",
+   "了"
+  ],
+  "inti": "越来越 di depan kata sifat atau kata kerja menyatakan sesuatu makin bertambah seiring waktu.",
+  "awas": "Jangan menambahkan 很 setelah 越来越.",
+  "contoh": [
+   {
+    "zh": "天气越来越热了。",
+    "id": "Cuacanya makin panas."
+   },
+   {
+    "zh": "我越来越喜欢学习中文。",
+    "id": "Saya makin suka belajar bahasa Mandarin."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【二44】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"more and more\" with \"yuelaiyue\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG7UE4H"
+   }
+  ]
+ },
+ {
+  "id": "2-20",
+  "ids": [
+   "2-20"
+  ],
+  "level": 2,
+  "judul": "就 dan 才: lebih awal atau baru",
+  "pola": [
+   "Subjek",
+   "Waktu",
+   "就/才",
+   "Kata kerja"
+  ],
+  "inti": "就 menunjukkan sesuatu terjadi lebih cepat dari perkiraan; 才 lebih lambat atau \"baru\". Keduanya di depan kata kerja.",
+  "awas": "才 sering sepadan dengan \"baru\": 八点才起床, baru bangun pukul delapan.",
+  "contoh": [
+   {
+    "zh": "我今天八点才起床。",
+    "id": "Hari ini saya baru bangun pukul delapan."
+   },
+   {
+    "zh": "她一百块钱才买了两本书。",
+    "id": "Seratus yuan hanya cukup baginya untuk membeli dua buku."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【二20】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing lateness with \"cai\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG3WTCJ"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing earliness with \"jiu\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGKITRZ"
+   }
+  ]
+ },
+ {
+  "id": "2-69",
+  "ids": [
+   "2-69"
+  ],
+  "level": 2,
+  "judul": "一……就……: begitu ... langsung ...",
+  "pola": [
+   "Subjek",
+   "一",
+   "Kata kerja",
+   "就",
+   "Kata kerja"
+  ],
+  "inti": "一 sebelum tindakan pertama dan 就 sebelum tindakan kedua: begitu yang pertama terjadi, yang kedua menyusul. Bisa juga berarti \"setiap kali\".",
+  "awas": "一 di sini bukan angka \"satu\", melainkan \"begitu\".",
+  "contoh": [
+   {
+    "zh": "他一起床就去洗脸。",
+    "id": "Begitu bangun, dia langsung pergi mencuci muka."
+   },
+   {
+    "zh": "我一喝酒就脸红。",
+    "id": "Setiap kali minum alkohol, muka saya memerah."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【二69】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Events in quick succession with \"yi... jiu...\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGTFUD0"
+   }
+  ]
+ },
+ {
+  "id": "2-30",
+  "ids": [
+   "2-30",
+   "2-65"
+  ],
+  "level": 2,
+  "judul": "虽然……但是……: meskipun ... tetapi",
+  "pola": [
+   "虽然",
+   "Klausa",
+   "但是",
+   "Klausa"
+  ],
+  "inti": "虽然 membuka hal yang diakui, lalu 但 atau 但是 membawa pertentangannya. Kadang hubungan itu tersirat tanpa kata sambung.",
+  "awas": "Dalam Mandarin, 虽然 lazim tetap diikuti 但是 di klausa kedua.",
+  "contoh": [
+   {
+    "zh": "现在已经是冬天了，但北京还不太冷。",
+    "id": "Sekarang sudah musim dingin, tetapi Beijing belum terlalu dingin."
+   },
+   {
+    "zh": "这件衣服样子不错，有点儿贵。",
+    "id": "Model baju ini bagus, (tetapi) agak mahal."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【二30】【二65】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"although\" with \"suiran\" and \"danshi\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGXI560"
+   }
+  ]
+ },
+ {
+  "id": "3-05",
+  "ids": [
+   "3-05"
+  ],
+  "level": 3,
+  "judul": "Kata kerja terpisah: 帮忙, 见面",
+  "pola": [
+   "Subjek",
+   "Kata kerja",
+   "了/过/Jumlah",
+   "Objek"
+  ],
+  "inti": "Banyak kata kerja Mandarin terdiri dari kata kerja + objek dan bisa dipisah oleh 了, 过, jumlah, atau pemilik.",
+  "awas": "Jangan memberi objek lagi: \"membantu saya\" adalah 帮我的忙, bukan 帮忙我.",
+  "contoh": [
+   {
+    "zh": "他经常帮我的忙。",
+    "id": "Dia sering membantu saya."
+   },
+   {
+    "zh": "他点了一下儿头，表示同意。",
+    "id": "Dia mengangguk sekali, tanda setuju."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【三05】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Separable verb",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG4GVRX"
+   }
+  ]
+ },
+ {
+  "id": "3-51",
+  "ids": [
+   "3-51"
+  ],
+  "level": 3,
+  "judul": "Lamanya kegiatan",
+  "pola": [
+   "Subjek",
+   "Kata kerja",
+   "了",
+   "Lama waktu",
+   "Objek"
+  ],
+  "inti": "Lama kegiatan diletakkan setelah kata kerja, sebelum objek; atau kata kerja diulang setelah objek. 了 tambahan di akhir berarti masih berlangsung.",
+  "awas": "Tidak perlu kata depan seperti \"selama\"; maknanya ditentukan urutan kata.",
+  "contoh": [
+   {
+    "zh": "我学中文学了两年。",
+    "id": "Saya belajar bahasa Mandarin selama dua tahun."
+   },
+   {
+    "zh": "我学了两年中文。",
+    "id": "Saya belajar bahasa Mandarin selama dua tahun."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【三51】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing duration with \"le\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGJ36VN"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing ongoing duration with double \"le\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG69RR8"
+   }
+  ]
+ },
+ {
+  "id": "3-46",
+  "ids": [
+   "3-46"
+  ],
+  "level": 3,
+  "judul": "Komplemen hasil 到, 住, 走",
+  "pola": [
+   "Subjek",
+   "Kata kerja",
+   "到/住/走",
+   "Objek"
+  ],
+  "inti": "到, 住, atau 走 setelah kata kerja menyatakan hasilnya: berhasil didapat, tertahan, atau terbawa pergi.",
+  "awas": "买 saja hanya \"membeli\"; 买到 berarti berhasil mendapatkannya.",
+  "contoh": [
+   {
+    "zh": "他终于买到火车票了。",
+    "id": "Akhirnya dia berhasil membeli tiket kereta."
+   },
+   {
+    "zh": "我把球传给他，可是他没接住。",
+    "id": "Saya mengoper bola kepadanya, tetapi dia tidak berhasil menangkapnya."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【三46】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Result complements \"-dao\" and \"-jian\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGWNGEP"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Result complements",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGNNMST"
+   }
+  ]
+ },
+ {
+  "id": "3-47",
+  "ids": [
+   "3-47"
+  ],
+  "level": 3,
+  "judul": "Komplemen arah: 拿出来",
+  "pola": [
+   "Subjek",
+   "Kata kerja",
+   "出/进/上/下",
+   "Objek",
+   "来/去"
+  ],
+  "inti": "Setelah kata kerja, tambahkan arah gerak (出, 进, 上, 下) dan 来 (mendekati pembicara) atau 去 (menjauh). Objek bisa diletakkan sebelum 来/去.",
+  "awas": "Perhatikan posisi pembicara: mendekat pakai 来, menjauh pakai 去.",
+  "contoh": [
+   {
+    "zh": "他从书包里拿了一本书出来。",
+    "id": "Dia mengeluarkan sebuah buku dari tas."
+   },
+   {
+    "zh": "他从书包里拿出一本书来。",
+    "id": "Dia mengeluarkan sebuah buku dari tas."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【三47】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Direction complement",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG8LWBJ"
+   }
+  ]
+ },
+ {
+  "id": "3-48",
+  "ids": [
+   "3-48"
+  ],
+  "level": 3,
+  "judul": "Komplemen kemungkinan: 听得懂",
+  "pola": [
+   "Subjek",
+   "Kata kerja",
+   "得/不",
+   "Hasil"
+  ],
+  "inti": "Sisipkan 得 (bisa) atau 不 (tidak bisa) di antara kata kerja dan hasilnya untuk menyatakan mungkin tidaknya hasil tercapai.",
+  "awas": "\"Tidak bisa dicuci bersih\" adalah 洗不干净, dengan 不 di tengah.",
+  "contoh": [
+   {
+    "zh": "老师的话我都听得懂。",
+    "id": "Perkataan guru bisa saya pahami semua."
+   },
+   {
+    "zh": "这件衣服太脏了，洗不干净了。",
+    "id": "Baju ini terlalu kotor, sudah tidak bisa dicuci bersih."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【三48】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Potential complement",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGCPJPQ"
+   }
+  ]
+ },
+ {
+  "id": "3-53",
+  "ids": [
+   "3-53"
+  ],
+  "level": 3,
+  "judul": "Topik dulu, lalu komentarnya",
+  "pola": [
+   "Topik",
+   "Subjek",
+   "Predikat"
+  ],
+  "inti": "Hal yang dibicarakan diletakkan paling depan, lalu diikuti komentar yang punya subjek dan predikat sendiri.",
+  "awas": "Mirip \"Nenek badannya sehat\": tidak perlu 的 atau 是.",
+  "contoh": [
+   {
+    "zh": "奶奶身体非常好。",
+    "id": "Nenek kesehatannya sangat baik."
+   },
+   {
+    "zh": "这件衣服颜色很好看。",
+    "id": "Baju ini warnanya bagus."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【三53】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Topic-comment sentences",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG5KNWW"
+   }
+  ]
+ },
+ {
+  "id": "3-59",
+  "ids": [
+   "3-59",
+   "3-58"
+  ],
+  "level": 3,
+  "judul": "Ulang kata kerja sebelum 得",
+  "pola": [
+   "Subjek",
+   "Kata kerja",
+   "Objek",
+   "Kata kerja",
+   "得",
+   "Kata sifat"
+  ],
+  "inti": "Jika kata kerja punya objek dan penilaian 得, kata kerja diulang: sekali sebelum objek, sekali sebelum 得. Bisa dipakai untuk membandingkan dengan 比.",
+  "awas": "Jangan menulis 打篮球得很好; ulangi kata kerjanya.",
+  "contoh": [
+   {
+    "zh": "他打篮球打得很好。",
+    "id": "Dia bermain basket dengan sangat baik."
+   },
+   {
+    "zh": "她游泳游得很快。",
+    "id": "Dia berenang dengan cepat."
+   },
+   {
+    "zh": "我说中文比妹妹说得流利。",
+    "id": "Saya berbahasa Mandarin lebih lancar daripada adik perempuan saya."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【三59】【三58】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Degree complement",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG79STE"
+   }
+  ]
+ },
+ {
+  "id": "3-54",
+  "ids": [
+   "3-54",
+   "3-27"
+  ],
+  "level": 3,
+  "judul": "Kalimat 把: apa yang terjadi pada objek",
+  "pola": [
+   "Subjek",
+   "把",
+   "Objek",
+   "Kata kerja",
+   "Unsur lain"
+  ],
+  "inti": "把 membawa objek ke depan kata kerja untuk menyoroti apa yang dilakukan padanya. Setelah kata kerja harus ada unsur lain, misalnya tempat atau hasil.",
+  "awas": "Kata kerja tidak boleh berdiri sendiri; kata sangkal 没 atau 别 diletakkan sebelum 把.",
+  "contoh": [
+   {
+    "zh": "老师把书放在桌子上了。",
+    "id": "Guru meletakkan buku di atas meja."
+   },
+   {
+    "zh": "我把朋友送到车站了。",
+    "id": "Saya sudah mengantar teman ke stasiun."
+   },
+   {
+    "zh": "我看见你把手机放在书包里了。",
+    "id": "Saya melihat kamu menaruh ponsel di dalam tas."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【三54】【三27】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Using \"ba\" sentences",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG2UB2B"
+   }
+  ]
+ },
+ {
+  "id": "3-55",
+  "ids": [
+   "3-55",
+   "3-27"
+  ],
+  "level": 3,
+  "judul": "Kalimat pasif 被/叫/让",
+  "pola": [
+   "Subjek",
+   "被/叫/让",
+   "Pelaku",
+   "Kata kerja",
+   "Unsur lain"
+  ],
+  "inti": "Yang terkena tindakan menjadi subjek, lalu 被 (atau 叫, 让) dan pelakunya, kemudian kata kerja dengan unsur tambahan.",
+  "awas": "Tidak seperti \"di-\", pelaku berada sebelum kata kerja: 被我弄脏了.",
+  "contoh": [
+   {
+    "zh": "裙子被我弄脏了。",
+    "id": "Roknya menjadi kotor gara-gara saya."
+   },
+   {
+    "zh": "他完全让这位姑娘迷住了。",
+    "id": "Dia benar-benar terpikat oleh gadis ini."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【三55】【三27】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Using \"bei\" sentences",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGHF9F1"
+   }
+  ]
+ },
+ {
+  "id": "3-57",
+  "ids": [
+   "3-57"
+  ],
+  "level": 3,
+  "judul": "Menyuruh orang: 叫, 让, 派",
+  "pola": [
+   "Subjek",
+   "叫/让",
+   "Orang",
+   "Kata kerja",
+   "Objek"
+  ],
+  "inti": "Subjek membuat atau meminta orang lain melakukan sesuatu; orang itu menjadi objek kata kerja pertama sekaligus pelaku kata kerja kedua.",
+  "awas": "让 di sini berarti menyuruh atau membiarkan, berbeda dari 让 pasif.",
+  "contoh": [
+   {
+    "zh": "经理叫他介绍一下儿中国市场情况。",
+    "id": "Manajer memintanya menjelaskan keadaan pasar Tiongkok."
+   },
+   {
+    "zh": "公司派我来中国学习中文。",
+    "id": "Perusahaan mengutus saya ke Tiongkok untuk belajar bahasa Mandarin."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【三57】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Causative verbs",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG5T7XC"
+   }
+  ]
+ },
+ {
+  "id": "3-28",
+  "ids": [
+   "3-28",
+   "3-38"
+  ],
+  "level": 3,
+  "judul": "除了……: kecuali atau selain",
+  "pola": [
+   "除了",
+   "A",
+   "Subjek",
+   "还/也/都",
+   "Kata kerja"
+  ],
+  "inti": "除了 dengan 还 atau 也 berarti \"selain A, juga\"; dengan 都 berarti \"kecuali A, semuanya\".",
+  "awas": "Lihat kata sesudahnya: 都 mengecualikan A, 还/也 justru ikut menghitung A.",
+  "contoh": [
+   {
+    "zh": "除了英文，他还会说中文。",
+    "id": "Selain bahasa Inggris, dia juga bisa berbahasa Mandarin."
+   },
+   {
+    "zh": "除了他，我们都是留学生。",
+    "id": "Kecuali dia, kami semua mahasiswa asing."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【三28】【三38】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"except\" and \"in addition\" with \"chule… yiwai\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGHFPGG"
+   }
+  ]
+ },
+ {
+  "id": "3-40",
+  "ids": [
+   "3-40"
+  ],
+  "level": 3,
+  "judul": "对……来说: bagi ...",
+  "pola": [
+   "对",
+   "Orang",
+   "来说",
+   "Klausa"
+  ],
+  "inti": "对……来说 diletakkan di awal untuk menyatakan sudut pandang: bagi seseorang, keadaannya begini.",
+  "awas": "\"Bagi\" harus diapit: 对 di depan dan 来说 di belakang orangnya.",
+  "contoh": [
+   {
+    "zh": "对日本留学生来说，汉字不太难。",
+    "id": "Bagi mahasiswa Jepang, karakter Han tidak terlalu sulit."
+   },
+   {
+    "zh": "对专家来说，这个问题很容易解决。",
+    "id": "Bagi pakar, masalah ini mudah diselesaikan."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【三40】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Phrases using \"laishuo\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGD60A6"
+   }
+  ]
+ },
+ {
+  "id": "3-41",
+  "ids": [
+   "3-41"
+  ],
+  "level": 3,
+  "judul": "一……也/都 不/没: sama sekali tidak",
+  "pola": [
+   "Subjek",
+   "一",
+   "Kata bantu bilangan",
+   "也/都",
+   "不/没",
+   "Kata kerja"
+  ],
+  "inti": "\"Satu pun tidak\": 一 + satuan + kata benda, lalu 也/都 dan sangkalan, untuk menyangkal secara total.",
+  "awas": "Objeknya maju ke depan kata kerja: 一口水也没喝.",
+  "contoh": [
+   {
+    "zh": "他一句中文也不会说。",
+    "id": "Dia tidak bisa berbahasa Mandarin sepatah kata pun."
+   },
+   {
+    "zh": "我上午一口水也没喝，现在渴极了。",
+    "id": "Pagi tadi saya tidak minum air seteguk pun, sekarang haus sekali."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【三41】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"not at all\" with \"yidianr ye bu\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGRURCZ"
+   }
+  ]
+ },
+ {
+  "id": "3-07",
+  "ids": [
+   "3-07"
+  ],
+  "level": 3,
+  "judul": "Kata tanya sebagai \"siapa pun, apa pun\"",
+  "pola": [
+   "Subjek",
+   "Kata tanya",
+   "都/也",
+   "Kata kerja/Kata sifat"
+  ],
+  "inti": "Kata tanya seperti 谁, 什么, 哪儿 bersama 都 atau 也 berarti \"siapa pun\", \"apa pun\", \"di mana pun\", bukan bertanya.",
+  "awas": "Ada 谁 atau 什么 belum tentu kalimat tanya; perhatikan 都 atau 行.",
+  "contoh": [
+   {
+    "zh": "谁都喜欢她。",
+    "id": "Siapa pun menyukainya."
+   },
+   {
+    "zh": "我吃什么都行。",
+    "id": "Saya makan apa saja boleh."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【三07】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"every\" with question words",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG13ALM"
+   }
+  ]
+ },
+ {
+  "id": "3-66",
+  "ids": [
+   "3-66"
+  ],
+  "level": 3,
+  "judul": "不仅/不光……还/而且: tidak hanya ... tetapi juga",
+  "pola": [
+   "不仅",
+   "Klausa",
+   "而且/还",
+   "Klausa"
+  ],
+  "inti": "不仅 atau 不光 membuka hal pertama, 而且 atau 还 menambahkan hal kedua yang melampauinya.",
+  "awas": "Jika subjek kedua klausa berbeda, 不光 diletakkan sebelum subjek pertama.",
+  "contoh": [
+   {
+    "zh": "那个地方我不仅去过，还去过好几次呢。",
+    "id": "Tempat itu tidak hanya pernah saya kunjungi, bahkan sudah beberapa kali."
+   },
+   {
+    "zh": "不光我会说中文，而且我姐姐也会说中文。",
+    "id": "Tidak hanya saya yang bisa berbahasa Mandarin, kakak perempuan saya juga bisa."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【三66】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"not only... but also\" with \"budan... erqie...\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGTYJ3E"
+   }
+  ]
+ },
+ {
+  "id": "3-69",
+  "ids": [
+   "3-69"
+  ],
+  "level": 3,
+  "judul": "要是……就……: kalau ... maka",
+  "pola": [
+   "要是",
+   "Syarat",
+   "Subjek",
+   "就",
+   "Kata kerja"
+  ],
+  "inti": "要是 memperkenalkan pengandaian (mirip 如果), dan 就 di klausa kedua menyatakan akibatnya.",
+  "awas": "就 berada setelah subjek klausa kedua, bukan sebelumnya seperti \"maka\".",
+  "contoh": [
+   {
+    "zh": "要是不开心，我就会大声唱歌。",
+    "id": "Kalau sedang tidak senang, saya akan bernyanyi keras-keras."
+   },
+   {
+    "zh": "要是你明天有时间，就跟我一起去长城吧。",
+    "id": "Kalau besok kamu ada waktu, ayo ikut saya ke Tembok Besar."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【三69】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"if... then...\" with \"ruguo... jiu...\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGGIVT0"
+   }
+  ]
+ }
+]

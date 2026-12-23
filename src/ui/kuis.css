@@ -1,0 +1,14 @@
+.kuis{padding-top:var(--u)}
+.kuis h2{background:var(--kertas)}
+.besar{font-size:calc(var(--u)*2.2);line-height:calc(var(--u)*3);text-align:center;color:var(--teks)}
+.tanya{font-size:20px;line-height:1.35;background:var(--kertas);padding:8px 0 calc(var(--u)*.5);max-width:32em}
+.soalkal{background:var(--kertas);padding:8px 0;font-size:28px;line-height:1.55;align-items:center}
+.lob{display:inline-grid;place-items:center;min-width:1.5em;height:1.35em;line-height:1;box-shadow:inset 0 0 0 1.5px var(--tin);color:var(--tin);margin:0 3px;padding:0 3px}
+.lob small{font:500 15px/1 var(--kai)}
+.bigspk{height:calc(var(--u)*3.5);display:grid;place-items:center}
+.bigspk .spk{width:calc(var(--u)*2.5);height:calc(var(--u)*2.5);background:var(--kertas);box-shadow:0 0 0 2px var(--tin)}
+.bigspk svg{width:55%;height:55%}
+.bahas{background:var(--kertas);padding:12px 0;margin-top:calc(var(--u)*.5);line-height:1.45}
+.bahas .kal{font-size:22px}.bahas .han{font-size:24px}
+.ptulis{display:grid;place-items:center;padding:calc(var(--u)*.5) 0;touch-action:none}
+@media(min-width:760px){.kuis{width:min(100%,calc(var(--u)*14));margin-inline:auto}}
