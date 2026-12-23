@@ -33,7 +33,7 @@ export function Hanzi({ c, mode, jiplak = true, bantuan = 2, saatSelesai, saatGo
         strokeColor: tin, radicalColor: tin, outlineColor: pucat, drawingColor: tin, highlightColor: merah, drawingWidth: Math.max(14, s * 0.075), strokeWidth: 2,
         strokeAnimationSpeed: 1.7, delayBetweenStrokes: 70, strokeFadeDuration: 0,
       });
-      if (mode === 'animasi') { if (minimGerak()) w.showCharacter(); else setTimeout(() => hidup && w?.animateCharacter({ onComplete: () => cb.current.saatSelesai?.(0) }), tunda); }
+      if (mode === 'animasi') { if (minimGerak()) w.showCharacter(); else setTimeout(() => hidup && w?.animateCharacter({ onComplete: () => hidup && cb.current.saatSelesai?.(0) }), tunda); }
       if (mode === 'kuis') void w.quiz({
         showHintAfterMisses: bantuan, highlightOnComplete: false, leniency: 1.15,
         onMistake: x => cb.current.saatGores?.(false, x.strokeNum), onCorrectStroke: x => cb.current.saatGores?.(true, x.strokeNum),
