@@ -1,5 +1,5 @@
 /* Rakit: petak 6×6 kotak, baki keping 2×2 kotak. Semua jatuh di garis kertas. */
-.rk{padding-top:calc(var(--u)*.5);padding-bottom:var(--u)}
+.rk{padding-top:calc(var(--u)*.5);padding-bottom:max(var(--u),var(--bawah) + 8px)}
 .rk-kol{width:calc(var(--u)*8);margin-inline:auto;display:flex;flex-direction:column}
 .rk-isyarat{display:flex;height:calc(var(--u)*3)}
 .rk-kata{display:flex;flex:none;max-width:calc(var(--u)*6)}

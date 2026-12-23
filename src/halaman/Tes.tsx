@@ -2,6 +2,7 @@ import './tes.css';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { PropsHal } from '../app';
 import type { Level, Lingkup } from '../inti/tipe';
+import { useKembali } from '../inti/android';
 import { muatBahan } from '../inti/data';
 import { atur, catat, simpanTes, useSimpan, type HasilTes } from '../inti/simpan';
 import { HANZI_BAGIAN, NAMA_BAGIAN, rakitTes, UJIAN, type Butir } from '../inti/tes';
@@ -35,6 +36,7 @@ export function Tes({ fokus, ke }: PropsHal) {
     setM(false);
   };
   const tutup = () => { setL(null); setH(null); fokus(false); scrollTo(0, 0); };
+  useKembali(hasil && tutup);
   if (hasil) return <Nilai {...hasil} selesai={tutup} ke={x => { tutup(); ke(x); }} />;
   if (lari) return <Kertas {...lari} batal={tutup} kumpul={j => {
     const b = lari.b, per: HasilTes['b'] = BAGIAN.map((x): [string, number, number] => [x, b.filter((y, i) => y.s.b === x && j[i]?.ok).length, b.filter(y => y.s.b === x).length]).filter(x => x[2]);
@@ -77,8 +79,10 @@ function Kertas({ b, m, menit, batal, kumpul }: { b: Butir[]; m: Mode; menit: nu
   useEffect(() => { diam(); if (bunyi && !putar.current[i]) dengar(); }, [i]);
   const isi = (v: Jawab | undefined) => setJ(a => a.map((y, k) => k === i ? v : y));
   const pindah = (n: number) => { setT(''); setI(n); scrollTo(0, 0); };
+  const keluar = () => { setT('keluar'); scrollTo(0, 0); };
+  useKembali(tanya ? () => setT('') : keluar);
   const kosong = j.filter(y => !y).length, hal = BAGIAN.filter(q => b.some(y => y.s.b === q));
-  return <><header class="bilah tsb"><div><button class="x" onClick={() => setT('keluar')} aria-label="Keluar"><svg viewBox="0 0 22 22" fill="none"><path d="M4 4l14 14M18 4L4 18" /></svg></button>
+  return <><header class="bilah tsb"><div><button class="x" onClick={keluar} aria-label="Keluar"><svg viewBox="0 0 22 22" fill="none"><path d="M4 4l14 14M18 4L4 18" /></svg></button>
     <span class="nm">{NAMA_MODE[m]}</span><span class={`hit ${sisa < 60 ? 'gawat' : ''}`} role="timer">{Math.floor(sisa / 60)}.{String(sisa % 60).padStart(2, '0')}</span></div></header>
     <main class="kertas krt">
       {tanya && <div class="tny" role="alertdialog"><p>{tanya === 'keluar' ? 'Keluar sekarang? Jawabanmu tidak disimpan.' : kosong ? `Masih ada ${kosong} soal kosong. Kumpulkan?` : 'Kumpulkan kertasnya?'}</p><button class="tbl" onClick={() => tanya === 'keluar' ? batal() : serah()}>{tanya === 'keluar' ? 'Keluar' : 'Kumpulkan'}</button><button class="tbl garis" onClick={() => setT('')}>Kembali</button></div>}

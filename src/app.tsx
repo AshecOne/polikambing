@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
+import { pasangHP } from './inti/android';
+import { diam } from './inti/bunyi';
 import { nomorTempo, useSimpan } from './inti/simpan';
+import { KabarSuara } from './ui/KabarSuara';
 import { Pulpen, TINTA, type Bagian } from './ui/Pulpen';
 import { Belajar } from './halaman/Belajar';
 import { Main } from './halaman/Main';
@@ -19,12 +22,14 @@ export function App() {
   const tempo = useMemo(() => nomorTempo().length, [s.kartu, Object.keys(s.kartu).length, r, fokus]);
   useEffect(() => { const f = () => { setFokus(location.hash.includes('-')); setR(dariHash()); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   const ke = (x: Rute) => { setFokus(false); if (dariHash() === x) setR(x); else location.hash = x; scrollTo(0, 0); };
+  useEffect(() => pasangHP({ jeda: diam, naik: () => { const x = dariHash(); if (x !== 'belajar') ke(x === 'sumber' ? 'rapor' : 'belajar'); return x !== 'belajar'; } }), []);
   const tinta = r === 'rapor' || r === 'sumber' ? 'hitam' : TINTA[r];
   useEffect(() => { document.documentElement.dataset.tinta = tinta; }, [tinta]);
   const p = { fokus: setFokus, ke };
   return <>
     {r === 'belajar' ? <Belajar {...p} /> : r === 'main' ? <Main {...p} /> : r === 'ulang' ? <Ulang {...p} /> : r === 'tes' ? <Tes {...p} /> : r === 'rapor' ? <Rapor {...p} /> : <SumberHal {...p} />}
     {!fokus && <Pulpen kini={r === 'rapor' || r === 'sumber' ? null : r} ganti={ke} tempo={tempo} />}
+    <KabarSuara />
   </>;
 }
 export interface PropsHal { fokus: (b: boolean) => void; ke: (r: Rute) => void }

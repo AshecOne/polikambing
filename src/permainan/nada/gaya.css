@@ -1,5 +1,6 @@
 .kertas.nd{width:calc(var(--u)*10)}
-.nd{display:flex;flex-direction:column;min-height:calc(100dvh - var(--u)*1.5);padding-top:calc(var(--u)*.5);padding-bottom:0}
+.nd{display:flex;flex-direction:column;min-height:calc(100dvh - var(--atas) - var(--u)*1.5);padding-top:calc(var(--u)*.5);padding-bottom:0}
+.nd:not(:has(.kaki)){padding-bottom:var(--bawah)}
 .nd>*{flex:none}
 .nd-soal{display:grid;grid-template-columns:calc(var(--u)*2) 1fr;column-gap:calc(var(--u)*.5);height:calc(var(--u)*2);align-items:center}
 .nd-soal>div{justify-self:start;background:var(--kertas);padding:0 4px;line-height:1.3}

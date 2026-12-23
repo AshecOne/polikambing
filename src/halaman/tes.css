@@ -12,7 +12,7 @@
 .lama small{color:var(--redup);font-size:14px}.lama b{font-size:34px;line-height:1.1;font-weight:500;color:var(--merah);rotate:-3deg;white-space:nowrap}.lama b i{font-style:normal;font-size:18px}
 /* kertas ujian */
 .tsb .nm{flex:1;font-weight:600}.tsb .gawat{color:var(--merah)}
-.krt{min-height:calc(100dvh - var(--u)*1.5);display:flex;flex-direction:column;padding-bottom:0}
+.krt{min-height:calc(100dvh - var(--atas) - var(--u)*1.5);display:flex;flex-direction:column;padding-bottom:0}
 .tny{background:var(--stabilo);padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.tny p{flex:1 1 200px;font-weight:600}.tny .garis{background:none}
 .ljk{padding-top:calc(var(--u)*.5)}
 .ljk .grp{display:grid;grid-template-columns:repeat(auto-fill,calc(var(--u)*.8));margin-bottom:6px;padding-left:calc(var(--u)*.8);position:relative}

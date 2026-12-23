@@ -1,4 +1,4 @@
-.jl.kertas{padding-bottom:var(--u);user-select:none;-webkit-user-select:none}
+.jl.kertas{padding-bottom:max(var(--u),var(--bawah) + 8px);user-select:none;-webkit-user-select:none}
 .jl-soal{min-height:calc(var(--u)*2);display:flex;align-items:center;font:600 19px/var(--u) var(--sans);background:var(--kertas);text-wrap:balance}
 .jl-baris{min-height:calc(var(--u)*2);display:flex;flex-wrap:wrap;align-content:center;align-items:center;column-gap:5px;background:var(--kertas);font:500 24px/1 var(--kai)}
 .jl-baris .spk{width:36px;height:var(--u)}

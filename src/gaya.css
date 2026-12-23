@@ -5,7 +5,8 @@
 /* ── Buku kotak + pulpen empat warna ─────────────────────────────────────
    --u   : sisi satu kotak. Semua tinggi & jarak adalah kelipatannya.
    --n   : jumlah kolom kotak pada kertas.
-   --tin : tinta pulpen yang sedang ditekan (berganti per bagian). */
+   --tin : tinta pulpen yang sedang ditekan (berganti per bagian).
+   --atas, --bawah, --kiri, --kanan : tepi layar HP yang tertutup jam, garis gestur, atau kamera (0 di browser biasa). */
 :root{
   color-scheme:light dark;
   --kertas:light-dark(#fcfdfb,#17191d);
@@ -20,6 +21,7 @@
   --garis:color-mix(in srgb,var(--tin) 17%,var(--kertas));
   --jiplak:color-mix(in srgb,var(--tin) 30%,var(--kertas));
   --u:40px; --n:10;
+  --atas:env(safe-area-inset-top,0px); --bawah:env(safe-area-inset-bottom,0px); --kiri:env(safe-area-inset-left,0px); --kanan:env(safe-area-inset-right,0px);
   --kai:WenKai,'Kaiti SC',KaiTi,STKaiti,serif;
   --sans:Onest,system-ui,sans-serif;
 }
@@ -30,12 +32,14 @@
 :root[data-tinta=merah]{--tin:var(--merah)}
 
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{scroll-padding-top:calc(var(--u)*2);-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100dvh;color:var(--teks);font:400 16px/1.5 var(--sans);overflow-x:clip;
+html{scroll-padding-top:calc(var(--atas) + var(--u)*2);-webkit-text-size-adjust:100%}
+body{margin:0;padding:var(--atas) var(--kanan) 0 var(--kiri);min-height:100dvh;color:var(--teks);font:400 16px/1.5 var(--sans);overflow-x:clip;
   background-color:var(--kertas);
   background-image:linear-gradient(var(--garis) 1px,transparent 1px),linear-gradient(90deg,var(--garis) 1px,transparent 1px);
-  background-size:var(--u) var(--u);background-position:calc(50% + var(--u)/2) 0;
+  background-size:var(--u) var(--u);background-position:calc(50% + var(--u)/2 + (var(--kiri) - var(--kanan))/2) var(--atas);
   transition:background-color .2s}
+/* kertas polos di belakang jam, supaya isi yang digulir tidak bertumpuk dengannya */
+body::before{content:'';position:fixed;z-index:19;inset:0 0 auto;height:var(--atas);background:var(--kertas)}
 h1,h2,h3,p{margin:0;font-weight:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;touch-action:manipulation}
 button:disabled{cursor:default}
@@ -96,7 +100,7 @@ input,textarea{font:inherit;color:inherit}
 @keyframes gambar{from{stroke-dashoffset:1}}
 
 /* bilah atas saat latihan/main: isi pulpen (refill) sebagai penunjuk */
-.bilah{position:sticky;top:0;z-index:20;background:var(--kertas);box-shadow:0 1px 0 var(--garis)}
+.bilah{position:sticky;top:0;z-index:20;margin:calc(var(--atas)*-1) calc(var(--kanan)*-1) 0 calc(var(--kiri)*-1);padding:var(--atas) var(--kanan) 0 var(--kiri);background:var(--kertas);box-shadow:0 1px 0 var(--garis)}
 .bilah>div{width:calc(var(--u)*var(--n));margin:auto;height:calc(var(--u)*1.5);display:flex;align-items:center;gap:12px;padding:0 12px 0 4px}
 .bilah .x{width:44px;height:44px;display:grid;place-items:center;flex:none}
 .bilah .x svg{width:22px;stroke:var(--teks);stroke-width:2.6;stroke-linecap:round}
@@ -133,7 +137,7 @@ input,textarea{font:inherit;color:inherit}
 .kal button.tk:hover,.kal .tk.nyala{background:linear-gradient(var(--stabilo),var(--stabilo)) 0 100%/100% 62% no-repeat}
 
 /* kaki tetap untuk tombol utama saat latihan */
-.kaki{position:sticky;bottom:0;padding:12px 0 max(16px,env(safe-area-inset-bottom));margin-top:auto;z-index:5}
+.kaki{position:sticky;bottom:0;padding:12px 0 max(16px,var(--bawah));margin-top:auto;z-index:5}
 .lmb,.lmb>.kenal,.lmb>.kuis{display:flex;flex-direction:column}
-.lmb{min-height:calc(100dvh - var(--u)*1.5)}.lmb>*{flex:1}
+.lmb{min-height:calc(100dvh - var(--atas) - var(--u)*1.5)}.lmb>*{flex:1}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

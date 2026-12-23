@@ -1,4 +1,4 @@
-.hsl{padding-top:var(--u);min-height:100dvh}
+.hsl{padding-top:var(--u);min-height:calc(100dvh - var(--atas))}
 .hsl .nilai{float:right;text-align:center;color:var(--merah);width:calc(var(--u)*2.75);margin:0 0 8px 12px;rotate:-5deg}
 .hsl .nilai .angka{display:block;font-size:calc(var(--u)*1.9);line-height:1}
 .hsl .nilai svg{width:100%;height:16px;stroke-width:3.4}

@@ -1,4 +1,4 @@
-.pulpen{position:fixed;z-index:30;left:50%;translate:-50% 0;bottom:max(10px,env(safe-area-inset-bottom));width:min(620px,100vw - 12px);height:60px;display:flex;align-items:stretch;
+.pulpen{position:fixed;z-index:30;left:50%;translate:-50% 0;bottom:max(10px,var(--bawah));width:min(620px,100vw - 12px);height:60px;display:flex;align-items:stretch;
   filter:drop-shadow(0 5px 5px rgb(20 24 40/.22))}
 .pulpen .ujung{width:26px;flex:none;margin:9px 0;background:linear-gradient(#f4f5f7,#fff 25%,#c9ccd3 70%,#a9adb6);clip-path:polygon(100% 0,100% 100%,34% 64%,0 53%,0 47%,34% 36%);position:relative}
 .pulpen .ujung::before{content:'';position:absolute;left:0;top:44%;width:7px;height:12%;background:var(--tin)}

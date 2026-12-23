@@ -1,4 +1,4 @@
-.lmb{padding-bottom:var(--u)}
+.lmb{padding-bottom:max(var(--u),var(--bawah) + 8px)}
 .kenal{padding-top:var(--u)}
 .huruf{width:max-content;margin:0 auto}
 .huruf .pyb{display:flex;height:calc(var(--u)*1)}
@@ -36,6 +36,6 @@
 .kgn i small{position:absolute;left:-8px;right:-8px;top:calc(var(--u)*-.44);font:500 12.5px/calc(var(--u)*.44) var(--kai);color:var(--tin);background:none;white-space:nowrap}
 .kgn .kl i{background:color-mix(in srgb,var(--stabilo) 45%,transparent)}
 .kgn .kt1 i{background:var(--stabilo)!important}
-.pita{position:sticky;bottom:0;background:var(--kertas);box-shadow:0 -2px 0 var(--tin);padding:10px 0 max(12px,env(safe-area-inset-bottom));margin-top:var(--u);z-index:4;min-height:calc(var(--u)*3)}
+.pita{position:sticky;bottom:0;background:var(--kertas);box-shadow:0 -2px 0 var(--tin);padding:10px 0 max(12px,var(--bawah));margin-top:var(--u);z-index:4;min-height:calc(var(--u)*3)}
 .pita .g{font-size:18px}.pita .g .han{font-size:26px;color:var(--tin)}
 .pita .br{display:flex;gap:8px;align-items:center}.pita .br p{flex:1}

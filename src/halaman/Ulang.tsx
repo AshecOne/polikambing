@@ -2,6 +2,7 @@ import './ulang.css';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { PropsHal } from '../app';
 import type { HasilMain, Kata } from '../inti/tipe';
+import { useKembali } from '../inti/android';
 import { useBahan } from '../inti/data';
 import { baca, catat, jatuhTempo, useSimpan } from '../inti/simpan';
 import { acak, angka, NAMA_LEVEL } from '../inti/util';
@@ -18,6 +19,7 @@ export function Ulang({ fokus, ke }: PropsHal) {
   const [sesi, setS] = useState<Kata[] | null>(null);
   const [h, setH] = useState<HasilMain | null>(null);
   const tutup = () => { setS(null); setH(null); fokus(false); };
+  useKembali(h || sesi ? tutup : null);
   if (h) return <Hasil h={h} selesai={tutup} />;
   if (sesi) return <Jodoh kata={sesi} keluar={tutup} selesai={setH} />;
   const mulai = (k: Kata[]) => { setS(k); fokus(true); scrollTo(0, 0); };

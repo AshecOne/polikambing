@@ -1,0 +1,8 @@
+{
+  "appId": "com.ashecone.empatnada",
+  "appName": "Empat Nada",
+  "webDir": "dist",
+  "server": { "errorPath": "perbarui.html" },
+  "android": { "minWebViewVersion": 123, "backgroundColor": "#00000000" },
+  "plugins": { "SystemBars": { "insetsHandling": "native", "initialViewportFitValueHint": "cover" } }
+}

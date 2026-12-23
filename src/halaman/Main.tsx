@@ -3,6 +3,7 @@ import type { ComponentType } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import type { PropsHal } from '../app';
 import type { HasilMain, PropsMain } from '../inti/tipe';
+import { useKembali } from '../inti/android';
 import { rekor, useSimpan } from '../inti/simpan';
 import { NAMA_LEVEL } from '../inti/util';
 import { PERMAINAN, type IdMain, type MetaMain } from '../permainan/daftar';
@@ -27,6 +28,7 @@ export function Main({ fokus, ke }: PropsHal) {
     return () => { hidup = false; };
   }, [m]);
   const keluar = () => { setM(null); setH(null); if (location.hash.includes('-')) history.replaceState(null, '', '#main'); };
+  useKembali(m && keluar);
   if (m) {
     if (galat) return <><Bilah keluar={keluar} /><p class="muat">{galat}</p></>;
     if (h) return <Hasil h={h} selesai={keluar} ulangi={() => { setH(null); setP(putaran + 1); }} />;

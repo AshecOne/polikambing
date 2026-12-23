@@ -73,9 +73,11 @@ export default function GarisNada({ lingkup, onSelesai, onKeluar }: PropsMain) {
   </>;
 }
 
+/** Tinggi layar tanpa jam dan garis gestur HP. */
+const tinggiPakai = () => { const g = getComputedStyle(document.documentElement), px = (v: string) => parseFloat(g.getPropertyValue(v)) || 0; return innerHeight - px('--atas') - px('--bawah'); };
 /** Jarak antar tingkat (dalam kotak): 2 bila layar cukup tinggi. */
 function useJarak() {
-  const hitung = () => innerHeight / (parseFloat(document.documentElement.style.getPropertyValue('--u')) || 40) >= 19 ? 2 : 1;
+  const hitung = () => tinggiPakai() / (parseFloat(document.documentElement.style.getPropertyValue('--u')) || 40) >= 19 ? 2 : 1;
   const [g, setG] = useState(hitung);
   useEffect(() => { const f = () => setG(hitung()); addEventListener('resize', f); return () => removeEventListener('resize', f); }, []);
   return g;

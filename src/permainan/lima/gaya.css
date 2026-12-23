@@ -40,7 +40,7 @@
 .lm-pil button.lain{color:var(--redup)}
 .lm-pil .td{position:absolute;left:1px;top:1px;width:17px;height:17px}
 .lm .kaki{padding-top:8px}
-@media(max-height:700px){.lm .kaki{padding:6px 0 8px}.lm-pil button{font-size:14px;line-height:17px;padding:3px 8px}}
+@media(max-height:700px){.lm .kaki{padding:6px 0 max(8px,var(--bawah))}.lm-pil button{font-size:14px;line-height:17px;padding:3px 8px}}
 
 /* layar lebar: petak dua kotak, soal di sisi papan */
 @media(min-width:1100px) and (min-height:760px){

@@ -1,0 +1,3 @@
+.kbr{position:fixed;z-index:35;top:calc(var(--atas) + var(--u)*1.5);left:50%;translate:-50% 0;width:min(calc(var(--u)*10),560px);display:flex;gap:14px;align-items:center;padding:8px 14px;
+  background:var(--stabilo);color:var(--teks);font-size:15px;line-height:1.4;box-shadow:0 0 0 1.5px var(--tin)}
+.kbr p{flex:1}.kbr .taut{flex:none;color:var(--teks)}

@@ -1,5 +1,5 @@
 /* Tulis: satu petak 7×7 kotak + satu kolom margin berisi enam petak kecil. Semua jatuh di garis kertas. */
-.tl{padding-top:calc(var(--u)*.5);padding-bottom:var(--u)}
+.tl{padding-top:calc(var(--u)*.5);padding-bottom:max(var(--u),var(--bawah) + 8px)}
 .tl-kol{width:calc(var(--u)*8);margin-inline:auto;display:flex;flex-direction:column}
 .tl-isyarat{display:flex;height:calc(var(--u)*3)}
 .tl-kata{display:flex;flex:none}

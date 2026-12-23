@@ -2,6 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Kalimat, Kata, Lingkup, Token } from '../inti/tipe';
 import { HAN, HANZI_LEVEL, NAMA_LEVEL, pecahPinyin } from '../inti/util';
+import { bolehKabar } from '../inti/android';
 import { diam, putarKalimat, putarKata } from '../inti/bunyi';
 import { artiKata } from '../inti/data';
 
@@ -38,7 +39,7 @@ export function Dengar({ kata, kalimat, otomatis, laju = 1, label }: { kata?: Ka
   const hidup = useRef(true);
   const main = async () => { setB(true); try { await (kata ? putarKata(kata, laju) : kalimat && putarKalimat(kalimat, laju)); } finally { if (hidup.current) setB(false); } };
   useEffect(() => { hidup.current = true; if (otomatis) void main(); return () => { hidup.current = false; diam(); }; }, [kata, kalimat]);
-  return <button class={`spk ${b ? 'bunyi' : ''}`} onClick={e => { e.stopPropagation(); void main(); }} aria-label={label ?? 'Dengarkan'}>
+  return <button class={`spk ${b ? 'bunyi' : ''}`} onClick={e => { e.stopPropagation(); bolehKabar(); void main(); }} aria-label={label ?? 'Dengarkan'}>
     <svg viewBox="0 0 26 26"><path d="M4 10v6h4l6 5V5L8 10z" /><path d="M18 9.5c1.6 2 1.6 5 0 7" /><path d="M21 6.5c3.2 3.8 3.2 9.2 0 13" /></svg>
   </button>;
 }

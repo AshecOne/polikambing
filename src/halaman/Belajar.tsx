@@ -2,6 +2,7 @@ import './belajar.css';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { PropsHal } from '../app';
 import type { Bab, Cerita, DataLevel, Kata, Level, Pola } from '../inti/tipe';
+import { useKembali } from '../inti/android';
 import { useBahan, useLevel } from '../inti/data';
 import { atur, jatuhTempo, sudah, tinta, useSimpan } from '../inti/simpan';
 import { angka, NAMA_LEVEL } from '../inti/util';
@@ -13,7 +14,7 @@ import { LembarCerita } from './LembarCerita';
 /** Bulatkan tinggi blok teks ke kelipatan kotak, supaya hanzi di bawahnya jatuh tepat di garis kertas. */
 const pas = (e: HTMLElement | null) => {
   if (!e) return;
-  const u = parseFloat(getComputedStyle(e).getPropertyValue('--u')), a = e.getBoundingClientRect().top + scrollY;
+  const u = parseFloat(getComputedStyle(e).getPropertyValue('--u')), a = e.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(document.body).paddingTop);   // garis kertas mulai di bawah jam
   e.style.minHeight = ''; e.style.minHeight = `${Math.ceil((a + e.offsetHeight) / u) * u - a}px`;
 };
 
@@ -36,6 +37,7 @@ export function Belajar({ fokus, ke }: PropsHal) {
   const [buka, setB] = useState<Isi | null>(null);
   const gulir = useRef(0);
   const b = (x: Isi | null) => { if (x) gulir.current = scrollY; setB(x); fokus(!!x); requestAnimationFrame(() => scrollTo(0, x ? 0 : gulir.current)); };
+  useKembali(buka && (() => b(null)));
   if (buka) {
     const p = { keluar: () => b(null) };
     return buka.j === 'bab' ? <LembarKata bab={buka.b} {...p} /> : buka.j === 'pola' ? <LembarPola pola={buka.p} {...p} /> : <LembarCerita cerita={buka.c} {...p} />;

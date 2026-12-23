@@ -1,3 +1,4 @@
+import { diHP, hentikanUcap, ucapHP } from './android';
 import { baca } from './simpan';
 import type { Kalimat, Kata, Potong, Token } from './tipe';
 
@@ -29,6 +30,7 @@ let kini: AudioBufferSourceNode | null = null;
 export function diam() {
   try { kini?.stop(); } catch { /* sudah berhenti */ }
   kini = null;
+  hentikanUcap();
   if ('speechSynthesis' in window) speechSynthesis.cancel();
 }
 /** Putar potongan rekaman; selesai saat bunyi habis. */
@@ -56,6 +58,7 @@ function cariSuara() {
 if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', () => { suaraZh = cariSuara(); });
 /** Suara sintetis perangkat, dipakai bila tidak ada rekaman. */
 export function ucap(teks: string, laju = 0.9): Promise<void> {
+  if (diHP) { diam(); return ucapHP(teks, laju); }
   suaraZh ||= cariSuara();
   if (!('speechSynthesis' in window)) return Promise.resolve();
   diam();

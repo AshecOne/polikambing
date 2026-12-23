@@ -3,6 +3,7 @@ import { h } from 'preact';
 import { useState } from 'preact/hooks';
 import type { PropsHal } from '../app';
 import type { Jurus, Level } from '../inti/tipe';
+import { diHP } from '../inti/android';
 import { useBahan } from '../inti/data';
 import { atur, eksporTeks, hapusSemua, imporTeks, tinta, useSimpan } from '../inti/simpan';
 import { angka, NAMA_LEVEL } from '../inti/util';
@@ -28,7 +29,7 @@ export function Rapor({ ke }: PropsHal) {
     <h2 class="t2">Pengaturan</h2>
     <div class="atr">
       <label><input type="checkbox" id="atur-suara" checked={s.atur.suara} onChange={e => atur({ suara: e.currentTarget.checked })} /> Bunyi pulpen dan umpan balik</label>
-      <p>Progres tersimpan di browser ini saja. Untuk pindah perangkat, salin cadangannya lalu tempel di sana.</p>
+      <p>Progres tersimpan di {diHP ? 'aplikasi' : 'browser'} ini saja. Untuk pindah perangkat, salin cadangannya lalu tempel di sana.</p>
       <div class="br"><button class="taut" onClick={() => navigator.clipboard.writeText(eksporTeks()).then(() => setP('Cadangan tersalin.'), () => setT(eksporTeks()))}>Salin cadangan</button><button class="taut" onClick={() => setT('')}>Tempel cadangan</button>
         <button class="taut" style={{ color: 'var(--merah)' }} onClick={() => { if (yakin) { hapusSemua(); setP('Buku kosong lagi.'); } setY(!yakin); }}>{yakin ? 'Yakin? Hapus semua progres' : 'Hapus progres'}</button></div>
       {tempel !== null && <div><textarea id="cadangan" rows={4} value={tempel} onInput={e => setT(e.currentTarget.value)} aria-label="Teks cadangan" /><button class="tbl" disabled={!tempel} onClick={() => { try { imporTeks(tempel); setP('Cadangan dipulihkan.'); setT(null); } catch { setP('Teks itu bukan cadangan Empat Nada.'); } }}>Pulihkan</button></div>}

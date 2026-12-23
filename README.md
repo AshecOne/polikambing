@@ -25,6 +25,21 @@ npm run dev
 
 `npm run build` menghasilkan folder `dist/` statis yang bisa ditaruh di hosting mana pun. Tidak ada server atau akun; progres tersimpan di browser.
 
+## Aplikasi Android
+
+```bash
+npm run apk              # build web + bungkus jadi empatnada-<versi>.apk
+npm run apk -- pasang    # sama, lalu pasang ke HP yang tersambung USB
+```
+
+Aplikasinya adalah situs yang sama, dibungkus dengan [Capacitor](https://capacitorjs.com) dan berjalan tanpa internet. Setelah mengubah kode atau materi, jalankan lagi perintah di atas. Perlu Node 22 dan Android Studio (SDK dan JDK 21).
+
+- **Folder `android/` dan berkas APK sengaja tidak masuk git.** Ikon, layar pembuka, dan pengaturan Gradle ada di sana, jadi simpan cadangannya sendiri.
+- Kode yang hanya berlaku di Android ada di `src/inti/android.ts`.
+- Kata dan kalimat tanpa rekaman dibacakan oleh suara Mandarin milik HP. Kalau HP tidak punya, aplikasi memberi tahu cara memasangnya.
+- Nomor versi diatur di `package.json` saja, dan harus naik di setiap rilis. Angka kedua dan ketiga paling besar 99.
+- Jangan ubah `appId` di `capacitor.config.json` setelah aplikasi terbit: Play Store menganggapnya aplikasi lain. Menambah `hostname` atau `androidScheme` di sana juga menghapus progres pengguna.
+
 ## Struktur
 
 - `src/inti` data, penyimpanan dan jadwal ulang, audio, pembuat soal
@@ -32,6 +47,7 @@ npm run dev
 - `src/halaman` Belajar, Main, Ulang, Tes, Rapor, Sumber
 - `src/permainan/<id>` tiap permainan berdiri sendiri; daftarnya di `daftar.ts`
 - `materi` terjemahan Indonesia dan pilihan materi (bisa disunting)
+- `alat/apk.mjs` membungkus `dist` menjadi APK
 - `alat/bangun_data.py` merakit `materi` + sumber terbuka menjadi `public/data`, `public/audio`, `public/font`
 
 Untuk memperbaiki arti atau terjemahan, sunting berkas di `materi/`, lalu jalankan `alat/bangun_data.py data`.

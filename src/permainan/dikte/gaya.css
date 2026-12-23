@@ -1,5 +1,6 @@
 .kertas.dikte{width:calc(var(--u)*10)}
-.dikte{display:flex;flex-direction:column;min-height:calc(100dvh - var(--u)*1.5);padding-top:calc(var(--u)*.5);padding-bottom:0}
+.dikte{display:flex;flex-direction:column;min-height:calc(100dvh - var(--atas) - var(--u)*1.5);padding-top:calc(var(--u)*.5);padding-bottom:0}
+.dikte:not(:has(.kaki)){padding-bottom:var(--bawah)}
 .dikte>*{flex:none}
 .dikte-baris{display:flex;width:max-content;height:calc(var(--s) + var(--u))}
 .dikte-kotak{position:relative;width:var(--s);height:var(--s);display:grid;place-items:center;background:var(--kertas);box-shadow:0 0 0 1.5px var(--tin)}
