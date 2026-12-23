@@ -41,7 +41,7 @@
 .nd-tombol .nd-garis{stroke:var(--jiplak);stroke-width:1.5}
 .nd-tombol .nd-bentuk{stroke:var(--tin);stroke-width:5.5}
 .nd-banding{display:flex;gap:calc(var(--u)*.5);height:calc(var(--u)*2);margin-top:calc(var(--u)*1);align-items:center}
-.nd-banding .tbl{flex:1;padding:0 6px;font-size:16px}
+.nd-banding .tbl{flex:1;padding:0 4px;font-size:15px;text-align:center;line-height:1.2}
 .nd-banding .nd-btl{box-shadow:inset 0 0 0 2px var(--merah);color:var(--merah)}
 .nd-banding .nd-nyala,.nd-banding .tbl:active{background:var(--stabilo);color:var(--teks)}
 .nd-ket{font-size:15px;line-height:20px;color:var(--redup);padding-top:8px}

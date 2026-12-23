@@ -1,9 +1,10 @@
-.hsl{padding-top:var(--u)}
+.hsl{padding-top:var(--u);min-height:100dvh}
 .hsl .nilai{float:right;text-align:center;color:var(--merah);width:calc(var(--u)*2.75);margin:0 0 8px 12px;rotate:-5deg}
 .hsl .nilai .angka{display:block;font-size:calc(var(--u)*1.9);line-height:1}
 .hsl .nilai svg{width:100%;height:16px;stroke-width:3.4}
 .hsl .nilai .satuan{font-size:14px;line-height:1.2;display:block;margin-top:4px}
-.hsl h1{line-height:calc(var(--u)*1.25);padding:4px 0}
+.hsl h1{font-size:calc(var(--u)*.85);line-height:var(--u);padding:4px 0}
+.hsl .kaki{margin-top:var(--u)}
 .hsl .cat{background:var(--kertas);padding:10px 0;max-width:34em}
 .hsl section{clear:both;padding-top:var(--u)}
 .dk{list-style:none;margin:0;padding:0;background:var(--kertas)}

@@ -61,7 +61,7 @@ function Halaman({ l, buka }: { l: Level; buka: (x: Isi) => void }) {
       const ini = x === lanjut, id = idIsi(x);
       return <li key={id} class={`it ${x.j} ${ini ? 'ini' : ''}`}>
         <button class="kpit" onClick={() => buka(x)}>
-          <span class="nm">{x.j === 'bab' ? x.b.judul : x.j === 'pola' ? x.p.judul : <><span class="han" lang="zh-CN">{x.c.j}</span> {x.c.ja}</>}</span>
+          <span class="nm"><span>{x.j === 'bab' ? x.b.judul : x.j === 'pola' ? x.p.judul : `${x.c.j} ${x.c.ja}`}</span></span>
           <span class="st">{ini ? <b class="tbl">{x.j === 'bab' && x.b.kata.some(i => tinta(i)) ? 'Lanjut' : 'Mulai'}</b> : tuntasX(x) ? 'selesai' : x.j === 'bab' ? `${x.b.kata.length} kata` : x.j === 'pola' ? 'pola' : `bacaan, ${x.c.k.length} kalimat`}</span>
         </button>
         {x.j === 'bab' && <Kotak kata={x.b.kata.map(i => peta.get(i)!)} />}

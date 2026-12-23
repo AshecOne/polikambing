@@ -7,8 +7,9 @@
 .kpit{display:flex;width:100%;align-items:flex-end;justify-content:space-between;gap:12px;min-height:var(--u);background:var(--kertas);box-shadow:0 1px 0 var(--garis)}
 .kpit .nm{font:500 calc(var(--u)*.56)/var(--u) var(--kai);color:var(--tin)}
 .kpit .st{flex:none;font-size:14px;line-height:var(--u);color:var(--redup)}
-.it.ini .nm{background:linear-gradient(var(--stabilo),var(--stabilo)) 0 70%/100% 50% no-repeat;color:var(--teks);background-size:auto 50%;padding-inline:4px;flex:0 1 auto}
-.it.ini .tbl{min-height:0;height:var(--u);font-size:16px;line-height:1;vertical-align:top}
+.it.ini .nm{color:var(--teks);font-size:calc(var(--u)*.53)}
+.it.ini .nm>span{background:linear-gradient(var(--stabilo),var(--stabilo)) 0 72%/100% 55% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:2px 4px;margin-left:-4px}
+.it.ini .tbl{padding:0 16px;min-height:0;height:var(--u);font-size:16px;line-height:1;vertical-align:top}
 .ktk{display:grid;grid-template-columns:repeat(auto-fill,var(--u));pointer-events:none}
 .ktk .w{display:flex;height:var(--u);position:relative;color:var(--jiplak)}
 .ktk .w i{width:var(--u);font:500 calc(var(--u)*.74)/var(--u) var(--kai);text-align:center}

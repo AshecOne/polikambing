@@ -181,8 +181,7 @@ function Lembar({ s, suku, pertama, nilai, lanjut, habis }: {
       if (s.nada[i] === 5 || q.length < 2 || panjang(q) < K * .7) return;
       baru.push([i, { titik: q, nada: kenali(q.map(([x, y]) => [x / K, tingkat(y)])) }]);
     });
-    if (baru.length) pasang(baru);
-    else pasang([]);  // goresan terlalu pendek: biarkan goresan lama
+    pasang(baru);
     if (s.nada.every((t, i) => t === 5 || goresRef.current[i])) { clearTimeout(tunda.current); tunda.current = window.setTimeout(() => nilaiKini(goresRef.current), 220); }
   };
 
