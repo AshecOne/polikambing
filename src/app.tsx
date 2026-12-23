@@ -10,14 +10,14 @@ import { SumberHal } from './halaman/Sumber';
 
 export type Rute = Bagian | 'rapor' | 'sumber';
 const RUTE: Rute[] = ['belajar', 'main', 'ulang', 'tes', 'rapor', 'sumber'];
-const dariHash = (): Rute => { const h = location.hash.slice(1) as Rute; return RUTE.includes(h) ? h : 'belajar'; };
+const dariHash = (): Rute => { const h = location.hash.slice(1).split('-')[0] as Rute; return RUTE.includes(h) ? h : 'belajar'; };
 
 export function App() {
   const [r, setR] = useState<Rute>(dariHash);
-  const [fokus, setFokus] = useState(false);   // sedang di dalam lembar/permainan: pulpen disimpan dulu
+  const [fokus, setFokus] = useState(() => location.hash.includes('-'));   // sedang di dalam lembar/permainan: pulpen disimpan dulu
   const s = useSimpan();
   const tempo = useMemo(() => nomorTempo().length, [s.kartu, Object.keys(s.kartu).length, r, fokus]);
-  useEffect(() => { const f = () => { setFokus(false); setR(dariHash()); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
+  useEffect(() => { const f = () => { setFokus(location.hash.includes('-')); setR(dariHash()); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   const ke = (x: Rute) => { setFokus(false); if (dariHash() === x) setR(x); else location.hash = x; scrollTo(0, 0); };
   const tinta = r === 'rapor' || r === 'sumber' ? 'hitam' : TINTA[r];
   useEffect(() => { document.documentElement.dataset.tinta = tinta; }, [tinta]);

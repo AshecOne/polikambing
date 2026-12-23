@@ -1,0 +1,16 @@
+import type { IdMain } from './daftar';
+
+/** Sketsa tiap permainan, digambar tepat di garis kertas (3 × 3 kotak, satu kotak = 40). */
+export function Gambar({ id }: { id: IdMain }) {
+  const kotak = (x: number, y: number, c = 'k') => <rect class={c} x={x * 40} y={y * 40} width="40" height="40" />;
+  const huruf = (x: number, y: number, h: string, c = '') => <text class={c} x={x * 40 + 20} y={y * 40 + 30.5}>{h}</text>;
+  return <svg class="gb" viewBox="0 0 120 120" aria-hidden="true">{{
+    nada: <><rect x="0" y="10" width="120" height="100" fill="var(--kertas)" />{[0, 1, 2, 3, 4].map(i => <path key={i} class="t" d={`M0 ${10 + i * 25}H120`} />)}<path class="g a" pathLength={1} d="M8 18H34" /><path class="g a" pathLength={1} d="M42 78 64 16" /><path class="g a" pathLength={1} d="M70 66C74 100 80 104 84 96L92 58" /><path class="g a" pathLength={1} d="M98 16 114 104" /></>,
+    jalur: <>{[0, 1, 2].flatMap(x => [0, 1, 2].map(y => kotak(x, y)))}{huruf(0, 0, '我', 'b')}{huruf(1, 0, '想', 'b')}{huruf(1, 1, '去', 'b')}{huruf(2, 1, '北', 'b')}{huruf(2, 2, '京', 'b')}{huruf(0, 1, '了', 'c')}{huruf(0, 2, '吗', 'c')}{huruf(1, 2, '的', 'c')}{huruf(2, 0, '很', 'c')}<path class="g a" pathLength={1} d="M20 20H60V60H100V100" style={{ opacity: 0.32, strokeWidth: 15 }} /></>,
+    lima: <>{[0, 1, 2].flatMap(x => [0, 1, 2].map(y => kotak(x, y)))}<path class="g a" pathLength={1} d="M24 8C6 6 6 32 20 33C36 33 34 8 18 9" /><path class="g a" pathLength={1} d="M64 48C46 46 46 72 60 73C76 73 74 48 58 49" /><path class="g a" pathLength={1} d="M104 88C86 86 86 112 100 113C116 113 114 88 98 89" /><path class="g m" d="M90 10 110 31M110 9 91 31" /><path class="g m" d="M10 90 30 111M30 89 11 111" /></>,
+    sisip: <><rect class="k" x="0" y="40" width="48" height="48" /><rect class="k" x="72" y="40" width="48" height="48" /><text x="24" y="75" style={{ fontSize: 35 }}>三</text><text x="96" y="75" style={{ fontSize: 35 }}>人</text><path class="g m a" pathLength={1} d="M50 104 60 88 70 104" /><text class="b" x="60" y="30" style={{ fontSize: 31, fill: 'var(--merah)' }}>个</text><path class="g m" d="M60 38V80" style={{ strokeWidth: 3 }} /></>,
+    tulis: <><rect class="k" width="120" height="120" /><path class="t" d="M60 0V120M0 60H120" stroke-dasharray="5 5" /><text class="c" x="60" y="93" style={{ fontSize: 96 }}>永</text><path class="g a" pathLength={1} d="M55 16 68 26" style={{ strokeWidth: 9 }} /><path class="g a" pathLength={1} d="M44 41H64V96L52 88" style={{ strokeWidth: 8 }} /></>,
+    rakit: <><rect class="k" x="0" y="40" width="80" height="80" /><path class="t" d="M40 40V120" stroke-dasharray="5 5" /><text class="b" x="21" y="98" style={{ fontSize: 44 }} transform="translate(9 0) scale(.6 1)">女</text><rect class="k" x="80" y="0" width="40" height="40" /><text x="100" y="31">子</text><path class="g m a" pathLength={1} d="M98 50C94 66 84 78 64 82M74 72 63 82 76 90" style={{ strokeWidth: 3.5 }} /></>,
+    dikte: <><path class="g a" pathLength={1} d="M4 34V46M16 22V58M28 10V70M40 26V54M52 34V46M64 18V62M76 30V50M88 12V68M100 28V52M112 35V45" style={{ strokeDasharray: 'none' }} />{kotak(0, 2)}{kotak(1, 2, 's')}{kotak(2, 2)}{huruf(0, 2, '你', 'b')}{huruf(1, 2, '好', 'b')}<path class="t" d="M100 88V112M88 100H112" /></>,
+  }[id]}</svg>;
+}
