@@ -11,6 +11,8 @@ import { Bilah, Dengar, Kaki, Tanda } from '../../ui/Dasar';
 import { ancaman, langkahLawan, lima, N, type Isi } from './papan';
 
 const bagian = (a: string) => a.toLowerCase().split(/[;,(/)]/).map(x => x.trim()).filter(Boolean);
+/** dua makna pertama saja, supaya pilihan muat di dua baris */
+const ringkas = (a: string) => a.split(';').slice(0, 2).join(';');
 const kelas = (k: Kata) => k.k.split(',')[0];
 
 /** Antrean kata untuk satu partai: ±2/3 yang sudah dikenal bila ada. */
@@ -178,7 +180,7 @@ export default function LimaSebaris({ lingkup, onSelesai, onKeluar }: PropsMain)
         <div class="lm-pil">
           {s!.isi.map((x, i) => <button key={x.i} disabled={dibuka} onClick={() => jawab(i)}
             class={!dibuka ? '' : x.i === k.i ? 'kunci' : i === s!.pilih ? 'keliru' : 'lain'}>
-            <span>{x.a}</span>{keliru && i === s!.pilih && <Tanda jenis="silang" />}
+            <span>{ringkas(x.a)}</span>{keliru && i === s!.pilih && <Tanda jenis="silang" />}
           </button>)}
         </div>
       </>}
