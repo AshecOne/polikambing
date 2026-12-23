@@ -69,8 +69,8 @@ export function saring(kal: Kalimat, lv: number, k: Kamus, rentang = RENTANG[lv]
     if (h.length > 4) return null;
     // pemenggalan yang janggal di data ("我会", "全部都是", "由美有")
     if (h.length > 1 && !k(h) && (/^[我你他她][^们]/.test(h) || /[有是]$/.test(h) || h.length === 4)) return null;
-    // A 和 B: kedua sisi bisa ditukar
-    if (/^(和|与|跟|或|或者|还是)$/.test(h) && i > 0 && i < n - 1 && benda(kata[i - 1], k) && benda(kata[i + 1], k)) return null;
+    // A 和 B: kedua sisi sering bisa ditukar (大哥和大姐, 跳高和跳远, 我和你)
+    if (/^(和|与|跟|或|或者|还是)$/.test(h)) return null;
     if (KERABAT.has(h) && KERABAT.has(w[i + 1])) return null;
   }
   return { kal, kata, terima: urutanSah(kata, k) };
@@ -80,7 +80,9 @@ export function saring(kal: Kalimat, lv: number, k: Kamus, rentang = RENTANG[lv]
 export function jebakanUrutan(s: Soal, k: Kamus): string[][] {
   const w = s.kata.map(x => x.h), n = w.length, sah = new Set(s.terima.map(u => u.join('')));
   const out: string[][] = [];
-  const tambah = (u: string[]) => { if (u.length === n && !sah.has(u.join('')) && !out.some(o => o.join('') === u.join(''))) out.push(u); };
+  // memindahkan 不 di sekitar 了 bisa menghasilkan kalimat sah (再也来不了)
+  const rawan = w.includes('了') && w.includes('不');
+  const tambah = (u: string[]) => { if (!(rawan && u.indexOf('不') !== w.indexOf('不')) && u.length === n && !sah.has(u.join('')) && !out.some(o => o.join('') === u.join(''))) out.push(u); };
   const pindah = (i: number, len: number, ke: number) => { const sisa = [...w.slice(0, i), ...w.slice(i + len)], g = w.slice(i, i + len); tambah([...sisa.slice(0, ke), ...g, ...sisa.slice(ke)]); };
   const ekor = n - (TANYA.has(w[n - 1]) ? 1 : 0);          // ujung sebelum partikel
 
