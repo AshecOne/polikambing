@@ -16,7 +16,8 @@
 .ktk .w::after{content:'';position:absolute;left:7px;right:7px;bottom:1px;border-bottom:2px solid currentColor;opacity:.5}
 .ktk .s1{color:var(--tin)}.ktk .s2{color:var(--teks)}
 .ktk .jt{background:color-mix(in srgb,var(--stabilo) 70%,transparent)}
-.it .slot{height:calc(var(--u)*1.5)}
+.it .slot{padding:calc(var(--u)*.25) 0 calc(var(--u)*.35);row-gap:calc(var(--u)*.1)}
+.it .slot span{height:calc(var(--u)*.9)}
 .slot{display:flex;flex-wrap:wrap;gap:6px;align-content:center;align-items:center}
 .slot span{min-height:calc(var(--u)*.9);padding:0 10px;display:grid;place-items:center;background:var(--kertas);border:1.5px dashed var(--jiplak);font-size:14px;color:var(--redup)}
 .slot .zh{border:1.5px solid var(--tin);color:var(--tin);font:500 calc(var(--u)*.56)/1 var(--kai)}
