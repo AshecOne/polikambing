@@ -66,6 +66,13 @@ def bangun_data():
             if w in perH and (len(w) > 1 or tunggal[w] == 1) and w not in '不一': p = perH[w]['p']
             else: p = ''.join(x[0] for x in pypinyin.pinyin(w, style=Style.TONE))
             T.append(dict(h=w, p=p))
+        GANTI = {'我', '你', '他', '她', '它', '我们', '你们', '他们', '她们', '咱们', '大家', '您', '，', '', '到', '就', '也', '都', '还', '又', '可'}
+        for i, t in enumerate(T):  # aksara berbunyi ganda yang salah ditebak
+            lalu, nanti = (T[i-1]['h'] if i else ''), (T[i+1]['h'] if i+1 < len(T) else '')
+            if t['h'] == '得': t['p'] = 'děi' if lalu in GANTI and nanti != '了' else 'de'
+            elif t['h'] == '地': t['p'] = 'dì' if lalu in {'把', '块', '的', '在', '种', '土', '', '，'} or lalu.endswith(('块', '片')) else 'de'
+            elif t['h'] == '觉' and '睡' in teks: t['p'] = 'jiào'
+            elif t['h'] == '长': t['p'] = 'zhǎng' if nanti in {'在', '大', '出', '出来', '得', '成', '满', '高'} else 'cháng'
         for a, b in zip(T, T[1:]):  # sandi nada 不 dan 一
             if a['h'] == '不' and b['p']: a['p'] = 'bú' if re.search('\u0300', unicodedata.normalize('NFD', b['p'])[:6]) else 'bù'
         return T
