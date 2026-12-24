@@ -40,6 +40,19 @@ Aplikasinya adalah situs yang sama, dibungkus dengan [Capacitor](https://capacit
 - Nomor versi diatur di `package.json` saja, dan harus naik di setiap rilis. Angka kedua dan ketiga paling besar 99.
 - Jangan ubah `appId` di `capacitor.config.json` setelah aplikasi terbit: Play Store menganggapnya aplikasi lain. Menambah `hostname` atau `androidScheme` di sana juga menghapus progres pengguna.
 
+## Pratinjau link
+
+Saat link dibagikan di WhatsApp atau X, yang muncul adalah `public/pratinjau.jpg` beserta judul dan keterangan dari `index.html`. Kalau tampilan aplikasi berubah, buat ulang gambarnya:
+
+```bash
+npm install --no-save playwright && npx playwright install chromium
+node alat/pratinjau.mjs
+```
+
+- Warna, kotak, dan huruf diambil dari CSS aplikasi; hanzi dan pinyin dari materi HSK 1. Hanzi dan kalimatnya diatur di dalam skrip itu.
+- Skripnya berhenti dengan pesan kalau ada huruf pengganti dari komputer, tulisan yang keluar dari kotak tengah, atau berkas di atas 600 KB.
+- **Kalau alamat webnya berubah**, ganti juga `canonical`, `og:url`, dan `og:image` di `index.html`. Ketiganya harus alamat lengkap (`https://…`), bukan `./`.
+
 ## Struktur
 
 - `src/inti` data, penyimpanan dan jadwal ulang, audio, pembuat soal
@@ -48,6 +61,7 @@ Aplikasinya adalah situs yang sama, dibungkus dengan [Capacitor](https://capacit
 - `src/permainan/<id>` tiap permainan berdiri sendiri; daftarnya di `daftar.ts`
 - `materi` terjemahan Indonesia dan pilihan materi (bisa disunting)
 - `alat/apk.mjs` membungkus `dist` menjadi APK
+- `alat/pratinjau.mjs` membuat gambar pratinjau link
 - `alat/bangun_data.py` merakit `materi` + sumber terbuka menjadi `public/data`, `public/audio`, `public/font`
 
 Untuk memperbaiki arti atau terjemahan, sunting berkas di `materi/`, lalu jalankan `alat/bangun_data.py data`.
