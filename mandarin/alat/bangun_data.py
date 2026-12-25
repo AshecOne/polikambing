@@ -261,7 +261,7 @@ def bangun_data():
     sin = sintetis(); usang = [k for k in sin if k not in isi]
     if usang: print(f'  {len(usang)} suara sintetis tanpa isi, dilewati:', *usang[:5])
     for k, v in sin.items():
-        if k in isi and 'au' not in isi[k]: isi[k].update(au=v, sin=1)
+        if k in isi and 'au' not in isi[k]: isi[k].update(au=v[:3], sin=1)   # angka keempat (lulus nada ketat) hanya catatan pembuatnya; Garis Nada dan Dikte tidak memakai suara sintetis sama sekali
     tanpa = collections.Counter(t['h'] for t in (t for b in [s['t'] for s in kal] + [c['t'] for p in pola for c in p['contoh']] + [k['t'] for c in cerita for k in c['k']] for t in b) if HAN.search(t['h']) and t['h'] not in perH and t['h'] not in glos)
     if tanpa: raise SystemExit(f'{len(tanpa)} potongan kata tanpa arti; tambahkan ke materi/glosarium.tsv: ' + ' '.join(tanpa))
     for l in range(1, 7):
