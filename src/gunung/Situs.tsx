@@ -19,13 +19,15 @@ const LAYAR: Record<Halaman, NamaStasiun[]> = {
   tentang: ['nama', 'cara', 'sumber'],
   belajar: BAHASA.map(b => stasiunBahasa(b.id)),
 };
-const NAMA: Partial<Record<NamaStasiun, string>> = { dasar: 'Kaki gunung', puncak: 'Puncak', nama: 'Namanya', cara: 'Cara belajar', sumber: 'Sumbernya', ...Object.fromEntries(BAHASA.map(b => [b.id, b.nama])) };
+const NAMA: Partial<Record<NamaStasiun, string>> = { dasar: 'Kaki gunung', puncak: 'Puncak', nama: 'Namanya', cara: 'Cara belajar', sumber: 'Sumbernya', ...Object.fromEntries(BAHASA.map(b => [b.id, `${b.buku} (${b.nama})`])) };
 const CARA: [string, string][] = [
   ['Kenali katanya', 'Lihat bentuknya, dengar bunyinya, baca artinya.'],
   ['Pakai lewat permainan', 'Tulis hanzi, gambar nada, cat balok der, die, das.'],
   ['Ulang sebelum lupa', 'Kata yang hampir terlupa muncul lagi sendiri.'],
   ['Ukur levelmu', 'Ada tes penempatan dan tes di tiap level.'],
 ];
+const Lambang = ({ b }: { b: Bahasa }) => <img class="lambang" src={b.lambang} alt="" width={64} height={64} />;
+const level = (b: Bahasa) => b.level.replace(/ /g, '\u00a0');
 /** Urutan bahasa yang terakhir dibuka. */
 function tempatBahasa() { let a = ''; try { a = localStorage.getItem(TERAKHIR) ?? ''; } catch { /* penyimpanan diblokir */ } return Math.max(0, BAHASA.findIndex(b => b.id === a)); }
 export interface Tempat { hal: Halaman; i: number }
@@ -172,9 +174,9 @@ export function Situs({ awal }: { awal: Tempat }) {
       {!HP && <>
         <section {...kelas('utama', 0)}><p class="antar">Belajar Mandarin dan Jerman, dijelaskan dalam bahasa Indonesia.</p><div class="aksi"><Mulai /></div></section>
         {BAHASA.map(b => { const i = LAYAR.utama.indexOf(b.id as NamaStasiun); return i > 0 && <section key={b.id} {...kelas('utama', i)}>
-          <h2>{b.nama}</h2><p class="buku">{b.buku}, {b.level.replace(/ /g, '\u00a0')}. {b.isi}</p>
+          <div class={`papan k-${b.id}`}><Lambang b={b} /><div><h2>{b.buku}</h2><p class="bahasa">Bahasa {b.nama}, {level(b)}</p></div></div><p class="buku">{b.isi}</p>
           <ul class="fakta">{b.fakta.map(f => <li key={f}>{f}</li>)}</ul>
-          <div class="aksi"><a class={`balok k-${b.id}`} href={b.href} onClick={masuk(b)}>Buka {b.nama}<Panah /></a></div></section>; })}
+          <div class="aksi"><a class={`balok k-${b.id}`} href={b.href} onClick={masuk(b)}>Buka {b.buku}<Panah /></a></div></section>; })}
         <section {...kelas('utama', LAYAR.utama.length - 1)}><h2>Gratis sampai puncak</h2><p class="antar">Tanpa iklan dan tanpa akun. Progres belajarmu hanya tersimpan di perangkatmu, dan halaman yang pernah dibuka tetap bisa dipakai tanpa internet.</p>
           <div class="aksi"><Mulai /><a class="taut" href={BERKAS.tentang} onClick={buka('tentang')}>Tentang Polikambing</a></div></section>
       </>}
@@ -188,7 +190,7 @@ export function Situs({ awal }: { awal: Tempat }) {
       <section {...kelas('belajar', 0)}><h1>Mau mendaki yang mana?</h1>
         <ul class="daftar">{BAHASA.map((b, i) => { const { kata, tempo } = b.ringkas(baca(b.kunci)); return <li key={b.id} class={`kartu ${b.id}${t.i === i ? ' dipijak' : ''}`}>
           <a class={`k-${b.id}`} href={b.href} onClick={masuk(b)} onPointerEnter={e => { if (e.pointerType === 'mouse' && !sibuk.current && kini.current.hal === 'belajar') pindah({ hal: 'belajar', i }, 'tidak'); }}>
-            <b class="nama">{b.nama}</b><span class="level">{b.buku}, {b.level.replace(/ /g, '\u00a0')}</span>
+            <Lambang b={b} /><b class="nama">{b.buku}</b><span class="level">{b.nama}, {level(b)}</span>
             <span class="prog">{kata ? <>{angka(kata)} kata dipelajari{tempo > 0 && <>, <b>{angka(tempo)} perlu diulang</b></>}</> : 'Mulai dari kata pertama'}</span><Panah /></a></li>; })}</ul></section>
     </main>
 
