@@ -75,7 +75,7 @@ export const kunci = R => {
     // Gedung kedelapan lulus, tetapi gedung ketiga belum: levelnya belum terbuka dan diarahkan ke yang ketinggalan
     tugas(R, 'delapan gedung', { simpanan: sampai('a1-8', wajib(R.pack['a1-8']), { lolos: satu(['a1-1', 'a1-2', 'a1-4', 'a1-5', 'a1-6', 'a1-7']) }) }, async o => {
       await o.ke('a1-8-tes'); await R.tesLompat(o, ['a1-8']); let s = await o.simpan(); R.harus(s.lolos['a1-8'] === 1 && s.buka === 'a1', 'delapan gedung: A2 terbuka padahal gedung ketiga belum lolos'); await o.ketuk('.ptp-aksi .btn'); await o.ada('.works'); R.harus(o.p.url().endsWith('#a1-3'), 'delapan gedung: tidak diarahkan ke gedung yang ketinggalan')
-      await o.lagi('lompat-a1-4'); R.harus(await o.jumlah('.works') > 0, 'delapan gedung: tes lompat ke gedung yang sudah lolos tetap dibuka')
+      await o.lagi('lompat-a1-4'); await o.p.waitForSelector('.works, .meja', { timeout: 8000 }); R.harus(await o.jumlah('.works') > 0, 'delapan gedung: tes lompat ke gedung yang sudah lolos tetap dibuka')
       await o.p.evaluate(d => { const s = JSON.parse(localStorage.getItem('baukasten.v1')); s.done['a1-3'] = d; localStorage.setItem('baukasten.v1', JSON.stringify(s)) }, satu(wajib(R.pack['a1-3']))); await o.p.reload(); await o.lagi('a1-3-tes'); await R.tesLompat(o, ['a1-3']); s = await o.simpan(); R.harus(s.buka === 'a2' && /A2 ikut terbuka/.test(await o.teks('.ptp-kartu')), 'delapan gedung: A2 tidak terbuka setelah semuanya lolos'); R.harus(!await terkunci(o, 'a2-1'), 'delapan gedung: gedung pertama A2 masih terkunci')
     }),
     // Tes level: 60% membuka level berikutnya, satu soal di bawahnya tidak
@@ -101,7 +101,7 @@ export const kunci = R => {
     // Langkah di gedung yang sama: ketuk yang masih terkunci, lembarnya menyebut apa yang harus selesai dulu
     tugas(R, 'langkah terkunci', { ...HP, simpanan: sampai('a2-3', ['kenal', 'artikel']) }, async o => {
       await buka(o, 'a2-3'); R.harus((await keadaan(o)).slice(0, 4).join() === 'selesai,selesai,kini,kunci', `langkah: ${await keadaan(o)}`); await o.ketuk('.works .hs-isi', 4); await o.ada('.knc[open]'); R.harus(/Terbuka setelah “Aturannya” selesai/.test(await o.teks('.knc')), `langkah: ${await o.teks('.knc')}`); await o.ketuk('.knc .btn'); await o.ada('.rule')
-      await buka(o, 'a2-3'); await o.ketuk('.works .hs-isi', 1); await o.ada('.pots')   // yang sudah selesai boleh diulang
+      await buka(o, 'a2-3'); await o.ketuk('.works .hs-isi', 1); await o.ada('.pots, .picks')   // yang sudah selesai boleh diulang
     }),
     // Yang pernah dikerjakan tidak pernah terkunci lagi, walaupun levelnya sendiri terkunci
     tugas(R, 'pernah dikerjakan', { simpanan: simpanan({ buka: 'a1', lolos: {}, done: { 'b1-4': { artikel: 0.9, satz: 1 } }, bricks: { 'a2-6/x': balok(1, 3) } }) }, async o => {

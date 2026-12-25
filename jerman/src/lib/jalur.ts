@@ -72,7 +72,7 @@ export function setelahTesLevel(l: Level, score: number): Level | null {
 /** Tes lompat ke sebuah gedung: gedung mana saja yang harus dibuktikan dulu. Kosong = tidak perlu tes, atau terlalu jauh (pakai tes penempatan). */
 export function bahanLompat(s: Save, tujuan: string): string[] {
   const l = levelOf(tujuan), n = nomorOf(tujuan), dari = l === s.buka ? l : urut(l) === urut(s.buka) + 1 && n === 1 ? s.buka : null
-  if (!dari) return []
+  if (!dari || lolos(s, tujuan)) return []
   return Array.from({ length: dari === l ? n - 1 : GEDUNG }, (_, i) => idOf(dari, i + 1)).filter(u => !lolos(s, u))
 }
 /** Pengguna baru: belum memilih mulai dari mana dan belum mengerjakan apa pun. */
