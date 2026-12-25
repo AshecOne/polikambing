@@ -129,6 +129,15 @@ for (const d of data) for (const u of [{ ...UJIAN[d.l], tulis: TULIS(d.l) }, { d
   cek(`HSK ${d.l}: tes ${jumlah} soal selalu lengkap (25 kali rakit)`, ok);
 }
 
+/* ── suara sintetis: boleh untuk menyimak, tidak untuk menilai nada dan dikte ── */
+{
+  const P = n => import(new URL(`mandarin/src/permainan/${n}.ts`, akar)), nada = await P('nada/nada'), dikte = await P('dikte/soal'), suku = JSON.parse(readFileSync(new URL('public/mandarin/data/suku.json', akar)));
+  // separuh isi level ini dijadikan sintetis: tidak satu pun boleh terpilih
+  const sin = x => x.map((k, i) => (k.au && i % 2 ? { ...k, sin: 1 } : k)), kata = sin(data[2].kata), kal = sin(data[2].kalimat), palsu = new Set([...kata, ...kal].filter(x => x.sin).map(x => x.au.join())); let n = 0, bocor = 0;
+  for (let i = 0; i < 40; i++) for (const x of [...nada.susun(kata, suku, 3), ...dikte.susun(kata, kal, 3)]) { n++; if (palsu.has(x.au.join())) bocor++; }
+  cek('suara sintetis tidak masuk Garis Nada dan Dikte', n > 300 && !bocor, `${bocor} dari ${n} soal`);
+}
+
 /* ── soal bergambar ── */
 {
   const { existsSync, readdirSync } = await import('node:fs'), { kataBergambar, bisaDigambar, soalGambarKata, soalGambarKalimat, bentrok, namaGambar } = await I('gambar'), { GAMBAR } = await I('tes');

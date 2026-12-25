@@ -39,6 +39,7 @@ export function Petak({ h, p, s = 2, pucat, class: c = '' }: { h: string; p?: st
   </span>;
 }
 
+export const GambarSuara = () => <svg viewBox="0 0 26 26"><path d="M4 10v6h4l6 5V5L8 10z" /><path d="M18 9.5c1.6 2 1.6 5 0 7" /><path d="M21 6.5c3.2 3.8 3.2 9.2 0 13" /></svg>;
 /** Tombol dengar. Memutar rekaman bila ada, kalau tidak suara perangkat. */
 export function Dengar({ kata, kalimat, otomatis, laju = 1, label }: { kata?: Kata; kalimat?: Pick<Kalimat, 't' | 'au'>; otomatis?: boolean; laju?: number; label?: string }) {
   const [b, setB] = useState(false);
@@ -46,7 +47,7 @@ export function Dengar({ kata, kalimat, otomatis, laju = 1, label }: { kata?: Ka
   const main = async () => { setB(true); try { await (kata ? putarKata(kata, laju) : kalimat && putarKalimat(kalimat, laju)); } finally { if (hidup.current) setB(false); } };
   useEffect(() => { hidup.current = true; if (otomatis) void main(); return () => { hidup.current = false; diam(); }; }, [kata, kalimat]);
   return <button class={`spk ${b ? 'bunyi' : ''}`} onClick={e => { e.stopPropagation(); bolehKabar(); void main(); }} aria-label={label ?? 'Dengarkan'}>
-    <svg viewBox="0 0 26 26"><path d="M4 10v6h4l6 5V5L8 10z" /><path d="M18 9.5c1.6 2 1.6 5 0 7" /><path d="M21 6.5c3.2 3.8 3.2 9.2 0 13" /></svg>
+    <GambarSuara />
   </button>;
 }
 

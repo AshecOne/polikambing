@@ -40,6 +40,7 @@
 /* bacaan di kertas karangan 作文纸 */
 .crt{padding-top:calc(var(--u)*.5)}
 .crt .ats{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--kertas);flex-wrap:wrap}
+.crt .ats>div{flex:1 1 auto}
 .crt h1{line-height:calc(var(--u)*1.25)}
 .kgn{display:grid;grid-template-columns:repeat(auto-fill,var(--u));row-gap:0;margin-top:calc(var(--u)*.5)}
 .kgn.dpy{row-gap:calc(var(--u)*.5)}

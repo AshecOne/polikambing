@@ -4,7 +4,7 @@ import type { Jawab } from '../inti/tesjalan';
 import { alamatGambar, namaGambar } from '../inti/gambar';
 import { sfx } from '../inti/bunyi';
 import { acak } from '../inti/util';
-import { fokuskan } from '../ui/Dasar';
+import { fokuskan, GambarSuara } from '../ui/Dasar';
 import { Hanzi } from '../ui/Hanzi';
 import { TeksSoal } from '../ui/Kuis';
 import { Susun } from '../ui/Susun';
@@ -23,7 +23,7 @@ export function IsiSoal({ x, no, j, isi, sisa = 0, dengar }: { x: Soal; no: numb
     e.preventDefault(); pilih(ke); (e.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('[role=radio]')[ke]?.focus();
   };
   return <section class={`kuis ${x.j === 'pilih' && x.isi[0].g ? 'bgb' : ''}`}><h1 class="t2" tabIndex={-1} ref={fokuskan}>{no}. {x.perintah}</h1>
-    {bunyi && <div class="bigspk"><button class="spk" disabled={!sisa} onClick={dengar} aria-label="Dengarkan lagi"><svg viewBox="0 0 26 26"><path d="M4 10v6h4l6 5V5L8 10z" /><path d="M18 9.5c1.6 2 1.6 5 0 7" /><path d="M21 6.5c3.2 3.8 3.2 9.2 0 13" /></svg></button><small class="kecil" role="status">{sisa ? 'Bisa diputar sekali lagi' : 'Rekamannya sudah habis diputar'}</small></div>}
+    {bunyi && <div class="bigspk"><button class="spk" disabled={!sisa} onClick={dengar} aria-label="Dengarkan lagi"><GambarSuara /></button><small class="kecil" role="status">{sisa ? 'Bisa diputar sekali lagi' : 'Rekamannya sudah habis diputar'}</small></div>}
     {x.j !== 'susun' && <TeksSoal s={x} isi={x.j === 'pilih' && x.kosong !== undefined && j?.i !== undefined ? x.isi[j.i].h : x.j === 'tulis' && j ? j.teks : undefined} />}
     {x.j !== 'tulis' && x.tanya && <p class="tanya">{x.tanya}</p>}
     {x.j === 'tulis' && <p class="tanya">{x.bahas.a}</p>}

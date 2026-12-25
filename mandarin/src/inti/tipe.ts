@@ -13,15 +13,19 @@ export interface Kata {
   a: string;        // arti
   t: string;        // kode tema
   au?: Potong;      // rekaman (kalau ada)
+  sin?: 1;          // `au` suara sintetis: tidak dipakai di Garis Nada dan Dikte
   c?: string[];     // id kalimat contoh
 }
 export interface Token { h: string; p: string } // p kosong = tanda baca
+/** Satu kalimat di bacaan atau contoh pola; suaranya boleh belum ada. */
+export interface Baris { t: Token[]; a: string; au?: Potong; sin?: 1 }
 export interface Kalimat {
   i: string;
   l: Level;
   t: Token[];
   a: string;        // terjemahan Indonesia
   au?: Potong;
+  sin?: 1;
   s: 'hsa' | 'tat'; // sumber: hsk-sentences-audio | Tatoeba
 }
 export interface Sumber { nama: string; url: string }
@@ -35,14 +39,14 @@ export interface Pola {
   awasDari?: 'penyusun' | Sumber;   // asal catatan `awas`; tidak ada = tidak ditampilkan
   level2025?: number;               // tempat pola ini di silabus HSK 2025, hanya kalau berbeda dari `l`
   catatanLevel?: string;            // kalimat siap tampil tentang perbedaan itu
-  contoh: { t: Token[]; a: string }[];
+  contoh: Baris[];
   sumber: Sumber[];
 }
 export interface Cerita {
   id: string;
   l: Level;
   j: string; jp: string; ja: string;  // judul: hanzi, pinyin, arti
-  k: { t: Token[]; a: string }[];
+  k: Baris[];
 }
 /** Soal pemahaman: pertanyaan, empat pilihan, indeks yang benar, indeks kalimat buktinya di bacaan. */
 export interface SoalBaca { t: string; o: string[]; b: number; k: number }

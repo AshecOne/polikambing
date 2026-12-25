@@ -197,6 +197,18 @@ const uji = {
     cek('Bacaan: tiap soal menunjukkan kalimat buktinya', bukti === soal[id].length, `${bukti} soal`);
     cek('Bacaan: hasil akhir dan tercatat tuntas', /Isinya kamu tangkap semua/.test(await h.locator('.kuis').innerText()) && (await simpanan(h)).bab[id] === 1 && !h.galat.length, h.galat.join()); await h.context().close();
   },
+  async suarabacaan() {
+    // datanya boleh belum bersuara: tombolnya baru ada kalau semua kalimat di bacaan itu punya suara
+    const isi = terbuka(); isi.bab[l1.cerita[0].id] = 1; const h = await buka(isi, 'belajar'), d = structuredClone(l1), au = d.kalimat.filter(k => k.au).map(k => k.au);
+    d.cerita[0].k.forEach((k, i) => { k.au = au[i]; k.sin = 1; }); if (d.cerita[1]) delete d.cerita[1].k[0].au;
+    await h.route('**/data/l1.json', r => r.fulfill({ json: d })); await h.reload(); await h.locator('.it.cerita .kpit').first().click(); await h.waitForSelector('.kgn');
+    const urut = []; await h.getByRole('button', { name: 'Dengarkan semua' }).click();
+    for (let i = 0; i < 400 && !(urut.length && await h.getByRole('button', { name: 'Dengarkan semua' }).count()); i++) { const k = await h.evaluate(() => [...document.querySelectorAll('.klm')].findIndex(e => e.classList.contains('kl'))); if (k >= 0 && urut.at(-1) !== k) urut.push(k); await h.waitForTimeout(60); }
+    cek('Bacaan bersuara: dibacakan kalimat demi kalimat sampai habis', urut.join() === d.cerita[0].k.map((_, i) => i).join(), urut.join());
+    await h.getByRole('button', { name: 'Dengarkan semua' }).click(); await h.waitForTimeout(150); await h.locator('.kgn [role=button]').last().click(); await h.waitForTimeout(700);
+    cek('Bacaan bersuara: mengetuk kata menghentikannya', await h.getByRole('button', { name: 'Dengarkan semua' }).count() === 1 && await h.locator('.kl').count() === 1 && !h.galat.length, h.galat.join());
+    await h.locator('.bilah .x').click(); await h.locator('.it.cerita .kpit').nth(1).click(); await h.waitForSelector('.kgn'); cek('Bacaan yang suaranya belum lengkap: tombolnya tidak ada', await h.getByRole('button', { name: 'Dengarkan semua' }).count() === 0); await h.context().close();
+  },
   async papanketik() {
     const h = await buka(terbuka(), 'belajar'); await h.waitForSelector('.jalur'); const fokus = () => h.evaluate(() => { const e = document.activeElement; return `${e.tagName}.${e.className}|${e.getAttribute('aria-label') ?? e.textContent.trim().slice(0, 30)}`; });
     await h.keyboard.press('Tab'); cek('Tab pertama masuk ke menu utama, tidak melewati seluruh isi dulu', /Belajar/.test(await fokus()), await fokus());
@@ -284,6 +296,16 @@ const uji = {
     const isi = structuredClone(kosong); isi.bab = Object.fromEntries([...l1.bab, ...l1.pola, ...l1.cerita].map(x => [x.id, 1]));
     const g = await buka(isi, 'belajar'); await g.locator('.tmt .tbl').click(); await g.locator('.it.ini').waitFor(); const s = await simpanan(g);
     cek('Level selesai: yang berikutnya terbuka, dan hanya satu', s.atur.buka === 2 && s.atur.lingkup === 2 && await g.locator('.grb').count() === 0 && !g.galat.length, `buka ${s.atur.buka} ${g.galat.join()}`); await g.context().close();
+  },
+  async susulan() {
+    // simpanan dari sebelum pola p25-* ada: levelnya sudah tamat tetapi yang berikutnya belum sempat dibuka, dan yang baru sampai setengah jalan
+    const lama = x => !x.id.startsWith('p25-'), isi = structuredClone(kosong); isi.atur.buka = 1; isi.bab = Object.fromEntries([...l1.bab, ...l1.pola.filter(lama), ...l1.cerita].map(x => [x.id, 1]));
+    const h = await buka(isi, 'belajar'); await h.waitForSelector('.jalur'); await h.waitForTimeout(200); const baru = l1.pola.filter(x => !lama(x)).length, baris = h.locator('.it.pola').filter({ hasText: 'pola baru' });
+    cek('Pola susulan: HSK 1 yang sudah tamat tetap tamat, HSK 2 terbuka', (await simpanan(h)).atur.buka === 2 && await h.locator('.it.ini').count() === 0 && await h.locator('.it.kunci').count() === 0);
+    cek('Pola susulan: ditandai baru dan bisa dibuka', await baris.count() === baru); await baris.first().locator('.kpit').click(); await h.waitForSelector('.pol'); cek('Pola susulan: lembarnya terbuka, tanpa galat', !h.galat.length, h.galat.join()); await h.context().close();
+    const t = structuredClone(kosong); t.bab = Object.fromEntries([...l1.bab.slice(0, 9), ...l1.pola.filter(lama).slice(0, 11), ...l1.cerita.slice(0, 5)].map(x => [x.id, 1]));
+    const g = await buka(t, 'belajar'); await g.waitForSelector('.jalur'); const ini = await g.locator('.it.ini .nm').innerText();
+    cek('Pola susulan: pemain yang di tengah level tidak ditarik mundur', await g.locator('.it.ini').count() === 1 && !l1.pola.some(x => !lama(x) && ini.includes(x.judul)) && !g.galat.length, ini); await g.context().close();
   },
   async lompat() {
     // bab ketiga: di depannya ada dua bab yang belum disentuh, jadi 10 soal
