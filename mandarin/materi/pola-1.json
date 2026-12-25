@@ -463,6 +463,60 @@
   ]
  },
  {
+  "id": "25-05",
+  "ids": [
+   "1-26",
+   "3-56"
+  ],
+  "level": 1,
+  "judul": "去/来 + tempat + kegiatan: pergi untuk ...",
+  "pola": [
+   "Subjek",
+   "去/来",
+   "Tempat",
+   "Kata kerja",
+   "Objek"
+  ],
+  "inti": "Sebut dulu perginya, lalu kegiatannya. Kata kerja yang kedua adalah tujuan dari yang pertama. Tempatnya boleh tidak disebut kalau sudah jelas.",
+  "awas": "Tidak ada kata \"untuk\" di antara kedua kata kerja. Sangkalannya di depan 去 atau 来: 我不去超市买水果.",
+  "awasDari": {
+   "nama": "Mandarin Temple: dua kata kerja berurutan",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-1/serial-verb-sentences"
+  },
+  "contoh": [
+   {
+    "zh": "他去超市买水果。",
+    "id": "Dia pergi ke supermarket untuk membeli buah."
+   },
+   {
+    "zh": "他每天去学校学习。",
+    "id": "Dia pergi ke sekolah setiap hari untuk belajar."
+   },
+   {
+    "zh": "妈妈来看我了。",
+    "id": "Ibu datang menjengukku."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【一26】【三56】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: dua kata kerja berurutan",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-1/serial-verb-sentences"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 332839, fucongcong",
+    "url": "https://tatoeba.org/en/sentences/show/332839"
+   }
+  ]
+ },
+ {
   "id": "1-13",
   "ids": [
    "1-13",
@@ -677,6 +731,56 @@
   ]
  },
  {
+  "id": "25-01",
+  "ids": [
+   "1-40"
+  ],
+  "level": 1,
+  "judul": "了 di akhir kalimat: keadaan berubah",
+  "pola": [
+   "Kalimat",
+   "了"
+  ],
+  "inti": "了 di ujung kalimat memberi tahu bahwa keadaannya baru: tadinya tidak begitu, sekarang begitu. Dengan 不 di depannya, artinya \"tidak jadi\" atau \"tidak lagi\".",
+  "awas": "Taruh 了 paling akhir, juga sesudah angka: \"sekarang sudah jam delapan\" adalah 现在八点了, bukan 现在了八点.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 了 di akhir kalimat",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-1/le-change-of-state"
+  },
+  "contoh": [
+   {
+    "zh": "她病了。",
+    "id": "Dia jatuh sakit."
+   },
+   {
+    "zh": "雨小了。",
+    "id": "Hujannya sudah mengecil."
+   },
+   {
+    "zh": "老师今天不来了。",
+    "id": "Hari ini guru tidak jadi datang."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【一40】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 了 di akhir kalimat",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-1/le-change-of-state"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 10966715, xjjAstrus",
+    "url": "https://tatoeba.org/en/sentences/show/10966715"
+   }
+  ]
+ },
+ {
   "id": "1-18",
   "ids": [
    "1-18",
@@ -757,6 +861,56 @@
    {
     "nama": "Chinese Grammar Wiki: Reduplication of verbs",
     "url": "https://resources.allsetlearning.com/chinese/grammar/ASGYC77J"
+   }
+  ]
+ },
+ {
+  "id": "25-02",
+  "ids": [
+   "1-14",
+   "1-34",
+   "3-79"
+  ],
+  "level": 2,
+  "judul": "别: jangan, berhentilah",
+  "pola": [
+   "Subjek",
+   "别",
+   "Kata kerja",
+   "了"
+  ],
+  "inti": "别 di depan kata kerja melarang: \"jangan\". Dengan 了 di akhir, artinya biasanya \"berhentilah\" atau \"sudah, jangan lagi\".",
+  "awas": "Pada 别忘了, 了 milik kata kerjanya: artinya \"jangan lupa\", bukan \"berhentilah lupa\".",
+  "awasDari": {
+   "nama": "Mandarin Temple: larangan dengan 别",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-2/bie-imperatives"
+  },
+  "contoh": [
+   {
+    "zh": "你别进来。",
+    "id": "Kamu jangan masuk."
+   },
+   {
+    "zh": "别说了！",
+    "id": "Sudah, jangan bicara lagi!"
+   },
+   {
+    "zh": "都十一点了，你别看电视了。",
+    "id": "Sudah jam sebelas, jangan menonton TV lagi."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【一14】【一34】【三79】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: larangan dengan 别",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-2/bie-imperatives"
    }
   ]
  },
@@ -1157,6 +1311,61 @@
   ]
  },
  {
+  "id": "25-07",
+  "ids": [],
+  "level": 2,
+  "judul": "A 没有 B ...: tidak se... itu",
+  "pola": [
+   "A",
+   "没有",
+   "B",
+   "那么/这么",
+   "Kata sifat"
+  ],
+  "inti": "Untuk mengatakan A tidak se-B: tidak setinggi, tidak sedingin. 那么 atau 这么 di depan kata sifat boleh ada, boleh tidak. Dalam percakapan 没有 sering menjadi 没.",
+  "awas": "Bukan 不 yang menyangkal 比: \"aku tidak setinggi dia\" adalah 我没有他高, bukan 我比他不高. Kata sifatnya juga tanpa 很.",
+  "awasDari": {
+   "nama": "Mandarin Temple: perbandingan dengan 有 dan 没有",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-2/you-meiyou-comparisons"
+  },
+  "contoh": [
+   {
+    "zh": "我没有你那么聪明。",
+    "id": "Aku tidak sepintar kamu."
+   },
+   {
+    "zh": "这座山没有富士山高。",
+    "id": "Gunung ini tidak setinggi Gunung Fuji."
+   },
+   {
+    "zh": "今天没昨天冷。",
+    "id": "Hari ini tidak sedingin kemarin."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: perbandingan dengan 有 dan 没有",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-2/you-meiyou-comparisons"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 9955479, Akh2403",
+    "url": "https://tatoeba.org/en/sentences/show/9955479"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 1882101, fercheung",
+    "url": "https://tatoeba.org/en/sentences/show/1882101"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 782317, fucongcong",
+    "url": "https://tatoeba.org/en/sentences/show/782317"
+   }
+  ]
+ },
+ {
   "id": "2-59",
   "ids": [
    "2-59"
@@ -1286,6 +1495,59 @@
   ]
  },
  {
+  "id": "25-14",
+  "ids": [
+   "2-45"
+  ],
+  "level": 2,
+  "judul": "还是……吧: sebaiknya ... saja",
+  "pola": [
+   "Subjek",
+   "还是",
+   "Kata kerja",
+   "Objek",
+   "吧"
+  ],
+  "inti": "Sesudah menimbang beberapa kemungkinan, 还是 menunjukkan pilihan yang dianggap paling baik, dan 吧 di akhir membuatnya terdengar sebagai saran.",
+  "awas": "Ini bukan 还是 untuk bertanya \"atau\". Kalau kalimatnya ditutup 吧, maksudnya menyarankan satu pilihan, bukan menawarkan dua.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 还是……吧",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-2/haishi-ba"
+  },
+  "contoh": [
+   {
+    "zh": "打车太贵了，你还是坐地铁吧。",
+    "id": "Naik taksi terlalu mahal, sebaiknya kamu naik kereta bawah tanah saja."
+   },
+   {
+    "zh": "外边下雨了，我们还是在房间看电视吧。",
+    "id": "Di luar hujan, sebaiknya kita menonton TV di kamar saja."
+   },
+   {
+    "zh": "你还是去看病吧。",
+    "id": "Sebaiknya kamu berobat saja."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【二45】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 还是……吧",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-2/haishi-ba"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 395058, GlossaMatik",
+    "url": "https://tatoeba.org/en/sentences/show/395058"
+   }
+  ]
+ },
+ {
   "id": "2-20",
   "ids": [
    "2-20"
@@ -1335,6 +1597,60 @@
    {
     "nama": "Contoh tambahan: hsk-sentences-audio",
     "url": "https://github.com/no7z/hsk-sentences-audio"
+   }
+  ]
+ },
+ {
+  "id": "25-03",
+  "ids": [],
+  "level": 2,
+  "judul": "因为……所以……: karena ... jadi",
+  "pola": [
+   "因为",
+   "Sebab",
+   "，所以",
+   "Akibat"
+  ],
+  "inti": "因为 membuka sebabnya, 所以 membuka akibatnya. Keduanya biasa dipakai bersama dalam satu kalimat, tetapi boleh juga hanya salah satu.",
+  "awas": "Kalau akibatnya disebut lebih dulu, cukup 因为 di bagian kedua: 他没来，因为他病了. 所以 tidak ikut dipakai.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 因为……所以……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-2/causal-sentences"
+  },
+  "contoh": [
+   {
+    "zh": "因为她生病了，所以她没去学校。",
+    "id": "Karena sakit, dia tidak pergi ke sekolah."
+   },
+   {
+    "zh": "因为你工作得太多，所以你总是很累。",
+    "id": "Karena terlalu banyak bekerja, kamu selalu capek."
+   },
+   {
+    "zh": "因为今天学校休息，所以我在家看了一天电视。",
+    "id": "Karena hari ini sekolah libur, aku menonton TV seharian di rumah."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 因为……所以……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-2/causal-sentences"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 10501226, SecondInstance",
+    "url": "https://tatoeba.org/en/sentences/show/10501226"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 799196, fucongcong",
+    "url": "https://tatoeba.org/en/sentences/show/799196"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 2448656, fenfang557",
+    "url": "https://tatoeba.org/en/sentences/show/2448656"
    }
   ]
  },
@@ -1470,6 +1786,111 @@
   ]
  },
  {
+  "id": "25-08",
+  "ids": [],
+  "level": 3,
+  "judul": "一边……一边……: sambil",
+  "pola": [
+   "Subjek",
+   "一边",
+   "Kegiatan 1",
+   "一边",
+   "Kegiatan 2"
+  ],
+  "inti": "Satu orang melakukan dua hal pada waktu yang sama. Kalau \"sambil\" cukup sekali, 一边 disebut di depan kedua kegiatannya.",
+  "awas": "Kata kerjanya tanpa 了, walaupun kejadiannya sudah lewat. Pola ini juga hanya untuk kegiatan yang berlangsung, jadi 是 tidak bisa dipakai di sini.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 一边……一边……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-3/yibian-yibian"
+  },
+  "contoh": [
+   {
+    "zh": "他一边走一边唱。",
+    "id": "Dia berjalan sambil bernyanyi."
+   },
+   {
+    "zh": "他一边听音乐，一边干活儿。",
+    "id": "Dia bekerja sambil mendengarkan musik."
+   },
+   {
+    "zh": "我丈夫一边吃早餐一边读报纸。",
+    "id": "Suamiku sarapan sambil membaca koran."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 一边……一边……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-3/yibian-yibian"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 2367490, vicch",
+    "url": "https://tatoeba.org/en/sentences/show/2367490"
+   },
+   {
+    "nama": "Contoh tambahan: hsk-sentences-audio",
+    "url": "https://github.com/no7z/hsk-sentences-audio"
+   }
+  ]
+ },
+ {
+  "id": "25-18",
+  "ids": [],
+  "level": 3,
+  "judul": "着 di antara dua kata kerja: dengan cara ...",
+  "pola": [
+   "Subjek",
+   "Kata kerja 1",
+   "着",
+   "Kata kerja 2"
+  ],
+  "inti": "Kata kerja pertama + 着 menggambarkan cara atau keadaan saat kegiatan utamanya dilakukan: sambil duduk, sambil menangis, dengan jendela terbuka.",
+  "awas": "Caranya disebut dulu, baru kegiatan utamanya: \"makan sambil berdiri\" adalah 站着吃饭, bukan 吃饭站着.",
+  "awasDari": {
+   "nama": "Mandarin Temple: kata kerja + 着 + kata kerja",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-3/serial-verb-sentence-2"
+  },
+  "contoh": [
+   {
+    "zh": "我们坐着看电视。",
+    "id": "Kami menonton TV sambil duduk."
+   },
+   {
+    "zh": "她哭着跑进房间。",
+    "id": "Dia berlari masuk ke kamar sambil menangis."
+   },
+   {
+    "zh": "不要开着窗睡觉。",
+    "id": "Jangan tidur dengan jendela terbuka."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: kata kerja + 着 + kata kerja",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-3/serial-verb-sentence-2"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 420100, sysko",
+    "url": "https://tatoeba.org/en/sentences/show/420100"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 10002027, GlossaMatik",
+    "url": "https://tatoeba.org/en/sentences/show/10002027"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 510881, fucongcong",
+    "url": "https://tatoeba.org/en/sentences/show/510881"
+   }
+  ]
+ },
+ {
   "id": "3-51",
   "ids": [
    "3-51"
@@ -1513,6 +1934,60 @@
    {
     "nama": "Chinese Grammar Wiki: Expressing ongoing duration with double \"le\"",
     "url": "https://resources.allsetlearning.com/chinese/grammar/ASG69RR8"
+   }
+  ]
+ },
+ {
+  "id": "25-15",
+  "ids": [
+   "2-46",
+   "3-63"
+  ],
+  "level": 3,
+  "judul": "又……又……: ... dan juga ...",
+  "pola": [
+   "Subjek",
+   "又",
+   "Sifat/Tindakan 1",
+   "又",
+   "Sifat/Tindakan 2"
+  ],
+  "inti": "Dua sifat atau tindakan berlaku sekaligus pada hal yang sama. 又 diulang di depan masing-masing.",
+  "awas": "Kedua sifatnya harus searah, sama-sama baik atau sama-sama buruk. Untuk \"murah tetapi tidak enak\", pakai 虽然……但是…….",
+  "awasDari": {
+   "nama": "Mandarin Temple: 又……又……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-3/you-you-both-and"
+  },
+  "contoh": [
+   {
+    "zh": "这个饭馆的菜又好吃又便宜。",
+    "id": "Masakan di rumah makan ini enak dan murah."
+   },
+   {
+    "zh": "晚会上大家又唱歌，又跳舞，高兴极了。",
+    "id": "Di pesta malam itu semua orang bernyanyi dan menari, gembira sekali."
+   },
+   {
+    "zh": "我又饿又渴。",
+    "id": "Aku lapar dan haus."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【二46】【三63】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 又……又……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-3/you-you-both-and"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 476228, fucongcong",
+    "url": "https://tatoeba.org/en/sentences/show/476228"
    }
   ]
  },
@@ -1561,6 +2036,61 @@
   ]
  },
  {
+  "id": "25-06",
+  "ids": [],
+  "level": 3,
+  "judul": "先……再/然后……: dulu, lalu",
+  "pola": [
+   "Subjek",
+   "先",
+   "Kegiatan 1",
+   "，再/然后",
+   "Kegiatan 2"
+  ],
+  "inti": "先 menandai yang dikerjakan lebih dulu, 再 atau 然后 menandai yang berikutnya. 然后 dan 再 boleh juga dipakai bersama: 然后再.",
+  "awas": "再 hanya untuk yang belum terjadi, seperti rencana atau suruhan. Untuk menceritakan yang sudah lewat, pakai 然后.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 先……再/然后……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-3/sequential-sentences"
+  },
+  "contoh": [
+   {
+    "zh": "我先洗澡，然后睡觉。",
+    "id": "Aku mandi dulu, lalu tidur."
+   },
+   {
+    "zh": "我们先吃饭，然后再走。",
+    "id": "Kita makan dulu, baru berangkat."
+   },
+   {
+    "zh": "先学走，再学跑。",
+    "id": "Belajar berjalan dulu, baru belajar berlari."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 先……再/然后……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-3/sequential-sentences"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 400336, GlossaMatik",
+    "url": "https://tatoeba.org/en/sentences/show/400336"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 6461961, LeeSooHa",
+    "url": "https://tatoeba.org/en/sentences/show/6461961"
+   },
+   {
+    "nama": "Contoh tambahan: hsk-sentences-audio",
+    "url": "https://github.com/no7z/hsk-sentences-audio"
+   }
+  ]
+ },
+ {
   "id": "3-47",
   "ids": [
    "3-47"
@@ -1600,6 +2130,62 @@
    {
     "nama": "Chinese Grammar Wiki: Direction complement",
     "url": "https://resources.allsetlearning.com/chinese/grammar/ASG8LWBJ"
+   }
+  ]
+ },
+ {
+  "id": "25-17",
+  "ids": [
+   "5-34"
+  ],
+  "level": 3,
+  "judul": "起来: mulai dan berlanjut",
+  "pola": [
+   "Subjek",
+   "Kata kerja",
+   "起来",
+   "了"
+  ],
+  "inti": "起来 sesudah kata kerja tidak selalu berarti \"bangun\" atau \"naik\". Di sini artinya kegiatannya mulai, sering tiba-tiba, lalu berlanjut.",
+  "awas": "Kalau ada objeknya, letaknya di antara 起 dan 来: 下起雨来, bukan 下雨起来. 来 di situ juga sering tidak disebut: 下起了雨.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 起来 dan 上 untuk awal kegiatan",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-3/directional-complement-figurative-2"
+  },
+  "contoh": [
+   {
+    "zh": "他大声地哭起来了。",
+    "id": "Dia mulai menangis keras-keras."
+   },
+   {
+    "zh": "他们很快就聊起来了。",
+    "id": "Sebentar saja mereka sudah asyik mengobrol."
+   },
+   {
+    "zh": "那天很冷，而且还下起了雨。",
+    "id": "Hari itu dingin sekali, lalu hujan pun mulai turun."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【五34】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 起来 dan 上 untuk awal kegiatan",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-3/directional-complement-figurative-2"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 4760176, ryanwoo",
+    "url": "https://tatoeba.org/en/sentences/show/4760176"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 2610633, visualtoday",
+    "url": "https://tatoeba.org/en/sentences/show/2610633"
    }
   ]
  },
@@ -1732,6 +2318,61 @@
   ]
  },
  {
+  "id": "25-12",
+  "ids": [],
+  "level": 3,
+  "judul": "越……越……: makin ... makin",
+  "pola": [
+   "Subjek",
+   "越",
+   "Sifat/Tindakan 1",
+   "越",
+   "Sifat/Tindakan 2"
+  ],
+  "inti": "Yang kedua bertambah mengikuti yang pertama. Subjeknya bisa satu, bisa juga dua yang berbeda; 越 selalu di belakang subjeknya masing-masing.",
+  "awas": "Jangan menambahkan 很 sesudah 越: 越下越大, bukan 越下越很大.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 越……越……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-3/yue-yue-pattern"
+  },
+  "contoh": [
+   {
+    "zh": "雨越下越大。",
+    "id": "Hujannya makin lama makin deras."
+   },
+   {
+    "zh": "天越黑，星星越亮。",
+    "id": "Makin gelap langit, makin terang bintang."
+   },
+   {
+    "zh": "你看的书越多，你知道的越多。",
+    "id": "Makin banyak buku yang kamu baca, makin banyak yang kamu tahu."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 越……越……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-3/yue-yue-pattern"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 11837778, Lemmih",
+    "url": "https://tatoeba.org/en/sentences/show/11837778"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 336486, fucongcong",
+    "url": "https://tatoeba.org/en/sentences/show/336486"
+   },
+   {
+    "nama": "Contoh tambahan: hsk-sentences-audio",
+    "url": "https://github.com/no7z/hsk-sentences-audio"
+   }
+  ]
+ },
+ {
   "id": "3-54",
   "ids": [
    "3-54",
@@ -1860,6 +2501,59 @@
    {
     "nama": "Chinese Grammar Wiki: Causative verbs",
     "url": "https://resources.allsetlearning.com/chinese/grammar/ASG5T7XC"
+   }
+  ]
+ },
+ {
+  "id": "25-16",
+  "ids": [
+   "3-15",
+   "3-26"
+  ],
+  "level": 3,
+  "judul": "为了……，……: demi, supaya",
+  "pola": [
+   "为了",
+   "Tujuan",
+   "，Subjek",
+   "Tindakan"
+  ],
+  "inti": "为了 menyebut tujuan yang ingin dicapai, lalu bagian kedua menyebut apa yang dilakukan. Subjeknya boleh juga di depan 为了.",
+  "awas": "为了 untuk tujuan, 因为 untuk sebab. \"Karena hujan\" adalah 因为下雨, bukan 为了下雨.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 为了……，……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-3/weile-purpose-compound"
+  },
+  "contoh": [
+   {
+    "zh": "为了提高我的汉语水平，我想去中国学习。",
+    "id": "Supaya bahasa Mandarinku makin baik, aku ingin belajar di Tiongkok."
+   },
+   {
+    "zh": "为了记住一个汉字，他往往要写很多遍。",
+    "id": "Untuk mengingat satu hanzi, dia sering harus menulisnya berkali-kali."
+   },
+   {
+    "zh": "妈妈为了健康坚持每天跑步。",
+    "id": "Demi kesehatan, Ibu tekun berlari setiap hari."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【三15】【三26】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 为了……，……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-3/weile-purpose-compound"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 809039, eastasiastudent",
+    "url": "https://tatoeba.org/en/sentences/show/809039"
    }
   ]
  },
@@ -2032,6 +2726,63 @@
   ]
  },
  {
+  "id": "25-04",
+  "ids": [
+   "2-17"
+  ],
+  "level": 3,
+  "judul": "如果……就……: kalau ... maka",
+  "pola": [
+   "如果",
+   "Syarat",
+   "，Subjek",
+   "就",
+   "Hasil"
+  ],
+  "inti": "如果 membuka pengandaian, 就 menandai akibatnya. 如果 boleh di depan atau di belakang subjeknya: 如果你…… atau 你如果…….",
+  "awas": "就 di belakang subjek, tidak di depannya seperti \"maka\": 我就去, bukan 就我去.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 如果……就……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-3/hypothetical-sentences"
+  },
+  "contoh": [
+   {
+    "zh": "如果明天天气好，我就去爬山。",
+    "id": "Kalau besok cuacanya bagus, aku akan mendaki gunung."
+   },
+   {
+    "zh": "如果你生病了，就去看医生。",
+    "id": "Kalau kamu sakit, pergilah ke dokter."
+   },
+   {
+    "zh": "你如果需要帮助，就告诉我。",
+    "id": "Kalau kamu perlu bantuan, beri tahu aku."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【二17】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 如果……就……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-3/hypothetical-sentences"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 3890966, trieuho",
+    "url": "https://tatoeba.org/en/sentences/show/3890966"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 5613666, verdastelo9604",
+    "url": "https://tatoeba.org/en/sentences/show/5613666"
+   }
+  ]
+ },
+ {
   "id": "3-66",
   "ids": [
    "3-66"
@@ -2113,6 +2864,112 @@
    {
     "nama": "Chinese Grammar Wiki: Expressing \"if… then…\" with \"yaoshi\"",
     "url": "https://resources.allsetlearning.com/chinese/grammar/ASGN4S8O"
+   }
+  ]
+ },
+ {
+  "id": "25-10",
+  "ids": [
+   "2-67"
+  ],
+  "level": 3,
+  "judul": "只要……就……: asalkan",
+  "pola": [
+   "只要",
+   "Syarat",
+   "，Subjek",
+   "就",
+   "Hasil"
+  ],
+  "inti": "Syaratnya satu itu saja sudah cukup. Kalau terpenuhi, hasilnya pasti menyusul. Sering ditambah 一定 atau 能.",
+  "awas": "Pasangan 只要 adalah 就. 才 hanya berpasangan dengan 只有.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 只要……就……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-3/zhiyao-jiu"
+  },
+  "contoh": [
+   {
+    "zh": "只要你认真学习，就一定能取得好成绩。",
+    "id": "Asalkan kamu belajar sungguh-sungguh, nilaimu pasti bagus."
+   },
+   {
+    "zh": "只要你通过这次考试，我就送你一件礼物。",
+    "id": "Asalkan kamu lulus ujian kali ini, aku akan memberimu hadiah."
+   },
+   {
+    "zh": "只要努力，就能实现理想。",
+    "id": "Asalkan berusaha, cita-cita bisa terwujud."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【二67】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 只要……就……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-3/zhiyao-jiu"
+   },
+   {
+    "nama": "Contoh tambahan: hsk-sentences-audio",
+    "url": "https://github.com/no7z/hsk-sentences-audio"
+   }
+  ]
+ },
+ {
+  "id": "25-11",
+  "ids": [
+   "3-70"
+  ],
+  "level": 3,
+  "judul": "只有……才……: hanya kalau ... baru",
+  "pola": [
+   "只有",
+   "Syarat",
+   "，Subjek",
+   "才",
+   "Hasil"
+  ],
+  "inti": "Syaratnya mutlak: tanpa itu, hasilnya tidak akan ada. Bandingkan dengan 只要……就……, yang syaratnya sekadar cukup.",
+  "awas": "才 wajib ada, dan letaknya sesudah subjek: 你才能, bukan 才你能.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 只有……才……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-3/zhiyou-cai-only-if"
+  },
+  "contoh": [
+   {
+    "zh": "只有认真检查，我们才会发现问题、解决问题。",
+    "id": "Hanya kalau memeriksa dengan teliti, kita bisa menemukan masalah dan menyelesaikannya."
+   },
+   {
+    "zh": "只有多听多说，你才能提高中文水平。",
+    "id": "Hanya dengan banyak mendengar dan berbicara, bahasa Mandarinmu bisa meningkat."
+   },
+   {
+    "zh": "只有努力，才能成功。",
+    "id": "Hanya dengan berusaha, kita bisa berhasil."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【三70】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 只有……才……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-3/zhiyou-cai-only-if"
+   },
+   {
+    "nama": "Contoh tambahan: hsk-sentences-audio",
+    "url": "https://github.com/no7z/hsk-sentences-audio"
    }
   ]
  }

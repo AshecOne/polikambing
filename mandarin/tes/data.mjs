@@ -62,7 +62,7 @@ const berkas = readdirSync(A).filter(f => f.endsWith('.mp3')), lama = new Map(be
 /* Suara sintetis (paket x*) diperiksa dari petanya, karena yang kalah oleh rekaman tidak ikut ke data. Petanya boleh belum ada. */
 const bersuara = new Map([...kata.map(k => ['kata:' + k.i, k]), ...kalimat.map(s => ['kal:' + s.i, s]), ...cerita.flatMap(c => c.k.map((k, n) => [`cerita:${c.id}:${n}`, k])), ...pola.flatMap(p => p.contoh.map((c, n) => [`pola:${p.id}:${n}`, c]))]);
 const sin = Object.entries(existsSync(M + 'suara-sintetis.json') ? json(M + 'suara-sintetis.json') : {}).map(([k, v]) => [k.replace(/^pola:p?/, 'pola:p'), v]), petaSin = new Map(sin);
-const potong = [...[...bersuara].filter(([, x]) => x.au && !x.sin), ...sin, ...Object.entries(json(D + 'suku.json')).map(([n, p]) => ['suku ' + n, p])].map(([n, x]) => [n, x.au ?? x]);
+const potong = [...[...bersuara].filter(([k, x]) => x.au && !x.sin && !k.startsWith('pola:')), ...sin, ...Object.entries(json(D + 'suku.json')).map(([n, p]) => ['suku ' + n, p])].map(([n, x]) => [n, x.au ?? x]);
 periksa('tiap potongan audio menunjuk berkas yang ada', potong.filter(([, p]) => !lama.has(p[0])).map(([n, p]) => `${n} -> ${p[0]}`));
 periksa('tiap potongan audio di dalam durasi berkasnya', potong.filter(([, [f, m, d]]) => lama.has(f) && !(m >= 0 && d > .05 && m + d <= lama.get(f) + .05)).map(([n, [f, m, d]]) => `${n}: ${f} ${m}+${d}, berkas ${lama.get(f).toFixed(2)} detik`));
 const suku = json(D + 'suku.json');
@@ -72,6 +72,8 @@ periksa('potongan audio tidak saling tindih', [...per].flatMap(([f, x]) => x.sor
 periksa('tidak ada berkas audio yang tidak terpakai', [...lama.keys()].filter(f => !per.has(f)));
 periksa(`suara sintetis menunjuk isi yang masih ada (${sin.length})`, sin.filter(([k, p]) => !bersuara.has(k) || p[0][0] !== 'x').map(([k, p]) => `${k} -> ${p[0]}`));
 periksa('suara sintetis terpasang hanya pada yang tanpa rekaman', [...sin.filter(([k]) => bersuara.has(k) && !bersuara.get(k).au).map(([k]) => k + ' belum dipasang'), ...[...bersuara].filter(([k, x]) => x.au && (!!x.sin !== (x.au[0][0] === 'x') || (x.sin && x.au.join() !== petaSin.get(k)?.join()))).map(([k, x]) => `${k}: ${x.au} sin ${x.sin}`)]);
+const auKal = new Map(kalimat.filter(s => s.au && !s.sin).map(s => [teks(s.t), s.au.join()]));
+periksa('contoh pola yang bersuara memakai audio kalimat yang sama', pola.flatMap(p => p.contoh.filter(c => c.au && !c.sin && auKal.get(teks(c.t)) !== c.au.join()).map(c => `${p.id}: ${teks(c.t)}`)));
 periksa('kalimat hsk-sentences-audio semuanya bersuara', kalimat.filter(s => s.s === 'hsa' && (!s.au || s.sin)).map(s => s.i));
 for (const [nama, x, batas] of [['rekaman', false, 47], ['suara sintetis', true, 35]]) {
   const mb = berkas.filter(f => (f[0] === 'x') === x).reduce((n, f) => n + statSync(A + f).size, 0) / 1e6;
@@ -126,8 +128,8 @@ periksa('penulis tiap kalimat Tatoeba tercatat', [...tat.filter(i => !disebut.ha
 
 const ribu = n => n.toLocaleString('id-ID'), hal = [['Sumber.tsx', readFileSync(S + 'halaman/Sumber.tsx', 'utf8')], ['SUMBER.md', readFileSync(akar + 'mandarin/SUMBER.md', 'utf8')]];
 const manusia = kata.filter(k => k.au && !k.sin && !k.au[0].startsWith('ll-')).length, relawan = kata.filter(k => k.au?.[0].startsWith('ll-')).length;
-const angka = [['kalimat Tatoeba', tat.length], ['kalimat hsk-sentences-audio', kalimat.length - tat.length], ['rekaman Audio-cmn', manusia], ...(relawan ? [['rekaman Lingua Libre', relawan]] : [])];
-periksa('angka di halaman Sumber dan SUMBER.md sesuai data', hal.flatMap(([f, isi]) => angka.filter(([, n]) => !isi.includes(ribu(n))).map(([x, n]) => `${f}: ${x} seharusnya ${ribu(n)}`)));
+const angka = [['pola', pola.length], ['kalimat Tatoeba', tat.length], ['kalimat hsk-sentences-audio', kalimat.length - tat.length], ['rekaman Audio-cmn', manusia], ...(relawan ? [['rekaman Lingua Libre', relawan]] : [])];
+periksa('angka di halaman Sumber dan SUMBER.md sesuai data', hal.flatMap(([f, isi]) => angka.filter(([x, n]) => !isi.includes(x === 'pola' ? `${n} pola` : ribu(n))).map(([x, n]) => `${f}: ${x} seharusnya ${ribu(n)}`)));
 
 // ── data sudah dibangun ulang dari materi ──
 const arti = new Map(tsv('arti.tsv').map(r => [+r[0], r[1].trim()])), pilihan = new Map(json(M + 'kalimat-pilihan.json').map(([l, i]) => [i, l]));

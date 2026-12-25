@@ -45,6 +45,7 @@ def rapikan(tokens):
     """terapkan RAPI pada [{word, pinyin}]; suku kata pinyin dibagikan ulang per aksara"""
     s = '/' + '/'.join(t['word'] for t in tokens) + '/'
     for a, b in RAPI.items(): s = s.replace(f'/{a}/', f'/{b}/')
+    s = CAINENG.sub('/才/能/', s)
     kata = s.strip('/').split('/')
     if kata == [t['word'] for t in tokens]: return tokens
     suku = [x for t in tokens for x in (t['pinyin'].split() if len(t['pinyin'].split()) == len(t['word']) else [t['pinyin']] + [''] * (len(t['word']) - 1))]
@@ -98,7 +99,8 @@ LEPAS = re.compile(r'(一|两|三|四|几|每|每一|这|那)(个|只|本|条|�
 # Penggalan keliru di anotasi bawaan hsk-sentences-audio (diawali dan diakhiri batas kata)
 RAPI = {'老/虎': '老虎', '国有': '国/有', '把手/机': '把/手机', '这位/老师/傅': '这/位/老/师傅', '百米': '百/米', '万名': '万/名', '几分/钟': '几/分钟',
     '分钱': '分/钱', '三门': '三/门', '他用': '他/用', '美的': '美/的', '见过': '见/过', '受过': '受/过', '五颗星': '五/颗/星', '摇/了/摇头': '摇/了/摇/头',
-    '化/干戈/为/玉/帛': '化干戈为玉帛', '重/归于/好': '重归于好', '不/客气': '不客气', '后/年': '后年', '他/老/是': '他/老是', '扫/码': '扫码', '五十/万': '五十万'}
+    '化/干戈/为/玉/帛': '化干戈为玉帛', '重/归于/好': '重归于好', '不/客气': '不客气', '后/年': '后年', '他/老/是': '他/老是', '扫/码': '扫码', '五十/万': '五十万', '得/了/十分': '得/了/十/分'}
+CAINENG = re.compile('/才能/(?=[\u4e00-\u9fff])(?![的和很]/)')   # "baru bisa", bukan kata benda 才能 "bakat", kalau masih ada kata sesudahnya
 TETAP = {'怎么了', '极了', '受够了', '太好了', '是的', '很多'}
 PENGGAL = {  # penggalan yang tidak bisa ditebak dari kekerapan kata saja
     '我学中文学了': '我/学/中文/学/了', '跟我一起来唱': '跟/我/一起/来/唱', '老师的话': '老师/的/话', '说的话': '说/的/话',
@@ -134,8 +136,10 @@ class Pemenggal:
             else:
                 tutup()
                 if w == '个人' and W and (W[-1] in ('几', '多少') or nilai(W[-1]) is not None): W += ['个', '人']
+                elif w == '得了' and W and self.kerja(W[-1]): W += ['得', '了']   # 来得了
                 else: W.append(w)
-        tutup(); return W
+        tutup(); return CAINENG.sub('/才/能/', '/' + '/'.join(W) + '/')[1:-1].split('/') if W else W
+    def kerja(self, w): return w in self.perH and 'kata kerja' in self.perH[w]['k']
     def bunyi(self, w):
         if w in self.perH and (len(w) > 1 or self.tunggal[w] == 1) and w not in '不一': return self.perH[w]['p'].split('/')[0]
         p = ''.join(("'" if i and re.match('[aāáǎàoōóǒòeēéěè]', x) else '') + x for i, x in enumerate(self.py(w)))
@@ -148,6 +152,7 @@ class Pemenggal:
             lalu, nanti = (T[i-1]['h'] if i else ''), (T[i+1]['h'] if i+1 < len(T) else '')
             if (lalu, t['h']) in BUNYI: t['p'] = BUNYI[lalu, t['h']]
             elif t['h'] == '得': t['p'] = 'de' if lalu not in GANTI else 'dé' if nanti == '了' else 'děi'
+            elif t['h'] == '了' and lalu in ('不', '得') and i > 1 and self.kerja(T[i-2]['h']): t['p'] = 'liǎo'   # 来不了
             elif t['h'] == '过': t['p'] = 'guò' if lalu in ('', '，', '。') else 'guo'
             elif t['h'] == '地': t['p'] = 'dì' if lalu in {'把', '块', '的', '在', '种', '土', '', '，'} or lalu.endswith(('块', '片')) else 'de'
             elif t['h'] == '觉' and '睡' in teks: t['p'] = 'jiào'
@@ -219,7 +224,7 @@ def bangun_data():
     for l, ids in jbaca(AKAR, 'materi/bacaan-pilihan.json').items():
         for i in ids.split():
             r = baca[i]
-            cerita.append(dict(id='c'+re.sub('[^a-z0-9]', '', i), l=int(l), j=r['title']['hz'], jp=r['title']['py'], ja=terj[i]['j'], k=[dict(t=[t for w in s['words'] for t in pecah_tanda(w['hz'], w['py'])], a=terj[i][n]) for n, s in enumerate(r['sentences'])]))
+            cerita.append(dict(id='c'+re.sub('[^a-z0-9]', '', i), l=int(l), j=r['title']['hz'], jp=r['title']['py'], ja=terj[i]['j'], k=[dict(t=[t for w in s['words'] for x in ([('才', 'cái'), ('能', 'néng')] if w['py'] == 'cái néng' else [(w['hz'], w['py'])]) for t in pecah_tanda(*x)], a=terj[i][n]) for n, s in enumerate(r['sentences'])]))
 
     soal = jbaca(AKAR, 'materi/soal-bacaan.json')
     for c in cerita:
@@ -234,6 +239,10 @@ def bangun_data():
         if k['i'] in pau['kata']: k['au'] = pau['kata'][k['i']]
     for s in kal:
         if s['i'] in pau['kalimat']: s['au'] = pau['kalimat'][s['i']]
+    teks = lambda x: ''.join(t['h'] for t in x['t'])
+    rekaman = {teks(s): s['au'] for s in kal if 'au' in s}
+    for c in (c for p in pola for c in p['contoh']):   # contoh pola yang juga kalimat hsk-sentences-audio memakai audionya
+        if teks(c) in rekaman: c['au'] = rekaman[teks(c)]
     # suara sintetis (paket x*) hanya mengisi yang belum punya rekaman; tandanya `sin`
     isi = {f"kata:{k['i']}": k for k in K} | {f"kal:{s['i']}": s for s in kal} | {f"cerita:{c['id']}:{n}": k for c in cerita for n, k in enumerate(c['k'])} | {f"pola:{p['id']}:{n}": c for p in pola for n, c in enumerate(p['contoh'])}
     sin = sintetis(); usang = [k for k in sin if k not in isi]
