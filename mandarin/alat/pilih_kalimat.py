@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Pilih kalimat contoh untuk kata silabus yang belum punya contoh selevel, dari hsk-sentences-audio.
 
-  sumber/.venv/bin/python mandarin/alat/pilih_kalimat.py [level tertinggi] [aksara terbanyak untuk HSK 5-6] > calon.tsv
+  sumber/.venv/bin/python mandarin/alat/pilih_kalimat.py [level tertinggi] [aksara terbanyak untuk HSK 5-6] [kosong] > calon.tsv
+
+Dengan `kosong`, hanya kata yang belum punya contoh sama sekali; tanpa itu juga kata yang contohnya baru dari level di atasnya.
 
 Dijalankan setelah `bangun_data.py data`: kata yang masih kosong dibaca dari public/mandarin/data.
 Keluarannya satu baris per kalimat: level, id, kata yang dibantu, kalimat, terjemahan Inggris dari sumbernya.
@@ -18,7 +20,7 @@ KE = os.path.join(os.path.dirname(AKAR), 'public/mandarin')
 sys.path.insert(0, os.path.join(AKAR, 'alat'))
 from bangun_data import HAN, datar, jbaca, tsv  # noqa: E402
 
-def utama(batas=6, panjang=99):
+def utama(batas=6, panjang=99, kosong=False):
     K = [k for l in range(1, 7) for k in jbaca(KE, f'data/l{l}.json')['kata']]
     lvl = {}
     for k in K: lvl[k['h']] = min(k['l'], lvl.get(k['h'], 9))
@@ -43,7 +45,7 @@ def utama(batas=6, panjang=99):
         for h in s['w']: cari[h].append(s)
     def cocok(k, s): return len(ganda[k['h']]) < 2 or datar(k['p']) in s['w'][k['h']]
     lkal = {s['i']: s['l'] for l in range(1, 7) for s in jbaca(KE, f'data/l{l}.json')['kalimat']}
-    butuh = {k['i']: k for k in K if k['l'] <= batas and all(lkal[i] > max(k['l'], 2) for i in k.get('c', []))}
+    butuh = {k['i']: k for k in K if k['l'] <= batas and (not k.get('c') if kosong else all(lkal[i] > max(k['l'], 2) for i in k.get('c', [])))}
     hasil = {}
     for longgar in (0, 1, 2, 9):           # putaran pertama ketat, lalu boleh sedikit lebih tinggi
         for k in sorted(butuh.values(), key=lambda k: (k['l'], len(cari[k['h']]))):
@@ -61,4 +63,4 @@ def utama(batas=6, panjang=99):
     print(len(hasil), 'kalimat;', sum(s['n'] for s in hasil.values()), 'aksara; masih kosong:', dict(collections.Counter(k['l'] for k in butuh.values())), file=sys.stderr)
     for l in range(1, 7): print(l, ' '.join(k['h'] for k in butuh.values() if k['l'] == l), file=sys.stderr)
 
-if __name__ == '__main__': utama(*map(int, sys.argv[1:3]))
+if __name__ == '__main__': utama(*map(int, sys.argv[1:3]), 'kosong' in sys.argv)

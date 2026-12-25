@@ -4,7 +4,7 @@ Ruang Mandarin di [Polikambing](../README.md): belajar Mandarin HSK 1–6 untuk 
 
 | Tinta | Bagian | Isi |
 |---|---|---|
-| Biru | **Belajar** | Per level atau seluruh buku: 5.400 kata dalam bab bertema, 96 pola kalimat, 47 bacaan |
+| Biru | **Belajar** | Per level atau seluruh buku: 5.400 kata dalam bab bertema, 116 pola kalimat, 47 bacaan |
 | Hijau | **Main** | Tujuh permainan, satu keterampilan masing-masing |
 | Hitam | **Ulang** | Kata yang hampir terlupa, dengan jadwal terpisah (FSRS) untuk arti, bunyi, dan tulisannya |
 | Merah | **Tes** | Tes kilat, tes seukuran HSK 3.0, dan tes penempatan |

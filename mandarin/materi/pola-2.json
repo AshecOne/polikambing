@@ -84,6 +84,60 @@
   ]
  },
  {
+  "id": "25-09",
+  "ids": [],
+  "level": 4,
+  "judul": "使/让 + orang + perasaan: membuat",
+  "pola": [
+   "Penyebab",
+   "使/让",
+   "Orang",
+   "Perasaan/Perubahan"
+  ],
+  "inti": "Suatu kejadian, kabar, atau ucapan membuat seseorang merasakan sesuatu atau berubah. 让 dipakai sehari-hari, 使 lebih resmi.",
+  "awas": "\"Membuat\" di sini bukan 做. Sesudah 让 atau 使 juga tidak ada 了: 让我很高兴, bukan 让了我很高兴.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 使/让 untuk perasaan dan perubahan",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-4/pivotal-sentence-3"
+  },
+  "contoh": [
+   {
+    "zh": "这个消息让她很伤心。",
+    "id": "Kabar ini membuatnya sangat sedih."
+   },
+   {
+    "zh": "这件事使我很感动。",
+    "id": "Hal ini membuatku sangat terharu."
+   },
+   {
+    "zh": "你太让我失望了。",
+    "id": "Kamu benar-benar membuatku kecewa."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 使/让 untuk perasaan dan perubahan",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-4/pivotal-sentence-3"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 334540, fucongcong",
+    "url": "https://tatoeba.org/en/sentences/show/334540"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 1763042, sadhen",
+    "url": "https://tatoeba.org/en/sentences/show/1763042"
+   },
+   {
+    "nama": "Contoh tambahan: hsk-sentences-audio",
+    "url": "https://github.com/no7z/hsk-sentences-audio"
+   }
+  ]
+ },
+ {
   "id": "4-66",
   "ids": [
    "4-66"
@@ -173,6 +227,60 @@
   ]
  },
  {
+  "id": "25-19",
+  "ids": [],
+  "level": 4,
+  "judul": "A 不如 B: tidak sebaik",
+  "pola": [
+   "A",
+   "不如",
+   "B",
+   "Kata sifat"
+  ],
+  "inti": "A kalah dari B. Tanpa kata sifat, artinya \"tidak sebaik\". Kalau ada kata sifat, itu sisi yang lebih menonjol pada B.",
+  "awas": "不如 menggantikan 比, jadi keduanya tidak dipakai bersama. Kata sifatnya juga tanpa 很.",
+  "awasDari": {
+   "nama": "Mandarin Temple: A 不如 B",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-4/buru-comparisons"
+  },
+  "contoh": [
+   {
+    "zh": "坐车不如骑车快。",
+    "id": "Naik bus tidak secepat naik sepeda."
+   },
+   {
+    "zh": "在这方面，我不如他。",
+    "id": "Dalam hal ini aku kalah dari dia."
+   },
+   {
+    "zh": "电影不如原著好看。",
+    "id": "Filmnya tidak sebagus bukunya."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: A 不如 B",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-4/buru-comparisons"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 454512, peipei",
+    "url": "https://tatoeba.org/en/sentences/show/454512"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 1964246, bigfatpanda",
+    "url": "https://tatoeba.org/en/sentences/show/1964246"
+   },
+   {
+    "nama": "Contoh tambahan: hsk-sentences-audio",
+    "url": "https://github.com/no7z/hsk-sentences-audio"
+   }
+  ]
+ },
+ {
   "id": "4-44",
   "ids": [
    "4-44"
@@ -251,6 +359,59 @@
    {
     "nama": "Wiktionary: 而是",
     "url": "https://en.wiktionary.org/wiki/%E8%80%8C%E6%98%AF"
+   }
+  ]
+ },
+ {
+  "id": "25-20",
+  "ids": [
+   "3-67"
+  ],
+  "level": 4,
+  "judul": "不是……就是……: kalau bukan ... pasti ...",
+  "pola": [
+   "Subjek",
+   "不是",
+   "Kemungkinan 1",
+   "，就是",
+   "Kemungkinan 2"
+  ],
+  "inti": "Hanya ada dua kemungkinan, dan salah satunya pasti benar. Sering dipakai untuk kebiasaan yang itu-itu saja, atau untuk menebak.",
+  "awas": "Beda satu kata, beda arti: 不是A，就是B berarti A atau B; 不是A，而是B berarti bukan A melainkan B.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 不是……就是……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-4/bushi-jiushi"
+  },
+  "contoh": [
+   {
+    "zh": "他不是在办公室，就是在实验室。",
+    "id": "Kalau tidak di kantor, dia pasti di laboratorium."
+   },
+   {
+    "zh": "这些衣服都不合适，不是太大，就是太小。",
+    "id": "Baju-baju ini tidak ada yang pas: kalau tidak kebesaran, ya kekecilan."
+   },
+   {
+    "zh": "我做的蛋糕不是被你吃了，就是被你妹妹吃了。",
+    "id": "Kue buatanku kalau bukan kamu yang makan, pasti adik perempuanmu."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【三67】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 不是……就是……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-4/bushi-jiushi"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 380681, sysko",
+    "url": "https://tatoeba.org/en/sentences/show/380681"
    }
   ]
  },
@@ -607,6 +768,62 @@
    {
     "nama": "Wiktionary: 來不及",
     "url": "https://en.wiktionary.org/wiki/%E4%BE%86%E4%B8%8D%E5%8F%8A"
+   }
+  ]
+ },
+ {
+  "id": "25-13",
+  "ids": [
+   "4-47"
+  ],
+  "level": 4,
+  "judul": "动词 + 得了/不了: sanggup atau tidak",
+  "pola": [
+   "Subjek",
+   "Kata kerja",
+   "得/不",
+   "了"
+  ],
+  "inti": "Sesudah kata kerja, 不了 berarti tidak bisa atau tidak sanggup karena keadaan, dan 得了 berarti sanggup. Bentuk 不了 jauh lebih sering dipakai.",
+  "awas": "了 di sini dibaca liǎo, bukan le. 不了 selalu di belakang kata kerja: 去不了, bukan 不了去.",
+  "awasDari": {
+   "nama": "Mandarin Temple: kata kerja + 得了/不了",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-4/potential-complement-de-liao"
+  },
+  "contoh": [
+   {
+    "zh": "明天我来不了。",
+    "id": "Besok aku tidak bisa datang."
+   },
+   {
+    "zh": "你来得了吗？",
+    "id": "Kamu bisa datang?"
+   },
+   {
+    "zh": "他什么都不会，甚至连最简单的汉字也写不了。",
+    "id": "Dia tidak bisa apa-apa, bahkan hanzi yang paling mudah pun tidak bisa dia tulis."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【四47】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: kata kerja + 得了/不了",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-4/potential-complement-de-liao"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 11708408, Jokubas",
+    "url": "https://tatoeba.org/en/sentences/show/11708408"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 841866, eastasiastudent",
+    "url": "https://tatoeba.org/en/sentences/show/841866"
    }
   ]
  },
