@@ -166,7 +166,7 @@ input,textarea{font:inherit;color:inherit}
 
 /* kaki tetap untuk tombol utama saat latihan */
 .kaki{position:sticky;bottom:0;padding:12px 0 max(16px,var(--bawah));margin-top:auto;z-index:5}
-.dfk .kaki,.krt .kaki,.nil .kaki,.hsl .kaki,.pol .kaki{background:linear-gradient(transparent,var(--kertas) 12px)}   /* isi yang panjang tidak mengintip di bawah tombol */
+.dfk .kaki,.krt .kaki,.krg .kaki,.nil .kaki,.hsl .kaki,.pol .kaki{background:linear-gradient(transparent,var(--kertas) 12px)}   /* isi yang panjang tidak mengintip di bawah tombol */
 .lmb,.lmb>.kenal,.lmb>.kuis{display:flex;flex-direction:column}
 .lmb{min-height:calc(100dvh - var(--atas) - var(--u)*1.5)}.lmb>*{flex:1}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
