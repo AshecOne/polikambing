@@ -214,7 +214,10 @@ const uji = {
   },
   async permainan() {
     const h = await buka(kosong, 'main'), nama = await h.locator('[id^=mn-]').evaluateAll(e => e.map(x => x.id)), tetap = [];
-    for (const id of nama) { await h.locator(`#${id}`).click(); await h.waitForFunction(() => !document.querySelector('[id^=mn-]') && !document.querySelector('.muat')); await h.waitForTimeout(250); await h.keyboard.press('Escape'); await h.waitForTimeout(200); if (!(await h.locator(`#${id}`).count()) || await h.evaluate(() => document.activeElement?.id) !== id) tetap.push(id); if (h.galat.length) break; }
+    for (const id of nama) { await h.locator(`#${id}`).click(); await h.waitForFunction(() => !document.querySelector('[id^=mn-]') && !document.querySelector('.muat')); await h.waitForTimeout(250); await h.keyboard.press('Escape');
+      // ditunggu sampai terjadi, bukan sekian milidetik: di komputer yang sibuk satu bingkai gambar bisa lebih dari 200 ms. Sesudah itu fokusnya harus menetap.
+      const pulang = await h.waitForFunction(x => document.activeElement?.id === x, id, { timeout: 5000 }).then(() => true, () => false); await h.waitForTimeout(150);
+      if (!pulang || await h.evaluate(() => document.activeElement?.id) !== id) tetap.push(id); if (h.galat.length) break; }
     cek('Main: semua permainan terbuka, Escape kembali dan fokus pulang ke tombolnya', nama.length === 7 && !tetap.length && PERMAINAN.every(x => nama.includes(`mn-${x}`)) && !h.galat.length, `${nama.length} permainan ${[...tetap, ...h.galat].join()}`); await h.context().close();
   },
   async kembali() {
@@ -260,7 +263,7 @@ const uji = {
     cek('Peragaan: tercatat sudah dilihat', Object.keys((await simpanan(h)).tutor).filter(x => x.startsWith('main:')).length === PERMAINAN.length); await h.context().close();
     l1.kata.slice(0, 5).forEach(k => { isi.kartu[k.i] = kartu(-30, 1.5, 1); });
     const u = await buka(isi, 'ulang'); await u.locator('.ttr').waitFor(); await u.getByRole('button', { name: 'Mengerti' }).click(); await u.locator('.ulg .tbl').click(); await u.locator('.ttr').waitFor();
-    cek('Ulang: diperagakan dulu, juga bentuk soal yang baru pertama muncul', await u.locator('.papan').count() === 0); await u.getByRole('button', { name: 'Coba', exact: true }).click(); await u.waitForSelector('.papan');
+    cek('Ulang: diperagakan dulu, juga bentuk soal yang baru pertama muncul', await u.locator('main .papan').count() === 0); await u.getByRole('button', { name: 'Coba', exact: true }).click(); await u.waitForSelector('main .papan');   // panggung peragaannya juga punya .papan
     const s = await simpanan(u); cek('Ulang: peragaan tidak mencatat jawaban apa pun', !!s.tutor.ulang && !!s.tutor['ulang:jodoh'] && JSON.stringify(s.kartu) === JSON.stringify(isi.kartu) && !u.galat.length, u.galat.join()); await u.context().close();
   },
   async pemula() {
