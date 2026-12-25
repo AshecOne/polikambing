@@ -6,22 +6,22 @@
 "idn": "Iklim dan lingkungan",
 "goal": "Kamu bisa menjelaskan masalah lingkungan, menyebut sebabnya, dan mengusulkan jalan keluar.",
 "words": [
-  {"de": "Umweltschutz", "k": "m", "id": "perlindungan lingkungan", "pl": "—", "src": "dwds:Umweltschutz"},
-  {"de": "Abfall", "k": "m", "id": "sampah, limbah", "pl": "Abfälle", "src": "dwds:Abfall"},
-  {"de": "Kunststoff", "k": "m", "id": "plastik (bahan)", "pl": "Kunststoffe", "src": "dwds:Kunststoff"},
-  {"de": "Strom", "k": "m", "id": "listrik; arus", "pl": "—", "note": "Strom sparen = menghemat listrik", "src": "dwds:Strom"},
-  {"de": "Energie", "k": "f", "id": "energi", "pl": "Energien", "src": "dwds:Energie"},
-  {"de": "Ursache", "k": "f", "id": "penyebab", "pl": "Ursachen", "src": "dwds:Ursache"},
-  {"de": "Hitze", "k": "f", "id": "panas terik", "pl": "—", "src": "dwds:Hitze"},
-  {"de": "Umweltverschmutzung", "k": "f", "id": "pencemaran lingkungan", "pl": "—", "src": "dwds:Umweltverschmutzung"},
-  {"de": "Klima", "k": "n", "id": "iklim", "pl": "—", "src": "dwds:Klima"},
-  {"de": "Abgas", "k": "n", "id": "gas buang (knalpot, pabrik)", "pl": "Abgase", "note": "hampir selalu jamak: die Abgase", "src": "dwds:Abgas"},
-  {"de": "Kraftwerk", "k": "n", "id": "pembangkit listrik", "pl": "Kraftwerke", "src": "dwds:Kraftwerk"},
-  {"de": "verbrauchen", "k": "v", "id": "menghabiskan, memakai (energi, air)", "src": "dwds:verbrauchen"},
-  {"de": "schützen", "k": "v", "id": "melindungi", "note": "schützen vor + Dativ", "src": "dwds:schützen"},
-  {"de": "verzichten", "k": "v", "id": "merelakan, tidak memakai", "note": "verzichten auf + Akkusativ", "src": "dwds:verzichten"},
-  {"de": "ökologisch", "k": "x", "id": "ekologis, ramah lingkungan", "src": "dwds:ökologisch"},
-  {"de": "weltweit", "k": "x", "id": "di seluruh dunia", "src": "dwds:weltweit"}
+  {"de": "Umweltschutz", "k": "m", "id": "perlindungan lingkungan", "pl": "—", "src": "wikt:Umweltschutz"},
+  {"de": "Abfall", "k": "m", "id": "sampah, limbah", "pl": "Abfälle", "src": "wikt:Abfall"},
+  {"de": "Kunststoff", "k": "m", "id": "plastik (bahan)", "pl": "Kunststoffe", "src": "wikt:Kunststoff"},
+  {"de": "Strom", "k": "m", "id": "listrik; arus", "pl": "—", "note": "Strom sparen = menghemat listrik", "src": "wikt:Strom"},
+  {"de": "Energie", "k": "f", "id": "energi", "pl": "Energien", "src": "wikt:Energie"},
+  {"de": "Ursache", "k": "f", "id": "penyebab", "pl": "Ursachen", "src": "wikt:Ursache"},
+  {"de": "Hitze", "k": "f", "id": "panas terik", "pl": "—", "src": "wikt:Hitze"},
+  {"de": "Umweltverschmutzung", "k": "f", "id": "pencemaran lingkungan", "pl": "—", "src": "wikt:Umweltverschmutzung"},
+  {"de": "Klima", "k": "n", "id": "iklim", "pl": "—", "src": "wikt:Klima"},
+  {"de": "Abgas", "k": "n", "id": "gas buang (knalpot, pabrik)", "pl": "Abgase", "note": "hampir selalu jamak: die Abgase", "src": "wikt:Abgas"},
+  {"de": "Kraftwerk", "k": "n", "id": "pembangkit listrik", "pl": "Kraftwerke", "src": "wikt:Kraftwerk"},
+  {"de": "verbrauchen", "k": "v", "id": "menghabiskan, memakai (energi, air)", "src": "wikt:verbrauchen"},
+  {"de": "schützen", "k": "v", "id": "melindungi", "note": "schützen vor + Dativ", "src": "wikt:schützen"},
+  {"de": "verzichten", "k": "v", "id": "merelakan, tidak memakai", "note": "verzichten auf + Akkusativ", "src": "wikt:verzichten"},
+  {"de": "ökologisch", "k": "x", "id": "ekologis, ramah lingkungan", "src": "wikt:ökologisch"},
+  {"de": "weltweit", "k": "x", "id": "di seluruh dunia", "src": "wikt:weltweit"}
 ],
 "rule": {"title": "wegen + Genitiv und Futur I", "say": ["\"wegen\" berarti \"karena\" dan diikuti benda, bukan kalimat. Bendanya memakai Genitiv: wegen des Regens, wegen der Hitze.", "Genitiv itu mudah dikenali: der dan das jadi des (bendanya mendapat -s atau -es), die dan jamak jadi der.", "Untuk \"akan\", pakai Futur I: werden di posisi 2, Infinitiv di ujung. Cocok untuk ramalan dan janji.", "Kalau sudah ada kata waktu seperti morgen, kalimat biasa (Präsens) pun cukup: \"Morgen fahre ich nach Bonn.\""], "show": [{"de": "Die Schule war wegen des Schnees geschlossen.", "id": "Sekolah tutup karena salju.", "hi": ["wegen des Schnees"], "src": "tatoeba:1832944"}, {"de": "Die Erde wird bald nicht mehr alle Menschen ernähren.", "id": "Bumi tidak lama lagi tidak akan bisa memberi makan semua orang.", "hi": ["wird", "ernähren"], "src": "tatoeba:1063675"}, {"de": "Morgen wird das Wetter regnerisch sein.", "id": "Besok cuacanya akan hujan.", "hi": ["wird", "sein"], "src": "tatoeba:13773629"}], "table": {"head": ["Genitiv", "der / das", "die", "jamak"], "rows": [["der, die, das", "des Regens", "der Hitze", "der Staus"], ["ein, eine", "eines Unfalls", "einer Reise", "—"], ["mein, meine", "meines Autos", "meiner Arbeit", "meiner Kinder"]]}, "trap": "Kata \"karena\" bisa diikuti benda atau kalimat. Dalam bahasa Jerman dipisah: weil + kalimat (kata kerja di ujung), wegen + benda. Jadi bukan \"weil des Regens\" atau \"weil der Regen\", tetapi \"wegen des Regens\" atau \"weil es regnet\".", "refs": ["ref:gg-genitiv", "ref:gg-futur"]},
 "satz": [
@@ -74,7 +74,7 @@
   {"parts": ["vitamin", "reich"], "de": "vitaminreich", "k": "x", "lit": "kaya + vitamin", "id": "kaya vitamin", "extra": ["arm", "groß"], "src": "wikt:vitaminreich"},
   {"parts": ["kinder", "freundlich"], "de": "kinderfreundlich", "k": "x", "lit": "ramah + anak-anak", "id": "ramah anak", "extra": ["lieb", "reich"], "src": "wikt:kinderfreundlich"},
   {"parts": ["Klima", "wandel"], "de": "Klimawandel", "k": "m", "lit": "perubahan + iklim", "id": "perubahan iklim", "extra": ["Wetter", "zone"], "src": "wikt:Klimawandel"},
-  {"parts": ["Müll", "tonne"], "de": "Mülltonne", "k": "f", "lit": "tong + sampah", "id": "tong sampah", "extra": ["Papier", "tasche"], "src": "dwds:Mülltonne"}
+  {"parts": ["Müll", "tonne"], "de": "Mülltonne", "k": "f", "lit": "tong + sampah", "id": "tong sampah", "extra": ["Papier", "tasche"], "src": "wikt:Mülltonne"}
 ],
 "lesen": {"title": "Abfall ist nicht wertlos", "paras": [["Für Abfall hält man Dinge, die man nicht mehr braucht und die man loswerden will."], ["Vieles kann man aber auch wiederverwenden.", "Das gilt beispielsweise für Glasflaschen, die man auswaschen und neu befüllen kann.", "Das nennt man Wiederverwendung.", "Wird eine Flasche in den Glas-Container geworfen, eingeschmolzen und daraus eine neue Flasche geformt, nennt man das Wiederverwertung oder Recycling.", "Man merkt an diesem Ausdruck, dass Abfall oft noch einen Wert hat.", "Solche Dinge nennt man deshalb Wertstoffe.", "Was man wirklich nicht mehr brauchen kann, ist Restmüll."], ["Ein sorgfältiger Umgang mit Abfall hat viel mit Umweltschutz zu tun.", "Am besten versucht man so einzukaufen, dass möglichst wenig Abfall entsteht."], ["In Deutschland gibt es noch die „Gelbe Tonne“ für Verpackungen.", "Dazu gehören Shampoo-Flaschen, Milchtüten, Plastiktüten und so weiter.", "Knapp die Hälfte dieses Materials kann man wiederverwerten, der Rest wird verbrannt."]], "gloss": {"loswerden": "menyingkirkan", "wiederverwenden": "memakai lagi", "auswaschen": "mencuci bersih", "eingeschmolzen": "dilebur", "geformt": "dibentuk", "Restmüll": "sampah sisa", "sorgfältiger Umgang": "penanganan yang teliti", "möglichst": "sebisa mungkin", "Verpackungen": "kemasan", "Knapp": "hampir"}, "qs": [{"q": "Was passiert beim Recycling mit einer alten Flasche?", "id": "Apa yang terjadi pada botol bekas saat didaur ulang?", "ev": 4, "why": "Botol dilebur, lalu dibentuk jadi botol baru."}, {"q": "Worauf sollte man schon im Supermarkt achten?", "id": "Apa yang sebaiknya sudah diperhatikan di supermarket?", "ev": 9, "why": "Belanja sedemikian rupa supaya sampahnya sesedikit mungkin."}, {"q": "Welche Beispiele aus Bad und Küche nennt der Text?", "id": "Contoh apa dari kamar mandi dan dapur yang disebut teks?", "ev": 11, "why": "Botol sampo (kamar mandi) dan kotak susu (dapur)."}, {"q": "An welchem Tag wird der Müll abgeholt?", "id": "Hari apa sampahnya diangkut?", "ev": -1, "why": "Jadwal pengangkutan tidak disebut."}], "src": "ref:kl-abfall"},
 "schreiben": {"task": "Forum kota menanyakan: \"Sollen Autos in der Innenstadt verboten werden?\" Tulis pendapatmu (sekitar 80 kata, seperti Schreiben Teil 2 di ujian B1).", "points": ["Tulis apakah kamu setuju atau tidak", "Sebutkan satu masalah dengan wegen", "Usulkan satu jalan keluar", "Tulis apa yang akan terjadi nanti (pakai werden)"], "model": "Ich finde die Idee gut. Wegen der Abgase ist die Luft in der Innenstadt oft schlecht, und wegen des Lärms kann man kaum draußen sitzen. Mit weniger Autos wäre das Leben dort viel angenehmer.\n\nNatürlich brauchen manche Leute ihr Auto, zum Beispiel alte oder kranke Menschen. Für sie sollte es Ausnahmen geben. Außerdem müssten Busse öfter fahren und weniger kosten.\n\nIch glaube, am Anfang werden sich viele Leute ärgern. Aber nach ein paar Monaten werden sie merken, dass die Stadt schöner geworden ist.", "src": "app"}
