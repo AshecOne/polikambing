@@ -4,7 +4,7 @@
   "short_name": "Polikambing",
   "description": "Belajar Mandarin dan Jerman dalam bahasa Indonesia. Gratis dan tanpa iklan.",
   "lang": "id",
-  "start_url": "./index.html",
+  "start_url": "./belajar.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#1f6b45",

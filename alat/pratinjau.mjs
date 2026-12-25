@@ -16,7 +16,7 @@ const b = await chromium.launch();
 async function gambar(w, h, css, ke, opsi) {
   const p = await b.newPage({ viewport: { width: w, height: h }, colorScheme: 'light', reducedMotion: 'reduce' });
   await p.route('**/*', r => { const f = D + new URL(r.request().url()).pathname.slice(1); return existsSync(f) ? r.fulfill({ contentType: JENIS[extname(f)] ?? 'application/octet-stream', body: readFileSync(f) }) : r.abort(); });
-  await p.goto('http://pratinjau.test/index.html'); await p.waitForSelector('.kambing');
+  await p.goto('http://pratinjau.test/belajar.html'); await p.waitForSelector('.kambing');
   await p.evaluate(() => { const k = document.querySelector('.kambing').cloneNode(true); document.querySelector('main').innerHTML = '<div class="g"><h1>Polikambing</h1><p>Belajar Mandarin dan Jerman,<br>dalam bahasa Indonesia</p><div class="tebing"></div></div>'; document.querySelector('.tebing').append(k); });
   await p.addStyleTag({ content: `body{padding:0}main{max-width:none;padding:0}.g{position:relative;width:${w}px;height:${h}px;overflow:hidden;background:var(--padang);text-align:center}.g h1{font-size:auto}.tebing{position:absolute;left:50%;translate:-50% 0;background:var(--rumput)}.kambing{position:absolute;left:50%;right:auto;translate:-50% 0;bottom:calc(100% - 3px)}` + css });
   await p.evaluate(() => document.fonts.ready);

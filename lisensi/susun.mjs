@@ -47,7 +47,7 @@ pre{margin:0 0 16px;padding:12px;background:var(--rumput);font:400 13px/1.5 ui-m
 </style>
 </head>
 <body><main>
-<a class="pulang" href="../index.html">Kembali ke Polikambing</a>
+<a class="pulang" href="../belajar.html">Kembali ke Polikambing</a>
 <h1>Lisensi</h1>
 <p>Polikambing gratis, tanpa iklan, dan kodenya terbuka. Materinya dikumpulkan dari banyak orang, dan masing-masing tetap memakai lisensi dari sumbernya.</p>
 <p>Daftar sumber yang lebih rinci ada di halaman Sumber materi di ruang bahasanya: ${'<a href="../mandarin/index.html#sumber">Mandarin</a> dan <a href="../jerman/index.html#sumber">Jerman</a>'}.</p>

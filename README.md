@@ -25,7 +25,8 @@ npm run dev
 | Folder | Isi |
 |---|---|
 | `src/bahasa.ts` | daftar bahasa |
-| `src/depan` | halaman depan: pilih bahasa dan cadangan |
+| `src/beranda` | `index.html`: beranda situs web, menjelaskan Polikambing. Tidak dipakai di aplikasi Android |
+| `src/depan` | `belajar.html`: pilih bahasa dan cadangan. Aplikasi Android mulai dari sini |
 | `src/bersama` | yang dipakai semua ruang: tombol pulang, cadangan, warna bilah HP, mode tanpa internet |
 | `mandarin/`, `jerman/` | satu ruang bahasa: `index.html`, `src`, `materi`, `alat`, `tes`, `docs` |
 | `public/<bahasa>` | data, audio, dan huruf yang disajikan apa adanya |
@@ -40,8 +41,8 @@ Tiap bahasa punya halaman HTML sendiri, jadi CSS, huruf, dan keadaannya tidak be
 1. Buat folder bahasanya, misalnya `prancis/`, dengan `index.html` dan `src/main.tsx`. Panggil `masuk('prancis')` dari `src/bersama/halaman.ts` sebelum menggambar, dan pasang komponen `Pulang` di layar utamanya.
 2. Pasang `<link rel="manifest" href="/manifest.webmanifest">` di `index.html` itu.
 3. Buat `prancis/src/ringkas.ts` yang mengekspor `KUNCI`, `ringkas`, dan `sah`, tanpa mengimpor aplikasinya. Pilih `KUNCI` sekali untuk selamanya: kalau diganti, progres pengguna hilang. Awali kunci lain dengan nama yang sama supaya tidak bentrok.
-4. Tambahkan satu entri di `src/bahasa.ts`. Halaman depan dan cadangan membacanya dari sana.
-5. Beri kartunya gambar di `TANDA` (`src/depan/Depan.tsx`) dan warna di `src/depan/depan.css`, dengan nama kelas sama dengan `id`-nya.
+4. Tambahkan satu entri di `src/bahasa.ts`. Beranda, halaman pilih bahasa, dan cadangan membacanya dari sana.
+5. Beri kartunya gambar di `TANDA` (`src/depan/Tanda.tsx`), lalu warna di `src/depan/depan.css` (kelas sama dengan `id`-nya) dan di `src/beranda/beranda.css` (kelas `r-` + `id`).
 6. Daftarkan halamannya di `vite.config.ts` dan folder kodenya di `tsconfig.json`.
 7. Taruh data dan audio di `public/prancis/`. Tautan antarhalaman harus menyebut `index.html`, karena aplikasi Android tidak mengenal alamat folder.
 8. Taruh tesnya di `prancis/tes/*.mjs`. `npm run tes` menemukannya sendiri. Tambahkan nama grupnya di `.github/workflows/cek.yml`, dan bahasanya di `tes/gabungan.mjs`.
@@ -67,7 +68,7 @@ Hasil rincinya ada di `tes/hasil/`. GitHub Actions menjalankan tes yang sama di 
 
 **Audio di git.** Sekitar 90 MB, dan sengaja tetap di git: berkasnya jarang berubah, build tidak bergantung pada tempat lain, dan aplikasi Android memang membawanya. Kerugiannya, setiap rekaman ulang menambah besar riwayat repo. Git LFS menghindarinya, tetapi punya kuota unduhan bulanan yang terpakai oleh setiap build. Tinjau lagi kalau riwayat repo mendekati 1 GB atau bahasa ketiga ikut membawa audio.
 
-**Pratinjau link.** `node alat/pratinjau.mjs` membuat ulang `public/pratinjau.jpg` dan gambar untuk Play Store dari halaman depan. Kalau alamat web berubah, ganti `canonical`, `og:url`, dan `og:image` di `index.html`; ketiganya harus alamat lengkap.
+**Pratinjau link.** `node alat/pratinjau.mjs` membuat ulang `public/pratinjau.jpg` dan gambar untuk Play Store dari halaman depan. Kalau alamat web berubah, ganti `canonical`, `og:url`, dan `og:image` di `index.html`, `belajar.html`, dan `index.html` tiap bahasa; semuanya harus alamat lengkap.
 
 ## Aplikasi Android
 

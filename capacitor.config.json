@@ -3,6 +3,7 @@
   "appName": "Polikambing",
   "webDir": "dist",
   "server": {
+    "appStartPath": "/belajar.html",
     "errorPath": "perbarui.html"
   },
   "android": {

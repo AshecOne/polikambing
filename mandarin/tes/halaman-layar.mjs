@@ -171,7 +171,7 @@ const uji = {
     const h = await buka(lama, 'belajar'); await h.waitForSelector('.jalur');
     cek('Simpanan lama: 40 kata bertinta, 10 menunggu di Ulang', /^40 dari 300/.test(await h.locator('.jdl p').innerText()) && /10/.test(await h.locator('.pulpen b').innerText()) && await h.locator('.ktk .s2').count() === 20);
     const s = await simpanan(h); await h.reload(); await h.waitForSelector('.jalur'); cek('Simpanan lama: kartunya tidak berubah setelah ditulis ulang', JSON.stringify((await simpanan(h)).kartu) === JSON.stringify(lama.kartu) && !!s);
-    await h.goto(dasar); await h.waitForLoadState('networkidle'); cek('Halaman depan membaca jumlah yang sama', /40 kata/.test(await h.locator('body').innerText()), (await h.locator('body').innerText()).match(/\d+ kata[^\n]*/)?.[0]); await h.context().close();
+    await h.goto(dasar.replace(/\/?$/, '/') + 'belajar.html'); await h.waitForLoadState('networkidle'); cek('Halaman depan membaca jumlah yang sama', /40 kata/.test(await h.locator('body').innerText()), (await h.locator('body').innerText()).match(/\d+ kata[^\n]*/)?.[0]); await h.context().close();
     const r = await buka('{"kartu":{"1":[1,2', 'belajar'); await r.waitForSelector('.jalur'); cek('Simpanan yang tidak terbaca disisihkan, bukan dibuang', await r.evaluate(() => localStorage.getItem('empatnada:1:rusak')) === '{"kartu":{"1":[1,2'); await r.context().close();
   },
   async gagalmuat() {

@@ -55,7 +55,7 @@ try {
     const bunyi = await p.evaluate(() => new Promise(x => { const a = new Audio('../jerman/audio/a1-1.mp3'); a.preload = 'auto'; a.onloadedmetadata = () => { a.currentTime = 20; }; a.onseeked = () => x([a.duration > 30, Math.round(a.currentTime)]); a.onerror = () => x('gagal'); a.load(); setTimeout(() => x('lama'), 5000); }));
     cek('pemutar audio bisa melompat ke tengah rekaman tanpa internet', tulis(bunyi) === '[true,20]', tulis(bunyi));
     cek('rekaman yang belum pernah dipakai memang belum ada', (await p.evaluate(() => fetch('./audio/k6-0.mp3').then(() => 'ada', () => 'putus'))) === 'putus');
-    await p.goto(s.alamat + 'index.html'); cek('halaman depan terbuka tanpa internet', await p.locator('.kartu').count() >= 2);
+    await p.goto(s.alamat + 'belajar.html'); cek('halaman pilih bahasa terbuka tanpa internet', await p.locator('.kartu').count() >= 2);
     await p.goto(s.alamat + 'jerman'); cek('alamat folder tanpa garis miring tetap benar tanpa internet', p.url() === s.alamat + 'jerman/' && await p.evaluate(() => !!document.querySelector('#app').children.length), p.url());
     await p.goto(s.alamat + 'tidak/ada'); cek('alamat tak dikenal kembali ke halaman depan', p.url() === s.alamat, p.url());
     cek('tidak ada galat JS', !galat.length, galat.join(' | '));

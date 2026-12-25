@@ -1,8 +1,8 @@
-/* Dipakai semua ruang bahasa: pulang ke halaman depan, mencatat bahasa yang terakhir dibuka, dan mode tanpa internet di web. */
+/* Dipakai semua ruang bahasa: pulang ke halaman pilih bahasa, mencatat bahasa yang terakhir dibuka, dan mode tanpa internet di web. */
 import { Capacitor } from '@capacitor/core';
 import { warnaJam } from './layar';
 const TERAKHIR = 'polikambing:terakhir';
-export const PULANG = '../index.html';
+export const PULANG = '../belajar.html';
 export const pulang = () => { location.href = PULANG; };
 export function masuk(id: string) {
   pasangLuring('../');

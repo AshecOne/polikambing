@@ -23,7 +23,7 @@ const buka = async (p, a) => {
   await p.goto('about:blank'); await p.goto(s.alamat + a); await p.waitForLoadState('networkidle');
   for (let dulu = -1, sama = 0, i = 0; sama < 3 && i < 60; i++) { const n = await p.evaluate(() => document.body.innerHTML.length); sama = n === dulu ? sama + 1 : 0; dulu = n; await p.waitForTimeout(60); }
 };
-const depan = async p => { await p.goto(s.alamat + 'index.html'); await p.waitForSelector('.kartu'); };
+const depan = async p => { await p.goto(s.alamat + 'belajar.html'); await p.waitForSelector('.kartu'); };
 const isiSimpanan = async (p, o) => { await depan(p); await p.evaluate(o => { localStorage.clear(); for (const [k, v] of Object.entries(o)) localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); }, o); await p.reload(); await p.waitForSelector('.kartu'); };
 const simpanan = (p, k) => p.evaluate(k => localStorage.getItem(k), k), prog = (p, id) => p.locator(`.kartu.${id} .prog`).innerText();
 
@@ -43,7 +43,7 @@ const bagian = {
       cek(`kartu ${bhs} membuka ruangnya`, p.url().includes(`/${bhs}/index.html`) && judul.test(await p.title()), p.url());
       const k = await p.locator('.pulang').first().boundingBox(); cek(`tombol kambing di ${bhs} cukup besar`, k.width >= 44 && k.height >= 44, J(k));
       await p.locator('.pulang').first().click(); await p.waitForSelector('.kartu');
-      cek(`tombol kambing di ${bhs} pulang ke halaman depan`, p.url() === s.alamat + 'index.html', p.url());
+      cek(`tombol kambing di ${bhs} pulang ke halaman depan`, p.url() === s.alamat + 'belajar.html', p.url());
       cek(`${bhs} naik ke atas setelah dibuka`, (await id())[0] === bhs, (await id()).join());
       cek('kambing berdiri di kartu teratas saja', await p.locator('.kambing').count() === 1 && await p.locator('.kartu').first().locator('.kambing').count() === 1);
     }
@@ -66,7 +66,7 @@ const bagian = {
 
   async gaya() {
     const p = await layar(), css = {};
-    for (const [n, a] of Object.entries({ depan: ['index.html'], mandarin: ['', '#main', '#ulang', '#tes', '#rapor', '#sumber'].map(h => 'mandarin/index.html' + h), jerman: ['', '#a1-1', '#a1-1-satz', '#kota', '#kata', '#sumber'].map(h => 'jerman/index.html' + h) })) {
+    for (const [n, a] of Object.entries({ beranda: ['index.html'], depan: ['belajar.html'], mandarin: ['', '#main', '#ulang', '#tes', '#rapor', '#sumber'].map(h => 'mandarin/index.html' + h), jerman: ['', '#a1-1', '#a1-1-satz', '#kota', '#kata', '#sumber'].map(h => 'jerman/index.html' + h) })) {
       css[n] = new Set();
       for (const x of a) { await buka(p, x); (await p.evaluate(() => [...document.styleSheets].map(s => s.href).filter(Boolean))).forEach(h => css[n].add(h.split('/').pop())); }
       cek(`${n} punya CSS sendiri`, css[n].size > 0);
@@ -128,8 +128,8 @@ const bagian = {
       const p = await layar({ viewport: { width: w, height: h }, colorScheme: t }), n = `${w}x${h}-${t === 'dark' ? 'gelap' : 'terang'}`;
       await isiSimpanan(p, { [KM]: mandarin(1234, 56), [KJ]: jerman(140, 7) }); await p.click('.buka');
       await p.fill('#pulih', J(mandarin(1000, 0))); await p.getByRole('button', { name: 'Periksa cadangan' }).click();
-      for (const a of ['index.html', 'privasi.html', 'lisensi/index.html']) {
-        if (a !== 'index.html') { await p.goto(s.alamat + a); await p.waitForLoadState('networkidle'); }
+      for (const a of ['belajar.html', 'index.html', 'privasi.html', 'lisensi/index.html']) {
+        if (a !== 'belajar.html') { await p.goto(s.alamat + a); await p.waitForLoadState('networkidle'); }
         const x = await p.evaluate(() => {
           const rgb = c => (c.match(/[\d.]+/g) ?? []).map(Number), L = c => { const [r, g, b] = c.map(v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
           const latar = e => { for (; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length === 3 || c[3] === 1) return c.slice(0, 3); } return [255, 255, 255]; };
@@ -142,14 +142,14 @@ const bagian = {
           return { lebih: document.documentElement.scrollWidth - innerWidth, redup, kecil };
         });
         cek(`${a} ${n}: tidak melebar`, x.lebih <= 0, x.lebih + 'px'); cek(`${a} ${n}: kontras teks`, !x.redup.length, x.redup.join(', ')); cek(`${a} ${n}: bidang sentuh 44px`, !x.kecil.length, x.kecil.join(', '));
-        await p.screenshot({ path: `${potret}/${a.split(/[/.]/)[0]}-${n}.png`, fullPage: a === 'index.html' });
+        await p.screenshot({ path: `${potret}/${a.split(/[/.]/)[0]}-${n}.png`, fullPage: !/privasi|lisensi/.test(a) });
       }
       await p.context().close();
     })));
   },
 
   async tautan() {
-    const p = await layar(), antre = ['index.html', 'privasi.html', 'lisensi/index.html', ...['', '#belajar', '#main', '#ulang', '#tes', '#rapor', '#sumber'].map(h => 'mandarin/index.html' + h), ...['', '#a1', '#a1-1', '#a1-1-satz', '#tes-a1', '#kota', '#kata', '#sumber'].map(h => 'jerman/index.html' + h)];
+    const p = await layar(), antre = ['index.html', 'belajar.html', 'privasi.html', 'lisensi/index.html', ...['', '#belajar', '#main', '#ulang', '#tes', '#rapor', '#sumber'].map(h => 'mandarin/index.html' + h), ...['', '#a1', '#a1-1', '#a1-1-satz', '#tes-a1', '#kota', '#kata', '#sumber'].map(h => 'jerman/index.html' + h)];
     const lihat = new Set(antre), keluar = new Set();
     for (const a of antre) {
       await buka(p, a);
