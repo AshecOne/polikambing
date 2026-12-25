@@ -2016,7 +2016,7 @@
 2016	mengandung; memuat	sifat
 2017	termasuk; mencakup	fungsi
 2018	mengemas; kemasan	belanja
-2019	tipis; hambar (sikap)	sifat
+2019	tipis; dingin (sikap)	sifat
 2020	harta; permata	belanja
 2021	sayang (panggilan anak); benda berharga	diri
 2022	berharga; bernilai	sifat
@@ -2118,7 +2118,7 @@
 2118	melebihi; melampaui batas	angka
 2119	super; sangat	sifat
 2120	melebihi batas kecepatan; ngebut	jalan
-2121	menghadap; ke arah; dinasti	jalan
+2121	menghadap; ke arah	jalan
 2122	bertengkar; berisik; mengganggu	bicara
 2123	menumis; menggoreng; berspekulasi	makan
 2124	kecelakaan lalu lintas	jalan
@@ -2138,7 +2138,7 @@
 2138	hasil (jerih payah)	kerja
 2139	pencapaian; prestasi	kerja
 2140	mendirikan; berdiri; dapat diterima	masyarakat
-2141	beranjak dewasa; akil balig	diri
+2141	mencapai usia dewasa; dewasa	diri
 2142	orang dewasa; menjadi dewasa	diri
 2143	matang; dewasa	sifat
 2144	anggota	diri
@@ -2165,7 +2165,7 @@
 2165	mengulang	gerak
 2166	hewan peliharaan	alam
 2167	mencabut; menarik keluar; mengambil	gerak
-2168	jelek; badut (peran opera)	sifat
+2168	jelek; buruk rupa	sifat
 2169	bau (busuk)	sifat
 2170	menerbitkan	kerja
 2171	luar biasa; unggul	sifat
@@ -2214,7 +2214,7 @@
 2214	mengemas; membungkus untuk dibawa	makan
 2215	menyela; memotong; mematahkan	bicara
 2216	memecahkan; mendobrak	gerak
-2217	mencari tahu; bertanya-tanya	bicara
+2217	mencari tahu; menanyakan	bicara
 2218	berani; nekat	sifat
 2219	sebagian besar	fungsi
 2220	rapat umum; kongres	masyarakat
@@ -2248,7 +2248,7 @@
 2248	di antara; di tengah	jalan
 2249	menghalangi; menangkis	gerak
 2250	tepat pada; pantas; menganggap	fungsi
-2251	menganggap sebagai (keliru)	rasa
+2251	menganggap sebagai; mengira	rasa
 2252	memperlakukan sebagai	rasa
 2253	menyutradarai; sutradara	hobi
 2254	menyebabkan; mengakibatkan	fungsi
@@ -2261,7 +2261,7 @@
 2261	mendaftar (mencatat data)	masyarakat
 2262	masuk akun; log in	tekno
 2263	menanti; menunggu	waktu
-2264	menunggu (dengan hormat)	waktu
+2264	menunggu (ragam resmi)	waktu
 2265	sama dengan	angka
 2266	menundukkan kepala; mengalah	tubuh
 2267	memang; sungguh	fungsi
@@ -2393,7 +2393,7 @@
 2393	berpamitan; mengucapkan selamat tinggal	bicara
 2394	lirik lagu	hobi
 2395	lagu	hobi
-2396	terutama; luar biasa	fungsi
+2396	luar biasa; lebih dari biasanya	fungsi
 2397	memisahkan; berjarak; berselang	jalan
 2398	satu-dua saja; secara perorangan	angka
 2399	pribadi; perorangan	diri
@@ -2547,7 +2547,7 @@
 2547	hari peringatan	waktu
 2548	keterampilan	kerja
 2549	mengikat; mengancingkan	gerak
-2550	kuartal; musim kompetisi	waktu
+2550	kuartal; triwulan	waktu
 2551	mengolah; memproses bahan	kerja
 2552	memanaskan	makan
 2553	memperdalam	gerak
@@ -2620,7 +2620,7 @@
 2620	beberapa hari ini; baru-baru ini	waktu
 2621	karya klasik; klasik	hobi
 2622	mengelola (usaha)	kerja
-2623	kejutan menyenangkan	rasa
+2623	terkejut gembira; kejutan menyenangkan	rasa
 2624	energi; tenaga (dan pikiran)	tubuh
 2625	semangat; segar bugar	rasa
 2626	hening; tenang; diam	sifat
@@ -3319,10 +3319,10 @@
 3319	cepat; pesat	sifat
 3320	angpau Imlek untuk anak	diri
 3321	wah (seruan heran)	fungsi
-3322	uang jaminan; uang muka	belanja
+3322	uang jaminan; deposit	belanja
 3323	bebek	alam
 3324	gigi	tubuh
-3325	memperpanjang; menunda	waktu
+3325	memperpanjang (waktu, jarak)	waktu
 3326	serius; khidmat; tegas	sifat
 3327	menyusuri; sepanjang; tepi	jalan
 3328	riset dan pengembangan	tekno
@@ -3434,7 +3434,7 @@
 3434	bersedia; berharap; semoga	rasa
 3435	keinginan; harapan	rasa
 3436	berjanji; menyepakati	bicara
-3437	mengangkut; nasib	jalan
+3437	mengangkut; mengirim (barang)	jalan
 3438	ongkos kirim	belanja
 3439	keberuntungan; hoki	rasa
 3440	mengangkut; transportasi	jalan
@@ -3510,7 +3510,7 @@
 3510	relawan	masyarakat
 3511	menyusun (rencana)	kerja
 3512	menetapkan (aturan)	masyarakat
-3513	sistem; lembaga aturan	masyarakat
+3513	sistem; tata aturan	masyarakat
 3514	memproduksi; manufaktur	kerja
 3515	membuat (karya)	kerja
 3516	mengelola; memerintah; mengobati	masyarakat
