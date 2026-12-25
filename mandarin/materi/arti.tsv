@@ -76,7 +76,7 @@
 76	tanggal; nomor	waktu
 77	minum	makan
 78	dan; dengan	fungsi
-79	sangat; (penghubung sebelum sifat)	fungsi
+79	sangat; penghubung sebelum kata sifat	fungsi
 80	belakang; setelah; kemudian	waktu
 81	kembali; pulang; kali	jalan
 82	bisa (hasil belajar); akan	fungsi
@@ -482,13 +482,13 @@
 482	sebelah kanan	jalan
 483	ikan	alam
 484	jauh	jalan
-485	olahraga; gerakan	hobi
+485	olahraga; berolahraga	hobi
 486	stasiun; halte	jalan
 487	suami	diri
 488	begini; se-… ini	fungsi
 489	seperti ini	fungsi
 490	partikel keadaan berlangsung	fungsi
-491	tepat; lurus; sedang	fungsi
+491	sedang; tepat; lurus	fungsi
 492	minggu; pekan	waktu
 493	bersiap; mempersiapkan; berencana	gerak
 494	diri sendiri	diri
@@ -1292,7 +1292,7 @@
 1292	lucu; menggelikan	rasa
 1293	memenuhi syarat; lulus	sifat
 1294	kotak; boks	rumah
-1295	angpao; amplop merah	belanja
+1295	angpau; amplop merah	belanja
 1296	menyesal (atas perbuatan)	rasa
 1297	tebal	sifat
 1298	tiba-tiba	waktu
@@ -2000,7 +2000,7 @@
 2000	bermimpi (saat tidur); berkhayal	rasa
 2001	hei! (menarik perhatian atau heran)	bicara
 2002	aduh!; wah!	bicara
-2003	hah (desah sedih atau menyesal)	rasa
+2003	yah (desah sedih atau menyesal)	rasa
 2004	menyayangi; menjaga baik-baik	rasa
 2005	tenang; aman; menenangkan	rasa
 2006	sabuk pengaman	jalan
@@ -2680,7 +2680,7 @@
 2680	serangga (ilmiah)	alam
 2681	memperluas; memperbesar	gerak
 2682	sumber; asal	bicara
-2683	bekerja fisik; tenaga kerja	kerja
+2683	kerja (fisik); bekerja	kerja
 2684	rakyat biasa	masyarakat
 2685	bos; pemilik usaha	kerja
 2686	suami (lisan)	diri
@@ -3671,7 +3671,7 @@
 3671	ikut les tambahan	sekolah
 3672	menangkap; meringkus	gerak
 3673	gelisah; cemas	rasa
-3674	belum pernah (dulu)	fungsi
+3674	belum pernah (ragam tulis)	fungsi
 3675	tidak boleh; tidak bisa; masakan...?	fungsi
 3676	tidak boleh; dilarang	fungsi
 3677	tidak peduli; mengabaikan	rasa
@@ -3776,7 +3776,7 @@
 3776	berisi; padat; memperkaya	sifat
 3777	membangun kembali	masyarakat
 3778	memuja; mengidolakan	rasa
-3779	kuat (tajam); menghadap ke	sifat
+3779	menghadap ke; ke arah, terhadap	sifat
 3780	mengundi hadiah	belanja
 3781	abstrak	rasa
 3782	cemas; pusing memikirkan	rasa
@@ -3806,7 +3806,7 @@
 3806	mentransmisikan (data)	tekno
 3807	faks	tekno
 3808	kapal (jamak)	jalan
-3809	merangkai; untai; tusuk (satuan)	angka
+3809	untai; tusuk (satuan); untaian	angka
 3810	jendela; loket	jalan
 3811	menerobos; menerjang	gerak
 3812	mendirikan (usaha, sekolah)	kerja
@@ -3908,7 +3908,7 @@
 3908	puncak; menyundul; menopang (di kepala)	gerak
 3909	pesanan; order pembelian	belanja
 3910	bertunangan	diri
-3911	menetapkan harga; harga tetap	belanja
+3911	menetapkan harga; harga yang ditetapkan	belanja
 3912	terjadwal; waktu yang ditentukan	waktu
 3913	memosisikan; penentuan posisi	kerja
 3914	definisi; mendefinisikan	bicara
@@ -3924,7 +3924,7 @@
 3924	kota besar; metropolis	jalan
 3925	racun; meracuni; kejam	tubuh
 3926	menyeberang (air); melewati	jalan
-3927	ujung; membawa dengan dua tangan	gerak
+3927	membawa dengan dua tangan; menyajikan	gerak
 3928	kekurangan (pasokan)	masyarakat
 3929	simetris	sifat
 3930	menyambungkan; berkoordinasi	tekno
@@ -3946,7 +3946,7 @@
 3946	bagian ilmu kesehatan anak	tubuh
 3947	anting	belanja
 3948	karbon dioksida	alam
-3949	kambuh; jatuh sakit	tubuh
+3949	jatuh sakit; (penyakit) mulai timbul	tubuh
 3950	pusing memikirkan; cemas	rasa
 3951	membangkitkan listrik	tekno
 3952	menyalakan (mesin); melancarkan	gerak
@@ -3986,7 +3986,7 @@
 3986	bertahap; mencicil	belanja
 3987	terpencar; menyebarkan	gerak
 3988	suasana; atmosfer	rasa
-3989	bubuk; bedak; bihun	makan
+3989	bubuk; bedak; merah muda	makan
 3990	marah; geram	rasa
 3991	panen melimpah	alam
 3992	pemandangan; panorama	alam
@@ -4024,7 +4024,7 @@
 4024	berterima kasih; bersyukur	rasa
 4025	terinfeksi; menulari (memengaruhi)	tubuh
 4026	kesan; renungan	rasa
-4027	pulpen (mata pena)	sekolah
+4027	pena tinta (bukan bolpoin)	sekolah
 4028	pos kerja; jabatan	kerja
 4029	pelabuhan	jalan
 4030	gedung tinggi; tingkat atas	masyarakat
@@ -4068,7 +4068,7 @@
 4068	memperkukuh; kukuh	sifat
 4069	berjumlah total	angka
 4070	parit; selokan; alur	alam
-4071	struktur; susunan	sifat
+4071	menyusun, membangun; struktur	sifat
 4072	kesepian; sebatang kara	rasa
 4073	bibi (saudari ayah)	diri
 4074	klasik	hobi
@@ -4119,7 +4119,7 @@
 4119	di dalam dan luar negeri	jalan
 4120	wilayah perairan	alam
 4121	mencelakakan; bahaya	gerak
-4122	makna tersirat	bicara
+4122	makna; arti yang terkandung	bicara
 4123	musim dingin yang menggigit	waktu
 4124	langka; jarang terlihat	sifat
 4125	bencana kekeringan	alam
@@ -4216,7 +4216,7 @@
 4216	teramat sangat	fungsi
 4217	sekalipun	fungsi
 4218	memberi pertolongan darurat	tubuh
-4219	tidak sabar (mendesak)	rasa
+4219	sangat ingin; mendesak	rasa
 4220	grup; korporasi; blok	kerja
 4221	memberikan (formal)	gerak
 4222	disiplin; tata tertib	masyarakat
@@ -4226,7 +4226,7 @@
 4226	mewarisi; meneruskan	masyarakat
 4227	sepi; merasa sunyi	rasa
 4228	berlipat ganda; lebih-lebih	fungsi
-4229	semakin memperparah	gerak
+4229	semakin parah; memperparah	gerak
 4230	melakukan (tindakan atas); lagi pula	fungsi
 4231	memperberat; memperparah	gerak
 4232	menjepit; mengapit	gerak
@@ -4330,7 +4330,7 @@
 4330	sengketa; perselisihan	masyarakat
 4331	mengoreksi; membetulkan	gerak
 4332	alkohol (etanol)	makan
-4333	minuman	makan
+4333	aneka minuman (termasuk beralkohol)	makan
 4334	menyelamatkan nyawa; tolong!	bicara
 4335	menyelamatkan; memberi pertolongan	gerak
 4336	menanggulangi bencana	masyarakat
@@ -4468,7 +4468,7 @@
 4468	permukaan jalan	jalan
 4469	menampakkan diri; tersingkap	gerak
 4470	perjalanan (panjang, hidup)	jalan
-4471	dalam perjalanan	jalan
+4471	perjalanan; di perjalanan	jalan
 4472	memenuhi (kewajiban, janji)	masyarakat
 4473	akhiran: tingkat, rasio	angka
 4474	menghijaukan	alam
@@ -4654,7 +4654,7 @@
 4654	menyimak; mendengarkan saksama	bicara
 4655	cenderung; kecenderungan; tren	rasa
 4656	jernih; bersih; membereskan	sifat
-4657	pagi buta; dini hari	waktu
+4657	pagi sekali; pagi buta	waktu
 4658	(rasa) ringan, tidak berminyak; sepi	makan
 4659	bersih; membersihkan	rumah
 4660	membereskan; membersihkan sisa	rumah
@@ -4737,7 +4737,7 @@
 4737	puncak bukit; puncak gunung	alam
 4738	puncak (runcing) gunung	alam
 4739	lereng gunung	alam
-4740	mengelak; terkilir; berkilat	gerak
+4740	berkilat; mengelak; terkilir	gerak
 4741	kilat; petir	alam
 4742	kata bantu untuk pintu dan jendela	fungsi
 4743	luka	tubuh
@@ -4784,7 +4784,7 @@
 4784	momen tepat; kesempatan	waktu
 4785	mode; tren; modis	belanja
 4786	kecepatan per jam	jalan
-4787	mengenal; pengetahuan	sekolah
+4787	mengenal; mengetahui	sekolah
 4788	mengidentifikasi; mengenali	rasa
 4789	kata jujur; hal sebenarnya	bicara
 4790	manfaat nyata; hemat dan murah	belanja
@@ -4981,7 +4981,7 @@
 4981	anak di bawah umur	diri
 4982	indra pengecap	tubuh
 4983	selera makan; minat	makan
-4984	lunak; moderat; (cuaca) sejuk	sifat
+4984	kalem, lembut; (iklim) sedang	sifat
 4985	lembut (sikap); penyayang	sifat
 4986	berkas; dokumen	tekno
 4987	alat tulis	sekolah
@@ -5170,7 +5170,7 @@
 5170	tidak normal; luar biasa	sifat
 5171	menahan; menekan	gerak
 5172	mudah (mengalami)	sifat
-5173	faedah; keuntungan baik	sifat
+5173	faedah; manfaat	sifat
 5174	sebab; karena	fungsi
 5175	suku kata	bicara
 5176	perak	alam
@@ -5193,7 +5193,7 @@
 5193	kegunaan	sifat
 5194	rajin belajar; tekun	sekolah
 5195	mempekerjakan orang	kerja
-5196	niat; sungguh-sungguh	rasa
+5196	sungguh-sungguh; sepenuh hati	rasa
 5197	mengoptimalkan	tekno
 5198	diprioritaskan; diutamakan	gerak
 5199	unggul; gemilang	sifat
@@ -5266,13 +5266,13 @@
 5266	orang yang lebih tua; sesepuh	diri
 5267	tagihan; bon	belanja
 5268	halangan; rintangan	sifat
-5269	merekrut; melambai; jurus	gerak
+5269	merekrut; melambai; mengundang (masalah)	gerak
 5270	menjamu; melayani tamu	gerak
 5271	menerima siswa baru	sekolah
 5272	merekrut (pekerja/murid)	kerja
 5273	melambaikan tangan	gerak
 5274	penerangan; menerangi	rumah
-5275	mematahkan; melipat; diskon	gerak
+5275	mematahkan; melipat	gerak
 5276	jarum; suntikan	tubuh
 5277	mutiara	belanja
 5278	fakta sebenarnya	masyarakat
@@ -5311,12 +5311,12 @@
 5311	mengecam; menyalahkan	bicara
 5312	sangat penting; krusial	sifat
 5313	mengenai; sampai-sampai	fungsi
-5314	membuat; mengendalikan; sistem	kerja
+5314	membuat; mengendalikan	kerja
 5315	produk; barang hasil olahan	belanja
 5316	mempertanyakan; meragukan	bicara
 5317	mengelola; memerintah	masyarakat
 5318	ketertiban; keteraturan	masyarakat
-5319	kecerdasan; intelegensi	rasa
+5319	kecerdasan; inteligensi	rasa
 5320	sedang; menengah	sifat
 5321	terputus; menghentikan	gerak
 5322	sepuluh hari pertengahan bulan	waktu
@@ -5355,7 +5355,7 @@
 5355	mendoakan; berkat	bicara
 5356	mengucapkan harapan baik	bicara
 5357	karya tulis; buku karangan	sekolah
-5358	bidang spesialis; sekolah kejuruan	sekolah
+5358	bidang spesialis; program diploma (D3)	sekolah
 5359	paten	masyarakat
 5360	topik khusus	sekolah
 5361	khusus dipakai untuk	sifat
