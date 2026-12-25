@@ -132,7 +132,7 @@ const uji = {
         ada: (await Promise.all(b.map(x => fetch(/url\("?(.+?)"?\)/.exec(getComputedStyle(x.firstElementChild).maskImage)[1]).then(q => q.ok)))).every(Boolean), besar: Math.min(...b.flatMap(x => { const q = x.firstElementChild.getBoundingClientRect(); return [q.width, q.height]; })) }; });
       cek(`Soal bergambar HSK ${l} di ${ukuran.width}x${ukuran.height}: tiga gambar terlihat tanpa menggulir`, r.n === 3 && r.muat && r.ada && r.besar >= 64 && new Set(r.nama).size === 3 && !h.galat.length, `${r.nama.join(' / ')}, ${Math.round(r.besar)} px ${h.galat.join()}`);
       if (l === 1) {
-        await h.locator('.pil.gbr button').first().focus(); await h.keyboard.press('ArrowRight'); cek('Soal bergambar: panah berpindah gambar', await h.locator('.pil.gbr button').nth(1).getAttribute('aria-checked') === 'true');
+        await h.locator('.pil.gbr button').first().focus(); await h.keyboard.press('ArrowRight'); await h.locator('.pil.gbr button[aria-checked=true]').nth(0).waitFor().catch(() => {}); cek('Soal bergambar: panah berpindah gambar', await h.locator('.pil.gbr button').nth(1).getAttribute('aria-checked') === 'true');
         await h.locator('.bln button').first().click(); cek('Tes panjang: bagian lain diringkas dan bisa dituju', /^21\. Baca/.test(await h.locator('.kuis h1').innerText()) && /1\/20/.test(await h.locator('.bln').innerText()), await h.locator('.bln').innerText());
       }
       await h.context().close();
@@ -309,7 +309,7 @@ const uji = {
     const s = await simpanan(u); cek('Ulang: peragaan tidak mencatat jawaban apa pun', !!s.tutor.ulang && !!s.tutor['ulang:jodoh'] && JSON.stringify(s.kartu) === JSON.stringify(isi.kartu) && !u.galat.length, u.galat.join()); await u.context().close();
   },
   async pemula() {
-    const h = await buka(null, 'belajar'); await h.locator('.awl').waitFor(); await h.getByRole('button', { name: 'Mulai dari nol' }).click(); await h.waitForTimeout(150);
+    const h = await buka(null, 'belajar'); await h.locator('.awl').waitFor(); await h.getByRole('button', { name: 'Mulai dari nol' }).click(); await h.locator('.it.ini .tjk').waitFor().catch(() => {});
     cek('Pemula: memilih mulai dari mana, lalu tombol Mulai ditunjuk', await h.locator('.awl').count() === 0 && await h.locator('.it.ini .tjk').count() === 1 && await h.locator('.it.ini').count() === 1);
     cek('Pemula: hanya bagian pertama yang terbuka', await h.locator('.it.kunci').count() === await h.locator('.it').count() - 1);
     await h.locator('.it.ini .kpit').click(); await h.locator('.ttr').waitFor(); await h.getByRole('button', { name: 'Mulai', exact: true }).click(); await h.waitForSelector('.kenal'); await h.locator('.bilah .x').click(); await h.waitForSelector('.jalur');
