@@ -1859,8 +1859,8 @@
 "ind_user": "Bilmanda",
 "kind": "pivot",
 "zh": "他还没到这里。",
-"id": "Dia masih belum di sini.",
-"disunting": false
+"id": "Dia belum sampai di sini.",
+"disunting": true
 },
 {
 "level": 1,
@@ -4554,8 +4554,8 @@
 "ind_user": "menyo",
 "kind": "direct",
 "zh": "她昨天没事干。",
-"id": "Kemarin, dia tidak melakukan apa-apa.",
-"disunting": false
+"id": "Kemarin dia tidak ada kerjaan.",
+"disunting": true
 },
 {
 "level": 3,
@@ -4807,8 +4807,8 @@
 "ind_user": "deel",
 "kind": "direct",
 "zh": "我明白你的意思。",
-"id": "Saya paham maksud anda.",
-"disunting": false
+"id": "Saya paham maksudmu.",
+"disunting": true
 },
 {
 "level": 3,
@@ -6394,8 +6394,8 @@
 "ind_user": "pryo",
 "kind": "pivot",
 "zh": "你在我们家睡觉当然能让你少花点钱。",
-"id": "Tentu saja tidur di tempat kami akan lebih murah bagi anda.",
-"disunting": false
+"id": "Tentu saja tidur di rumah kami akan lebih murah bagimu.",
+"disunting": true
 },
 {
 "level": 3,
@@ -6559,8 +6559,8 @@
 "ind_user": "HAGNi",
 "kind": "pivot",
 "zh": "我能回答您的问题。",
-"id": "Aku bisa menjawab pertanyaanmu.",
-"disunting": false
+"id": "Saya bisa menjawab pertanyaan Anda.",
+"disunting": true
 },
 {
 "level": 3,
@@ -7605,8 +7605,8 @@
 "ind_user": "HAGNi",
 "kind": "pivot",
 "zh": "那不是一把刀。这才是一把刀。",
-"id": "Itu bukan pisau. INI baru pisau.",
-"disunting": false
+"id": "Itu bukan pisau. Ini baru pisau.",
+"disunting": true
 },
 {
 "level": 4,
@@ -7981,8 +7981,8 @@
 "ind_user": "menyo",
 "kind": "pivot",
 "zh": "您做什么工作为生？",
-"id": "Apa pekerjaanmu?",
-"disunting": false
+"id": "Apa pekerjaan Anda?",
+"disunting": true
 },
 {
 "level": 4,
@@ -8598,8 +8598,8 @@
 "ind_user": "Bilmanda",
 "kind": "pivot",
 "zh": "你到底怎么回事啊？",
-"id": "Kamu kenapa?",
-"disunting": false
+"id": "Sebenarnya kamu kenapa, sih?",
+"disunting": true
 },
 {
 "level": 4,
@@ -9216,8 +9216,8 @@
 "ind_user": "dbahasa",
 "kind": "direct",
 "zh": "把你的姓名和地址写在这个信封上。",
-"id": "Tuliskan nama dan alamat anda pada amplop ini.",
-"disunting": false
+"id": "Tuliskan nama dan alamatmu di amplop ini.",
+"disunting": true
 },
 {
 "level": 5,
@@ -9439,8 +9439,8 @@
 "ind_user": "Bilmanda",
 "kind": "pivot",
 "zh": "如果他当时再小心一点点，事故就不会发生了。",
-"id": "Kalau saja dia sedikit lebih berhati-hati, dia bisa terhindar dari kecelakaan itu.",
-"disunting": false
+"id": "Kalau saja waktu itu dia sedikit lebih berhati-hati, kecelakaan itu tidak akan terjadi.",
+"disunting": true
 },
 {
 "level": 5,
@@ -11731,7 +11731,7 @@
 "ind_user": "Bilmanda",
 "kind": "pivot",
 "zh": "箭头表示行进方向。",
-"id": "Arah panah menunjukkan jalan yang harus dilalui.",
+"id": "Tanda panah menunjukkan arah yang harus dilalui.",
 "disunting": true
 },
 {
@@ -12318,8 +12318,8 @@
 "ind_user": "LeeSooHa",
 "kind": "pivot",
 "zh": "他被赶出了这栋房子。",
-"id": "Dia diusir dari rumah.",
-"disunting": false
+"id": "Dia diusir dari rumah ini.",
+"disunting": true
 },
 {
 "level": 6,
@@ -12719,8 +12719,8 @@
 "ind_user": "Bilmanda",
 "kind": "pivot",
 "zh": "您为什么惩罚他们？",
-"id": "Untuk apa kau menghukum mereka?",
-"disunting": false
+"id": "Mengapa Anda menghukum mereka?",
+"disunting": true
 },
 {
 "level": 6,

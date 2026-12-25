@@ -1,10 +1,10 @@
-# Pola kalimat: level 2025 dan usulan berikutnya
+# Pola kalimat: level 2025, yang sudah ditambahkan, dan usulan berikutnya
 
-Disusun AI pada 24 Desember 2026 untuk issue #9. Belum diperiksa guru.
+Disusun AI pada 24 dan 25 Desember 2026 untuk issue #9. Belum diperiksa guru.
 
-## Level 96 pola menurut silabus HSK 2025
+## Level 96 pola pertama menurut silabus HSK 2025
 
-Pola di app disusun menurut GF0025-2021. Dibandingkan dengan daftar tata bahasa di [silabus HSK 2025](https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf), 56 pola berada di level yang sama dan 40 berbeda. Pola tidak dipindahkan; yang berbeda diberi `catatanLevel` di datanya, dan `level2025` kalau seluruh polanya pindah.
+96 pola pertama disusun menurut GF0025-2021. Dibandingkan dengan daftar tata bahasa di [silabus HSK 2025](https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf), 56 pola berada di level yang sama dan 40 berbeda. Pola tidak dipindahkan; yang berbeda diberi `catatanLevel` di datanya, dan `level2025` kalau seluruh polanya pindah.
 
 Catatan kecil:
 
@@ -54,37 +54,43 @@ Catatan kecil:
 | 6-57 | X就X吧 / X了就X了: ya sudahlah | 6 | terbagi | Di silabus HSK 2025, X就X吧 ada di HSK 4 dan X了就X了 di HSK 6. |
 | 6-65 | X来X去，都是/就是……: bolak-balik ..., tetap saja | 6 | 5 | Silabus HSK 2025 menempatkan pola ini di HSK 5. |
 
-## Dua puluh pola yang paling layak ditambahkan
+## Sudah masuk: dua puluh pola dari silabus HSK 2025
 
-**Ini baru usulan; belum ada yang dibuat.** Urutannya penilaian penyusun: yang dasar dan berguna sehari-hari lebih dulu. Semuanya ada di silabus HSK 2025 dan belum punya pola sendiri di app.
+Ditambahkan pada 25 Desember 2026. Nomornya `25-xx` supaya tidak bentrok dengan nomor GF0025 dan nomor pola lama tidak bergeser. Levelnya mengikuti silabus HSK 2025. Kalimat Mandarinnya dari sumber di kolom "Asal contoh"; terjemahan dan penjelasannya disusun AI dan belum diperiksa penutur asli.
 
-Kolom "Contoh di app" adalah hitungan kasar dengan pencarian teks di 4.828 kalimat app (data 24 Desember 2026). Angka kecil berarti contohnya perlu dicari dulu di GF0025 atau Tatoeba. Kalimat di kolom "Bentuk" hanya untuk menggambarkan pola, bukan contoh yang siap dipakai.
+| Pola | Judul | Level | Kenapa ditambahkan | Asal contoh | Rujukan catatan |
+|---|---|---|---|---|---|
+| 25-01 | 了 di akhir kalimat: keadaan berubah | 1 | Pola 1-21 baru membahas 了 untuk tindakan selesai. Bentuk ini paling sering muncul di contoh app, dan tidak punya padanan tetap dalam bahasa Indonesia. | GF0025 【一40】, Tatoeba 10966715 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-1/le-change-of-state) |
+| 25-02 | 别: jangan, berhentilah | 2 | Larangan sehari-hari. Dulu tercampur di pola 1-14. | GF0025 【一14】【一34】【三79】 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-2/bie-imperatives) |
+| 25-03 | 因为……所以……: karena ... jadi | 2 | Dasar untuk memberi alasan. Dua kata penghubungnya boleh dipakai bersama, berbeda dari kebiasaan bahasa Indonesia. | Tatoeba 10501226, Tatoeba 799196, Tatoeba 2448656 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-2/causal-sentences) |
+| 25-04 | 如果……就……: kalau ... maka | 3 | Pengandaian paling umum; 要是 dan 假如 sudah ada, 如果 belum. 就 diletakkan sesudah subjek. | GF0025 【二17】, Tatoeba 3890966, Tatoeba 5613666 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/hypothetical-sentences) |
+| 25-05 | 去/来 + tempat + kegiatan: pergi untuk ... | 1 | Tidak memakai kata "untuk" di antara dua kata kerja. | GF0025 【一26】【三56】, Tatoeba 332839 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-1/serial-verb-sentences) |
+| 25-06 | 先……再/然后……: dulu, lalu | 3 | Menceritakan urutan. 再 hanya untuk yang belum terjadi. | Tatoeba 400336, Tatoeba 6461961, hsk-sentences-audio | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/sequential-sentences) |
+| 25-07 | A 没有 B ...: tidak se... itu | 2 | Bentuk ingkar 比 yang paling umum; melengkapi 1-18. | Tatoeba 9955479, Tatoeba 1882101, Tatoeba 782317 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-2/you-meiyou-comparisons) |
+| 25-08 | 一边……一边……: sambil | 3 | Padanan langsung "sambil", tetapi harus diulang di kedua bagian. | Tatoeba 2367490, hsk-sentences-audio | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/yibian-yibian) |
+| 25-09 | 使/让 + orang + perasaan: membuat | 4 | Padanan "membuat saya sedih". Pola 3-57 baru membahas menyuruh orang. | Tatoeba 334540, Tatoeba 1763042, hsk-sentences-audio | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-4/pivotal-sentence-3) |
+| 25-10 | 只要……就……: asalkan | 3 | Berpasangan dengan 只有……才……. | GF0025 【二67】, hsk-sentences-audio | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/zhiyao-jiu) |
+| 25-11 | 只有……才……: hanya kalau ... baru | 3 | Mudah tertukar dengan 只要……就……. | GF0025 【三70】, hsk-sentences-audio | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/zhiyou-cai-only-if) |
+| 25-12 | 越……越……: makin ... makin | 3 | Pola 2-44 baru 越来越. Tidak boleh ditambah 很. | Tatoeba 11837778, Tatoeba 336486, hsk-sentences-audio | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/yue-yue-pattern) |
+| 25-13 | 动词 + 得了/不了: sanggup atau tidak | 4 | Sangat umum dalam percakapan. 了 di sini dibaca liǎo. | GF0025 【四47】, Tatoeba 11708408, Tatoeba 841866 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-4/potential-complement-de-liao) |
+| 25-14 | 还是……吧: sebaiknya ... saja | 2 | Memberi saran dengan halus; 还是 yang berbeda dari 1-47. | GF0025 【二45】, Tatoeba 395058 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-2/haishi-ba) |
+| 25-15 | 又……又……: ... dan juga ... | 3 | Lebih ringan daripada 既……又…… di 4-44. | GF0025 【二46】【三63】, Tatoeba 476228 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/you-you-both-and) |
+| 25-16 | 为了……，……: demi, supaya | 3 | Dasar sebelum 为了……而…… di 6-37. | GF0025 【三15】【三26】, Tatoeba 809039 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/weile-purpose-compound) |
+| 25-17 | 起来: mulai dan berlanjut | 3 | Arti kiasan komplemen arah; 3-47 baru arti harfiahnya. | GF0025 【五34】, Tatoeba 4760176, Tatoeba 2610633 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/directional-complement-figurative-2) |
+| 25-18 | 着 di antara dua kata kerja: dengan cara ... | 3 | Melengkapi 2-33. | Tatoeba 420100, Tatoeba 10002027, Tatoeba 510881 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/serial-verb-sentence-2) |
+| 25-19 | A 不如 B: tidak sebaik | 4 | Perbandingan yang sering dipakai untuk memberi saran. | Tatoeba 454512, Tatoeba 1964246, hsk-sentences-audio | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-4/buru-comparisons) |
+| 25-20 | 不是……就是……: kalau bukan ... pasti ... | 4 | Mirip 不是……而是…… di 4-43 tetapi artinya lain. | GF0025 【三67】, Tatoeba 380681 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-4/bushi-jiushi) |
 
-| No | Pola | Bentuk | HSK 2025 | Kenapa | Contoh di app | Rujukan |
-|---|---|---|---|---|---|---|
-| 1 | 了 di akhir kalimat: keadaan berubah | 下雨了。我不去了。 | 1 | Pola 1-21 baru membahas 了 untuk tindakan selesai. Bentuk ini paling sering muncul di contoh app, dan tidak punya padanan tetap dalam bahasa Indonesia. | 392 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-1/le-change-of-state) |
-| 2 | 别……(了): jangan, berhentilah | 别忘了吃药。别看了。 | 2 | Larangan sehari-hari. Dulu tercampur di pola 1-14. | 59 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-2/bie-imperatives) |
-| 3 | 因为……所以……: karena ... jadi | 因为他生病了，所以没来。 | 2 | Dasar untuk memberi alasan. Dua kata penghubungnya boleh dipakai bersama, berbeda dari kebiasaan bahasa Indonesia. | 1 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-2/causal-sentences) |
-| 4 | 如果……就……: kalau ... maka | 如果你有时间，我们就去。 | 3 | Pengandaian paling umum; 要是 dan 假如 sudah ada, 如果 belum. 就 diletakkan sesudah subjek. | 2 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/hypothetical-sentences) |
-| 5 | 去/来 + tempat + kata kerja | 我去商店买东西。 | 1 | Tidak memakai kata "untuk" di antara dua kata kerja. | 17 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-1/serial-verb-sentences) |
-| 6 | 先……再/然后……: dulu, lalu | 先洗手，再吃饭。 | 3 | Menceritakan urutan. 再 hanya untuk yang belum terjadi. | 2 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/sequential-sentences) |
-| 7 | A 没有 B (这么/那么) + sifat | 我没有他高。 | 2 | Bentuk ingkar 比 yang paling umum; melengkapi 1-18. | 0 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-2/you-meiyou-comparisons) |
-| 8 | 一边……一边……: sambil | 他一边走一边唱。 | 3 | Padanan langsung "sambil", tetapi harus diulang di kedua bagian. | 2 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/yibian-yibian) |
-| 9 | 使/让 + orang + perasaan | 这件事让我很难过。 | 4 | Padanan "membuat saya sedih". Pola 3-57 baru membahas menyuruh orang. | 3 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-4/pivotal-sentence-3) |
-| 10 | 只要……就……: asalkan | 只要你来，我们就去。 | 3 | Berpasangan dengan 只有……才……. | 0 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/zhiyao-jiu) |
-| 11 | 只有……才……: hanya kalau | 只有多练习，才能说好。 | 3 | Mudah tertukar dengan 只要; sebaiknya dibuat bersama. | 0 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/zhiyou-cai-only-if) |
-| 12 | 越……越……: makin ... makin | 雨越下越大。 | 3 | Pola 2-44 baru 越来越. Tidak boleh ditambah 很. | 1 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/yue-yue-pattern) |
-| 13 | 动词 + 得了/不了: sanggup atau tidak | 他病了，来不了。 | 4 | Sangat umum dalam percakapan. 了 di sini dibaca liǎo. | 18 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-4/potential-complement-de-liao) |
-| 14 | 还是……吧: sebaiknya | 我们还是坐地铁吧。 | 2 | Memberi saran dengan halus; 还是 yang berbeda dari 1-47. | 1 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-2/haishi-ba) |
-| 15 | 又……又……: ... dan juga | 又便宜又好吃。 | 3 | Lebih ringan daripada 既……又…… di 4-44. | 6 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/you-you-both-and) |
-| 16 | 为了……，……: demi, supaya | 为了学好汉语，他每天听中文歌。 | 3 | Dasar sebelum 为了……而…… di 6-37. | 3 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/weile-purpose-compound) |
-| 17 | 动词 + 起来: mulai | 他笑起来了。 | 3 | Arti kiasan komplemen arah; 3-47 baru arti harfiahnya. | 24, termasuk arti harfiah | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/directional-complement-figurative-2) |
-| 18 | 动词1 + 着 + 动词2: cara melakukan | 他笑着说。 | 3 | Melengkapi 2-33. | 1 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-3/serial-verb-sentence-2) |
-| 19 | A 不如 B: tidak sebaik | 坐车不如骑车快。 | 4 | Perbandingan yang sering dipakai untuk memberi saran. | 2 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-4/buru-comparisons) |
-| 20 | 不是……就是……: kalau bukan ... pasti ... | 不是下雨，就是刮风。 | 4 | Mirip 不是……而是…… di 4-43 tetapi artinya lain. | 0 | [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-4/bushi-jiushi) |
+Kedua puluh halaman rujukan sudah dibuka, dan catatan "awas"-nya cocok dengan isi halamannya.
 
-Kedua puluh halaman rujukan sudah dibuka dan isinya membahas pola yang dimaksud.
+## Usulan berikutnya
 
-Cadangan kalau masih ada tempat: 不但……而且…… (HSK 3, bisa digabung ke 3-66), 由于……因此…… (HSK 4), 不是……吗 (HSK 3), 一方面……另一方面…… (HSK 4), dan X是X，就是…… (HSK 4).
+Belum dibuat. Semuanya ada di silabus HSK 2025 dan belum punya pola sendiri di app:
 
-Saran pengerjaan: mulai dari nomor 1 sampai 8. Tiap pola perlu minimal dua contoh dari sumber yang jelas, dan catatan "awas" yang punya rujukan.
+- 不但……而且…… (HSK 3, bisa digabung ke 3-66)
+- 不是……吗 (HSK 3)
+- 由于……因此…… (HSK 4)
+- 一方面……另一方面…… (HSK 4)
+- X是X，就是…… (HSK 4)
+
+Tiap pola perlu minimal dua contoh dari sumber yang jelas, dan catatan "awas" yang punya rujukan.
