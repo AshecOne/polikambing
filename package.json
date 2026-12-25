@@ -1,6 +1,6 @@
 {
   "name": "polikambing",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "private": true,
   "type": "module",
   "description": "Polikambing: belajar banyak bahasa untuk penutur bahasa Indonesia. Satu aplikasi, tiap bahasa punya caranya sendiri.",
@@ -24,11 +24,13 @@
     "@fontsource/fira-sans": "^5.3.1",
     "hanzi-writer": "^3.7.3",
     "preact": "^11.3.0",
+    "three": "^0.188.0",
     "ts-fsrs": "^5.4.2"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.7.2",
     "@preact/preset-vite": "^2.10.6",
+    "@types/three": "^0.188.0",
     "playwright": "1.61.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.5"

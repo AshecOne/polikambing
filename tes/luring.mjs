@@ -43,8 +43,8 @@ try {
     const awal = s.catatan.filter(u => /\.mp3|\/data\/|\/pack\//.test(u));
     cek('pemasangan tidak mengunduh data atau audio', !awal.length, awal.slice(0, 3).join(' '));
     const besar = await p.evaluate(async () => { const c = await caches.open('polikambing-isi'); let n = 0; for (const q of await c.keys()) n += (await (await c.match(q)).arrayBuffer()).byteLength; return n; });
-    cek(`yang disiapkan di awal ${(besar / 1e6).toFixed(1)} MB`, besar > 2e5 && besar < 3e6);
-    await p.click('a[href*="mandarin/index.html"]'); await p.waitForSelector('main'); await p.waitForLoadState('networkidle');
+    cek(`yang disiapkan di awal ${(besar / 1e6).toFixed(1)} MB`, besar > 2e5 && besar < 5e6);
+    await p.goto(s.alamat + 'belajar.html'); await p.click('.kartu.mandarin a'); await p.waitForSelector('main'); await p.waitForLoadState('networkidle');
     const potong = () => p.evaluate(async () => { const r = await fetch('../jerman/audio/a1-1.mp3', { headers: { range: 'bytes=1000-1999' } }); return [r.status, r.headers.get('content-range'), (await r.arrayBuffer()).byteLength]; });
     const p1 = await potong(); await p.evaluate(() => Promise.all(['l1', 'l2'].map(l => fetch(`./data/${l}.json`))));
     s.mati = true;

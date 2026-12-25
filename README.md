@@ -25,16 +25,30 @@ npm run dev
 | Folder | Isi |
 |---|---|
 | `src/bahasa.ts` | daftar bahasa |
-| `src/beranda` | `index.html`: beranda situs web, menjelaskan Polikambing. Tidak dipakai di aplikasi Android |
-| `src/depan` | `belajar.html`: pilih bahasa dan cadangan. Aplikasi Android mulai dari sini |
+| `src/gunung` | gunung 3D dan tiga halamannya: `index.html` (utama, hanya di web), `tentang.html`, dan `belajar.html` (pilih bahasa dan cadangan; aplikasi Android mulai dari sini) |
 | `src/bersama` | yang dipakai semua ruang: tombol pulang, cadangan, warna bilah HP, mode tanpa internet |
 | `mandarin/`, `jerman/` | satu ruang bahasa: `index.html`, `src`, `materi`, `alat`, `tes`, `docs` |
 | `public/<bahasa>` | data, audio, dan huruf yang disajikan apa adanya |
-| `alat/` | APK, gambar pratinjau link, mode tanpa internet |
+| `alat/` | APK, gambar pratinjau link, mode tanpa internet, dan pembuat gunung 3D (`alat/gunung`) |
 | `tes/` | tes aplikasi gabungan dan penjalan semua tes |
 | `lisensi/` | teks lisensi dan pembagiannya |
 
 Tiap bahasa punya halaman HTML sendiri, jadi CSS, huruf, dan keadaannya tidak bercampur.
+
+## Gunung 3D
+
+Satu layar satu topik, tanpa gulir. Tiap layar adalah satu *stasiun* di gunung: tempat berdiri kambing, sudut kamera, dan warna langitnya ada di `src/gunung/stasiun.json`, yang dibaca web dan Blender. Tulisannya di `src/gunung/Situs.tsx`, geraknya di `src/gunung/dunia.ts` (three.js).
+
+Bentuk, warna, cahaya, dan gerakan kambingnya dibuat dengan skrip Blender, dan hasilnya disimpan di `src/gunung/aset`, jadi build biasa tidak memerlukan Blender. Setelah mengubah pijakan atau bentuknya:
+
+```bash
+bash alat/gunung/bangun.sh contoh    # gambar tiap layar di HP dan laptop, tanpa mengubah aset
+bash alat/gunung/bangun.sh           # bangun ulang semua aset (perlu GPU supaya cepat)
+```
+
+Embikan dan bunyi pijakannya dibuat `python3 alat/gunung/suara.py` dan diputar `src/gunung/suara.ts`. Bahan tiap pijakan (`bahan` di `stasiun.json`) menentukan bunyinya. Browser baru mengizinkan suara setelah halamannya diklik atau disentuh.
+
+Perangkat tanpa WebGL melihat gambar diam `diam.webp`, dan yang meminta gerakan dikurangi melihat gunungnya tanpa animasi.
 
 ## Menambah bahasa
 
@@ -42,7 +56,7 @@ Tiap bahasa punya halaman HTML sendiri, jadi CSS, huruf, dan keadaannya tidak be
 2. Pasang `<link rel="manifest" href="/manifest.webmanifest">` di `index.html` itu.
 3. Buat `prancis/src/ringkas.ts` yang mengekspor `KUNCI`, `ringkas`, dan `sah`, tanpa mengimpor aplikasinya. Pilih `KUNCI` sekali untuk selamanya: kalau diganti, progres pengguna hilang. Awali kunci lain dengan nama yang sama supaya tidak bentrok.
 4. Tambahkan satu entri di `src/bahasa.ts`. Beranda, halaman pilih bahasa, dan cadangan membacanya dari sana.
-5. Beri kartunya gambar di `TANDA` (`src/depan/Tanda.tsx`), lalu warna di `src/depan/depan.css` (kelas sama dengan `id`-nya) dan di `src/beranda/beranda.css` (kelas `r-` + `id`).
+5. Beri bahannya warna di `src/gunung/gunung.css` (kelas `k-` + `id` untuk tombol dan kartu, `s-` + `id` untuk langit). Tambahkan stasiun bernama `id` itu di `src/gunung/stasiun.json` dan monumennya di `alat/gunung/gunung.py`, lalu jalankan `bangun.sh`. Tanpa stasiun, kartunya tetap muncul dan kambingnya menunggu di kaki gunung.
 6. Daftarkan halamannya di `vite.config.ts` dan folder kodenya di `tsconfig.json`.
 7. Taruh data dan audio di `public/prancis/`. Tautan antarhalaman harus menyebut `index.html`, karena aplikasi Android tidak mengenal alamat folder.
 8. Taruh tesnya di `prancis/tes/*.mjs`. `npm run tes` menemukannya sendiri. Tambahkan nama grupnya di `.github/workflows/cek.yml`, dan bahasanya di `tes/gabungan.mjs`.
@@ -64,11 +78,11 @@ Hasil rincinya ada di `tes/hasil/`. GitHub Actions menjalankan tes yang sama di 
 
 `vercel.json` sudah berisi pengaturannya untuk Vercel. Hosting statis lain juga bisa, asal alamat `/mandarin` dialihkan ke `/mandarin/`.
 
-**Tanpa internet.** Setelah dibuka sekali, halaman dan hurufnya tersimpan di browser (sekitar 1,5 MB). Materi dan audio tersimpan setelah pernah dipakai, jadi tidak ada unduhan puluhan MB di awal. Kodenya di `public/sw.js`, dan `alat/luring.mjs` mencap setiap build supaya berkas dari dua rilis tidak pernah bercampur. Rilis baru menggantikan yang lama setelah semua tab ditutup. Tidak berlaku saat `npm run dev` dan di aplikasi Android, yang semua berkasnya sudah ada di HP.
+**Tanpa internet.** Setelah dibuka sekali, halaman dan hurufnya tersimpan di browser (sekitar 3,5 MB, termasuk gunung 3D-nya). Materi dan audio tersimpan setelah pernah dipakai, jadi tidak ada unduhan puluhan MB di awal. Kodenya di `public/sw.js`, dan `alat/luring.mjs` mencap setiap build supaya berkas dari dua rilis tidak pernah bercampur. Rilis baru menggantikan yang lama setelah semua tab ditutup. Tidak berlaku saat `npm run dev` dan di aplikasi Android, yang semua berkasnya sudah ada di HP.
 
 **Audio di git.** Sekitar 90 MB, dan sengaja tetap di git: berkasnya jarang berubah, build tidak bergantung pada tempat lain, dan aplikasi Android memang membawanya. Kerugiannya, setiap rekaman ulang menambah besar riwayat repo. Git LFS menghindarinya, tetapi punya kuota unduhan bulanan yang terpakai oleh setiap build. Tinjau lagi kalau riwayat repo mendekati 1 GB atau bahasa ketiga ikut membawa audio.
 
-**Pratinjau link.** `node alat/pratinjau.mjs` membuat ulang `public/pratinjau.jpg` dan gambar untuk Play Store dari halaman depan. Kalau alamat web berubah, ganti `canonical`, `og:url`, dan `og:image` di `index.html`, `belajar.html`, dan `index.html` tiap bahasa; semuanya harus alamat lengkap.
+**Pratinjau link.** `node alat/pratinjau.mjs` membuat ulang `public/pratinjau-2.jpg` dan gambar untuk Play Store dari render di `alat/gunung`. WhatsApp dan X menyimpan gambar menurut alamatnya, jadi naikkan angka di namanya (juga di `og:image`) setiap kali gambarnya berubah. Kalau alamat web berubah, ganti `canonical`, `og:url`, dan `og:image` di `index.html`, `tentang.html`, `belajar.html`, dan `index.html` tiap bahasa; semuanya harus alamat lengkap.
 
 ## Aplikasi Android
 

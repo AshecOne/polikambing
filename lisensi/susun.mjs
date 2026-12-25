@@ -69,6 +69,11 @@ pre{margin:0 0 16px;padding:12px;background:var(--rumput);font:400 13px/1.5 ui-m
 <dt>Suara</dt><dd>Suara buatan Piper: ${a('Thorsten', 'https://github.com/thorstenMueller/Thorsten-Voice')} dan Kerstin, dilatih dari rekaman CC0. Lawan bicara laki-laki memakai suara Thorsten yang dibuat lebih dalam. Model Kerstin berangkat dari data ${a('Hi-Fi TTS', 'https://www.openslr.org/109/')} (CC BY 4.0).</dd>
 </dl>
 
+<h2>Suara kambing</h2>
+<dl>
+<dt>Embikan</dt><dd>${a('Single Goat Bleating 2x', 'https://freesound.org/s/581240/')} oleh Kinoton di Freesound, dipotong. CC0. Bunyi pijakannya dibuat sendiri.</dd>
+</dl>
+
 <h2>Terjemahan, penjelasan, dan soal</h2>
 <p>Yang disusun untuk aplikasi ini dan tidak diturunkan dari sumber lain memakai ${a('CC BY-SA 4.0', CC + 'by-sa/4.0/deed.id')}. Yang diturunkan dari sebuah sumber mengikuti lisensi sumber itu.</p>
 
@@ -80,10 +85,10 @@ pre{margin:0 0 16px;padding:12px;background:var(--rumput);font:400 13px/1.5 ui-m
 ${[
   teks('Polikambing (MIT)', baca('LICENSE')),
   teks('Hanzi Writer, ts-fsrs, dan hsk30 (MIT)', paket('hanzi-writer'), paket('ts-fsrs'), baca('lisensi/teks/mit-hsk30.txt')),
-  teks('Preact dan Capacitor (MIT)', paket('preact'), paket('@capacitor/core'), paket('@capacitor/app'), paket('@capacitor-community/speech-recognition'), paket('@capacitor-community/text-to-speech')),
+  teks('Preact, three.js, dan Capacitor (MIT)', paket('preact'), paket('three'), paket('@capacitor/core'), paket('@capacitor/app'), paket('@capacitor-community/speech-recognition'), paket('@capacitor-community/text-to-speech')),
   teks('AndroidX, Kotlin, dan Cordova di aplikasi Android (Apache 2.0)', baca('lisensi/teks/cordova-notice.txt'), baca('lisensi/teks/apache-2.0.txt')),
   teks('Huruf Onest, LXGW WenKai, Anybody, dan Fira Sans (SIL OFL 1.1)', baca('lisensi/teks/ofl-1.1.txt')),
-  teks('Goresan hanzi (Arphic Public License)', baca('lisensi/teks/arphic.txt')),
+  teks('Goresan hanzi, juga bentuk timbulnya di gunung 3D (Arphic Public License)', baca('lisensi/teks/arphic.txt')),
   teks('Bagian hanzi (LGPL 3 dan GPL 3)', baca('lisensi/teks/lgpl-3.0.txt'), baca('lisensi/teks/gpl-3.0.txt')),
 ].join('\n')}
 </main></body>

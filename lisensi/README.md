@@ -9,10 +9,11 @@ Catatan teknis, bukan nasihat hukum.
 | Penjelasan pola Mandarin (`inti`, `awas`) | `mandarin/materi/pola-*.json`, dan salinannya di `l1.json` sampai `l6.json` | CC BY-NC-SA 3.0 untuk pola yang merujuk Chinese Grammar Wiki. **Tidak boleh dipakai komersial** |
 | Bacaan Mandarin | `mandarin/materi/bacaan*` | CC BY 4.0 |
 | Kalimat Tatoeba, kedua bahasa | `mandarin/materi/tatoeba.json`, `jerman/materi` | CC BY 2.0 FR, nama penulisnya di halaman lisensi |
-| Goresan hanzi | `public/mandarin/data/goresan` | Arphic Public License |
+| Goresan hanzi | `public/mandarin/data/goresan`, dan bentuk timbulnya (上 山 羊) di `src/gunung/aset/utama.glb` yang dibuat `alat/gunung/gunung.py` | Arphic Public License |
 | Uraian bagian hanzi | `public/mandarin/data/komponen.json` | LGPL 3 atau yang lebih baru |
 | Teks bacaan dan data kata Jerman | `jerman/materi` | mengikuti `lic` di tiap entri `src-*.json`; Wiktionary, Klexikon, Wikipedia, dan Wikibooks tetap CC BY-SA 4.0 |
 | Suara Jerman | `public/jerman/audio` | dibuat dengan Piper dari model Thorsten dan Kerstin (rekaman CC0) |
+| Embikan kambing | `alat/gunung/kambing-kinoton.mp3`, `src/gunung/aset/mbek*.mp3` | CC0, [Kinoton di Freesound](https://freesound.org/s/581240/) |
 | Terjemahan, penjelasan, dan soal yang disusun sendiri | kedua folder materi | CC BY-SA 4.0, kecuali diturunkan dari sumber dengan lisensi lain |
 | Huruf | `public/mandarin/font`, paket `@fontsource` | SIL OFL 1.1 |
 

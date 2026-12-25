@@ -9,6 +9,6 @@ export default defineConfig({
   plugins: [preact(), luring()],
   build: {
     target: 'es2022', assetsInlineLimit: 0,
-    rollupOptions: { input: { beranda: 'index.html', depan: 'belajar.html', privasi: 'privasi.html', mandarin: 'mandarin/index.html', jerman: 'jerman/index.html' } },
+    rollupOptions: { input: { utama: 'index.html', tentang: 'tentang.html', belajar: 'belajar.html', privasi: 'privasi.html', mandarin: 'mandarin/index.html', jerman: 'jerman/index.html' } },
   },
 });

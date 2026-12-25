@@ -1,0 +1,15 @@
+{
+  "_": "Satu sumber untuk letak kambing dan kamera, dibaca dunia.ts (web) dan alat/gunung/gunung.py (Blender). Sumbu Blender: z ke atas, kamera melihat ke +y. hadap dalam derajat: 180 = ke kiri, 210 = ke kiri agak ke kamera. jalur = pijakan dari stasiun sebelumnya. bahan = bunyi pijakannya, satu untuk tiap jalur lalu satu untuk pijak. bidik = titik tengah, kotak = lebar dan tinggi yang harus muat di layar, putar dan naik = sudut kamera.",
+  "dasar":    { "zona": "utama",   "pijak": [-2.6, -3.6, 0],    "hadap": 212, "bidik": [-2.65, -3.6, 1.2], "kotak": [3.3, 2.7], "putar": 14, "naik": 5, "langit": "#1f6b45", "bahan": ["rumput"] },
+  "mandarin": { "zona": "utama",   "pijak": [0.15, 0.55, 8.8],  "hadap": 214, "bidik": [0.6, 0, 8.05],   "kotak": [4.7, 6.2], "putar": 17, "naik": 9, "langit": "#2444c8",
+                "jalur": [[0.5, -2.7, 1.2], [3.2, -1.3, 2.8], [5.5, 0.7, 4.6], [2.95, 0.6, 6.3]], "bahan": ["rumput", "rumput", "kertas", "kertas", "kertas"] },
+  "jerman":   { "zona": "utama",   "pijak": [4.2, 1.3, 14.6],   "hadap": 208, "bidik": [3.1, 1, 14.5],    "kotak": [5.4, 5.0], "putar": 14, "naik": 7, "langit": "#f6b39d",
+                "jalur": [[3.4, 1.0, 10.3], [6.3, 1.2, 12.1]], "bahan": ["balok", "balok", "balok"] },
+  "puncak":   { "zona": "utama",   "pijak": [7.0, 3.0, 20.6],   "hadap": 206, "bidik": [7.55, 3, 21.05],  "kotak": [4.7, 4.2], "putar": 13, "naik": 5, "langit": "#bd3019",
+                "jalur": [[7.0, 2.0, 16.4], [9.7, 2.6, 18.5]], "bahan": ["salju", "salju", "salju"] },
+  "nama":     { "zona": "tentang", "pijak": [60, 0, 0],         "hadap": 232, "bidik": [59.72, 0, 1.52],  "kotak": [2.1, 1.75], "putar": -8, "naik": 4, "langit": "#0e2f27", "bahan": ["rumput"] },
+  "cara":     { "zona": "tentang", "pijak": [69.3, 0.2, 4.0],   "hadap": 210, "bidik": [66.6, 0, 2.8],    "kotak": [7.3, 6.4], "putar": -12, "naik": 8, "langit": "#14304f",
+                "jalur": [[63.6, 0.2, 1.0], [65.5, 0.2, 2.0], [67.4, 0.2, 3.0]], "bahan": ["kertas", "balok", "balok", "balok"] },
+  "sumber":   { "zona": "tentang", "pijak": [75.1, 0.2, 4.5],   "hadap": 210, "bidik": [75.1, 0, 3.2],    "kotak": [4.6, 7.7], "putar": 14, "naik": 9, "langit": "#4b2340",
+                "jalur": [[72.2, 0.0, 2.6]], "bahan": ["salju", "kertas"] }
+}

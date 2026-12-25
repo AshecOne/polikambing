@@ -1,0 +1,16 @@
+/* Huruf, warna, dan aturan dasar halaman bersama: gunung, kebijakan privasi. Tiap ruang bahasa punya CSS sendiri. */
+@font-face{font-family:"Anybody Variable";font-display:swap;font-weight:100 900;font-stretch:50% 150%;src:url(@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2) format("woff2")}
+@font-face{font-family:Onest;src:url(/mandarin/font/onest.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+2190-2193,U+2212}
+@font-face{font-family:Onest;src:url(/mandarin/font/onest-ext.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-24F}
+:root{
+  color-scheme:light dark;
+  --padang:light-dark(#1f6b45,#12402a);--rumput:light-dark(#185a39,#0d3421);--terang:#f4fbf1;--samar:#c5e3cf;--gelap:#1b1c20;
+  --disp:"Anybody Variable","Arial Black",sans-serif;--sans:Onest,system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--padang);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--terang);font:400 16px/1.5 var(--sans)}
+h1,h2,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+button,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
