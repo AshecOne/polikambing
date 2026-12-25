@@ -124,6 +124,36 @@ const uji = {
       await h.context().close();
     }
   },
+  async gambar() {
+    const layar = async (l, ukuran) => { const isi = structuredClone(kosong); isi.atur.lingkup = l; const h = await buka(isi, 'tes', ukuran ? { viewport: ukuran } : {}); await h.waitForSelector('.tsh .pilihan'); return h; };
+    for (const [l, ukuran] of [[1, { width: 360, height: 640 }], [3, { width: 360, height: 640 }], [2, { width: 390, height: 844 }]]) {
+      const h = await layar(l, ukuran); await h.locator('.tsh > .pilihan .tbl').nth(1).click(); await h.waitForSelector('.pil.gbr'); await h.waitForTimeout(150);
+      const r = await h.evaluate(async () => { const b = [...document.querySelectorAll('.pil.gbr button')], kaki = document.querySelector('.krt>.kaki').getBoundingClientRect().top; return { n: b.length, muat: b.every(x => x.getBoundingClientRect().bottom <= kaki + 1) && document.documentElement.scrollHeight <= innerHeight, nama: b.map(x => x.firstElementChild.getAttribute('aria-label')),
+        ada: (await Promise.all(b.map(x => fetch(/url\("?(.+?)"?\)/.exec(getComputedStyle(x.firstElementChild).maskImage)[1]).then(q => q.ok)))).every(Boolean), besar: Math.min(...b.flatMap(x => { const q = x.firstElementChild.getBoundingClientRect(); return [q.width, q.height]; })) }; });
+      cek(`Soal bergambar HSK ${l} di ${ukuran.width}x${ukuran.height}: tiga gambar terlihat tanpa menggulir`, r.n === 3 && r.muat && r.ada && r.besar >= 64 && new Set(r.nama).size === 3 && !h.galat.length, `${r.nama.join(' / ')}, ${Math.round(r.besar)} px ${h.galat.join()}`);
+      if (l === 1) {
+        await h.locator('.pil.gbr button').first().focus(); await h.keyboard.press('ArrowRight'); cek('Soal bergambar: panah berpindah gambar', await h.locator('.pil.gbr button').nth(1).getAttribute('aria-checked') === 'true');
+        await h.locator('.bln button').first().click(); cek('Tes panjang: bagian lain diringkas dan bisa dituju', /^21\. Baca/.test(await h.locator('.kuis h1').innerText()) && /1\/20/.test(await h.locator('.bln').innerText()), await h.locator('.bln').innerText());
+      }
+      await h.context().close();
+    }
+    const h = await layar(1); await h.route('**/gambar/*.svg', r => r.abort()); await h.locator('.tsh > .pilihan .tbl').first().click(); await h.waitForSelector('.krt .ljk'); let g = 0; for (let i = 0; i < 15; i++) { g += await h.locator('.pil.gbr').count(); await h.locator('.ljk button').nth(i).click(); }
+    cek('Gambar gagal dimuat: tesnya tetap jalan dengan pilihan arti', g === 0 && await h.locator('.ljk button').count() === 15 && !h.galat.length, h.galat.join()); await h.context().close();
+  },
+  async karangan() {
+    const isi = structuredClone(kosong); isi.atur = { ...isi.atur, lingkup: 4, buka: 4 }; const h = await buka(isi, 'tes'), l4 = JSON.parse(readFileSync(new URL('../../public/mandarin/data/l4.json', import.meta.url))), contoh = l4.cerita.find(c => c.id === 'cc2').k.map(k => k.t.map(t => t.h).join('')).join('');
+    const masuk = async () => { await h.getByText('Latihan karangan').click(); await h.waitForSelector('.krg textarea'); }; await masuk(); const awal = await simpanan(h), judul = await h.locator('.krg h1').innerText();
+    cek('Karangan: belum menulis, belum bisa dicocokkan', await h.getByRole('button', { name: 'Cocokkan' }).isDisabled());
+    await h.locator('.krg textarea').fill('大熊猫很可爱'); cek('Karangan: kata yang sudah dipakai ditandai, aksara dihitung', await h.locator('.wjb .ada').count() === 2 && /^6\/80/.test(await h.locator('.hit').innerText()));
+    await h.reload(); await h.waitForSelector('.tsh h1'); await masuk(); for (let i = 0; i < 9 && await h.locator('.krg h1').innerText() !== judul; i++) await h.getByText('Tugas lain').click();
+    cek('Karangan: tulisan bertahan setelah halaman dibuka ulang', await h.locator('.krg textarea').inputValue() === '大熊猫很可爱');
+    await h.getByRole('button', { name: 'Cocokkan' }).click(); const t = await h.locator('.krg').innerText(); cek('Karangan: yang kurang disebut', /2 dari 4 kata dipakai/.test(t) && /Belum: 世界、游客/.test(t) && /Kurang 74 dari 80/.test(t));
+    await h.waitForTimeout(200); await h.goBack(); await h.waitForTimeout(200); await h.locator('.krg textarea').fill(contoh); await h.getByRole('button', { name: 'Cocokkan' }).click(); cek('Karangan: tombol kembali ke tulisan, lalu semua yang pasti terpenuhi', await h.locator('.ckm li').count() === 3 && !/Belum|Kurang|Pakai/.test(await h.locator('ul.ckm').innerText()));
+    await h.getByText('Lihat contoh').click(); cek('Karangan: contohnya bacaan yang ada di buku', (await h.locator('.cth').first().innerText()) === contoh && await h.locator('.cth mark').count() >= 4);
+    await h.getByRole('button', { name: 'Selesai' }).click(); await h.waitForSelector('.tsh h1'); const akhir = await simpanan(h);
+    cek('Karangan: tidak memengaruhi nilai atau progres', JSON.stringify([akhir.tes, akhir.kartu, akhir.bab]) === JSON.stringify([awal.tes, awal.kartu, awal.bab]) && !h.galat.length, h.galat.join()); await h.context().close();
+    const r = await buka(kosong, 'tes'); await r.waitForSelector('.tsh h1'); cek('Karangan: hanya ditawarkan mulai HSK 4', await r.getByText('Latihan karangan').count() === 0); await r.context().close();
+  },
   async tutupbuka() {
     const h = await buka(kosong, 'tes'); await h.locator('.pilihan .tbl').first().click(); await h.waitForSelector('.krt .ljk');
     for (let i = 0; i < 4; i++) { await h.locator('.pil [role=radio]').first().click(); await h.locator('.kaki .tbl').last().click(); }
@@ -330,12 +360,12 @@ const uji = {
   async terbaca() {
     const isi = structuredClone(kosong); l1.kata.slice(0, 40).forEach((k, i) => { isi.kartu[k.i] = kartu(i < 12 ? -30 : 5000, i % 2 ? 30 : 3); });
     const rute = { belajar: null, daftar: h => h.locator('.dft').first().click(), pola: h => h.locator('.it.pola .kpit').first().click(), cerita: h => h.locator('.it.cerita .kpit').first().click(), main: null, ulang: null,
-      terkunci: h => h.locator('.it.kunci .kpit').first().click(), lompat: async h => { await h.locator('.it.kunci .kpit').first().click(); await h.locator('.knc .tbl').first().click(); }, pemula: null, gerbang: null, peragaan: h => h.locator('#mn-lima').click(), sesi: h => h.locator('.ulg .tbl').click(), tes: null, kertas: h => h.locator('.pilihan .tbl').first().click(), rapor: null, sumber: null };
+      terkunci: h => h.locator('.it.kunci .kpit').first().click(), lompat: async h => { await h.locator('.it.kunci .kpit').first().click(); await h.locator('.knc .tbl').first().click(); }, pemula: null, gerbang: null, peragaan: h => h.locator('#mn-lima').click(), sesi: h => h.locator('.ulg .tbl').click(), tes: null, kertas: h => h.locator('.pilihan .tbl').first().click(), karangan: h => h.getByText('Latihan karangan').click(), cocokkan: async h => { await h.getByText('Latihan karangan').click(); await h.locator('.krg textarea').fill('大熊猫很可爱'); await h.getByText('Cocokkan').click(); }, rapor: null, sumber: null };
     for (const tema of ['light', 'dark']) for (const tinggi of [false, true]) {
       isi.atur.kontras = tinggi; const buruk = [], kecil = [], lebar = []; let teks = 0, tombol = 0;
       for (const [n, f] of Object.entries(rute)) {
-        const awal = n === 'pola' || n === 'cerita' ? terbuka(isi) : n === 'pemula' ? { ...isi, kartu: {}, tutor: {} } : n === 'peragaan' ? { ...isi, tutor: {} } : n === 'gerbang' ? { ...isi, atur: { ...isi.atur, lingkup: 3 } } : isi;
-        const h = await buka(awal, { daftar: 'belajar', pola: 'belajar', cerita: 'belajar', terkunci: 'belajar', lompat: 'belajar', pemula: 'belajar', gerbang: 'belajar', peragaan: 'main', sesi: 'ulang', kertas: 'tes' }[n] ?? n, { colorScheme: tema }); await h.waitForLoadState('networkidle'); if (f) await f(h); await h.waitForTimeout(300);
+        const awal = n === 'pola' || n === 'cerita' ? terbuka(isi) : n === 'pemula' ? { ...isi, kartu: {}, tutor: {} } : n === 'peragaan' ? { ...isi, tutor: {} } : n === 'gerbang' ? { ...isi, atur: { ...isi.atur, lingkup: 3 } } : n === 'karangan' || n === 'cocokkan' ? { ...isi, atur: { ...isi.atur, lingkup: 5, buka: 5 } } : isi;
+        const h = await buka(awal, { daftar: 'belajar', pola: 'belajar', cerita: 'belajar', terkunci: 'belajar', lompat: 'belajar', pemula: 'belajar', gerbang: 'belajar', peragaan: 'main', sesi: 'ulang', kertas: 'tes', karangan: 'tes', cocokkan: 'tes' }[n] ?? n, { colorScheme: tema }); await h.waitForLoadState('networkidle'); if (f) await f(h); await h.waitForTimeout(300);
         const r = await h.evaluate(() => {
           const x = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
           const lapis = cs => { x.clearRect(0, 0, 1, 1); for (const c of cs) { x.fillStyle = c; x.fillRect(0, 0, 1, 1); } return [...x.getImageData(0, 0, 1, 1).data]; };

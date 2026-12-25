@@ -1,7 +1,7 @@
 import './tes.css';
 import { useState } from 'preact/hooks';
 import type { PropsHal } from '../app';
-import type { Level } from '../inti/tipe';
+import type { DataLevel, Kata, Level } from '../inti/tipe';
 import { useKembali } from '../inti/kembali';
 import { muatBahan, muatLevel, muatSoalBaca, soalBacaDari } from '../inti/data';
 import { dialogDari } from '../inti/dialog';
@@ -15,25 +15,33 @@ import { sfx } from '../inti/bunyi';
 import { Gembok } from '../ui/Dasar';
 import { Gagal } from '../ui/Gagal';
 import { Kepala } from '../ui/Kepala';
+import { Karangan } from './Karangan';
 import { BAGIAN, Kertas, NAMA_MODE } from './Kertas';
 import { Nilai, type PropsNilai } from './Nilai';
 import { Penempatan } from './Penempatan';
 
 /** Yang berbeda dari ujian aslinya, per level. Bentuk aslinya dibaca dari contoh ujian resmi HSK 3.0 (chinesetest.cn, Juli 2026). */
+const TERPISAH = ' Karangannya bisa dilatih terpisah, tanpa nilai.';
 const BEDA: Record<Level, string> = {
-  1: 'soal bergambar diganti pilihan arti.',
-  2: 'soal bergambar diganti pilihan arti, termasuk memilih aksara di bagian Menulis.',
-  3: 'soal bergambar diganti pilihan arti, dan membuat kalimat dari satu kata diganti menyusun potongan kalimat.',
-  4: 'membuat kalimat dari gambar dan karangan 80 aksara diganti menyusun potongan kalimat.',
-  5: 'dua karangan diganti enam soal menyusun kalimat.',
-  6: 'dua karangan diganti enam soal menyusun kalimat.',
+  1: 'soal bergambarnya memakai kata dan kalimat pendek, sedangkan aslinya sebagian dialog.',
+  2: 'soal bergambarnya memakai kata dan kalimat pendek, sedangkan aslinya sebagian dialog. Memilih aksara di bagian Menulis memakai arti, bukan gambar.',
+  3: 'soal bergambarnya memakai kalimat pendek, sedangkan aslinya dialog. Membuat kalimat dari gambar diganti menyusun potongan kalimat.',
+  4: `membuat kalimat dari gambar dan karangan 80 aksara diganti menyusun potongan kalimat.${TERPISAH}`,
+  5: `dua karangan diganti enam soal menyusun kalimat.${TERPISAH}`,
+  6: `dua karangan diganti enam soal menyusun kalimat.${TERPISAH}`,
 };
 
 export function Tes({ fokus, ke }: PropsHal) {
   const s = useSimpan(), l = s.atur.lingkup;
   const [lari, setL] = useState<Jalan | null>(null), [tunda, setTunda] = useState(bacaJalan);
   const [hasil, setH] = useState<PropsNilai | null>(null);
-  const [muat, setM] = useState(false), [galat, setG] = useState<Mode | null>(null), [timpa, setTimpa] = useState<Mode | null>(null);
+  const [muat, setM] = useState(false), [galat, setG] = useState<Mode | 'karangan' | null>(null), [timpa, setTimpa] = useState<Mode | null>(null);
+  const [karang, setKarang] = useState<{ d: DataLevel; kata: Map<string, Kata> } | null>(null);
+  const mengarang = async (x: Level) => {
+    setM(true); setG(null);
+    try { const d = await Promise.all(([1, 2, 3, 4, 5, 6] as Level[]).filter(y => y <= x).map(muatLevel)); setKarang({ d: d[x - 1], kata: buatPeta({ kata: d.flatMap(y => y.kata), kalimat: [], pola: [], cerita: [] }) }); fokus(true); scrollTo(0, 0); } catch { setG('karangan'); }
+    setM(false);
+  };
   const masuk = (x: Jalan) => { setL(x); fokus(true); scrollTo(0, 0); };
   const mulai = async (m: Mode, yakin = false) => {
     if (tunda && !yakin) { setTimpa(m); return; }
@@ -57,6 +65,7 @@ export function Tes({ fokus, ke }: PropsHal) {
   const tutup = () => { setL(null); setH(null); setTunda(bacaJalan()); fokus(false); scrollTo(0, 0); };
   const buang = () => { hapusJalan(); tutup(); };
   useKembali(hasil && tutup);
+  if (karang && l) return <Karangan l={l} {...karang} keluar={() => { setKarang(null); fokus(false); scrollTo(0, 0); }} />;
   if (hasil) return <Nilai {...hasil} selesai={tutup} ke={x => { tutup(); ke(x); }} />;
 
   const selesai = (jalan: Jalan, b: Butir[], j: (Jawab | null)[], saran?: PropsNilai['saran']) => {
@@ -85,12 +94,13 @@ export function Tes({ fokus, ke }: PropsHal) {
       <table><tbody>{BAGIAN.filter(b => u[b] || (b === 'tulis' && l >= 5)).map(b => <tr key={b}><th scope="row"><span class="han" lang="zh-CN" aria-hidden="true">{HANZI_BAGIAN[b]}</span> {NAMA_BAGIAN[b]}</th><td>{b === 'tulis' && l >= 5 ? '6 susun kalimat' : `${u[b]} soal`}</td></tr>)}
         <tr><th scope="row">Waktu</th><td>{u.menit} menit</td></tr><tr><th scope="row">Lulus</th><td>{u.lulus ? `${u.lulus} dari ${u.maks}` : `maks. ${u.maks}`}</td></tr></tbody></table>
       <div class="pilihan"><button class="tbl" disabled={muat} onClick={() => void mulai('kilat')}>Kilat, 15 soal</button><button class="tbl garis" disabled={muat} onClick={() => void mulai('penuh')}>Ukuran ujian, {u.dengar + u.baca + TULIS(l)} soal</button></div>
+      {l >= 4 && <button class="taut" disabled={muat} onClick={() => void mengarang(l)}>Latihan karangan, tidak dinilai</button>}
       <div class="ct bdg"><p><b>Sesuai HSK 3.0 resmi:</b> jumlah soal, waktu{u.lulus ? ', dan batas lulus' : ''} (chinesetest.cn). Rekaman diputar {PUTAR(l) === 2 ? 'dua kali' : 'sekali'}, mengikuti rekaman contoh ujian resminya; aturan tertulisnya tidak kami temukan.</p>
-        <p><b>Berbeda:</b> soalnya disusun dari materi buku ini, bukan soal resmi; {BEDA[l]}</p>
+        <p><b>Berbeda:</b> soalnya disusun dari materi buku ini, bukan soal resmi. {BEDA[l][0].toUpperCase() + BEDA[l].slice(1)}</p>
         <p><b>Perkiraan:</b> bobot tiap soal{u.lulus ? '' : ', dan garis lulus 60%, karena HSK tidak mencantumkannya untuk level ini'}.</p></div></>
       : <><p class="ket">Sekitar 15 soal, paling banyak 32. Level soalnya mengikuti jawabanmu, dan tes berhenti begitu hasilnya jelas. Kalau tidak kenal, jangan menebak: tekan “Tidak tahu”.</p><div class="pilihan"><button class="tbl" disabled={muat} onClick={() => void mulai('penempatan')}>Mulai tes penempatan</button></div>
         <p class="kecil ct">Sarannya perkiraan dari soal pilihan, belum dibandingkan dengan hasil ujian HSK sungguhan.</p></>}
-    {galat && <Gagal pesan="Soal gagal dimuat." ulangi={() => void mulai(galat, true)} />}
+    {galat && <Gagal pesan="Soal gagal dimuat." ulangi={() => void (galat === 'karangan' ? l && mengarang(l) : mulai(galat, true))} />}
     {lama.length > 0 && <><h2 class="t2">Kertas lama</h2><ul class="lama">{lama.slice(0, 8).map(t => <li key={t.w}><span>{new Date(t.w).toLocaleDateString('id-ID', { day: 'numeric', month: 'long' })}<br /><small>{NAMA_MODE[t.m as Mode]}{t.s ? `, disarankan ${NAMA_LEVEL[t.s]}` : ''}: {t.b.map(b => `${NAMA_BAGIAN[b[0] as BagianTes].toLowerCase()} ${b[1]}/${b[2]}`).join(', ')}</small></span><b class="han">{t.n}<i>/{t.maks}</i></b></li>)}</ul></>}
   </main>;
 }

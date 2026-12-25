@@ -4,6 +4,7 @@ import type { PropsHal } from '../app';
 import type { Jurus, Level } from '../inti/tipe';
 import { useBahan } from '../inti/data';
 import { atur, hapusSemua, kartuDari, KUAT, kuatKah, NAMA_TERAMPIL, nomorPunya, TERAMPIL, tinta, useSimpan } from '../inti/simpan';
+import { hapusDraf } from '../inti/karangan';
 import { hapusJalan } from '../inti/tesjalan';
 import { angka, NAMA_LEVEL } from '../inti/util';
 import { Gagal } from '../ui/Gagal';
@@ -51,7 +52,7 @@ export function Rapor({ ke }: PropsHal) {
       <div class="atr"><p>Jawaban di Jalur dan Sisip yang menurutmu juga benar. Salin daftarnya kalau mau menanyakannya ke guru.</p><SalinLaporan bisaHapus /></div></>}
     <h2 class="t2">Mulai dari kosong</h2>
     <div class="atr"><p>Hanya progres Mandarin yang dihapus. Salin cadangan dulu kalau ragu.</p>
-      <div class="br"><button class="taut mrh" onClick={() => { if (yakin) { hapusSemua(); hapusJalan(); setP('Buku kosong lagi.'); } setY(!yakin); }}>{yakin ? 'Ya, hapus semua progres Mandarin' : 'Hapus progres Mandarin'}</button>{yakin && <button class="taut" onClick={() => setY(false)}>Batal</button>}</div>
+      <div class="br"><button class="taut mrh" onClick={() => { if (yakin) { hapusSemua(); hapusJalan(); hapusDraf(); setP('Buku kosong lagi.'); } setY(!yakin); }}>{yakin ? 'Ya, hapus semua progres Mandarin' : 'Hapus progres Mandarin'}</button>{yakin && <button class="taut" onClick={() => setY(false)}>Batal</button>}</div>
       <p role="status">{pesan}</p>
     </div>
     <h2 class="t2">Dari mana materinya</h2>
