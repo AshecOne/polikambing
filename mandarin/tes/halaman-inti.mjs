@@ -166,6 +166,16 @@ for (const d of data) for (const u of [{ ...UJIAN[d.l], tulis: TULIS(d.l) }, { d
   }
 }
 
+/* ── latihan karangan ── */
+{
+  const { tugasLevel, periksaKarangan, teksContoh, MIN_AKSARA, bacaDraf, simpanDraf, hapusDraf } = await I('karangan'), kata = new Map(); for (const k of data.flatMap(d => d.kata)) if (!kata.has(k.h)) kata.set(k.h, k);
+  const semua = data.slice(3).map(d => [d, tugasLevel(d, kata)]), buruk = semua.flatMap(([d, t]) => t.filter(x => { const p = periksaKarangan(teksContoh(x.contoh), x); return p.belum.length || p.aksara < MIN_AKSARA[d.l] || !p.tanda || x.kata.length < 4 || x.kata.some(k => !k.a || !(kata.get(k.h).l <= d.l)); }).map(x => x.id));
+  cek('karangan: tiap contoh memenuhi tugasnya sendiri (kata wajib, panjang, tanda baca)', !buruk.length && semua.every(([, t]) => t.length >= 7), `${semua.map(([d, t]) => `HSK ${d.l}: ${t.length}`).join(', ')} ${buruk.join()}`);
+  const t = semua[0][1][0], p = periksaKarangan(`${t.kata[0].h}很好, ok.`, t); cek('karangan: yang kurang disebut apa adanya', p.belum.length === t.kata.length - 1 && !p.tanda && p.aksara === t.kata[0].h.length + 2);
+  const sebelum = localStorage.getItem('empatnada:1'); simpanDraf('cc2', '大熊猫'); simpanDraf('cc3', ' '); cek('karangan: draf tersimpan terpisah dari progres', JSON.stringify(bacaDraf()) === '{"cc2":"大熊猫"}' && localStorage.getItem('empatnada:1') === sebelum);
+  localStorage.setItem('empatnada:karangan', '[1'); cek('karangan: draf rusak dianggap kosong', JSON.stringify(bacaDraf()) === '{}'); hapusDraf();
+}
+
 /* ── tes penempatan pada orang tiruan ── */
 const { dugaAwal, jelas, levelBerikut, perbarui, saranLevel } = await I('penempatan');
 let tepat = 0, dekat = 0, soal = 0; const N = 4000;
