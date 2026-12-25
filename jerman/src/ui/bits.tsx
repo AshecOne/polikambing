@@ -92,6 +92,11 @@ export function Ucap({ de, unit }: { de: string; unit?: string }) {
 
 export const Umlaut = ({ on }: { on: (c: string) => void }) => <div class="uml" role="group" aria-label="Huruf Jerman">{'äöüß'.split('').map(c => <button type="button" key={c} onPointerDown={e => e.preventDefault()} onClick={() => on(c)}>{c}</button>)}</div>
 
+/** Sisipkan satu huruf di tempat kursor, lalu kembalikan kursornya ke belakang huruf itu. */
+export function sisipkan(e: HTMLTextAreaElement, c: string, put: (v: string) => void) {
+  const a = e.selectionStart; put(e.value.slice(0, a) + c + e.value.slice(e.selectionEnd)); requestAnimationFrame(() => { e.focus(); e.setSelectionRange(a + 1, a + 1) })
+}
+
 export type Phase = 'try' | 'miss' | 'fit' | 'shown'
 /** Aturan umpan balik untuk semua permainan: meleset sekali = tunjukkan letaknya, dua kali = pasang yang benar + alasannya.
  * `jawab` = kalimat Jerman yang benar. Diucapkan begitu jawabannya terlihat, baik karena tepat maupun karena ditunjukkan; tidak pada meleset pertama. */

@@ -1,4 +1,4 @@
-.tes{min-height:100dvh;background:#e6dfd4;color:#17181c;padding-bottom:calc(40px + var(--bawah));color-scheme:light;--sky:#e6dfd4}.tes>.form:first-child{padding-top:calc(22px + var(--atas))}
+.tes{min-height:100dvh;background:#e6dfd4;color:#17181c;padding-bottom:calc(40px + var(--bawah));color-scheme:light;--sky:#e6dfd4;--onsky:#17181c}.tes>.form:first-child{padding-top:calc(22px + var(--atas))}
 .form{background:#fff;max-width:780px;margin:0 auto;padding:22px clamp(16px,5vw,52px) 44px;display:grid;gap:16px;border:solid #17181c;border-width:0 1px 1px;font-size:17px}
 @media(min-width:800px){.form{margin-top:26px;border-top-width:1px}}
 .form h1{font-stretch:100%}.form h2{font-size:20px;font-stretch:90%}
@@ -21,7 +21,7 @@
 .qs [role=radiogroup]{display:grid;gap:2px}.qs .short{display:flex;flex-wrap:wrap;gap:4px 24px}.qs label,.box label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
 .form input{appearance:none;width:26px;height:26px;border:2px solid #17181c;background:#fff;flex:none;margin:0;display:grid;place-items:center;border-radius:0}.form input:checked::before{content:"×";font:700 30px/20px var(--text)}
 .box{list-style:none;margin:0;padding:0}
-.form textarea{width:100%;border:1px solid #17181c;background:repeating-linear-gradient(#0000 0 33px,#0000001f 33px 34px);font:400 18px/34px var(--text);padding:0 12px;resize:vertical}.form .uml button{background:#f1f1ee}
+.form textarea{width:100%;border:1px solid #17181c;background:repeating-linear-gradient(#0000 0 33px,#0000001f 33px 34px);font:400 18px/34px var(--text);padding:0 12px;resize:vertical}.form .uml,.form .saran{--ink:#17181c;--soft:#5b5d66;--isi-tepi:#d5d3cb}.form .uml button{background:#f1f1ee}
 .tes-model{white-space:pre-line;margin-top:8px}
 .verdict{display:flex;flex-wrap:wrap;gap:20px 36px;align-items:center;padding:14px 0}
 .stamp{border:6px double #17181c;padding:12px 20px 10px;transform:rotate(-5deg);display:grid;gap:2px;text-align:center;animation:stamp .28s cubic-bezier(.3,0,.2,1)}.stamp b{font:900 clamp(20px,5.6vw,28px)/1.05 var(--disp);font-stretch:92%;max-width:11em}.stamp.no{border-style:dashed;border-width:4px}@keyframes stamp{from{transform:rotate(-12deg) scale(1.9);opacity:0}}

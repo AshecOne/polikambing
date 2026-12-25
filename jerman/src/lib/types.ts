@@ -5,7 +5,7 @@ export const LEVELS: Level[] = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2']
 /** m=der f=die n=das p=jamak v=kata kerja (bagian berkonjugasi/verba) x=lainnya */
 export type Kind = 'm' | 'f' | 'n' | 'p' | 'v' | 'x'
 
-/** Rujukan sumber: "tatoeba:123", "dwds:Haus", "wikt:Haus", atau kunci di sources.json ("ref:klexikon-brot") */
+/** Rujukan sumber: "tatoeba:123", "wikt:Haus", atau kunci di sources.json ("ref:klexikon-brot") */
 export type Src = string
 
 export interface Word { de: string; k: Kind; id: string; pl?: string; note?: string; src: Src }

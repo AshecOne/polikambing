@@ -358,6 +358,34 @@ export const lanjut = R => [
   }),
 ]
 
+/** Saran untuk tulisan sendiri: yang benar tidak pernah disalahkan, yang keliru ditunjukkan bentuk benarnya, dan nilainya tidak ikut berubah. */
+export const tulis = R => {
+  const saran = o => o.p.evaluate(() => Object.fromEntries([...document.querySelectorAll('.saran > li:not(.ket)')].map(e => [e.querySelector('div > b').textContent, e.classList.contains('ok') ? 'ok' : [...e.querySelectorAll('p > span')].map(x => x.textContent).join(', ')]))), RAPI = 'Huruf besar dan ä ö ü ß sudah rapi', BESAR = 'Kata benda ditulis dengan huruf besar', TITIK = 'Pakai huruf ä, ö, ü, dan ß'
+  const banding = async (o, t) => { await o.p.fill('#tulis', t); if (!await o.jumlah('.model')) await o.foot(); await o.p.waitForFunction(() => document.querySelector('.saran > li:not(.ket)')); await o.tenang(); return saran(o) }
+  return [
+    // Semua kalimat Jerman di materi benar, jadi tidak satu pun boleh mendapat saran
+    ...LEVEL.map(l => tugas(R, `saran untuk yang benar ${l}`, {}, async o => {
+      const e = R.pack[`${l}-tes`], us = R.units.filter(u => u.level === l), T = [...us.flatMap(u => [...u.satz.flatMap(x => x.orders.map(a => kalimatSatz(x, a))), ...u.endung.map(kalimatEndung), ...u.hoeren.map(x => x.de), ...u.fehler.map(kalimatFehler), ...u.rule.show.map(x => x.de), ...u.gespraech.turns.map(x => x.de), ...u.lesen.paras.flat(), u.schreiben.model]), ...e.parts.flatMap(q => [q.text ?? '', ...(q.audio ?? []).map(x => x.de)]), ...e.out.map(x => x.model)]
+      await o.ke(`${l}-1-schreiben`); const s = await banding(o, T.join('\n')); R.hitung.periksa += T.length; R.harus(s[RAPI] === 'ok', `${o.nama}: ${JSON.stringify(s)}`)
+      // Contohnya sendiri memenuhi jumlah kata yang diminta soalnya
+      for (const u of us) { await o.lagi(`${u.id}-schreiben`); const m = await banding(o, u.schreiben.model), j = Object.entries(m).find(([k]) => /^\d+ kata/.test(k)); R.harus(!j || j[1] === 'ok', `${u.id}: contohnya dinilai "${j?.[0]}"`) }
+    })),
+    tugas(R, 'saran untuk yang keliru', HP, async o => {
+      await o.ke('a2-3-schreiben'); await o.pas('tulis sendiri'); let s = await banding(o, 'Ich brauche eine wohnung fuer mich. Die Strasse ist schoen.'); R.harus(s[BESAR] === 'wohnung → Wohnung' && s[TITIK] === 'fuer → für, Strasse → Straße, schoen → schön' && Object.keys(s).some(k => /^10 kata, diminta 30–40\. Masih kurang panjang$/.test(k)), `saran: ${JSON.stringify(s)}`)
+      // Diperbaiki di tempat: sarannya langsung hilang. Yang bisa berarti lain hanya ditandai sesudah penentu
+      s = await banding(o, 'Ich brauche eine Wohnung für mich.'); R.harus(s[RAPI] === 'ok', `saran: masih ada setelah diperbaiki: ${JSON.stringify(s)}`); s = await banding(o, 'Ich reise gern. Ein paar Freunde haben recht. Wir machen eine reise.'); R.harus(s[BESAR] === 'reise → Reise', `saran: ${JSON.stringify(s)}`); await o.lebar()
+      for (const x of (await o.p.locator('.tugas input').all()).slice(0, 2)) await x.check(); await o.foot(); await o.ada('.feier'); R.harus((await o.simpan()).done['a2-3'].schreiben === 2 / R.pack['a2-3'].schreiben.points.length, 'saran: nilainya bukan dari centang saja')
+    }),
+    // Huruf Jerman masuk di tempat kursor, bukan di ujung tulisan
+    tugas(R, 'saran di tes level', HP, async o => {
+      const { p } = o, e = R.pack['a1-tes'], sela = () => p.evaluate(() => { const t = document.querySelector('textarea'); t.focus(); t.setSelectionRange(1, 1) }); await o.ke('a1-1-schreiben'); await p.fill('#tulis', 'schn'); await sela(); await o.ketuk('.uml button', 1); await o.tenang(); R.harus(await p.inputValue('#tulis') === 'söchn', `huruf Jerman: ${await p.inputValue('#tulis')}`)
+      await o.lagi('tes-a1'); await o.ketuk('.fbtn.isi'); await o.tenang(); for (const _ of e.parts) { await o.ketuk('.frow .fbtn'); await o.tenang() } await p.fill('#tes-tulis', 'Ich habe keine zeit.'); await sela(); await o.ketuk('.uml button', 0); await o.tenang(); R.harus(await p.inputValue('#tes-tulis') === 'Iäch habe keine zeit.', 'huruf Jerman di tes: tidak masuk di tempat kursor')
+      await p.locator('.box input').first().check(); R.harus(/tulis: 1 dari 3/.test(await o.teks('.form')), 'saran di tes: jumlah centang tidak tampil'); await o.ketuk('details summary'); await o.ada('.saran li b'); await p.waitForFunction(b => document.querySelector('.saran').textContent.includes(b), BESAR); const s = await saran(o); R.harus(s[BESAR] === 'zeit → Zeit' && '1 dari 3 poin tugas kamu centang' in s, `saran di tes: ${JSON.stringify(s)}`); await o.lebar()
+      await o.ketuk('.frow .fbtn'); await o.tenang(); for (const x of await p.locator('.box input').all()) await x.check(); await o.ketuk('.frow .fbtn'); await o.ada('.verdict'); R.harus(/^0/.test(await o.teks('.verdict .big')) && /menulis 1 dari 3 poin dan berbicara 7 dari 7 poin/.test(await o.teks('.tiny')), `saran di tes: ${await o.teks('.tiny')}`)
+    }),
+  ]
+}
+
 /* ================= gangguan dan alat bantu ================= */
 /** Internet putus: materi gagal, suara gagal. Selalu ada penjelasan dan jalan untuk mencoba lagi. */
 export const gagal = R => [
