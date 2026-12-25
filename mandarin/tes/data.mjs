@@ -61,7 +61,7 @@ const lamaMp3 = f => {   // jumlah bingkai x lama bingkai (MPEG-1/2/2.5 Layer II
 const berkas = readdirSync(A).filter(f => f.endsWith('.mp3')), lama = new Map(berkas.map(f => [f.slice(0, -4), lamaMp3(A + f)]));
 /* Suara sintetis (paket x*) diperiksa dari petanya, karena yang kalah oleh rekaman tidak ikut ke data. Petanya boleh belum ada. */
 const bersuara = new Map([...kata.map(k => ['kata:' + k.i, k]), ...kalimat.map(s => ['kal:' + s.i, s]), ...cerita.flatMap(c => c.k.map((k, n) => [`cerita:${c.id}:${n}`, k])), ...pola.flatMap(p => p.contoh.map((c, n) => [`pola:${p.id}:${n}`, c]))]);
-const sin = Object.entries(existsSync(M + 'suara-sintetis.json') ? json(M + 'suara-sintetis.json') : {}).map(([k, v]) => [k.replace(/^pola:p?/, 'pola:p'), v]), petaSin = new Map(sin);
+const sin = Object.entries(existsSync(M + 'suara-sintetis.json') ? json(M + 'suara-sintetis.json') : {}).map(([k, v]) => [k.replace(/^pola:p?/, "pola:p"), v.slice(0, 3)]), petaSin = new Map(sin);
 const potong = [...[...bersuara].filter(([k, x]) => x.au && !x.sin && !k.startsWith('pola:')), ...sin, ...Object.entries(json(D + 'suku.json')).map(([n, p]) => ['suku ' + n, p])].map(([n, x]) => [n, x.au ?? x]);
 periksa('tiap potongan audio menunjuk berkas yang ada', potong.filter(([, p]) => !lama.has(p[0])).map(([n, p]) => `${n} -> ${p[0]}`));
 periksa('tiap potongan audio di dalam durasi berkasnya', potong.filter(([, [f, m, d]]) => lama.has(f) && !(m >= 0 && d > .05 && m + d <= lama.get(f) + .05)).map(([n, [f, m, d]]) => `${n}: ${f} ${m}+${d}, berkas ${lama.get(f).toFixed(2)} detik`));
