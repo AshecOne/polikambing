@@ -14338,7 +14338,7 @@
 "cmn_user": "notabene",
 "kind": "ai",
 "zh": "你妹妹看上去那么高贵，就像是个公主一样。",
-"id": "Adikmu terlihat anggun sekali, seperti seorang putri."
+"id": "Adikmu terlihat anggun sekali, seperti putri raja."
 },
 {
 "level": 6,
@@ -14346,7 +14346,7 @@
 "cmn_user": "vicch",
 "kind": "ai",
 "zh": "你是我的公主。",
-"id": "Kamu adalah putriku."
+"id": "Kamu tuan putriku."
 },
 {
 "level": 6,
@@ -14363,5 +14363,13 @@
 "kind": "ai",
 "zh": "她流着泪唱着歌。",
 "id": "Sambil berlinang air mata dia bernyanyi."
+},
+{
+"level": 5,
+"cmn_id": "407227",
+"cmn_user": "fucongcong",
+"kind": "ai",
+"zh": "工程师把桥炸了，因为它正要塌。",
+"id": "Insinyur meledakkan jembatan itu karena sudah hampir runtuh."
 }
 ]

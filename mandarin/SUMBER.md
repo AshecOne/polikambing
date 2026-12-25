@@ -6,8 +6,8 @@ Polikambing gratis dan nonkomersial. Daftar ini juga tampil di dalam aplikasi: M
 |---|---|---|
 | 5.400 kata, level, pinyin, kelas kata, level pola | Silabus HSK 3.0 (November 2025), [chinesetest.cn](https://www.chinesetest.cn/); salinan digital [harukicoder/hsk30](https://github.com/harukicoder/hsk30) | MIT (salinan digital) |
 | Definisi kata (dasar arti Indonesia), rujukan catatan Sisip | [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) lewat [cedict-json](https://github.com/matt-tingen/cedict-json) | CC BY-SA 4.0 |
-| 1.289 kalimat Mandarin, 1.127 di antaranya dengan pasangan Indonesia dari Tatoeba | [Tatoeba](https://tatoeba.org/); id kalimat dan nama kontributor di `mandarin/materi/tatoeba.json`, tampil di halaman Sumber lewat `public/mandarin/data/kontributor.json` | CC BY 2.0 FR |
-| 4.146 kalimat berjenjang + audio sintetis (CosyVoice2) | [no7z/hsk-sentences-audio](https://github.com/no7z/hsk-sentences-audio) | CC BY-SA 4.0 |
+| 1.290 kalimat Mandarin, 1.127 di antaranya dengan pasangan Indonesia dari Tatoeba | [Tatoeba](https://tatoeba.org/); id kalimat dan nama kontributor di `mandarin/materi/tatoeba.json`, tampil di halaman Sumber lewat `public/mandarin/data/kontributor.json` | CC BY 2.0 FR |
+| 4.147 kalimat berjenjang + audio sintetis (CosyVoice2) | [no7z/hsk-sentences-audio](https://github.com/no7z/hsk-sentences-audio) | CC BY-SA 4.0 |
 | Rekaman 4.477 kata dan suku kata | [Audio-CMN](https://github.com/hugolpz/audio-cmn/) (CC BY-SA 4.0, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez | CC BY-SA 4.0 |
 | Rekaman 17 kata yang tidak ada di Audio-CMN | [Lingua Libre](https://lingualibre.org/) lewat Wikimedia Commons, oleh Luilui6666, CanonNi, dan Jouketou; berkas, perekam, dan lisensi tiap rekaman di `mandarin/materi/rekaman-wiki.json`, tampil di halaman Sumber | CC BY-SA 4.0; CanonNi CC0 |
 | 116 pola dan contohnya: 96 menurut GF0025-2021, 20 (nomor `25-xx`) menurut daftar tata bahasa [silabus HSK 2025](https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf) | [GF0025-2021](http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf); salinan digital di hsk-sentences-audio. Contoh tambahan dari hsk-sentences-audio dan Tatoeba disebut di `sumber` tiap pola, bersama nama penulis Tatoeba-nya | Dokumen negara |
@@ -28,7 +28,7 @@ Rujukan pola mendukung aturan bahasa Mandarinnya. Perbandingan dengan bahasa Ind
 
 Semua yang ada di bagian ini belum diperiksa penutur asli.
 
-- **Terjemahan Indonesia** untuk arti kata, kalimat berjenjang, pola, dan bacaan. Pada Desember 2026 ditambahkan 2.215 terjemahan kalimat hsk-sentences-audio dan 162 terjemahan kalimat Tatoeba yang belum punya pasangan Indonesia (`"kind": "ai"`, tanpa `ind_id`) (Claude), supaya lebih banyak kata punya kalimat contoh. Penerjemahnya melihat teks Mandarin; kalimat yang terasa janggal tidak dipakai dan ditandai `x` di `mandarin/materi/kalimat.tsv`.
+- **Terjemahan Indonesia** untuk arti kata, kalimat berjenjang, pola, dan bacaan. Pada Desember 2026 ditambahkan 2.216 terjemahan kalimat hsk-sentences-audio dan 163 terjemahan kalimat Tatoeba yang belum punya pasangan Indonesia (`"kind": "ai"`, tanpa `ind_id`) (Claude), supaya lebih banyak kata punya kalimat contoh. Penerjemahnya melihat teks Mandarin; kalimat yang terasa janggal tidak dipakai dan ditandai `x` di `mandarin/materi/kalimat.tsv`.
 - **Glosarium** (`glosarium.tsv`): arti singkat untuk potongan kata di luar silabus.
 - **Penggalan kata dan pinyin** kalimat Tatoeba dan contoh pola: dihitung `bangun_data.py` dengan jieba dan pypinyin, dengan pembetulan untuk aksara berbunyi ganda. Puluhan penggalan bawaan hsk-sentences-audio dibetulkan atau dipecah menjadi kata silabus (`RAPI`).
 - **Terjemahan Tatoeba**: 165 disunting (`"disunting": true`). Kalimat Mandarinnya tidak pernah diubah.
