@@ -9,10 +9,11 @@ import { layani } from './server.mjs';
 const dist = resolve(process.argv[2] ?? 'dist'), potret = join(import.meta.dirname, 'hasil/gabungan'); mkdirSync(potret, { recursive: true });
 let gagal = 0, lulus = 0;
 const cek = (nama, benar, ket = '') => { if (benar) lulus++; else { gagal++; console.log(`GAGAL ${nama}${ket === '' ? '' : ': ' + ket}`); } };
-const s = await layani(dist), b = await chromium.launch(), J = JSON.stringify, galat = new Set(), luar = new Set(), hilang = new Set();
+// Tanpa 3D: di mesin tanpa GPU, belasan kanvas sekaligus menghabiskan prosesor. Gunung 3D-nya diperiksa sendiri di gunung().
+const s = await layani(dist), b = await chromium.launch({ args: ['--disable-3d-apis'] }), J = JSON.stringify, galat = new Set(), luar = new Set(), hilang = new Set();
 
-async function layar(o = {}) {
-  const c = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block', ...o }), p = await c.newPage(); p.setDefaultTimeout(8000);
+async function layar(o = {}, br = b) {
+  const c = await br.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block', ...o }), p = await c.newPage(); p.setDefaultTimeout(8000);
   p.on('pageerror', e => galat.add(`${p.url().replace(s.alamat, '/')}: ${e.message}`));
   c.on('request', q => { if (!q.url().startsWith(s.alamat) && !/^(data|blob):/.test(q.url())) luar.add(q.url()); });
   c.on('response', r => { if (r.status() >= 400) hilang.add(`${r.status()} ${r.url().replace(s.alamat, '/')}`); });
@@ -167,8 +168,16 @@ const bagian = {
   },
 };
 
+/** Gunung 3D-nya benar-benar tampil di tiap halaman, tanpa galat. Dijalankan paling akhir, satu halaman bergantian. */
+async function gunung() {
+  const g = await chromium.launch(), p = await layar({}, g); p.setDefaultTimeout(30000);
+  for (const a of ['index.html', 'tentang.html', 'belajar.html']) { await p.goto(s.alamat + a); cek(`gunung 3D tampil di ${a}`, await p.waitForSelector('.situs.hidup').then(() => true, () => false)); }
+  await g.close();
+}
+
 const pilih = process.argv.slice(3), t0 = Date.now();
 await Promise.all(Object.entries(bagian).filter(([n]) => !pilih.length || pilih.includes(n)).map(([n, f]) => f().catch(e => cek(`${n} selesai`, false, String(e.message).split('\n').slice(0, 3).join(' ')))));
+if (!pilih.length || pilih.includes('gunung')) await gunung().catch(e => cek('gunung selesai', false, String(e.message).split('\n')[0]));
 cek('tidak ada galat JS', !galat.size, [...galat].join(' | ')); cek('tidak ada permintaan ke luar situs', !luar.size, [...luar].join()); cek('tidak ada berkas hilang', !hilang.size, [...hilang].join());
 await b.close(); await s.tutup();
 console.log(`gabungan: ${lulus} lulus, ${gagal} gagal (${((Date.now() - t0) / 1000).toFixed(1)} detik)`); process.exit(gagal ? 1 : 0);

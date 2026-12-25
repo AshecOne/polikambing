@@ -40,7 +40,7 @@ try {
   {
     const c = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(), galat = []; p.on('pageerror', e => galat.push(e.message));
     await p.goto(s.alamat); await siap(p); await p.waitForTimeout(300);
-    const awal = s.catatan.filter(u => /\.mp3|\/data\/|\/pack\//.test(u));
+    const awal = s.catatan.filter(u => /\.mp3|\/data\/|\/pack\//.test(u) && !u.startsWith('/assets/'));   // suara kambing (33 KB) memang ikut disiapkan
     cek('pemasangan tidak mengunduh data atau audio', !awal.length, awal.slice(0, 3).join(' '));
     const besar = await p.evaluate(async () => { const c = await caches.open('polikambing-isi'); let n = 0; for (const q of await c.keys()) n += (await (await c.match(q)).arrayBuffer()).byteLength; return n; });
     cek(`yang disiapkan di awal ${(besar / 1e6).toFixed(1)} MB`, besar > 2e5 && besar < 5e6);
