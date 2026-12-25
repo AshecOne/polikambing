@@ -1,17 +1,21 @@
 import './lembar.css';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { Cerita, SoalBaca, Token } from '../inti/tipe';
+import type { Cerita, Sambung, SoalBaca, Token } from '../inti/tipe';
 import { muatSoalBaca, soalBacaDari } from '../inti/data';
 import { atur, tuntas, useSimpan } from '../inti/simpan';
 import type { Soal } from '../inti/soal';
 import { soalPaham } from '../inti/tes';
 import { acak, ambil, HAN, pecahPinyin } from '../inti/util';
 import { sfx } from '../inti/bunyi';
-import { artiAman, Bilah, Dengar, fokuskan, Kaki } from '../ui/Dasar';
+import { artiAman, Bilah, Dengar, fokuskan } from '../ui/Dasar';
+import { KakiSambung } from '../ui/Hasil';
+import { Kambing } from '../ui/Kambing';
 import { KuisSoal } from '../ui/Kuis';
 
-/** Bacaan di kertas karangan: satu aksara satu kotak. Ketuk kata untuk arti, kalimatnya ikut tersorot. */
-export function LembarCerita({ cerita, keluar }: { cerita: Cerita; keluar: () => void }) {
+/** Bacaan di kertas karangan: satu aksara satu kotak. Ketuk kata untuk arti, kalimatnya ikut tersorot. `lanjut` = bagian sesudah bacaan ini. */
+interface PropsCerita { cerita: Cerita; keluar: () => void; lanjut?: Sambung }
+export const LembarCerita = (p: PropsCerita) => <Lembar key={p.cerita.id} {...p} />;   // dua bacaan bisa berurutan di jalur
+function Lembar({ cerita, keluar, lanjut }: PropsCerita) {
   const s = useSimpan();
   const [pil, setP] = useState<{ k: number; t: number; a: string } | null>(null);
   const [uji, setU] = useState(-1), [benar, setB] = useState(0);
@@ -26,9 +30,11 @@ export function LembarCerita({ cerita, keluar }: { cerita: Cerita; keluar: () =>
   const kotak = useRef<HTMLDivElement>(null);
 
   if (uji >= soal.length) return <><Bilah keluar={keluar} maju={1} /><main class="kertas lmb"><div class="kuis">
+    <div class="akh"><Kambing lebar={64} senang /></div>
     <h1 class="t1" tabIndex={-1} ref={fokuskan}>{benar === soal.length ? 'Isinya kamu tangkap semua' : 'Bacaan selesai'}</h1>
-    <p class="tanya">{benar} dari {soal.length} soal tepat.{benar < soal.length && ' Baca lagi pelan-pelan, lalu cari kalimat buktinya.'}</p>
-    <Kaki><div class="dua2">{benar < soal.length && <button class="tbl garis" onClick={() => { setU(-1); setB(0); scrollTo(0, 0); }}>Baca lagi</button>}<button class="tbl" onClick={keluar}>Selesai</button></div></Kaki></div></main></>;
+    <p class="tanya">{benar} dari {soal.length} soal tepat.</p>
+    <p class="lgi"><button class="taut" onClick={() => { setU(-1); setB(0); scrollTo(0, 0); }}>Baca lagi</button></p>
+    <KakiSambung lanjut={lanjut} level={cerita.l} keluar={keluar} /></div></main></>;
   if (uji >= 0) return <><Bilah keluar={keluar} maju={uji / soal.length} hitung={`${uji + 1}/${soal.length}`} /><main class="kertas lmb">
     <KuisSoal key={uji} s={soal[uji]} saat={ok => { if (ok) setB(benar + 1); setU(uji + 1); scrollTo(0, 0); if (uji + 1 === soal.length) { tuntas(cerita.id); sfx.tuntas(); } }}>
       {!!paham?.length && <details class="lagi"><summary>Lihat bacaannya lagi</summary><p class="han" lang="zh-CN">{cerita.k.map(k => k.t.map(t => t.h).join('')).join('')}</p></details>}

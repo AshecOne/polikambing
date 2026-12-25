@@ -2,7 +2,8 @@
 .rpr li{display:grid;grid-template-columns:calc(var(--u)*1.8) 1fr calc(var(--u)*2.4);align-items:center;gap:10px;min-height:var(--u);box-shadow:0 1px 0 var(--garis)}
 .rpr .jrs li{grid-template-columns:calc(var(--u)*3.3) 1fr auto;font-size:15px;line-height:1.2}
 .rpr .han{font-size:19px;white-space:nowrap}.rpr .n{text-align:right;font-size:14px;color:var(--redup);font-variant-numeric:tabular-nums;white-space:nowrap}
-.btg{height:14px;display:flex;background:var(--garis)}.btg i{height:100%}.btg .b{background:var(--teks)}.btg .a{background:color-mix(in srgb,var(--teks) 50%,var(--kertas))}
+.btg{height:14px;display:flex;background:var(--garis)}.btg i{height:100%}.btg .b{background:var(--teks)}.btg .a,.ktr .a{background:color-mix(in srgb,var(--teks) 50%,var(--kertas))}
+.ktr{display:flex;flex-wrap:wrap;gap:0 18px;padding-bottom:2px}.ktr span{display:flex;align-items:center;gap:7px}.ktr i{width:20px;height:12px}.ktr .b{background:var(--teks)}   /* keterangan warna batang */
 .sep{display:flex;gap:2px;overflow:hidden}.sep i{width:11px;height:14px;flex:0 1 11px;box-shadow:inset 0 0 0 1.5px var(--jiplak)}.sep .y{background:var(--teks);box-shadow:none}
 .rpr h2{margin-top:var(--u)}
 .rpr .ct,.atr{background:var(--kertas);padding:6px 0;max-width:40em}

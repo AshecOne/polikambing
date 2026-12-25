@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { useKembali } from '../inti/android';
+import { useKembali } from '../inti/kembali';
 import { HANZI_BAGIAN, NAMA_BAGIAN, PUTAR } from '../inti/tes';
 import type { BagianTes } from '../inti/soal';
 import { catatJalan, type Jalan, type Jawab, type Mode } from '../inti/tesjalan';

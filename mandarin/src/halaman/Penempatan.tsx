@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Level } from '../inti/tipe';
-import { useKembali } from '../inti/android';
+import { useKembali } from '../inti/kembali';
 import { muatBahan } from '../inti/data';
 import { dugaAwal, jelas, levelBerikut, PALING_BANYAK, perbarui, saranLevel } from '../inti/penempatan';
 import { PUTAR, rakitTes, type Butir } from '../inti/tes';

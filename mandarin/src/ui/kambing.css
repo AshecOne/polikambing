@@ -1,0 +1,8 @@
+.kmb{display:inline-block;flex:none;line-height:0;transform-origin:40% 100%;animation:kmb-goyang 3.4s ease-in-out infinite}
+.kmb .kmb-mata{transform-box:fill-box;transform-origin:50% 50%;animation:kmb-kedip 3.4s infinite}
+.kmb.senang{animation:kmb-lompat .5s ease-out 2}
+@keyframes kmb-goyang{0%,70%,100%{rotate:0deg}78%{rotate:-7deg}86%{rotate:5deg}}
+@keyframes kmb-kedip{0%,44%,50%,100%{scale:1 1}47%{scale:1 .15}}
+@keyframes kmb-lompat{40%{translate:0 -10px;rotate:-6deg}}
+.tkb{position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center}
+.tkb b{position:absolute;right:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--tin);color:var(--kertas);font:700 13px/18px var(--sans);text-align:center}

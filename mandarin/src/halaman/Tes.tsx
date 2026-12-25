@@ -2,15 +2,16 @@ import './tes.css';
 import { useState } from 'preact/hooks';
 import type { PropsHal } from '../app';
 import type { Level } from '../inti/tipe';
-import { useKembali } from '../inti/android';
+import { useKembali } from '../inti/kembali';
 import { muatBahan, muatLevel, muatSoalBaca, soalBacaDari } from '../inti/data';
 import { dialogDari } from '../inti/dialog';
-import { catat, simpanTes, tinta, useSimpan, type HasilTes } from '../inti/simpan';
+import { atur, bukaLevel, catat, LULUS, simpanTes, pernah, useSimpan, type HasilTes } from '../inti/simpan';
 import { HANZI_BAGIAN, NAMA_BAGIAN, PUTAR, rakitTes, TULIS, UJIAN, type Butir } from '../inti/tes';
 import { bacaJalan, hapusJalan, simpanJalan, type Jalan, type Jawab, type Mode } from '../inti/tesjalan';
 import type { BagianTes } from '../inti/soal';
 import { NAMA_LEVEL } from '../inti/util';
 import { sfx } from '../inti/bunyi';
+import { Gembok } from '../ui/Dasar';
 import { Gagal } from '../ui/Gagal';
 import { Kepala } from '../ui/Kepala';
 import { BAGIAN, Kertas, NAMA_MODE } from './Kertas';
@@ -59,9 +60,12 @@ export function Tes({ fokus, ke }: PropsHal) {
     const per: HasilTes['b'] = BAGIAN.map((x): [string, number, number] => [x, b.filter((y, i) => y.s.b === x && j[i]?.ok).length, b.filter(y => y.s.b === x).length]).filter(x => x[2]);
     const maks = saran ? b.length : per.length * 100, n = saran ? j.filter(x => x?.ok).length : Math.round(per.reduce((a, x) => a + (x[1] / x[2]) * 100, 0));
     // penempatan menjajaki level yang belum dipelajari: kata asing yang dijawab salah jangan ikut masuk Ulang
-    b.forEach((y, i) => { if (y.s.ref.length === 1 && j[i] && (!saran || j[i]!.ok || tinta(y.s.ref[0].i))) catat(y.s.ref[0], j[i]!.ok, y.s.b === 'dengar' ? 'dengar' : y.s.j === 'tulis' ? 'tulis' : 'baca'); });
+    b.forEach((y, i) => { if (y.s.ref.length === 1 && j[i] && (!saran || j[i]!.ok || pernah(y.s.ref[0].i))) catat(y.s.ref[0], j[i]!.ok, y.s.b === 'dengar' ? 'dengar' : y.s.j === 'tulis' ? 'tulis' : 'baca'); });
     const h: HasilTes = { w: Date.now(), l: jalan.l, m: jalan.m, n, maks, b: per, ...(saran && { s: saran.level }) };
-    hapusJalan(); simpanTes(h); setH({ j, b, h, saran }); setL(null); sfx.tuntas(); scrollTo(0, 0);
+    hapusJalan(); simpanTes(h);
+    const naik = saran ? Math.max(saran.level, saran.lain ?? 1) : jalan.l && jalan.l < 6 && n >= LULUS * maks ? jalan.l + 1 : 1, terbuka = bukaLevel(naik) && !saran ? (naik as Level) : undefined;
+    if (saran) atur({ lingkup: saran.level });   // Belajar dan Main langsung di level yang disarankan
+    setH({ j, b, h, saran, terbuka }); setL(null); sfx.tuntas(); scrollTo(0, 0);
   };
   if (lari?.m === 'penempatan') return <Penempatan key={lari.w} jalan={lari} nanti={tutup} buang={buang} kumpul={(b, j, saran) => selesai(lari, b.slice(0, j.length), j, saran)} />;
   if (lari) return <Kertas key={lari.w} jalan={lari} nanti={tutup} buang={buang} kumpul={j => selesai(lari, lari.b, j)} />;
@@ -74,6 +78,7 @@ export function Tes({ fokus, ke }: PropsHal) {
         : <div class="pilihan"><button class="tbl" onClick={() => masuk(tunda)}>Lanjutkan</button><button class="tbl garis" onClick={() => { hapusJalan(); setTunda(null); }}>Buang</button></div>}</section>}
     <h1 class="t1">{l ? `Tes ${NAMA_LEVEL[l]}` : 'Levelmu yang mana?'}</h1>
     {u && l ? <>
+      {l < 6 && l >= s.atur.buka && <p class="ket"><Gembok /> Lulus tes ini membuka {NAMA_LEVEL[l + 1]}.</p>}
       <table><tbody>{BAGIAN.filter(b => u[b] || (b === 'tulis' && l >= 5)).map(b => <tr key={b}><th scope="row"><span class="han" lang="zh-CN" aria-hidden="true">{HANZI_BAGIAN[b]}</span> {NAMA_BAGIAN[b]}</th><td>{b === 'tulis' && l >= 5 ? '6 susun kalimat' : `${u[b]} soal`}</td></tr>)}
         <tr><th scope="row">Waktu</th><td>{u.menit} menit</td></tr><tr><th scope="row">Lulus</th><td>{u.lulus ? `${u.lulus} dari ${u.maks}` : `maks. ${u.maks}`}</td></tr></tbody></table>
       <div class="pilihan"><button class="tbl" disabled={muat} onClick={() => void mulai('kilat')}>Kilat, 15 soal</button><button class="tbl garis" disabled={muat} onClick={() => void mulai('penuh')}>Ukuran ujian, {u.dengar + u.baca + TULIS(l)} soal</button></div>

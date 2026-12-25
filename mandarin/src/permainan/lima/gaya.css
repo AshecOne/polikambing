@@ -58,3 +58,16 @@
   .lm-petunjuk,.lm-giliran,.lm>.lm-kata,.lm>.lm-pil{grid-column:2}
   .lm-pil{grid-auto-rows:minmax(calc(var(--u)*1.5),auto)}
 }
+
+/* peragaan: papan yang sama, lima baris saja, satu petak satu kotak kertas */
+.lm-contoh{--c:var(--u)}
+.lm-contoh .lm-papan{margin:0}
+.lm-contoh .lm-papan button:nth-child(n+33){box-shadow:1px 0 0 var(--jiplak)}
+.lm-contoh .lm-papan button:nth-child(40){box-shadow:none}
+/* dua bulatan penuh = satu silang lawan */
+.lm-contoh .lm-giliran{margin-top:4px}
+.lm-contoh .lm-giliran .td{width:18px;height:18px;stroke-width:7;opacity:.3;transition:opacity .15s}
+.lm-contoh .lm-giliran .giat{opacity:1}
+.lm-contoh .lm-kata{justify-content:center}
+.lm-contoh .lm-pil{grid-auto-rows:44px}
+.lm-contoh .lm-pil button{font-size:17px}

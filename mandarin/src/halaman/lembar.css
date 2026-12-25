@@ -55,3 +55,5 @@
 .pita{position:sticky;bottom:0;background:var(--kertas);box-shadow:0 -2px 0 var(--tin);padding:10px 0 max(12px,var(--bawah));margin-top:var(--u);z-index:4;min-height:calc(var(--u)*3)}
 .pita .g{font-size:18px}.pita .g .han{font-size:26px;color:var(--tin)}
 .pita .br{display:flex;gap:8px;align-items:center}.pita .br p{flex:1}
+/* mengulang bagian yang sudah tuntas: ada, tetapi tidak bersaing dengan tombol lanjut */
+.lgi .taut{background:var(--kertas);padding-right:8px;font-weight:500}

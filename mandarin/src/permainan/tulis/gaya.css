@@ -50,3 +50,7 @@
 .tl-calon .td{position:absolute;inset:14%;width:72%;height:72%;fill:none}
 @media(hover:hover){.tl-calon button:not(:disabled):hover{background:color-mix(in srgb,var(--stabilo) 40%,var(--kertas))}}
 .tl-urut .tl-bantu{margin-top:4px;width:100%}
+
+/* peragaan */
+.tl-garis{fill:none;stroke-width:62;stroke-linecap:round;stroke-linejoin:round}
+.tl-papan>.tl-nilai{position:absolute;right:4%;top:4%;width:20%;height:20%}

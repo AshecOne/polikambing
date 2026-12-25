@@ -1,7 +1,7 @@
 import { useEffect, useReducer } from 'preact/hooks';
 import { createEmptyCard, fsrs, Rating, type Card } from 'ts-fsrs';
 import { kartuSah, KUNCI, LACI, sah, tesSah } from '../ringkas';
-import type { Jurus, Kata, Lingkup } from './tipe';
+import type { Jurus, Kata, Level, Lingkup } from './tipe';
 
 /* Arti dijaga di peluang ingat 90%, dengan langkah belajar beberapa menit di awal.
    Bunyi dan tulisan 80% dan paling cepat besok: jaraknya jauh lebih longgar, supaya tiga jadwal tidak berarti tiga kali ulangan. */
@@ -27,24 +27,37 @@ export const DARI_JURUS: Record<Jurus, Terampil> = {
 type Laci = Record<number, Kartu>;
 interface Isi {
   kartu: Laci; bunyi: Laci; tulisan: Laci;
-  bab: Record<string, 1>;              // bab, pola, cerita yang tuntas
+  kenal: Record<number, 1>;            // kata yang artinya sudah dikenalkan di Belajar, atau terbukti dikenal lewat tes lompat
+  bab: Record<string, 1 | 2>;          // bab, pola, cerita: 1 = tuntas, 2 = dilewati karena lulus tes lompat
+  tutor: Record<string, 1>;            // peragaan yang sudah pernah dilihat
   jurus: Partial<Record<Jurus, [number, number]>>;
   rekor: Record<string, number>;
   tes: HasilTes[];
-  atur: { suara: boolean; lingkup: Lingkup; pinyin: boolean; laju: number; kontras: boolean };
+  /** `buka` = level tertinggi yang boleh dimulai. Naik kalau level sebelumnya selesai atau tesnya lulus. */
+  atur: { suara: boolean; lingkup: Lingkup; buka: Level; pinyin: boolean; laju: number; kontras: boolean };
 }
-const kosong = (): Isi => ({ kartu: {}, bunyi: {}, tulisan: {}, bab: {}, jurus: {}, rekor: {}, tes: [], atur: { suara: true, lingkup: 1, pinyin: true, laju: 1, kontras: false } });
+const kosong = (): Isi => ({ kartu: {}, bunyi: {}, tulisan: {}, kenal: {}, bab: {}, tutor: {}, jurus: {}, rekor: {}, tes: [], atur: { suara: true, lingkup: 1, buka: 1, pinyin: true, laju: 1, kontras: false } });
 
+/** Nomor kata berurutan menurut level: 1 sampai 300 = HSK 1, dan seterusnya. */
+const UJUNG = [300, 500, 1000, 2000, 3600, 5400];
+export const LULUS = 0.6;
+/** Simpanan dari sebelum level dikunci: yang sudah dipelajari, disarankan tes penempatan, atau lulus tesnya tetap terbuka. */
+function bukaLama(h: Isi): Level {
+  const n = UJUNG.map((u, i) => Object.keys(h.kenal).filter(k => +k <= u && +k > (UJUNG[i - 1] ?? 0)).length);
+  return Math.min(6, Math.max(1, n.map(x => x >= 5).lastIndexOf(true) + 1, ...h.tes.map(t => t.s ?? (t.l && t.n >= LULUS * t.maks ? t.l + 1 : 1)))) as Level;
+}
 /** Simpanan apa pun (lama, baru, atau rusak sebagian) menjadi bentuk sekarang. Yang utuh dipertahankan, yang rusak dilewati. */
 export function lengkapi(o: any): Isi {
   const k = kosong(), obj = (x: any) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
   if (!o || typeof o !== 'object') return k;
-  const h: Isi = { ...k, ...o, bab: { ...obj(o.bab) }, atur: { ...k.atur, ...obj(o.atur) } };
+  const h: Isi = { ...k, ...o, bab: { ...obj(o.bab) }, tutor: { ...obj(o.tutor) }, atur: { ...k.atur, ...obj(o.atur) } };
   for (const l of LACI) h[l] = Object.fromEntries(Object.entries(obj(o[l])).filter(([i, x]) => kartuSah(i, x))) as Laci;
+  h.kenal = o.kenal ? { ...obj(o.kenal) } : Object.fromEntries(Object.keys(h.kartu).map(i => [i, 1])) as Isi['kenal'];   // simpanan lama belum membedakannya: semua yang pernah dilatih artinya dianggap sudah dikenalkan
   h.jurus = Object.fromEntries(Object.entries(obj(o.jurus)).filter(([, x]) => Array.isArray(x) && x.length === 2 && x.every(n => typeof n === 'number' && isFinite(n))));
   h.rekor = Object.fromEntries(Object.entries(obj(o.rekor)).filter(([, x]) => typeof x === 'number')) as Isi['rekor'];
   h.tes = Array.isArray(o.tes) ? o.tes.filter(tesSah) : [];
   if (![0, 1, 2, 3, 4, 5, 6].includes(h.atur.lingkup)) h.atur.lingkup = 1;
+  if (![1, 2, 3, 4, 5, 6].includes(obj(o.atur).buka)) h.atur.buka = bukaLama(h);
   return h;
 }
 
@@ -97,17 +110,22 @@ export const kartuDari = (i: number, t: Terampil = 'arti'): Kartu | undefined =>
 /** Keterampilan kata ini yang sudah pernah dilatih. */
 export const terlatih = (i: number): Terampil[] => TERAMPIL.filter(t => laci(t)[i]);
 
-/** Kuat = ingatan bertahan 14 hari atau lebih. */
+/** Pernah dilatih dalam keterampilan apa pun, termasuk ditebak di permainan. Untuk memilih soal, bukan untuk mengukur kemajuan. */
+export const pernah = (i: number) => TERAMPIL.some(t => laci(t)[i]);
+
+/** Kuat = 14 hari sesudah ulangan terakhir, peluang masih ingat diperkirakan 90% atau lebih (`stability` di FSRS). Dari nol dan selalu tepat waktu: hari ke-13, pada jawaban tepat keempat. */
 export const KUAT = 14;
+/** Kelipatan `stability` sampai peluang ingatnya turun ke 80%. Lewat dari itu kata yang dulu kuat tidak lagi dihitung kuat, sampai diulang. */
+const LUNTUR = kedua.interval_modifier;
+export const kuatKah = (k: Kartu | undefined, kini = Date.now()) => !!k && k[1] >= KUAT && kini / 60000 - k[6] <= k[1] * 1440 * LUNTUR;
 /**
- * 0 = belum dikenal, 1 = sedang dipelajari, 2 = kuat.
- * Mengikuti kartu arti. Kalau artinya belum pernah dilatih, mengikuti keterampilan terkuat yang ada.
- * Jadi mulai melatih bunyi atau tulisan tidak pernah membuat kata yang sudah hitam memudar lagi.
+ * 0 = belum dikenal, 1 = sedang dihafal, 2 = kuat. Hanya mengikuti ARTI.
+ * Menebak nada, menulis, atau sekali menjawab di permainan belum berarti kenal: katanya harus dikenalkan di Belajar, atau artinya sudah lulus langkah hafalan pertama (state 2).
  */
 export function tinta(i: number): 0 | 1 | 2 {
-  const a = isi.kartu[i], b = isi.bunyi[i], t = isi.tulisan[i];
-  if (!a && !b && !t) return 0;
-  return (a ? a[1] : Math.max(b?.[1] ?? 0, t?.[1] ?? 0)) >= KUAT ? 2 : 1;
+  const a = isi.kartu[i];
+  if (!a || !(isi.kenal[i] || a[5] >= 2)) return 0;
+  return kuatKah(a) ? 2 : 1;
 }
 const tempo = (k: Kartu | undefined, kini: number) => !!k && k[0] * 60000 <= kini;
 /** Ada keterampilan yang perlu diulang; dengan `t`, hanya keterampilan itu. */
@@ -154,7 +172,9 @@ export function catatDengarArti(i: number, benar: boolean, ulangan = false) {
   berubah();
 }
 /** Jawaban di pelajaran kata baru: katanya baru saja diperlihatkan, jadi yang dijadwalkan artinya dulu, apa pun bentuk soalnya. */
-export function catatPelajaran(i: number, benar: boolean, jurus: Jurus) { hitung(jurus, benar); jadwalkan('arti', i, benar); berubah(); }
+export function catatPelajaran(i: number, benar: boolean, jurus: Jurus) { isi.kenal[i] = 1; hitung(jurus, benar); jadwalkan('arti', i, benar); berubah(); }
+/** Jawaban di tes lompat. Tepat tanpa pernah belajar di sini = memang sudah dikenal, jadi jarak ulang pertamanya langsung panjang. Yang meleset tidak dicatat: nanti dikenalkan di Belajar. */
+export function catatLompat(i: number, benar: boolean) { if (!benar) return; isi.kenal[i] = 1; hitung('arti', true); jadwalkan('arti', i, true, !isi.kartu[i]); berubah(); }
 /** Satu kata cukup ditanya sekali sehari: keterampilan lain yang juga jatuh tempo pindah ke besok pagi. Kekuatan ingatannya tidak diubah. */
 export function geser(i: number, sudah: Terampil) {
   const b = new Date(); b.setDate(b.getDate() + 1); b.setHours(4, 0, 0, 0);
@@ -164,8 +184,15 @@ export function geser(i: number, sudah: Terampil) {
 }
 /** Catat latihan yang tidak terikat ke satu kata (mis. susunan kalimat). */
 export function catatJurus(jurus: Jurus, benar: boolean) { hitung(jurus, benar); berubah(); }
-export function tuntas(id: string) { if (!isi.bab[id]) { isi.bab[id] = 1; berubah(); } }
+export function tuntas(id: string) { if (isi.bab[id] !== 1) { isi.bab[id] = 1; berubah(); } }
+/** Lulus tes lompat: bagian-bagian ini boleh dilewati. Yang sudah tuntas tidak berubah. */
+export function lewati(ids: readonly string[]) { for (const id of ids) isi.bab[id] ??= 2; berubah(); }
+/** Tuntas atau dilewati: jalurnya boleh maju melewati bagian ini. */
 export const sudah = (id: string) => !!isi.bab[id];
+export const dilewati = (id: string) => isi.bab[id] === 2;
+/** Peragaan: ditampilkan sendiri sekali, sesudah itu hanya kalau diminta. */
+export const sudahTutor = (id: string) => !!isi.tutor[id];
+export function tandaiTutor(id: string) { if (!isi.tutor[id]) { isi.tutor[id] = 1; berubah(); } }
 /** Simpan rekor; true bila skor ini rekor baru. */
 export function rekor(id: string, skor: number): boolean {
   if (skor <= (isi.rekor[id] ?? 0)) return false;
@@ -173,5 +200,7 @@ export function rekor(id: string, skor: number): boolean {
 }
 export function simpanTes(h: HasilTes) { isi.tes = [h, ...isi.tes].slice(0, 60); berubah(); }
 export function atur(a: Partial<Isi['atur']>) { isi.atur = { ...isi.atur, ...a }; berubah(); }
+/** Level ini, dan semua di bawahnya, boleh dimulai. true = baru saja terbuka. */
+export function bukaLevel(l: number): boolean { const x = Math.min(6, l) as Level; if (x <= isi.atur.buka) return false; atur({ buka: x }); return true; }
 /** Kosongkan progres. Pilihan tampilan (kontras, bunyi) dibiarkan. */
-export function hapusSemua() { const a = isi.atur; isi = { ...kosong(), atur: { ...a, lingkup: 1 } }; berubah(); }
+export function hapusSemua() { const a = isi.atur; isi = { ...kosong(), atur: { ...a, lingkup: 1, buka: 1 } }; berubah(); }

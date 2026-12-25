@@ -1,40 +1,20 @@
-import { useEffect, useReducer, useRef } from 'preact/hooks';
+import { useEffect, useReducer } from 'preact/hooks';
 import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
 import { pulang } from '../../../src/bersama/halaman';
+import { tutupAtas } from './kembali';
 import { tunggu } from './util';
 
 /* Semua yang hanya berlaku di aplikasi Android ada di berkas ini. Di browser, semuanya diam. */
 export const diHP = Capacitor.isNativePlatform();
-
-/* ── Tombol kembali ── */
-const layar: (() => void)[] = [];
-/** Selama `tutup` bukan null, tombol kembali menutup layar ini dulu. */
-export function useKembali(tutup: (() => void) | null) {
-  const r = useRef(tutup), ada = !!tutup;
-  r.current = tutup;
-  useEffect(() => {
-    if (!ada) return;
-    const f = () => r.current?.();
-    layar.push(f);
-    return () => { layar.splice(layar.indexOf(f), 1); };
-  }, [ada]);
-}
-
-/* Di browser, Escape menutup lembar yang sedang terbuka, sama seperti tombol kembali di HP.
-   Ditunda sampai semua pendengar lain selesai: yang memakai Escape sendiri cukup memanggil preventDefault(), dan lembarnya tidak dibongkar di tengah kejadian. */
-addEventListener('keydown', e => { if (e.key === 'Escape' && !e.repeat) setTimeout(() => { if (!e.defaultPrevented) layar[layar.length - 1]?.(); }); });
 
 /** Dipasang sekali di App. `naik` pindah ke halaman induk; false = sudah di halaman utama, jadi pulang ke pilihan bahasa. */
 export function pasangHP({ naik, jeda }: { naik: () => boolean; jeda: () => void }) {
   if (!diHP) return;
   // WebView baru membesarkan halaman saat HP diputar, sampai pulpen keluar layar. Cubit-perbesar memang mati di aplikasi, jadi skalanya dikunci.
   document.querySelector<HTMLMetaElement>('meta[name=viewport]')!.content += ', minimum-scale=1, maximum-scale=1';
-  void App.addListener('backButton', () => {
-    const tutup = layar[layar.length - 1];
-    if (tutup) tutup(); else if (!naik()) pulang();
-  });
+  void App.addListener('backButton', () => { if (!tutupAtas() && !naik()) pulang(); });
   void App.addListener('pause', jeda);
   // Warna jam dan baterai: Capacitor mengaturnya saat aplikasi dibuka, tetapi tidak saat tema HP berganti di tengah jalan
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => void SystemBars.setStyle({ style: SystemBarsStyle.Default }).catch(() => {}));

@@ -91,7 +91,9 @@ input,textarea{font:inherit;color:inherit}
 .plv{display:flex;width:max-content;background:var(--kertas);box-shadow:0 0 0 1px var(--jiplak)}
 .plv button{width:max(var(--u),44px);height:max(var(--u),44px);font:500 calc(var(--u)*.6)/1 var(--kai);color:var(--tin);display:grid;place-items:center;position:relative}
 .plv button+button{box-shadow:-1px 0 0 var(--jiplak)}
+.plv button.ttp{color:var(--redup)}.plv .gbk{position:absolute;right:3px;bottom:3px;width:10px;height:11px;stroke-width:3}
 .plv button[aria-pressed=true]{background:var(--stabilo);color:var(--teks)}
+.gbk{width:16px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round}.gbk rect{fill:currentColor}
 
 /* petak hanzi 田字格 */
 .pt{display:inline-flex;flex-direction:column;--s:var(--u)}

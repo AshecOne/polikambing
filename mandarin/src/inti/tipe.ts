@@ -73,3 +73,5 @@ export interface PropsMain {
   onSelesai: (h: HasilMain) => void;
   onKeluar: () => void;
 }
+/** Bagian berikutnya di jalur Belajar, ditawarkan begitu sebuah lembar selesai. Tidak ada = sudah di ujung level. */
+export interface Sambung { judul: string; buka: () => void }

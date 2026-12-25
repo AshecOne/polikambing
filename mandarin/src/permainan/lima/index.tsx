@@ -4,7 +4,7 @@ import type { Kata, Lingkup, PropsMain } from '../../inti/tipe';
 import { useBahan } from '../../inti/data';
 import { pengecoh } from '../../inti/soal';
 import { pilihKata } from '../../inti/pilih';
-import { baca, catat, tinta } from '../../inti/simpan';
+import { baca, catat, pernah } from '../../inti/simpan';
 import { acak, pecahPinyin } from '../../inti/util';
 import { putarKata, sfx, siapkan, diam } from '../../inti/bunyi';
 import { Bilah, Dengar, Tanda } from '../../ui/Dasar';
@@ -23,12 +23,12 @@ function antrean(kata: Kata[], lingkup: Lingkup, pakai: Set<number>): Kata[] {
   if (kolam.length < 30) kolam = kata;
   if (!lingkup) {
     // semua level: kata lama dari level mana pun; kata baru tidak melompat jauh di atas yang sudah dikenal
-    const atas = Math.max(2, ...kata.filter(k => tinta(k.i)).map(k => k.l));
-    kolam = kolam.filter(k => tinta(k.i) || k.l <= atas);
+    const atas = Math.max(2, ...kata.filter(k => pernah(k.i)).map(k => k.l));
+    kolam = kolam.filter(k => pernah(k.i) || k.l <= atas);
   }
   const q = pilihKata(kolam, 30, 0.35, 'arti');
   // soal pertama yang mudah: sudah dikenal, atau kata terpendek dari level terendah
-  const mudah = q.findIndex(k => tinta(k.i) > 0);
+  const mudah = q.findIndex(k => pernah(k.i));
   const i = mudah >= 0 ? mudah : q.reduce((m, k, n) => (k.l * 10 + k.h.length < q[m].l * 10 + q[m].h.length ? n : m), 0);
   q.unshift(...q.splice(i, 1));
   return q;

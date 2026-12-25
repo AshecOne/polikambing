@@ -2,7 +2,7 @@ import './gaya.css';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { DataLevel, Kata, Level, Lingkup, PropsMain, Sumber } from '../../inti/tipe';
 import { kataHanzi, muatLevel } from '../../inti/data';
-import { catat, catatJurus } from '../../inti/simpan';
+import { catatJurus } from '../../inti/simpan';
 import { diam, putarKalimat, sfx, siapkan } from '../../inti/bunyi';
 import { acak, minimGerak, tunggu } from '../../inti/util';
 import { Bilah, Dengar, Tanda } from '../../ui/Dasar';
@@ -60,6 +60,7 @@ export default function Jalur({ lingkup, onSelesai, onKeluar }: PropsMain) {
     return () => { hidup = false; diam(); R.current.tunda?.(); R.current.tunda = null; };
   }, [lingkup]);
 
+  /* Yang dilatih di sini urutannya, bukan arti tiap katanya: jadwal hafalan kata tidak disentuh. Kata di lembar hasil hanya untuk dilihat lagi. */
   /* Yang salah baru dicatat setelah pemain beranjak, supaya "Jawabanku juga benar" masih bisa membatalkannya. */
   const nilai = (s: Soal, jawab: string[], ok: boolean) => {
     const r = R.current;
@@ -67,7 +68,7 @@ export default function Jalur({ lingkup, onSelesai, onKeluar }: PropsMain) {
     if (ok) {
       catatJurus('jalur', true); r.tepat++;
       const isi = s.kata.map(t => vok(t.h)).filter((k): k is Kata => !!k && /kata (benda|kerja|sifat|keterangan)/.test(k.k));
-      for (const k of acak(isi).slice(0, 3)) { catat(k, true, 'jalur'); r.benar.push(k); }
+      r.benar.push(...acak(isi).slice(0, 3));
     } else {
       r.tetes--; setTetes(r.tetes);
       r.tunda = () => {
@@ -76,7 +77,7 @@ export default function Jalur({ lingkup, onSelesai, onKeluar }: PropsMain) {
         if (a) r.aturan.push(a);
         // hanya kata dari kalimatnya sendiri, bukan pengecoh yang kebetulan tersentuh
         const lain = [urut[i], ...(s.kata.some(t => t.h === jawab[i]) ? [jawab[i]] : []), ...s.kata.map(t => t.h)].map(vok).filter((k): k is Kata => !!k);
-        for (const k of [...new Set(lain)].slice(0, 2)) { catat(k, false, 'jalur'); r.salah.push(k); }
+        r.salah.push(...[...new Set(lain)].slice(0, 2));
       };
     }
     return r.tetes;

@@ -17,6 +17,12 @@ const p = s.baca();
 cek('simpanan lama: kartu masuk laci arti tanpa berubah', JSON.stringify(p.kartu) === JSON.stringify(lama.kartu));
 cek('simpanan lama: bab, jurus, rekor, tes, pengaturan utuh', ['bab', 'jurus', 'rekor', 'tes'].every(k => JSON.stringify(p[k]) === JSON.stringify(lama[k])) && p.atur.lingkup === 2 && p.atur.suara === false && p.atur.kontras === false);
 cek('tinta dan jatuh tempo sama seperti dulu', s.tinta(1) === 2 && s.tinta(2) === 1 && s.tinta(9) === 0 && s.jatuhTempo(1) && !s.jatuhTempo(2) && s.nomorTempo().join() === '1,3');
+cek('simpanan lama: kata yang pernah dilatih artinya dianggap sudah dikenalkan, peragaan belum pernah dilihat', Object.keys(p.kenal).join() === '1,2,3' && !Object.keys(p.tutor).length);
+{
+  const kata = (dari, n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [dari + i, lama.kartu[2]])), level = o => s.lengkapi({ ...lama, tes: [], ...o }).atur.buka;
+  cek('simpanan lama: level yang sudah dipelajari tetap terbuka, yang belum terkunci', level({}) === 1 && level({ kartu: kata(501, 5) }) === 3 && level({ kartu: kata(501, 4) }) === 1 && level({ kartu: kata(3601, 9) }) === 6, [level({}), level({ kartu: kata(501, 5) }), level({ kartu: kata(3601, 9) })].join());
+  cek('simpanan lama: hasil tes ikut membuka level', level({ tes: [{ ...lama.tes[0], s: 4 }] }) === 4 && level({ tes: [{ ...lama.tes[0], l: 2, n: 180, maks: 300 }] }) === 3 && level({ tes: [{ ...lama.tes[0], l: 2, n: 179, maks: 300 }] }) === 1);
+}
 cek('ringkas dan sah menerima bentuk lama', sah(lama) && ringkas(lama).kata === 3 && ringkas(lama).tempo === 2);
 
 /* ── keterampilan ── */
@@ -24,7 +30,7 @@ s.catat(1, true, 'nada'); s.catat(1, false, 'tulis'); s.catat(50, true, 'lima');
 cek('jurus masuk ke jadwal keterampilannya', !!p.bunyi[1] && !!p.tulisan[1] && !!p.kartu[50] && !p.bunyi[50]);
 cek('melatih bunyi atau tulisan tidak menggeser jadwal arti', JSON.stringify(p.kartu[1]) === JSON.stringify(lama.kartu[1]));
 cek('mulai melatih keterampilan baru tidak memudarkan kata yang hitam', s.tinta(1) === 2);
-cek('satu kata dihitung sekali', s.nomorPunya().length === 4 && ringkas(p).kata === 4);
+cek('halaman depan menghitung kata yang sudah dipelajari saja, bukan yang ditebak di permainan', s.nomorPunya().length === 4 && ringkas(p).kata === 3);
 p.tulisan[1] = [m - 10, 2, 5, 2, 0, 2, m - 4000, 2, 0];
 cek('Ulang menanyakan keterampilan yang paling mungkin terlupa', s.terlemah(1) === 'arti' || s.terlemah(1) === 'tulisan', s.terlemah(1));
 s.catat(1, true, 'tulis');
@@ -36,9 +42,47 @@ const sblm = JSON.stringify(p.kartu[50]); s.catat(50, true, 'arti');
 cek('benar sebelum jatuh tempo tidak memperpanjang jarak', JSON.stringify(p.kartu[50]) === sblm);
 const bentukBaru = JSON.parse(JSON.stringify(p));
 cek('sah menerima bentuk baru', sah(bentukBaru));
-for (const [n, o] of Object.entries({ 'laci bunyi rusak': { ...bentukBaru, bunyi: { 1: [1, 2] } }, 'kartu berisi teks': { ...bentukBaru, kartu: { 1: ['x', 2, 3, 4, 5, 2, 7, 8, 0] } }, 'riwayat tes rusak': { ...bentukBaru, tes: 'x' }, 'level tidak ada': { ...bentukBaru, atur: { lingkup: 9 } }, 'bukan objek': [], kosong: null })) cek(`sah menolak ${n}`, !sah(o));
+for (const [n, o] of Object.entries({ 'laci bunyi rusak': { ...bentukBaru, bunyi: { 1: [1, 2] } }, 'kartu berisi teks': { ...bentukBaru, kartu: { 1: ['x', 2, 3, 4, 5, 2, 7, 8, 0] } }, 'riwayat tes rusak': { ...bentukBaru, tes: 'x' }, 'daftar kenal rusak': { ...bentukBaru, kenal: [1] }, 'daftar peragaan rusak': { ...bentukBaru, tutor: 'x' }, 'level tidak ada': { ...bentukBaru, atur: { lingkup: 9 } }, 'level terbuka tidak ada': { ...bentukBaru, atur: { ...bentukBaru.atur, buka: 7 } }, 'bukan objek': [], kosong: null })) cek(`sah menolak ${n}`, !sah(o));
 const pulih = s.lengkapi({ ...bentukBaru, bunyi: { 1: [1, 2], 60: bentukBaru.bunyi[60] }, tes: 'x' });
 cek('simpanan rusak sebagian: yang utuh tetap dipakai', !pulih.bunyi[1] && !!pulih.bunyi[60] && pulih.tes.length === 0 && Object.keys(pulih.kartu).length === Object.keys(bentukBaru.kartu).length);
+
+/* ── pekat = kuat: hanya arti yang dihitung, dan warnanya turun kalau terlalu lama dibiarkan ── */
+{
+  s.hapusSemua(); const w = s.baca(), hari = 1440, { fsrs } = await import('ts-fsrs');
+  s.catat(300, false, 'lima'); s.catat(301, true, 'nada'); s.catat(302, true, 'lima'); s.catat(303, true, 'tulis');
+  cek('menebak di permainan, benar atau salah, belum membuat kata bertinta', [300, 301, 302, 303].every(i => s.tinta(i) === 0 && s.pernah(i)), [300, 301, 302, 303].map(i => s.tinta(i)).join());
+  s.catatPelajaran(300, true, 'arti'); s.catatPelajaran(304, false, 'arti');
+  cek('kata yang dikenalkan di Belajar bertinta, walau jawaban pertamanya meleset', s.tinta(300) === 1 && s.tinta(304) === 1);
+  s.catatLompat(305, true); s.catatLompat(306, false);
+  cek('tes lompat: yang tepat langsung dikenal dengan jarak panjang, yang meleset tidak dicatat', s.tinta(305) === 1 && w.kartu[305][0] > m + 5 * hari && s.tinta(306) === 0 && !s.pernah(306), `${((w.kartu[305][0] - m) / hari).toFixed(1)} hari`);
+  w.kartu[307] = [m + 2 * hari, 2.3, 5, 2, 0, 2, m, 2, 0]; w.kartu[308] = [m + 2 * hari, 0.3, 5, 1, 0, 1, m, 0, 0];
+  cek('tanpa Belajar: bertinta setelah lulus langkah hafalan pertama, bukan sebelumnya', s.tinta(307) === 1 && s.tinta(308) === 0);
+  const k = (kuat, lalu) => [m, kuat, 5, 5, 0, 2, m - Math.round(lalu * hari), 14, 0];
+  cek('kuat mulai 14 hari', s.kuatKah(k(14, 1)) && !s.kuatKah(k(13.9, 1)) && !s.kuatKah(undefined));
+  cek('kata kuat yang lama dibiarkan turun, dan naik lagi hanya lewat ulangan', s.kuatKah(k(14, 14)) && s.kuatKah(k(14, 45)) && !s.kuatKah(k(14, 48)) && s.kuatKah(k(46, 150)) && !s.kuatKah(k(46, 156)));
+  const kartuF = x => ({ due: new Date(), stability: x[1], difficulty: 5, elapsed_days: 0, scheduled_days: 0, learning_steps: 0, reps: 5, lapses: 0, state: 2, last_review: new Date(x[6] * 60000) }), R = x => fsrs().get_retrievability(kartuF(x), new Date(m * 60000), false);
+  cek('batas turunnya memang peluang ingat 80%', Math.abs(R(k(46, 46 * 3.316)) - 0.8) < 0.01, R(k(46, 46 * 3.316)).toFixed(3));
+  w.bunyi[309] = k(60, 1); w.kenal[310] = 1; w.kartu[310] = k(3, 1); w.bunyi[310] = k(60, 1);
+  cek('bunyi yang kuat tidak membuat katanya pekat', s.tinta(309) === 0 && s.tinta(310) === 1);
+  // orang yang selalu ingat dan mengulang tepat waktu: kapan pertama kali pekat?
+  const asliNow = Date.now, D = globalThis.Date; let kini = asliNow(), n = 0; const awal = kini;
+  globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [kini])); } static now() { return kini; } };
+  try { s.catatPelajaran(311, true, 'arti'); n = 1; while (s.tinta(311) < 2 && n < 12) { kini = Math.max(kini, w.kartu[311][0] * 60000) + 6e4; s.catat(311, true, 'arti'); n++; } } finally { globalThis.Date = D; }
+  cek('dari nol sampai pekat: sekitar dua minggu, bukan sehari dua hari', s.tinta(311) !== 0 && n >= 4 && (kini - awal) / 864e5 >= 9 && (kini - awal) / 864e5 <= 18, `${n} jawaban, ${((kini - awal) / 864e5).toFixed(1)} hari`);
+
+  cek('level terbuka satu per satu, tidak pernah turun, dan berhenti di HSK 6', w.atur.buka === 1 && s.bukaLevel(2) && !s.bukaLevel(2) && !s.bukaLevel(1) && s.baca().atur.buka === 2 && s.bukaLevel(7) && s.baca().atur.buka === 6 && !s.bukaLevel(7));
+  s.tuntas('x1'); s.lewati(['x1', 'x2']);
+  cek('bagian yang dilewati lewat tes bukan bagian yang tuntas', s.sudah('x1') && s.sudah('x2') && !s.dilewati('x1') && s.dilewati('x2')); s.tuntas('x2'); cek('bagian yang dilewati lalu dikerjakan menjadi tuntas', !s.dilewati('x2') && s.sudah('x2'));
+  s.tandaiTutor('main:nada'); cek('peragaan ditandai per layar', s.sudahTutor('main:nada') && !s.sudahTutor('main:jalur'));
+  const bolakBalik = s.lengkapi(JSON.parse(JSON.stringify(w))); cek('kenal, bagian, dan peragaan utuh setelah disimpan dan dibaca lagi', ['kenal', 'bab', 'tutor'].every(x => JSON.stringify(bolakBalik[x]) === JSON.stringify(w[x])));
+}
+/* ── kata baru di permainan diambil dari yang terdekat di jalur Belajar ── */
+{
+  s.hapusSemua(); globalThis.fetch = async u => new Response(readFileSync(new URL('public/mandarin/' + String(u).replace(/^\.\//, ''), akar)));
+  const { muatLevel, urutBelajar } = await I('data'), { pilihKata } = await I('pilih'), d = await muatLevel(1), dekat = new Set(d.bab.flatMap(b => b.kata).slice(0, 20)), putaran = Array.from({ length: 20 }, () => pilihKata(d.kata, 10));
+  cek('urutan Belajar mengikuti bab', urutBelajar(d.bab[0].kata[0]) < urutBelajar(d.bab[1].kata[0]) && urutBelajar(999999) > urutBelajar(d.bab.at(-1).kata.at(-1)));
+  cek('pemain baru: katanya dari 20 yang pertama', putaran.every(a => a.length === 10 && new Set(a).size === 10 && a.every(k => dekat.has(k.i))));
+}
 
 /* ── sesi Ulang ── */
 const { susunSesi } = await I('sesi'), kata = data[0].kata;

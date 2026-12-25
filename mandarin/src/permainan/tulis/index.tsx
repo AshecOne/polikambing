@@ -2,7 +2,7 @@ import './gaya.css';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Kata, Lingkup, PropsMain } from '../../inti/tipe';
 import { goresan, useBahan, type Goresan } from '../../inti/data';
-import { catat, tinta } from '../../inti/simpan';
+import { catat, pernah } from '../../inti/simpan';
 import { pilihKata } from '../../inti/pilih';
 import { acak, HAN, minimGerak, pecahPinyin } from '../../inti/util';
 import { putarKata, sfx, siapkan } from '../../inti/bunyi';
@@ -70,7 +70,7 @@ export default function Tulis({ lingkup, onSelesai, onKeluar }: PropsMain) {
     void siapkanSoal(bahan.kata, lingkup).then(s => {
       if (!hidup) return;
       s.forEach(x => siapkan(x.kata.au));
-      setAntre(s); setTahap(tinta(s[0].kata.i) ? 'ingat' : 'jiplak');
+      setAntre(s); setTahap(pernah(s[0].kata.i) ? 'ingat' : 'jiplak');
     });
     return () => { hidup = false; };
   }, [bahan]);
@@ -101,7 +101,7 @@ export default function Tulis({ lingkup, onSelesai, onKeluar }: PropsMain) {
     const s = antre[no + 1];
     r.current.salah = 0; r.current.bantu = false; r.current.kunci = false;
     setSalah(0); setBantu(false); setNo(no + 1);
-    setTahap(s.ulang || tinta(s.kata.i) ? 'ingat' : 'jiplak');
+    setTahap(s.ulang || pernah(s.kata.i) ? 'ingat' : 'jiplak');
   };
 
   const kurangi = () => { r.current.tetes--; setTetes(r.current.tetes); };

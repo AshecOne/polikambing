@@ -196,13 +196,13 @@ const periksaKaki = gulung => {
 async function satu(b, nama, lv, crMain) {
   const label = `${nama} ${lv ? 'HSK ' + lv : 'semua level'} ${crMain}`, masalah = new Set();
   const c = await b.newContext({ viewport: { width: W, height: T }, hasTouch: true, isMobile: W < 600, reducedMotion: 'reduce', colorScheme: arg.includes('--gelap') ? 'dark' : 'light', deviceScaleFactor: 1, serviceWorkers: 'block' });
-  await c.addInitScript(lv => {
+  await c.addInitScript(([lv, nama]) => {
     window.__uji = {};
-    if (!localStorage.getItem('empatnada:1')) localStorage.setItem('empatnada:1', JSON.stringify({ kartu: {}, bab: {}, jurus: {}, rekor: {}, tes: [], atur: { suara: true, lingkup: lv, pinyin: true } }));
+    if (!localStorage.getItem('empatnada:1')) localStorage.setItem('empatnada:1', JSON.stringify({ kartu: {}, bab: {}, jurus: {}, rekor: {}, tes: [], tutor: { [`main:${nama}`]: 1, 'belajar:awal': 1 }, atur: { suara: true, buka: 6, lingkup: lv, pinyin: true } }));   // peragaannya dianggap sudah dilihat; peragaannya sendiri diuji di halaman-layar.mjs
     // waktu tunggu dipercepat 10×, rekaman diputar sekejap
     const t = window.setTimeout; window.setTimeout = (f, ms = 0, ...a) => t(f, ms / 10, ...a);
     const s = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (w, o, d) { if (d !== undefined) window.__uji.putar = [o, d]; return d === undefined ? s.call(this, w, o) : s.call(this, w, o, Math.min(d, .03)); };
-  }, lv);
+  }, [lv, nama]);
   const h = await c.newPage(), cdp = await c.newCDPSession(h), jari = tangan(h, cdp), papanKetik = crMain === 'keyboard';
   h.on('pageerror', e => masalah.add(`galat JS: ${e.message.split('\n')[0]}`));
   h.on('response', r => { if (r.status() >= 400) masalah.add(`${r.status()} ${r.url().replace(alamat, '')}`); });

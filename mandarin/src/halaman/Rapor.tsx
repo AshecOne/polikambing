@@ -3,7 +3,7 @@ import { useState } from 'preact/hooks';
 import type { PropsHal } from '../app';
 import type { Jurus, Level } from '../inti/tipe';
 import { useBahan } from '../inti/data';
-import { atur, hapusSemua, kartuDari, KUAT, NAMA_TERAMPIL, nomorPunya, TERAMPIL, tinta, useSimpan } from '../inti/simpan';
+import { atur, hapusSemua, kartuDari, KUAT, kuatKah, NAMA_TERAMPIL, nomorPunya, TERAMPIL, tinta, useSimpan } from '../inti/simpan';
 import { hapusJalan } from '../inti/tesjalan';
 import { angka, NAMA_LEVEL } from '../inti/util';
 import { Gagal } from '../ui/Gagal';
@@ -27,13 +27,14 @@ export function Rapor({ ke }: PropsHal) {
       const k = bahan?.kata.filter(x => x.l === l) ?? [], a = k.filter(x => tinta(x.i) === 1).length, b = k.filter(x => tinta(x.i) === 2).length;
       return <li key={l}><span class="han">{NAMA_LEVEL[l]}</span><Batang kuat={b} sedang={a} dari={k.length} /><span class="n">{angka(a + b)}/{angka(k.length)}</span></li>;
     })}</ul>}
-    <p class="kecil ct">Paling pekat: ingatan bertahan {KUAT} hari atau lebih. Abu-abu: sedang dihafal.</p>
+    <div class="kecil ct"><p class="ktr"><span><i class="b" />Kuat</span><span><i class="a" />Sedang dihafal</span></p>
+      <p>Kuat berarti kemungkinan besar masih kamu ingat {KUAT} hari setelah ulangan terakhir. Perlu beberapa kali tepat di hari yang berbeda, dan warnanya turun lagi kalau terlalu lama tidak diulang.</p></div>
     {punya.length > 0 && <><h2 class="t2">Yang diingat</h2>
       <ul class="lvl">{TERAMPIL.map(t => {
-        const k = punya.map(i => kartuDari(i, t)).filter(x => !!x), b = k.filter(x => x![1] >= KUAT).length;
+        const k = punya.map(i => kartuDari(i, t)).filter(x => !!x), b = k.filter(x => kuatKah(x)).length;
         return <li key={t}><span class="han">{NAMA_TERAMPIL[t]}</span><Batang kuat={b} sedang={k.length - b} dari={punya.length} /><span class="n">{angka(k.length)}/{angka(punya.length)}</span></li>;
       })}</ul>
-      <p class="kecil ct">Arti, bunyi, dan tulisan dijadwalkan sendiri-sendiri, dari kata yang sudah kamu kenal. Bunyi mulai ditanya setelah artinya bertahan beberapa hari; tulisan setelah pernah dilatih di Tulis atau Rakit.</p></>}
+      <p class="kecil ct">Arti, bunyi, dan tulisan dijadwalkan sendiri-sendiri, dari kata yang pernah kamu latih. Bunyi mulai ditanya setelah artinya bertahan beberapa hari; tulisan setelah pernah dilatih di Tulis atau Rakit.</p></>}
     <h2 class="t2">Keterampilan</h2>
     <ul class="jrs">{JURUS.map(([js, nama]) => {
       const [y, t] = js.reduce(([p, q], j) => [p + (s.jurus[j]?.[0] ?? 0), q + (s.jurus[j]?.[1] ?? 0)], [0, 0]), n = y + t, p = n ? y / n : 0;

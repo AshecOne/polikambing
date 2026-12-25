@@ -1,0 +1,22 @@
+/* Halaman peragaan: kertas yang sama, menutupi seluruh layar */
+.ttr{position:fixed;z-index:40;inset:0;display:flex;flex-direction:column;overflow:auto;padding:var(--atas) var(--kanan) 0 var(--kiri);
+  background-color:var(--kertas);background-image:linear-gradient(var(--garis) 1px,transparent 1px),linear-gradient(90deg,var(--garis) 1px,transparent 1px);
+  background-size:var(--u) var(--u);background-position:calc(50% + var(--u)/2 + (var(--kiri) - var(--kanan))/2) var(--atas)}
+.ttr .bilah{flex:none}
+.ttr-isi{flex:1;display:grid;place-items:center;padding:calc(var(--u)*.5) 0}
+.ttr-kaki{flex:none;position:sticky;bottom:0;z-index:5;width:calc(var(--u)*var(--n));max-width:600px;margin:0 auto;padding:12px var(--u) max(16px,var(--bawah));display:flex;align-items:flex-end;gap:12px;background:linear-gradient(transparent,var(--kertas) 14px)}
+.ttr-kaki .tbl:last-child{flex:1}.ttr-kaki .garis svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Panggung: selebar isi kertas (8 kotak). Isinya tidak bisa disentuh; yang bermain hanya tangannya. */
+.pgg{position:relative;width:calc(var(--u)*8);user-select:none;-webkit-user-select:none}
+.tgn{position:absolute;z-index:9;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .25s}
+.tgn.ada{opacity:1}
+.tgn svg{position:absolute;left:-15px;top:-3px;fill:#fffdf6;stroke:#1b1c20;stroke-width:2.6;stroke-linejoin:round;filter:drop-shadow(0 3px 3px rgb(0 0 0/.28));transform-origin:15px 3px;transition:transform .13s}
+.tgn.tekan svg{transform:scale(.86)}
+.tgn i{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--tin) 30%,transparent);scale:0;transition:scale .16s}
+.tgn.tekan i{scale:1}
+/* tangan di layar sungguhan */
+.tjk{position:absolute;z-index:6;right:18%;top:62%;width:0;height:0;pointer-events:none}
+.tjk .tgn{opacity:1}.tjk .tgn svg{animation:tjk-ketuk 1.5s ease-in-out infinite}.tjk .tgn i{animation:tjk-riak 1.5s ease-out infinite}
+@keyframes tjk-ketuk{0%,55%,100%{transform:translate(5px,11px)}30%{transform:scale(.88)}}
+@keyframes tjk-riak{0%,24%{scale:0;opacity:1}60%,100%{scale:1.25;opacity:0}}

@@ -1,10 +1,11 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
-import type { Kalimat, Kata, Lingkup, Token } from '../inti/tipe';
+import { useContext, useEffect, useRef, useState } from 'preact/hooks';
+import type { Kalimat, Kata, Level, Lingkup, Token } from '../inti/tipe';
 import { HAN, HANZI_LEVEL, NAMA_LEVEL, pecahPinyin } from '../inti/util';
 import { bolehKabar } from '../inti/android';
 import { diam, putarKalimat, putarKata } from '../inti/bunyi';
 import { artiKata } from '../inti/data';
+import { TombolTutor, TutorCtx } from './Kambing';
 
 /** Dipakai sebagai `ref` pada judul layar baru (tabIndex -1): fokus pindah ke isinya, jadi papan ketik dan pembaca layar tidak mulai lagi dari atas. */
 export const fokuskan = (e: HTMLElement | null) => { e?.focus({ preventScroll: true }); };
@@ -20,10 +21,12 @@ export function Tanda({ jenis, class: c = '', warna = jenis === 'centang' ? 'var
   return <svg class={`td ${c}`} viewBox="0 0 50 50" preserveAspectRatio={jenis === 'lingkar' || jenis === 'garis' ? 'none' : undefined} style={warna && { stroke: warna }} aria-hidden="true">{d.map(x => <path key={x} d={x} pathLength={1} />)}</svg>;
 }
 
-export function PilihLevel({ nilai, ganti, semua = true }: { nilai: Lingkup; ganti: (l: Lingkup) => void; semua?: boolean }) {
+export const Gembok = () => <svg class="gbk" viewBox="0 0 20 22" role="img" aria-label="terkunci"><path d="M5.5 10V6.5a4.5 4.5 0 0 1 9 0V10" /><rect x="2.5" y="10" width="15" height="10.5" /></svg>;
+/** `buka` = level di atas ini diberi gembok; tetap bisa dipilih untuk dilihat-lihat. */
+export function PilihLevel({ nilai, ganti, semua = true, buka = 6 }: { nilai: Lingkup; ganti: (l: Lingkup) => void; semua?: boolean; buka?: Level }) {
   const u = [1, 2, 3, 4, 5, 6, ...(semua ? [0] : [])] as Lingkup[];
   return <div class="plv" role="group" aria-label="Pilih level">
-    {u.map(l => <button key={l} aria-pressed={l === nilai} aria-label={NAMA_LEVEL[l]} title={NAMA_LEVEL[l]} onClick={() => ganti(l)}>{HANZI_LEVEL[l]}</button>)}
+    {u.map(l => <button key={l} aria-pressed={l === nilai} class={l > buka ? 'ttp' : ''} aria-label={`${NAMA_LEVEL[l]}${l > buka ? ', terkunci' : ''}`} title={NAMA_LEVEL[l]} onClick={() => ganti(l)}>{HANZI_LEVEL[l]}{l > buka && <Gembok />}</button>)}
   </div>;
 }
 
@@ -47,13 +50,17 @@ export function Dengar({ kata, kalimat, otomatis, laju = 1, label }: { kata?: Ka
   </button>;
 }
 
-/** Bilah atas latihan/permainan. `maju` 0..1; `tetes` = sisa tinta (jatah salah). */
+/** Sisa tinta (jatah salah). */
+export const Tetes = ({ sisa, maks = 5 }: { sisa: number; maks?: number }) => <span class="tetes" role="img" aria-label={`Sisa tinta ${sisa} dari ${maks}`}>{Array.from({ length: maks }, (_, i) => <i key={i} class={i >= sisa ? 'habis' : ''} />)}</span>;
+/** Bilah atas latihan/permainan. `maju` 0..1; `tetes` = sisa tinta. Di layar yang punya peragaan (TutorCtx) ada tombol kambing untuk membukanya lagi. */
 export function Bilah({ keluar, maju, tetes, tetesMaks = 5, hitung }: { keluar: () => void; maju?: number; tetes?: number; tetesMaks?: number; hitung?: string | number }) {
+  const tutor = useContext(TutorCtx);
   return <header class="bilah"><div>
     <button class="x" onClick={keluar} aria-label="Keluar"><svg viewBox="0 0 22 22" fill="none"><path d="M4 4l14 14M18 4L4 18" /></svg></button>
     {maju !== undefined ? <div class="refil" role="progressbar" aria-valuenow={Math.round(maju * 100)} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `calc((100% - 6px)*${Math.min(1, maju)})` }} /></div> : <span style={{ flex: 1 }} />}
-    {tetes !== undefined && <span class="tetes" role="img" aria-label={`Sisa tinta ${tetes} dari ${tetesMaks}`}>{Array.from({ length: tetesMaks }, (_, i) => <i key={i} class={i >= tetes ? 'habis' : ''} />)}</span>}
+    {tetes !== undefined && <Tetes sisa={tetes} maks={tetesMaks} />}
     {hitung !== undefined && <span class="hit">{hitung}</span>}
+    {tutor && <TombolTutor saat={tutor} />}
   </div></header>;
 }
 

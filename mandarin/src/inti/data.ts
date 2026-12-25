@@ -14,6 +14,7 @@ const siap = new Map<Level, DataLevel>();
 const kataNo = new Map<number, Kata>();
 const kataH = new Map<string, Kata>();
 const kalimatId = new Map<string, Kalimat>();
+const urut = new Map<number, number>();
 
 export function muatLevel(l: Level): Promise<DataLevel> {
   let p = janji.get(l);
@@ -26,6 +27,8 @@ export function muatLevel(l: Level): Promise<DataLevel> {
         if (!lama || lama.l > k.l) kataH.set(k.h, k);
       }
       for (const s of d.kalimat) kalimatId.set(s.i, s);
+      let n = l * 1e4;
+      for (const b of d.bab) for (const i of b.kata) urut.set(i, n++);
       return d;
     });
     p.catch(() => janji.delete(l));
@@ -40,6 +43,8 @@ export async function muatBahan(lingkup: Lingkup): Promise<Bahan> {
 }
 const gabung = (d: DataLevel[]): Bahan => ({ kata: d.flatMap(x => x.kata), kalimat: d.flatMap(x => x.kalimat), pola: d.flatMap(x => x.pola), cerita: d.flatMap(x => x.cerita) });
 const bahanSiap = (lingkup: Lingkup) => { const d = (lingkup ? [lingkup] : LEVEL).map(l => siap.get(l)); return d.every(Boolean) ? gabung(d as DataLevel[]) : null; };
+/** Giliran kata ini di jalur Belajar: kecil = lebih awal. */
+export const urutBelajar = (i: number) => urut.get(i) ?? 1e9;
 export const kataDari = (i: number) => kataNo.get(i);
 export const kataHanzi = (h: string) => kataH.get(h);
 export const kalimatDari = (id: string) => kalimatId.get(id);

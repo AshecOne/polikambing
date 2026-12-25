@@ -32,3 +32,6 @@
 .jl-lingkar .td{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);stroke-width:2.6}
 .jl-panah path{stroke:var(--merah);stroke-width:4;stroke-dasharray:1;animation:gambar .3s .25s ease-out backwards}
 .jl-panah path+path{animation-delay:.5s}
+
+/* peragaan: papannya memakai satuan petak, bukan piksel */
+.pgg .jl-panah path{stroke-width:.055}

@@ -49,3 +49,6 @@
   .kertas.ss{width:calc(var(--u)*14);--c:calc(var(--u)*1.5)}
   .ss-arti{font-size:18px}
 }
+
+/* peragaan */
+.ss-nilai{position:absolute;inset:-14% -14% auto auto;width:46%;height:46%}

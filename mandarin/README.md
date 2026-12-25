@@ -11,20 +11,34 @@ Ruang Mandarin di [Polikambing](../README.md): belajar Mandarin HSK 1–6 untuk 
 
 Permainannya: Garis Nada (mendengar nada), Jalur (susunan kalimat), Lima Sebaris (arti kata), Sisip (kata kecil), Tulis (menulis dari ingatan), Rakit (bagian hanzi), Dikte (bunyi ke hanzi).
 
+Tiap permainan diperagakan tanpa kata-kata saat pertama kali dibuka; sesudah itu tombol kambing membukanya lagi. Di Belajar, bagian berikutnya terkunci sampai yang sekarang selesai, atau sampai lulus tes singkat untuk lompat ke sana.
+
+Buku yang masih kosong bertanya dulu: mulai dari nol, atau tes penempatan. Level di atasnya bisa dilihat, tetapi baru bisa dimulai setelah level sebelumnya selesai, tesnya lulus (60%), atau disarankan tes penempatan (`atur.buka` di simpanan). Simpanan dari sebelum aturan ini tetap membuka level yang sudah punya minimal lima kata yang dipelajari.
+
 Menjalankan, membangun APK, dan tes: lihat [README utama](../README.md). Perintah di bawah dijalankan dari folder utama repo.
 
 ## Struktur
 
 - `src/inti` data, penyimpanan dan jadwal ulang, audio, pembuat soal, tes penempatan
-- `src/ui` komponen dasar: petak, pulpen, tanda pena, lembar hasil
+- `src/ui` komponen dasar: petak, pulpen, tanda pena, lembar hasil, panggung peragaan (`Peraga.tsx`)
 - `src/halaman` Belajar, Main, Ulang, Tes, Rapor, Sumber
-- `src/permainan/<id>` tiap permainan berdiri sendiri; daftarnya di `daftar.ts`
+- `src/permainan/<id>` tiap permainan berdiri sendiri, dengan peragaannya di `contoh.tsx`; daftarnya di `daftar.ts`
 - `materi` terjemahan Indonesia dan pilihan materi, bisa disunting
 - `alat` pengunduh sumber, pemilih kalimat, dan perakit data
 - `tes` pemeriksaan data dan robot yang memainkan aplikasinya
 - `docs` catatan pemeriksaan teks dan pola yang belum masuk
 
 Kode yang hanya berlaku di Android ada di `src/inti/android.ts`. Kata dan kalimat tanpa rekaman dibacakan oleh suara Mandarin milik HP; kalau HP tidak punya, aplikasi memberi tahu cara memasangnya.
+
+Layar yang bisa ditutup memanggil `useKembali` dari `src/inti/kembali.ts`, supaya tombol kembali di HP dan di browser menutup layar itu dulu.
+
+## Cara kemajuan dihitung
+
+- **Belum**: belum dikenalkan di Belajar. Menebak di permainan tidak menghitungnya, kecuali artinya sudah lulus langkah hafalan pertama.
+- **Dihafal**: sudah dikenalkan, atau dijawab tepat di tes lompat.
+- **Kuat** (warna pekat): kemungkinan besar (90%) masih ingat artinya 14 hari setelah ulangan terakhir. Kalau selalu tepat dan tepat waktu, perlu sekitar dua minggu dan empat jawaban. Warnanya turun lagi saat peluang ingatnya di bawah 80%, sekitar 46 hari tanpa ulangan untuk kata yang baru saja kuat.
+
+Aturannya ada di `tinta` dan `kuatKah` (`src/inti/simpan.ts`). Di simpanan, `bab` bernilai 1 untuk bagian yang selesai dan 2 untuk yang dilewati lewat tes lompat.
 
 ## Mengubah materi
 

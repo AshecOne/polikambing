@@ -1,0 +1,13 @@
+.lmb>.lpt,.lmb>.lpt-h{display:flex;flex-direction:column}
+.lpt .bigspk{height:auto;min-height:calc(var(--u)*3.5);justify-items:center;gap:6px;padding:6px 0}.lpt .bigspk small{background:var(--kertas)}
+.lpt-h{padding-top:var(--u)}
+@media(min-width:760px){.lpt,.lpt-h{width:min(100%,calc(var(--u)*14));margin-inline:auto}}
+.lpt-h h1{background:var(--kertas);line-height:calc(var(--u)*1.25);padding:calc(var(--u)*.5) 0 6px}
+.lpt-h .ket{background:var(--kertas);font-size:17px;padding-bottom:calc(var(--u)*.5);max-width:34em}
+/* jalan dari tempat semula ke tujuan; kambingnya berhenti di tempat yang terbukti sudah dikuasai */
+.lpt-jln{position:relative;height:calc(var(--u)*3);margin:0 32px 0 28px;border-bottom:3px dashed var(--jiplak)}
+.lpt-jln>i{position:absolute;left:0;bottom:-3px;height:3px;background:var(--tin);animation:lpt-maju .9s ease-out backwards}
+.lpt-jln>span{position:absolute;bottom:2px;translate:-50% 0;animation:lpt-jalan .9s ease-out backwards}
+.lpt-jln>svg{position:absolute;right:-24px;bottom:0;width:26px;height:44px;fill:var(--stabilo);stroke:var(--tin);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes lpt-maju{from{width:0}}
+@keyframes lpt-jalan{from{left:0}}

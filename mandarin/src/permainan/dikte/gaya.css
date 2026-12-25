@@ -41,3 +41,6 @@
 .dikte-arti{font-size:18px;line-height:var(--u)}
 @keyframes dikte-muncul{from{opacity:0}}
 .dikte .kaki-main{margin-top:auto}
+
+/* peragaan: tidak memakai kelas .dikte, karena kelas itu setinggi layar */
+.dikte-contoh .dikte-putar svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}

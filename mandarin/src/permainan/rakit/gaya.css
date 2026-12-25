@@ -52,3 +52,10 @@
 @media(max-height:600px){.rk-utuh .rk-papan{--s:calc(var(--u)*3)}}
 /* contoh pertama adalah kata soalnya sendiri, yang sudah tertulis lengkap di atas */
 @media(max-height:700px){.rk-utuh .rk-contoh li:first-child:not(:only-child){display:none}}
+
+/* peragaan: papan 5×5, supaya baki dan papannya muat di satu panggung */
+.rk-tetes{position:absolute;right:0;top:calc(var(--u)*.3)}
+.rk-papan.rk-kecil{--s:calc(var(--u)*5);margin:calc(var(--u)*.5) 0 0 calc(var(--u)*1.5)}
+.rk-baki.rk-rapat{margin-top:calc(var(--u)*.5)}
+.rk-rumus.rk-jadi{height:calc(var(--u)*2);line-height:calc(var(--u)*2);margin-left:0;text-align:center}
+.rk-nilai{position:absolute;right:0;top:calc(var(--u)*3.5);width:calc(var(--u)*1.25);height:calc(var(--u)*1.25)}

@@ -14,3 +14,10 @@
 .dk .h .td{stroke-width:2.6}
 .hsl .ok{display:flex;flex-wrap:wrap;gap:0 calc(var(--u)*.5);font-size:calc(var(--u)*.66);line-height:var(--u);color:var(--tin)}
 .kaki.dua{display:flex;gap:12px;clear:both}.kaki.dua .tbl{flex:1}
+/* akhir satu bagian Belajar: kambing, lalu bagian berikutnya. Judul yang panjang paling banyak dua baris. */
+.akh{padding-bottom:6px}
+.hsl .kaki{clear:both}
+.kks{display:grid;gap:10px}
+.kks p{background:var(--kertas);padding:4px 0;text-align:center}
+.kks .tbl{padding-block:8px;font-family:Onest,var(--kai);line-height:1.3;text-align:center}
+.kks .tbl span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}

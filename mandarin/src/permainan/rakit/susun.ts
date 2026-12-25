@@ -1,5 +1,5 @@
 import { goresan, kataHanzi, type Komponen } from '../../inti/data';
-import { jatuhTempo, tinta } from '../../inti/simpan';
+import { jatuhTempo, pernah } from '../../inti/simpan';
 import { pilihKata } from '../../inti/pilih';
 import { acak, HAN } from '../../inti/util';
 import type { Kata, Lingkup } from '../../inti/tipe';
@@ -67,7 +67,7 @@ export async function susunPutaran(kata: Kata[], K: Record<string, Komponen>, li
     /* satu keluarga berurutan: aksara yang berbagi satu bagian */
     const kel = new Map<string, string[]>();
     for (const c of milik.keys()) for (const p of new Set(K[c].b)) if (!GORES.has(p)) (kel.get(p) ?? kel.set(p, []).get(p)!).push(c);
-    const skor = (c: string) => (jatuhTempo(utama(c).i) ? 0 : tinta(utama(c).i) ? 2 : 1) + Math.random() * 1.5;
+    const skor = (c: string) => (jatuhTempo(utama(c).i) ? 0 : pernah(utama(c).i) ? 2 : 1) + Math.random() * 1.5;
     for (const anggota of acak([...kel.values()].filter(v => v.length >= 3))) {
       if (pilih.length >= n) break;
       let ambil = 0;
