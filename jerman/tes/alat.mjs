@@ -133,9 +133,10 @@ export async function siapkan(base) {
     return { g: 'satz', x, kedua: x.orders.find(q => q[0] !== x.orders[0][0]), benar: () => rel(kata(x.orders[0])), salah: () => rel(kata(kacau)), lagi: async s => { await lay(kata(s).slice(1)); await o.foot() } }
   }
   /** Mainkan ronde sampai penutupnya. salah(n, s) = jawab salah dua kali di soal ke-n (kemunculan pertama). */
-  async function ronde(o, { unit, salah = () => false, tutup = '.feier', maks = 60, periksa } = {}) {
+  async function ronde(o, { unit, salah = () => false, tutup = '.feier', maks = 60, periksa, sebelum } = {}) {
     const daftar = []
     for (let n = 0; n < maks; n++) {
+      await sebelum?.()
       if (await o.jumlah(tutup)) return daftar
       const s = await soal(o, unit), lagi = /Sekali lagi/.test(await o.p.evaluate(() => robot.lihat().sub)), keliru = !lagi && salah(daftar.filter(x => !x.lagi).length, s), apa = `${s.g} "${(s.x.id ?? '').slice(0, 40)}"`; hitung.soal++; await o.pas(apa)
       if (keliru) {

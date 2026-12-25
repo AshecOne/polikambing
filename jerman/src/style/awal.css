@@ -25,7 +25,7 @@
 .hal-utama{display:grid;gap:12px;justify-items:start;align-content:start}.hal-utama .btn{margin-top:6px}
 @media(max-width:480px){.hal-utama .btn{width:100%}}
 /* HP: isi yang pendek duduk di tengah layar, bukan menempel di atas */
-@media(max-width:859px){.hal{display:flex;flex-direction:column}.hal-isi{flex:1 0 auto;align-content:center}}
+@media(max-width:859px){.hal{display:flex;flex-direction:column}.hal-isi{flex:1 0 auto;align-content:center}.hal-isi.dua{gap:14px;padding-bottom:16px}}
 /* Desktop: kedua kartu sama tinggi dan duduk di tengah layar. Sisa tingginya diisi kambing di atas bidang warna langit di kartu kiri, dan isi daftarnya di kartu kanan. */
 @media(min-width:860px){
   .hal{display:flex;flex-direction:column}.hal-isi{flex:1 0 auto;align-content:center;gap:24px;padding-block:20px 40px}.all .hal-isi{align-content:start}
@@ -47,6 +47,7 @@
 .jdw i{width:100%;max-width:44px;height:calc(6px + var(--t)*84px);border-radius:6px;background:light-dark(#d8c4a5,#565a69);box-shadow:inset 0 -5px 0 #0000001c}
 .jdw .nol i{height:6px;box-shadow:none;background:light-dark(#ece2d3,#33353e)}.jdw .nol b{color:var(--soft);font-weight:500}.jdw .kini i{background:var(--ink)}
 .jdw small{font-size:13px;line-height:1.2;color:var(--soft)}
+@media(max-width:859px){.jdw{margin-top:10px}.jdw i{height:calc(6px + var(--t)*56px)}}
 @media(min-width:860px){.jdw{flex:1;gap:10px;align-items:stretch;min-height:230px}.jdw li{display:flex;flex-direction:column;align-items:center}.jdw li::before{content:"";flex:calc(1 - var(--t)) 1 0px}.jdw i{flex:var(--t) 0 6px;height:auto}.jdw small{font-size:14px}}
 
 /* tes level */

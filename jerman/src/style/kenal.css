@@ -26,7 +26,7 @@
 @keyframes kn-jatuh{from{translate:0 -60vh;opacity:0}30%{opacity:1}}
 .kn-lain{font-size:16px;line-height:1.4;text-align:center}
 @media(max-width:379px){.kn-bicara .kmb svg{width:76px;height:81px}.kn-tiga li{grid-template-columns:minmax(0,158px) minmax(0,1fr)}}
-@media(max-height:700px) and (max-width:859px){.kn-kata{min-height:140px;padding-block:18px 12px;gap:10px}.kn-arti{padding:14px 18px 16px;gap:6px}.kn-tiga{gap:9px}.kn-tiga li{padding-block:6px 8px}.kn-buka{gap:12px}.kn-bicara h1{font-size:19px}.kn-kaki{min-height:72px;padding-top:8px}}
+@media(max-height:700px) and (max-width:859px){.kn-kata{min-height:140px;padding-block:18px 12px;gap:10px}.kn-arti{padding:14px 18px 16px;gap:6px}.kn-tiga{gap:9px}.kn-tiga li{padding-block:6px 8px}.kn-buka{gap:10px}.kn-bicara h1{font-size:19px}.kn-kaki{min-height:72px;padding-top:8px}}
 /* HP: kartunya mengisi ruang yang tersisa antara kepala dan tombol, berapa pun sisanya, jadi tidak pernah membuat layarnya menggulir */
 @media(max-width:859px){.kn-kartu{flex:1 0 auto;margin-bottom:16px;display:flex;flex-direction:column}.kn-kata{flex:1.1 0 auto}.kn-arti{flex:1 0 auto}.kn-kartu+.kn-kaki{margin-top:0}}
 @media(max-width:859px) and (min-height:740px){.kn-arti{gap:12px;padding-inline:24px;font-size:17px}.kn-arti h1{font-size:clamp(28px,8.4vw,38px)}.kn-warna{font-size:18px}}
