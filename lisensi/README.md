@@ -10,6 +10,7 @@ Catatan teknis, bukan nasihat hukum.
 | Bacaan Mandarin | `mandarin/materi/bacaan*` | CC BY 4.0 |
 | Kalimat Tatoeba, kedua bahasa | `mandarin/materi/tatoeba.json`, `jerman/materi` | CC BY 2.0 FR, nama penulisnya di halaman lisensi |
 | Goresan hanzi | `public/mandarin/data/goresan`, dan bentuk timbulnya (上 山 羊) di `src/gunung/aset/utama.glb` yang dibuat `alat/gunung/gunung.py` | Arphic Public License |
+| Suara sintetis Mandarin (paket `x*`) | `public/mandarin/audio` | dibuat dengan [Kokoro-82M v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), Apache 2.0 |
 | Gambar di tes Mandarin | `public/mandarin/gambar` | CC BY-SA 4.0, [OpenMoji](https://openmoji.org/) |
 | Uraian bagian hanzi | `public/mandarin/data/komponen.json` | LGPL 3 atau yang lebih baru |
 | Teks bacaan dan data kata Jerman | `jerman/materi` | mengikuti `lic` di tiap entri `src-*.json`; Wiktionary, Klexikon, Wikipedia, dan Wikibooks tetap CC BY-SA 4.0 |
