@@ -93,7 +93,7 @@ export async function siapkan(base) {
     o.pas = async (apa, gulir = 0) => { hitung.periksa++; const x = await p.evaluate(() => robot.periksa()); if (x.sembunyi.length) lapor(`${nama} ${apa}: tidak terlihat: ${x.sembunyi.slice(0, 4).join(', ')}`); if (x.gulir > gulir + 1) lapor(`${nama} ${apa}: bisa digulir ${x.gulir}px`); if (x.lebar > 1) lapor(`${nama} ${apa}: melebar ${x.lebar}px`) }
     o.lebar = async () => { const x = await p.evaluate(() => robot.periksa().lebar); if (x > 1) lapor(`${nama} ${o.at}: melebar ${x}px`) }
     /** Pasang balok satu per satu. Huruf besar dan tanda baca di baki boleh berbeda dari kalimatnya. */
-    o.lay = async t => { for (const w of t) await o.ketuk('.tray button', { kata: w }) }
+    o.lay = async t => { for (const w of t) await o.ketuk('.tray button', { kata: w }); await o.pas(`${o.at} "${t.join(' ').slice(0, 40)}" terpasang`) }
     return o
   }
   /** Satu bagian uji: galat ditangkap dan dilaporkan, halamannya selalu ditutup. */

@@ -46,7 +46,7 @@
 .ktg-b b{font:800 17px/1.15 var(--disp);font-stretch:90%;hyphens:auto;overflow-wrap:anywhere}.ktg-b.pj b{font-size:15px;font-stretch:78%}.ktg-b span{font-size:14px;line-height:1.22}
 .ktg-b:active{translate:0 3px}.ktg-b.on{outline:3px solid var(--onsky);outline-offset:2px}
 .ktg .hs-bar{position:sticky;bottom:0;z-index:5;color:var(--ink)}
-@media(max-height:720px) and (max-width:859px){.ktg .hlm-atas{min-height:calc(54px + var(--atas));padding-block:calc(3px + var(--atas)) 3px}.ktg-isi{gap:7px;padding-bottom:10px}.ktg-b{padding:3px 10px 6px;gap:0}.ktg-b b{font-size:15.5px}.ktg-b span{font-size:13px;line-height:1.18}}
+@media(max-height:720px) and (max-width:859px){.ktg .hlm-atas{min-height:calc(50px + var(--atas));padding-block:calc(3px + var(--atas)) 3px}.ktg .hlm-atas p{font-size:14px;line-height:1.2}.ktg-isi{gap:5px 7px;padding-block:2px 8px}.ktg-b{padding:2px 9px 5px;gap:0}.ktg-b b{font-size:15.5px}.ktg-b.pj b{font-size:14px;hyphens:manual}.ktg-b span{font-size:13px;line-height:1.14}.ktg .hs-bar{padding-top:7px}}
 @media(min-width:860px){.ktg .hlm-atas{width:min(1080px,100%);margin:0 auto}.ktg-isi{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-bottom:28px}.ktg-b{padding:14px 18px 18px}.ktg-b b{font-size:21px}.ktg-b.pj b{font-size:18px}.ktg-b span{font-size:16px}.ktg .hs-bar{justify-content:center}.ktg .hs-bar .btn{flex:0 1 380px}}
 /* daftar 16 kata: polos = belum dikuasai, berwarna = sudah */
 .hs-kata{margin-top:22px;border-top:2px solid var(--line)}.hs-kata summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:10px;list-style:none;border-radius:12px}.hs-kata summary::-webkit-details-marker{display:none}

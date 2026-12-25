@@ -210,6 +210,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}dl{margin:6px 0 0;display
   .mjd .ganti{display:none}
   .lebar+.foot{box-shadow:0 -3px 0 var(--kertas-tepi)}
   .usai .akhiran,.usai .pilihans,.board.beres .tray{display:none}
+  .akhiran .pick{padding-inline:8px}
   /* pertanyaan bacaan: dua tombolnya sebaris supaya teksnya tetap kelihatan */
   .duo>.foot.try:has(.q){display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:12px 16px max(8px,var(--bawah))}.duo>.foot.try>.q{display:contents}.foot.try>.q small,.foot.try>.q p{grid-column:1/-1}.duo>.foot.try>.q+.lembar{margin:10px 0 0;padding:0;align-items:start}
 }
@@ -223,6 +224,8 @@ summary{cursor:pointer;font-weight:600;min-height:32px}dl{margin:6px 0 0;display
   .rail{min-height:112px;padding:9px 9px 5px;gap:6px}.tray{gap:6px}.slot2{min-height:44px;min-width:100px}.banyak .rail{min-height:62px}.banyak .pergi{display:none}
   .crack{gap:6px 5px}.crack .pc{padding-inline:10px;font-size:16px}.sudah p{display:none}.gapline{font-size:20px;line-height:2.05}.celah{min-height:36px;padding-block:0 2px}.celah::after{content:"";position:absolute;inset:-6px 0}
   .pick,.pilihan,.reply{min-height:46px;padding-block:7px 8px}.reply{font-size:16px}.usai>.papan>.picks{display:none}.replies,.pilihans{gap:7px}
+  .ganda{gap:8px}.ganda>div{gap:3px}.ganda .pc.big{font-size:clamp(17px,calc((100vw - 60px)/((var(--n,12) + 3)*.64)),30px)}.akhiran,.akhiran [role=group]{gap:7px}
+  .soal.cari{gap:12px;padding-top:14px}
   .kaleng{width:52px;height:48px;margin:9px 0 11px}.say.big .icon{width:64px;height:64px;border-radius:18px}.say.big .icon svg{width:34px;height:34px}.say.big .slow{width:56px}
   .foot .note{font-size:15px;line-height:1.4}.foot:not(.try) .lembar{padding-top:12px}.foot:not(.try) .note{max-height:32dvh}
   .obrol .papan{gap:8px}.scene{padding-block:7px}.avatar{width:48px;height:48px}.siapa b,.siapa small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.obrol .log{min-height:64px;gap:8px}.log p{font-size:17px}.want{padding-block:6px 7px;font-size:15px}.obrol .rail{min-height:58px}
