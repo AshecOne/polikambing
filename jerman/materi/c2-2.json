@@ -100,7 +100,7 @@
   {"parts": ["Denk", "mal"], "de": "Denkmal", "k": "n", "lit": "tanda untuk berpikir", "id": "monumen, tugu peringatan", "extra": ["Merk", "zeit"], "src": "wikt:Denkmal"},
   {"parts": ["Jahrhundert", "wende"], "de": "Jahrhundertwende", "k": "f", "lit": "belokan abad", "id": "pergantian abad", "extra": ["Jahrzehnt", "kreis"], "src": "wikt:Jahrhundertwende"},
   {"parts": ["Gedächtnis", "verlust"], "de": "Gedächtnisverlust", "k": "m", "lit": "kehilangan ingatan", "id": "amnesia, hilang ingatan", "extra": ["Verdienst", "lücken"], "src": "wikt:Gedächtnisverlust"},
-  {"parts": ["Blüte", "zeit"], "de": "Blütezeit", "k": "f", "lit": "mekar + masa", "id": "masa kejayaan", "extra": ["stunde", "Knospen"], "src": "wikt:Blütezeit"},
+  {"parts": ["Blüte", "zeit"], "de": "Blütezeit", "k": "f", "lit": "mekar + masa", "id": "masa kejayaan", "extra": ["uhr", "Knospen"], "src": "wikt:Blütezeit"},
   {"parts": ["Erb", "stück"], "de": "Erbstück", "k": "n", "lit": "warisan + benda", "id": "barang pusaka keluarga", "extra": ["ding", "Kauf"], "src": "wikt:Erbstück"},
   {"parts": ["sagen", "umwoben"], "de": "sagenumwoben", "k": "x", "lit": "legenda + terjalin", "id": "diselimuti legenda", "extra": ["verboten", "wort"], "src": "wikt:sagenumwoben"},
   {"parts": ["Ahnen", "forschung"], "de": "Ahnenforschung", "k": "f", "lit": "leluhur + penelitian", "id": "penelusuran silsilah keluarga", "extra": ["prüfung", "Ahnungs"], "src": "wikt:Ahnenforschung"},
