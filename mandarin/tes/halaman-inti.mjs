@@ -84,6 +84,23 @@ cek('simpanan rusak sebagian: yang utuh tetap dipakai', !pulih.bunyi[1] && !!pul
   cek('pemain baru: katanya dari 20 yang pertama', putaran.every(a => a.length === 10 && new Set(a).size === 10 && a.every(k => dekat.has(k.i))));
 }
 
+/* ── pola susulan: pemain lama yang sudah melewati tempatnya tidak ditarik mundur ── */
+{
+  const { jalur, idIsi, ditunggu, letakKini, terbuka } = await I('lompat'), beda = [];
+  for (const d of data) {
+    s.hapusSemua(); const isi = jalur(d), id = isi.map(idIsi), susulan = id.filter(x => x.startsWith('p25-')), lama = id.filter(x => !x.startsWith('p25-'));
+    if (isi.some((_, i) => terbuka(isi[i], i, letakKini(isi)) !== (i === 0))) beda.push(`HSK ${d.l}: pemain baru tidak mulai dari satu bagian`);
+    if (!susulan.length) continue;
+    // di setiap titik jalur lama, bagian yang waktu itu sedang dikerjakan tetap terbuka
+    lama.forEach((x, n) => { const i = id.indexOf(x), k = letakKini(isi); if (!terbuka(isi[i], i, k) && !(susulan.includes(id[k]) && k < i && k > (n ? id.indexOf(lama[n - 1]) : -1))) beda.push(`HSK ${d.l}: ${x} terkunci`); s.tuntas(x); });
+    if (letakKini(isi) >= 0) beda.push(`HSK ${d.l}: level yang sudah selesai terbuka lagi di ${id[letakKini(isi)]}`);
+    if (!susulan.every(x => terbuka(isi[id.indexOf(x)], id.indexOf(x), -1))) beda.push(`HSK ${d.l}: pola susulan tidak bisa dibuka`);
+    // pemain baru tetap melewatinya berurutan
+    s.hapusSemua(); id.slice(0, id.indexOf(susulan[0])).forEach(x => s.tuntas(x)); if (id[letakKini(isi)] !== susulan[0] || ditunggu(isi).length !== id.length - id.indexOf(susulan[0])) beda.push(`HSK ${d.l}: pemain baru melompati ${susulan[0]}`);
+  }
+  cek('pola susulan tidak mengunci atau menarik mundur pemain lama, dan tetap berurutan untuk pemain baru', !beda.length, beda.slice(0, 5).join(' | ')); s.hapusSemua();
+}
+
 /* ── sesi Ulang ── */
 const { susunSesi } = await I('sesi'), kata = data[0].kata;
 s.hapusSemua(); const q = s.baca();

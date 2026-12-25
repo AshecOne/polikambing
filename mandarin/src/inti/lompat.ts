@@ -20,10 +20,17 @@ export const idIsi = (x: Isi) => x.j === 'bab' ? x.b.id : x.j === 'pola' ? x.p.i
 export const judulIsi = (x: Isi) => x.j === 'bab' ? x.b.judul : x.j === 'pola' ? x.p.judul : `${x.c.j} ${x.c.ja}`;
 /** Sudah tuntas atau dilewati, jadi jalurnya boleh maju. */
 export const tuntasIsi = (x: Isi) => sudah(idIsi(x)) || (x.j === 'bab' && x.b.kata.every(i => tinta(i) > 0));
-/** Letak bagian yang sedang dikerjakan: yang pertama belum tuntas. -1 = seluruh level tuntas. */
-export const letakKini = (isi: readonly Isi[]) => isi.findIndex(x => !tuntasIsi(x));
-/** Boleh dibuka: tuntas, sedang dikerjakan, atau pernah dimulai (progres lama tidak pernah terkunci). */
-export const terbuka = (x: Isi, i: number, kini: number) => i === kini || tuntasIsi(x) || (x.j === 'bab' && x.b.kata.some(n => tinta(n) > 0));
+/* Pola yang disisipkan setelah aplikasinya dipakai orang (Desember 2026). Pemain lama bisa saja sudah melewati tempatnya. */
+const SUSULAN = /^p25-/;
+/** Bagian yang masih ditunggu jalurnya, menurut urutan. Pola susulan tidak ikut menahan kalau sesudahnya sudah ada yang tuntas, jadi pemain lama tidak ditarik mundur. */
+export function ditunggu(isi: readonly Isi[]): Isi[] {
+  const akhir = isi.reduce((m, x, i) => (tuntasIsi(x) ? i : m), -1);
+  return isi.filter((x, i) => !tuntasIsi(x) && !(i < akhir && SUSULAN.test(idIsi(x))));
+}
+/** Letak bagian yang sedang dikerjakan: yang pertama masih ditunggu. -1 = seluruh level tuntas. */
+export const letakKini = (isi: readonly Isi[]) => { const x = ditunggu(isi)[0]; return x ? isi.indexOf(x) : -1; };
+/** Boleh dibuka: sampai bagian yang sedang dikerjakan (termasuk pola susulan di belakangnya), yang tuntas, atau yang pernah dimulai (progres lama tidak pernah terkunci). */
+export const terbuka = (x: Isi, i: number, kini: number) => kini < 0 || i <= kini || tuntasIsi(x) || (x.j === 'bab' && x.b.kata.some(n => tinta(n) > 0));
 
 /** `ke` = letak babnya di jalur. */
 export interface ButirLompat { k: Kata; ke: number }
