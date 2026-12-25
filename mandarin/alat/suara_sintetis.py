@@ -272,10 +272,11 @@ def dengar(x, S):
 def periksa(x, S, v, kata):
     """(lulus, nada ketat, nilai, catatan)
     Kata: whisper harus menulis kata yang bunyi dan nadanya sama, dan tidak ada suku yang garis nadanya jelas nada lain (peluang < 0,1).
-    Ketat: ditambah tiap suku berpeluang >= 0,8. Kalimat: paling sedikit 90% sukunya terdengar benar (salah satu suku boleh keliru kalau panjang)."""
+    Nada netral tidak ikut syarat ini: pada rekaman manusia pun pengenalnya hanya benar sekitar separuh.
+    Ketat: ditambah tiap suku, termasuk yang netral, berpeluang >= 0,8. Kalimat: paling sedikit 90% sukunya terdengar benar (salah satu suku boleh keliru kalau panjang)."""
     y = ke16(x); teks, c = dengar(y, S)
     if not kata: return c >= .9, False, c, teks
-    p = peluang_nada(y, S, jangkauan(v)); return c == 1 and min(p) >= .1, c == 1 and min(p) >= .8, c+min(p), f"{teks} {' '.join(f'{q:.2f}' for q in p)}"
+    p = peluang_nada(y, S, jangkauan(v)); jelas = [q for q, s in zip(p, S) if s['t'] < 5] or [1.]; return c == 1 and min(jelas) >= .1, c == 1 and min(p) >= .8, c+min(p), f"{teks} {' '.join(f'{q:.2f}' for q in p)}"
 
 # ── kerja ────────────────────────────────────────────────────────────────
 def simpan(p, o):
