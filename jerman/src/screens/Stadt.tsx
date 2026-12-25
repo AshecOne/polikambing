@@ -1,91 +1,98 @@
-import { useEffect, useRef, useState } from 'preact/hooks'
-import { Building, type Slot } from '../ui/Building'
+import type { ComponentChildren } from 'preact'
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
+import type { Slot } from '../ui/Building'
 import { amt, planOf } from '../buildings'
+import { Adegan, type Bangunan } from '../kota3d/Adegan'
 import { loadIndex, useLoad, type Brief } from '../lib/content'
-import { dueKeys, kuatOf, patch, useSave, type Save } from '../lib/store'
+import { berikutnya, GEDUNG, gedungKini, gedungTerbuka, idOf, jalanTerbuka, kemajuan, lolos, masihBaru, nomorOf, urut } from '../lib/jalur'
+import { get, kuatOf, LULUS, patch, sudahTutor, tandaiTutor, useSave, type Save } from '../lib/store'
 import { ambil } from '../lib/sesi'
 import { LEVELS, type Level } from '../lib/types'
-import { go, halus } from '../lib/util'
+import { go } from '../lib/util'
 import { sfx } from '../lib/audio'
-import { Ear, Mute } from '../ui/icons'
+import { terpotong } from '../games/ronde'
 import { full } from '../games/Artikel'
 import { Gagal } from '../ui/bits'
-import { BATAS_PERBAIKI } from './Mix'
-import { Pulang } from '../../../src/bersama/Pulang'
+import { Centang, Gembok, Kanan, Kiri } from '../ui/icons'
+import { syaratLevel } from '../ui/Gerbang'
+import { Kepala } from '../ui/Kepala'
+import { Tunjuk } from '../ui/Peraga'
+import { PilihLevel } from '../ui/PilihLevel'
+import { Awal, useRuang } from './Awal'
 
 export const slotsOf = (u: Brief, s: Save): Slot[] => u.words.map(w => { const b = s.bricks[`${u.id}/${w.de}`]; return { k: w.k, b: b?.b ?? 0, due: !!b && b.due <= Date.now(), label: `${full(w)}, ${w.id}, ${kuatOf(b)}` } })
-export const JAM: Record<Level, string> = { a1: 'Subuh', a2: 'Pagi', b1: 'Siang', b2: 'Sore', c1: 'Senja', c2: 'Malam' }
 
-/** Siluet kota jauh, sama untuk semua level supaya terasa satu tempat. */
-export const Far = () => (
-  <svg class="far" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 100V62H14V50H30V62H40V40L52 26L64 40V66H78V54H104V70H116V34H120V12H123V34H127V70H140V58H168V48H184V64H196V44A14 14 0 0 1 224 44V66H238V52H262V68H274V38L284 22L294 38V60H308V50H330V66H344V46H352V30H360V46H368V60H384V52H400V100Z" />
-  </svg>)
+/** Satu hal yang sebaiknya dikerjakan sekarang di sebuah gedung: alamatnya dan tulisan tombolnya. */
+export function tujuanOf(s: Save, u: Brief): { ke: string; label: string } {
+  const t = berikutnya(s, u)
+  if (t.j === 'tes') return { ke: `${u.id}-tes`, label: 'Tes gedung ini' }
+  if (t.j === 'beres') return { ke: u.id, label: 'Lihat isinya' }
+  const ke = `${u.id}-${t.id}`; return { ke, label: kemajuan(s, u).n || terpotong(ke) ? `Lanjut: ${t.name}` : 'Mulai' }
+}
+/** Beranda. Yang belum menjawab "sudah pernah belajar?" ditanya dulu, lewat alamat mana pun ia masuk. tes = gedung tesnya yang dipilih. */
+export function Stadt({ level, tes }: { level?: Level; tes?: boolean }) {
+  const [baru] = useState(() => !tes && masihBaru(get()))
+  const s = get(); return baru ? <Awal /> : <Jalan lv={level ?? (jalanTerbuka(s, s.level) ? s.level : s.buka)} tes={tes} />
+}
 
-export function Stadt({ level }: { level?: Level }) {
-  const s = useSave(), lv = level ?? s.level
-  const [index, err, ulangi] = useLoad(loadIndex, 0)
-  const units = index?.filter(u => u.level === lv) ?? []
-  const first = units.find(u => slotsOf(u, s).some(x => !x.b)) ?? units[0]
-  const [sel, setSel] = useState<string | null>(null)
-  const id = sel && sel.startsWith(lv) ? sel : s.last?.startsWith(lv) ? s.last : first?.id
-  const cur = units.find(u => u.id === id), exam = id === `tes-${lv}` || sel === `tes-${lv}`
-  const strip = useRef<HTMLDivElement>(null)
-  useEffect(() => { if (level && level !== s.level) patch(d => { d.level = level }) }, [level])
-  useEffect(() => {
-    const el = strip.current, t = el?.querySelector<HTMLElement>('[aria-pressed=true]')
-    if (el && t) el.scrollTo({ left: t.offsetLeft - (el.clientWidth - t.offsetWidth) / 2, behavior: sel ? halus() : 'auto' })
-  }, [id, lv, index, exam])
+/** Gedung yang pertama diperlihatkan: yang terakhir dikerjakan kalau belum lolos, lalu yang sedang dibuka, lalu tes levelnya. */
+function pertama(lv: Level): number {
+  const s = get(), a = s.last && /-[1-8]$/.test(s.last) && s.last.startsWith(lv) && !lolos(s, s.last) ? s.last : gedungKini(s, lv)
+  return a ? nomorOf(a) - 1 : jalanTerbuka(s, lv) ? GEDUNG : 0
+}
+type Aksi = [string, () => void]
 
-  const slots = cur ? slotsOf(cur, s) : [], laid = slots.filter(x => x.b).length
-  const due = dueKeys(s).length, sela = !!ambil(`tes-${lv}`), baru = !s.mulai && !Object.keys(s.bricks).length && !Object.keys(s.done).length, passed = s.exam[lv], lit = !!passed && passed.score >= 0.6
-  const pickLv = (l: Level) => { sfx('tap'); setSel(null); go(l) }
-  const pick = (u: string) => { sfx('tap'); sel === u || (!sel && u === id) ? go(u) : setSel(u) }
+function Jalan({ lv, tes }: { lv: Level; tes?: boolean }) {
+  const s = useSave(), [ix, err, ulangi] = useLoad(loadIndex, 0), [akar, ruang] = useRuang('.lvl', '.now')
+  const [{ i, arah }, setPilih] = useState(() => ({ i: tes ? GEDUNG : pertama(lv), arah: '' })), judul = useRef<HTMLHeadingElement>(null), fokus = useRef(false)
+  // Level terkunci hanya dilihat sebentar: yang diingat sebagai tempat belajar selalu yang terbuka
+  useEffect(() => { if (lv !== s.level && jalanTerbuka(s, lv)) patch(d => { d.level = lv }) }, [lv])
+  useEffect(() => { if (fokus.current) { fokus.current = false; judul.current?.focus({ preventScroll: true }) } }, [i])
+  const L = lv.toUpperCase(), terbuka = jalanTerbuka(s, lv), kini = gedungKini(s, lv), nilai = s.exam[lv]?.score, lulus = (nilai ?? 0) >= LULUS, naik = LEVELS[urut(lv) + 1]
+  const gedung = useMemo<Bangunan[]>(() => [
+    ...Array.from({ length: GEDUNG }, (_, n): Bangunan => { const id = idOf(lv, n + 1), u = ix?.find(x => x.id === id); return { id, nama: `Gedung ${n + 1}${u ? ', ' + u.idn : ''}`, plan: planOf(lv, n + 1), slots: u && slotsOf(u, s), tanda: `${n + 1}`, kunci: !gedungTerbuka(s, id), lolos: lolos(s, id), lit: lulus } }),
+    { id: `tes-${lv}`, nama: `Tes level ${L}`, plan: amt, dark: true, tanda: 'Tes', kunci: !terbuka, lolos: lulus, lit: lulus },
+  ], [lv, ix, s])
+  const geser = (n: number, dariPanel = false) => { if (n === i || n < 0 || n > GEDUNG) return; fokus.current = dariPanel; setPilih({ i: n, arah: n > i ? 'maju' : 'mundur' }) }
+  const pindah = (n: number) => { sfx('tap'); geser(n) }, keGedung = (id: string) => () => { sfx('tap'); geser(nomorOf(id) - 1, true) }
 
-  return (
-    <main class="stadt" data-sky={lv}>
-      <section class="sky" aria-label={`Jalan level ${lv.toUpperCase()}`}>
-        <div class="sun" /><Far />
-        <header class="top">
-          <Pulang /><b>Baukasten</b>
-          <a class="link" href="#kota">Kota</a><a class="link" href="#kata">Kata</a>
-          <button class="icon" aria-label={s.mute ? 'Nyalakan bunyi balok' : 'Matikan bunyi balok'} onClick={() => patch(d => { d.mute = !d.mute })}>{s.mute ? <Mute /> : <Ear />}</button>
-        </header>
-        <div class="kerb" />
-        <div class="street" ref={strip}>
-          {units.map(u => (
-            <button class="plot" key={u.id} aria-label={`${u.de}, ${u.idn}. ${slotsOf(u, s).filter(x => x.b).length} dari 16 balok dicat`} aria-pressed={!exam && u.id === id} onClick={() => pick(u.id)}>
-              <Building plan={planOf(lv, u.n)} slots={slotsOf(u, s)} lit={lit} /><span class="name" lang="de">{u.de}</span>
-            </button>))}
-          {!!units.length && <button class="plot" aria-pressed={exam} onClick={() => pick(`tes-${lv}`)}><Building plan={amt} dark lit={lit} /><span class="name">Tes {lv.toUpperCase()}</span></button>}
-        </div>
-      </section>
-      <section class="desk">
-        {baru && <aside class="tawar"><p><b>Sudah pernah belajar Jerman?</b> Tes penempatan singkat menunjukkan jalan yang pas untukmu.</p><div><button class="btn alt" onClick={() => go('cari')}>Cari levelku</button><button class="quiet" onClick={() => patch(d => { d.mulai = { l: 'a1', at: Date.now(), n: 0 } })}>Belum, mulai dari A1</button></div></aside>}
-        <nav class="levels" aria-label="Pilih level">{LEVELS.map(l => <button key={l} aria-pressed={l === lv} onClick={() => pickLv(l)}>{l.toUpperCase()}</button>)}</nav>
-        <div class="now">
-          {err && <Gagal ulang={ulangi} />}
-          {exam ? <>
-            <h1>Tes {lv.toUpperCase()}</h1>
-            <p>Bauabnahme: pemeriksaan akhir bangunan. Bentuknya mengikuti ujian Goethe, tanpa petunjuk, dan hasilnya memberi tahu gedung mana yang perlu diperbaiki.</p>
-            <button class="btn" onClick={() => go(`tes-${lv}`)}>{sela ? 'Lanjutkan tes' : 'Buka formulir tes'}</button>
-            {passed && <p class="soft">Hasil terbaik: {Math.round(passed.score * 100)} dari 100.</p>}
-          </> : cur && <>
-            <h1 lang="de">{cur.de}</h1>
-            <p><strong>{cur.idn}.</strong> {cur.goal}</p>
-            <button class="btn" onClick={() => go(cur.id)}>{laid ? 'Lanjut membangun' : 'Mulai membangun'}</button>
-            {!Object.keys(s.bricks).length && <p class="soft">Balok polos adalah kata yang belum kamu kuasai. Begitu kamu tahu gendernya, ia tercat: <b class="chip k-m">der</b> biru polos, <b class="chip k-f">die</b> merah bergaris, <b class="chip k-n">das</b> hijau berbintik, dan <b class="chip k-p">jamak</b> kuning.</p>}
-            <div class="count" aria-label={`${laid} dari 16 balok sudah dicat`}>{slots.map((x, i) => <i key={i} class={x.b ? `on k-${x.k}` : ''} />)}</div>
-          </>}
-        </div>
-        <div class="modes">
-          <button onClick={() => go('perbaiki')} disabled={!Object.keys(s.bricks).length}><b>Perbaiki balok longgar</b><span>{due ? 'Kata yang hampir terlupa. Paling banyak ' + BATAS_PERBAIKI + ' sekali jalan.' : 'Belum ada balok yang longgar hari ini.'}</span><em>{Math.min(due, BATAS_PERBAIKI) || ''}</em></button>
-          <button onClick={() => go(`campur-${lv}`)}><b>Keliling jalan {lv.toUpperCase()}</b><span>Soal campuran dari semua gedung level ini.</span></button>
-          <button onClick={() => go('campur')}><b>Keliling kota</b><span>Soal campuran dari A1 sampai C2, makin lama makin sulit.</span></button>
-          <button onClick={() => go('cari')}><b>Cari levelku</b><span>{ambil('cari') ? 'Tesnya belum selesai, lanjutkan dari tadi.' : s.mulai?.n ? `Hasil terakhir: mulai dari ${s.mulai.l.toUpperCase()}. Boleh diulang kapan saja.` : 'Tes penempatan, berhenti sendiri begitu mulai sulit.'}</span></button>
-          <button onClick={() => { setSel(`tes-${lv}`); scrollTo({ top: 0, behavior: halus() }) }}><b>Tes level {lv.toUpperCase()}</b><span>{sela ? 'Belum selesai. Jawaban dan sisa waktunya masih tersimpan.' : 'Simulasi ujian: membaca, mendengar, tata bahasa, menulis, berbicara.'}</span></button>
-        </div>
-      </section>
-    </main>
-  )
+  const id = i < GEDUNG ? idOf(lv, i + 1) : null, u = ix?.find(x => x.id === id), sudah = !!id && lolos(s, id), boleh = id ? gedungTerbuka(s, id) : terbuka
+  /** Isi panel menurut keadaan gedungnya: keterangan, satu tombol emas, dan satu pilihan lain. */
+  const isi = (): { ket: ComponentChildren; utama: Aksi; kedua?: Aksi } => {
+    if (!boleh && !terbuka) { const x = syaratLevel(lv, s.buka); return { ket: <p><b>{x.judul}.</b> {x.teks}</p>, utama: [x.tes, () => go(x.ke)], kedua: [x.kembali, () => go(s.buka)] } }
+    if (!id) {
+      const sela = !!ambil(`tes-${lv}`), balik: Aksi | undefined = kini ? [`Kembali ke gedung ${nomorOf(kini)}`, keGedung(kini)] : undefined, bagian = 'Contoh ujian: membaca, mendengar, tata bahasa, menulis, dan berbicara.'
+      if (sela) return { ket: <p>Tesnya belum selesai. Jawaban dan sisa waktumu masih tersimpan.</p>, utama: ['Lanjutkan tes', () => go(`tes-${lv}`)], kedua: balik }
+      if (lulus) return { ket: <><p>{bagian}</p><p class="ttd"><Centang />Lulus dengan nilai {Math.round(nilai! * 100)} dari 100</p></>, utama: naik ? [`Lanjut ke ${naik.toUpperCase()}`, () => go(naik)] : ['Ulang kata', () => go('ulang')], kedua: ['Ulangi tes', () => go(`tes-${lv}`)] }
+      return { ket: <p>{bagian} Lulus mulai dari nilai 60{naik && lv === s.buka ? `, dan ${naik.toUpperCase()} langsung terbuka` : ''}.{nilai !== undefined && ` Nilai terbaikmu ${Math.round(nilai * 100)}.`}</p>, utama: ['Buka tesnya', () => go(`tes-${lv}`)], kedua: balik }
+    }
+    const lihat = () => go(id)
+    if (!boleh) { const k = ix?.find(x => x.id === kini); return { ket: <p><b>Masih terkunci.</b> Selesaikan {k ? <b>{k.idn}</b> : 'gedung sebelumnya'} dulu, atau buktikan kamu sudah bisa.</p>, utama: ['Tes untuk lompat ke sini', () => go(`lompat-${id}`)], kedua: kini ? [`Kembali ke gedung ${nomorOf(kini)}`, keGedung(kini)] : undefined } }
+    if (sudah) return { ket: <><p>{u!.goal}</p><p class="ttd"><Centang />{s.lolos[id] === 1 ? 'Selesai, tes gedungnya lulus' : 'Dilewati, karena kamu lulus tesnya'}</p></>, kedua: ['Buka lagi', lihat],
+      utama: kini ? ['Ke gedung berikutnya', keGedung(kini)] : naik ? [`Lanjut ke ${naik.toUpperCase()}`, () => go(naik)] : [`Tes level ${L}`, () => { sfx('tap'); geser(GEDUNG, true) }] }
+    const { n, dari } = kemajuan(s, u!), t = tujuanOf(s, u!)
+    return { ket: <><p>{u!.goal}</p><div class="jl-maju"><span>{n < dari ? `${n} dari ${dari} langkah` : 'Semua langkah selesai, tinggal tesnya'}</span><i aria-hidden="true"><b style={`width:${(n / dari) * 100}%`} /></i></div></>, utama: [t.label, () => go(t.ke)], kedua: ['Lihat isinya', lihat] }
+  }
+  const p = id && !u ? null : isi(), nama = gedung[i].nama, tunjuk = !!id && boleh && !sudah && !sudahTutor('belajar')
+
+  return <main class="stadt ber-nav" data-sky={lv} ref={akar} style={`--kiri:${ruang.kiri}px`}>
+    <Kepala kini="belajar" />
+    <div class="lvl"><PilihLevel kini={lv} pilih={l => go(l)} semua={() => go('kota')} /></div>
+    <section class="street" aria-label={`Gedung level ${L}`}>
+      <Adegan sky={lv} gedung={gedung} pilih={i} ganti={geser} masuk={n => { if (n < GEDUNG || terbuka) go(gedung[n].id) }} ruang={ruang} />
+      {i > 0 && <button class="pnh kiri" aria-label="Gedung sebelumnya" onClick={() => pindah(i - 1)}><Kiri /></button>}
+      {i < GEDUNG && <button class="pnh kanan" aria-label={i === GEDUNG - 1 ? 'Ke tes level' : 'Gedung berikutnya'} onClick={() => pindah(i + 1)}><Kanan /></button>}
+    </section>
+    <section class="now kartu" aria-label="Gedung yang dipilih">
+      <p class="sr" role="status">{nama}{!boleh ? ', terkunci' : sudah ? ', selesai' : ''}</p>
+      <div class={`jl-isi ${arah}`} key={i}>
+        <div class="jl-atas"><span>{id ? `Gedung ${i + 1} dari ${GEDUNG}` : `Sesudah ${GEDUNG} gedung`}</span>{!boleh ? <em><span aria-hidden="true"><Gembok /></span>Terkunci</em> : sudah || (!id && lulus) ? <em class="ya"><Centang />{id ? 'Selesai' : 'Lulus'}</em> : null}<span class="ttk" aria-hidden="true">{gedung.map((g, n) => <i key={g.id} class={n === i ? 'on' : ''} />)}</span></div>
+        {p ? <><h1 ref={judul} tabIndex={-1}>{u?.idn ?? `Tes level ${L}`}</h1>{u && <p class="jl-de" lang="de">{u.de}</p>}
+          {id && !boleh && <p class="lbr">{u!.goal}</p>}{p.ket}
+          {id && !boleh && <a class="quiet" href={'#' + id}>Lihat isinya</a>}
+          <div class="jl-aksi"><button class="btn" onClick={() => { tandaiTutor('belajar'); p.utama[1]() }}>{p.utama[0]}{tunjuk && <Tunjuk />}</button>{p.kedua && <button class="btn alt" onClick={p.kedua[1]}>{p.kedua[0]}</button>}</div></>
+          : err ? <Gagal ulang={ulangi} /> : <p class="sr">Memuat</p>}
+      </div>
+    </section>
+  </main>
 }

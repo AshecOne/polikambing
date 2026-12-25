@@ -1,8 +1,7 @@
 import { loadSources, useLoad } from '../lib/content'
-import { useSave } from '../lib/store'
-import { go } from '../lib/util'
 import { Gagal } from '../ui/bits'
 import { Back } from '../ui/icons'
+import { Kepala } from '../ui/Kepala'
 const BASE: [string, string, string, string][] = [
   ['Tatoeba', 'https://tatoeba.org', 'CC BY 2.0 FR', 'Hampir semua kalimat latihan. Hanya kalimat dari penutur asli Jerman yang dipakai; nomor kalimatnya tertera di tiap soal.'],
   ['DWDS, daftar kata Goethe-Zertifikat A1–B1', 'https://www.dwds.de/lemma/wortschatz-goethe-zertifikat', 'rujukan', 'Dasar pemilihan kosakata A1 sampai B1 beserta artikelnya.'],
@@ -13,9 +12,9 @@ const BASE: [string, string, string, string][] = [
   ['Thorsten-Voice dan Kerstin, lewat Piper', 'https://github.com/thorstenMueller/Thorsten-Voice', 'CC0', 'Suara Jerman di aplikasi ini sintetis, dilatih dari rekaman penutur asli.'],
 ]
 export function Sumber() {
-  const s = useSave(), [t, err, ulangi] = useLoad(loadSources, 0), list = Object.values(t ?? {}).sort((a, b) => a.title.localeCompare(b.title))
-  return <main class="page"><header class="plain"><button class="icon" aria-label="Kembali" onClick={() => go(s.level)}><Back /></button><h1>Sumber materi</h1><p>Kalimat dan teks diambil dari sumber terbuka lalu dicocokkan otomatis dengan aslinya. Terjemahan Indonesia, penjelasan, dan soal pemahaman disusun untuk aplikasi ini.</p></header>
+  const [t, err, ulangi] = useLoad(loadSources, 0), list = Object.values(t ?? {}).sort((a, b) => a.title.localeCompare(b.title))
+  return <main class="kt ber-nav"><Kepala kini={null} /><div class="page"><header class="kt-j"><a class="kt-balik" href="#kata"><Back />Daftar kata</a><h1>Sumber materi</h1><p>Kalimat dan teks diambil dari sumber terbuka lalu dicocokkan otomatis dengan aslinya. Terjemahan Indonesia, penjelasan, dan soal pemahaman disusun untuk aplikasi ini.</p></header>
     <ul class="srcs">{BASE.map(([a, u, l, d]) => <li key={a}><a href={u} target="_blank" rel="noreferrer">{a}</a><em>{l}</em><p>{d}</p></li>)}</ul>
     {err && <Gagal apa="Daftar sumber" ulang={ulangi} />}
-    {!!list.length && <><h2>Teks dan rujukan tata bahasa</h2><ul class="srcs small">{list.map(x => <li key={x.url + x.title}><a href={x.url} target="_blank" rel="noreferrer">{x.title}</a><em>{x.lic}</em>{x.by && <p>{x.by}</p>}</li>)}</ul></>}</main>
+    {!!list.length && <><h2>Teks dan rujukan tata bahasa</h2><ul class="srcs small">{list.map(x => <li key={x.url + x.title}><a href={x.url} target="_blank" rel="noreferrer">{x.title}</a><em>{x.lic}</em>{x.by && <p>{x.by}</p>}</li>)}</ul></>}</div></main>
 }

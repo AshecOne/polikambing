@@ -23,12 +23,12 @@ export const sfx = (k: 'tap' | 'fit' | 'miss' | 'win' | 'stamp') => {
   } catch { /* audio diblokir */ }
 }
 
-let el: HTMLAudioElement | null = null, stopT = 0, nomor = 0, henti = 0, usai: (() => void) | null = null
+let el: HTMLAudioElement | null = null, stopT = 0, nomor = 0, henti = 0, bicara = false, tamat: (() => void)[] = []
 const sprite = (u: string) => loadVoice(u.slice(0, 2)).then(m => m[u] ?? {}, () => ({} as Record<string, [number, number]>))
 export const preloadAudio = (u: string) => { sprite(u) }
 /** Ada rekamannya, jadi pasti bisa diputar tanpa suara perangkat. */
 export const adaRekaman = (de: string, unit: string) => sprite(unit).then(m => de in m)
-const selesai = () => { const f = usai; usai = null; f?.() }
+const selesai = () => { const f = tamat; tamat = []; bicara = false; f.forEach(x => x()) }
 const diam = () => { nomor++; clearTimeout(stopT); el?.pause(); window.speechSynthesis?.cancel(); diamHP(); selesai() }
 
 /** Daftar suara peramban sering baru terisi sesaat setelah diminta pertama kali. */
@@ -40,11 +40,12 @@ const suaraDe = async (): Promise<SpeechSynthesisVoice[]> => {
 }
 export type Said = 'mp3' | 'device' | 'none'
 /** Ucapkan teks Jerman. unit = berkas suara tempat kalimat itu direkam. Tanpa rekaman dipakai suara perangkat.
- * onEnd dipanggil tepat sekali: saat habis, dihentikan, atau tidak bisa berbunyi. */
-export async function say(de: string, unit?: string, onEnd?: () => void): Promise<Said> {
+ * onEnd dipanggil tepat sekali: saat habis, dihentikan, atau tidak bisa berbunyi. jeda = milidetik sebelum mulai; suara lain atau hush() membatalkannya. */
+export async function say(de: string, unit?: string, onEnd?: () => void, jeda = 0): Promise<Said> {
   diam()
   const slow = get().slow, ini = nomor, batal = () => ini !== nomor
-  usai = onEnd ?? null
+  bicara = true; if (onEnd) tamat.push(onEnd)
+  if (jeda) { await new Promise(r => setTimeout(r, jeda)); if (batal()) return 'mp3' }
   if (unit) {
     const at = (await sprite(unit))[de]
     if (batal()) return 'mp3'
@@ -68,7 +69,10 @@ export async function say(de: string, unit?: string, onEnd?: () => void): Promis
   const u = new SpeechSynthesisUtterance(de); u.lang = 'de-DE'; u.voice = v.find(x => x.localService) ?? v[0]; u.rate = slow ? 0.7 : 0.95; u.onend = u.onerror = () => { if (!batal()) selesai() }
   window.speechSynthesis.speak(u); return 'device'
 }
-/** Hentikan semua suara: pindah layar, mulai merekam, atau aplikasi dijeda. */
+export const sedangBicara = () => bicara
+/** Tunggu ucapan yang sedang berbunyi. true = habis sampai akhir; false = dipotong (suara lain diputar, layar ditinggalkan), jadi jangan disambung. */
+export const setelahHabis = () => { const ini = nomor; return bicara ? new Promise<boolean>(r => { tamat.push(() => r(ini === nomor)) }) : Promise.resolve(true) }
+/** Hentikan semua suara: pindah soal, pindah layar, mulai merekam, atau aplikasi dijeda. */
 export function hush() { henti++; diam() }
 /** Berubah setiap kali suara dihentikan dari luar. Rangkaian rekaman memakainya untuk tahu bahwa ia tidak boleh lanjut. */
 export const hentiKe = () => henti

@@ -1,0 +1,81 @@
+/* ---- layar pertama ---- HP: kambing di atas, pertanyaannya di bawah. Desktop: pertanyaannya di kiri, kambingnya di kanan, seperti halaman depan Polikambing. */
+.awl{--tepi:max(18px,min(3.4vw,49px));position:relative;display:grid;grid-template:auto minmax(200px,1fr) auto/minmax(0,1fr);min-height:100dvh;overflow:clip;background:var(--sky);color:var(--onsky)}
+.awl .kpl{grid-area:1/1}
+.awl-adegan{grid-area:1/1/3/2;position:relative;z-index:0}
+.awl-isi{grid-area:3/1;position:relative;z-index:2;display:grid;gap:18px;padding:4px var(--tepi) max(20px,calc(var(--bawah) + 12px));animation:awl-naik .6s var(--luncur)}
+.awl h1{font-size:clamp(32px,9.2vw,46px);font-weight:900;font-stretch:104%;line-height:1.02}
+.awl-isi>div{display:grid;gap:10px}
+.awl .btn{width:100%;min-height:64px;padding:10px 20px;font-size:19px}.awl .btn small{display:block;margin-top:3px;font:500 15px/1.3 var(--text)}
+@keyframes awl-naik{from{opacity:0;translate:0 24px}}
+@media(max-height:719px) and (max-width:859px){.awl-isi{gap:12px}.awl h1{font-size:29px}.awl .btn{min-height:58px;padding-block:7px;font-size:18px}}
+@media(min-width:860px){
+  .awl{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}.awl-adegan{grid-area:1/1/3/2}
+  .awl-isi{grid-area:2/1;align-self:center;justify-self:start;width:min(46vw,640px);gap:clamp(24px,4.4vh,40px);padding:0 0 5vh var(--tepi)}
+  .awl h1{font-size:clamp(40px,min(5vw,9.2vh),74px)}
+  .awl-isi>div{max-width:420px;gap:14px}.awl .btn{min-height:70px;font-size:21px}.awl .btn small{font-size:16px}
+}
+
+/* ---- halaman Ulang, Tes, dan semua level ---- kartu kertas di atas langit level yang sedang dikerjakan */
+.hal{min-height:100dvh;padding-bottom:var(--nav);background:var(--sky);color:var(--onsky)}
+.hal-isi{width:min(1080px,100%);margin:0 auto;padding:14px max(16px,min(3.4vw,49px)) 32px;display:grid;gap:18px}
+.hal .kartu{padding:20px}
+.hal h1{font-size:clamp(28px,7.4vw,40px);font-stretch:104%}.hal h2{font-size:20px;line-height:1.2}
+.hal-ket{color:var(--soft);line-height:1.4}
+.hal-judul{display:flex;align-items:center;gap:16px}
+.hal-utama{display:grid;gap:12px;justify-items:start;align-content:start}.hal-utama .btn{margin-top:6px}
+@media(max-width:480px){.hal-utama .btn{width:100%}}
+/* HP: isi yang pendek duduk di tengah layar, bukan menempel di atas */
+@media(max-width:859px){.hal{display:flex;flex-direction:column}.hal-isi{flex:1 0 auto;align-content:center}}
+/* Desktop: kedua kartu sama tinggi dan duduk di tengah layar. Sisa tingginya diisi kambing di atas bidang warna langit di kartu kiri, dan isi daftarnya di kartu kanan. */
+@media(min-width:860px){
+  .hal{display:flex;flex-direction:column}.hal-isi{flex:1 0 auto;align-content:center;gap:24px;padding-block:20px 40px}.all .hal-isi{align-content:start}
+  .hal .kartu{padding:28px}.hal-isi:has(>.hal-utama:only-child){width:min(660px,100%)}
+  .hal-isi.dua{grid-template-columns:repeat(2,minmax(0,1fr))}.hal-isi.dua>.kartu{display:flex;flex-direction:column}
+  .hal-utama{align-items:flex-start}.hal-judul{flex:1 0 auto;align-self:stretch;justify-self:stretch;display:grid;grid-template:minmax(clamp(120px,22vh,190px),1fr) auto/minmax(0,1fr);align-items:stretch;gap:20px}
+  .hal-judul::before{content:"";grid-area:1/1;border-radius:14px;background:color-mix(in srgb,var(--sky) 30%,var(--kertas))}
+  .hal-judul .kmb{grid-area:1/1;place-self:center}.hal-judul .kmb svg{width:clamp(88px,16vh,140px);height:auto}.hal-judul h1{grid-area:2/1}
+  .hal .dts{flex:1;display:grid;grid-auto-rows:1fr}.dts button{height:100%}
+}
+
+/* kata yang jatuh tempo, sebagai balok polos: warnanya justru yang akan ditanyakan */
+.ulg-kata{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 6px}
+.ulg-kata li{padding:7px 12px 8px;border-radius:8px;background:light-dark(#efe4d3,#343640);box-shadow:0 3px 0 light-dark(#dccbb3,#1b1c22);font:650 16px/1.2 var(--disp);font-stretch:92%}
+.ulg-kata .sisa{background:none;box-shadow:none;padding-inline:4px;font:500 16px/1.2 var(--text)}
+/* berapa kata ditanya lagi tiap hari: makin banyak, makin tinggi baloknya */
+.jdw{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end}
+.jdw li{display:grid;justify-items:center;gap:6px;text-align:center}.jdw b{font:750 17px/1 var(--disp)}
+.jdw i{width:100%;max-width:44px;height:calc(6px + var(--t)*84px);border-radius:6px;background:light-dark(#d8c4a5,#565a69);box-shadow:inset 0 -5px 0 #0000001c}
+.jdw .nol i{height:6px;box-shadow:none;background:light-dark(#ece2d3,#33353e)}.jdw .nol b{color:var(--soft);font-weight:500}.jdw .kini i{background:var(--ink)}
+.jdw small{font-size:13px;line-height:1.2;color:var(--soft)}
+@media(min-width:860px){.jdw{flex:1;gap:10px;align-items:stretch;min-height:230px}.jdw li{display:flex;flex-direction:column;align-items:center}.jdw li::before{content:"";flex:calc(1 - var(--t)) 1 0px}.jdw i{flex:var(--t) 0 6px;height:auto}.jdw small{font-size:14px}}
+
+/* tes level */
+.dts{list-style:none;margin:8px 0 0;padding:0}
+.dts li+li{border-top:2px solid light-dark(#ecdfcc,#33353e)}
+.dts button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:2px 12px;width:100%;min-height:62px;padding:8px 4px;text-align:left}
+.dts b{font:850 23px/1 var(--disp)}.dts span{font-weight:600;line-height:1.3}.dts span small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.dts svg:not(.gmb){width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.dts .gmb{font-size:20px;margin-right:2px}
+.dts .kunci b,.dts .kunci .gmb{color:var(--soft)}.dts .kunci span{font-weight:400}
+.dts .ya{font-style:normal;display:inline-flex;align-items:center;gap:6px;color:light-dark(#17683f,#7fd3a6)}.dts .ya svg{width:16px;height:16px}
+.dts mark{background:var(--ink);color:var(--kertas);padding:2px 9px 3px;border-radius:8px;font-size:15px}
+@media(hover:hover){.dts button:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}}
+
+/* akhir ulangan dan campuran */
+.mx-aksi{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:min(100%,460px);margin-top:8px}.mx-aksi .btn{flex:1 1 200px}
+.ask.center .grb{text-align:left}
+
+/* tes penempatan: pilihan awal dan hasilnya, di tengah layar */
+.cr{flex:1 0 auto;display:grid;align-content:center;justify-items:start;gap:14px;width:min(600px,100%);margin:0 auto;padding:12px 18px max(28px,calc(var(--bawah) + 16px))}
+.cr h1{font-size:clamp(30px,8vw,44px);font-weight:900;font-stretch:104%}.cr>p{max-width:52ch;font-size:17px;line-height:1.45}
+.cr-pilih{display:grid;gap:14px;width:100%;margin-top:8px}
+.cr-pilih button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 14px;width:100%;min-height:76px;padding:12px 18px 14px;border-radius:calc(var(--r) + 4px);background:var(--kertas);color:var(--ink);box-shadow:0 6px 0 var(--kertas-tepi);text-align:left;transition:translate .08s,box-shadow .08s}
+.cr-pilih button:active{translate:0 4px;box-shadow:0 2px 0 var(--kertas-tepi)}
+.cr-pilih b{font:800 20px/1.2 var(--disp)}.cr-pilih small{grid-column:1;font-size:16px;line-height:1.35;color:var(--soft)}
+.cr-pilih svg{grid-area:1/2/3/3;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cr .btn{width:min(100%,420px);margin-top:8px}
+/* jejak level: yang terbuka terisi, tempat mulainya ditandai */
+.cr-jejak{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%}
+.cr-jejak li{display:grid;justify-items:center;align-content:center;gap:4px;min-height:72px;border-radius:var(--r);background:#0000001a;font:850 20px/1 var(--disp)}
+.cr-jejak small{font:500 13px/1.1 var(--text)}.cr-jejak .gmb{font-size:15px}
+.cr-jejak .buka{background:var(--kertas);color:var(--ink);box-shadow:0 5px 0 var(--kertas-tepi)}.cr-jejak .kini{background:#1b1c20;color:#fff;box-shadow:0 5px 0 #0006}
+@media(max-height:719px) and (max-width:859px){.cr>.kmb{display:none}.cr h1{font-size:28px}.cr{gap:10px}.cr>p{font-size:16px}.cr-pilih{gap:12px}.cr-pilih button{min-height:68px;padding-block:9px 11px}}

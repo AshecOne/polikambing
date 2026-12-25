@@ -1,18 +1,19 @@
 import { jamakOf } from '../lib/kata'
-import type { GameId, Word } from '../lib/types'
-/** Tiap pekerjaan punya satu fungsi. Urutan = urutan yang disarankan, bukan kunci. */
-export const WORK: { id: GameId | 'regel'; de: string; name: string; fn: string }[] = [
-  { id: 'artikel', de: 'Farbe', name: 'Cat balok', fn: 'Arti kata dan der, die, das' },
-  { id: 'regel', de: 'Bauplan', name: 'Baca denah', fn: 'Aturan tata bahasa unit ini' },
-  { id: 'satz', de: 'Schiene', name: 'Rel kalimat', fn: 'Urutan kata, lalu bangun ulang' },
-  { id: 'endung', de: 'Rolle', name: 'Gulungan', fn: 'Bentuk kata yang pas' },
-  { id: 'hoeren', de: 'Radio', name: 'Radio tukang', fn: 'Menangkap bunyi dan ejaan' },
-  { id: 'jamak', de: 'Mehrzahl', name: 'Gandakan balok', fn: 'Bentuk jamak' },
-  { id: 'werk', de: 'Kupplung', name: 'Sambung kata', fn: 'Membentuk kata baru' },
-  { id: 'fehler', de: 'Inspektion', name: 'Cari retakan', fn: 'Memperbaiki kesalahan khas' },
-  { id: 'gespraech', de: 'Gespräch', name: 'Ngobrol', fn: 'Bicara dengan nada yang tepat' },
-  { id: 'lesen', de: 'Aushang', name: 'Cari bukti', fn: 'Memahami teks asli' },
-  { id: 'schreiben', de: 'Bautagebuch', name: 'Buku proyek', fn: 'Menulis bebas' },
+import type { LangkahId, Word } from '../lib/types'
+/** Langkah di satu gedung, berurutan. Namanya mengatakan apa yang dilakukan, bukan kiasan. */
+export const WORK: { id: LangkahId; name: string; fn: string }[] = [
+  { id: 'kenal', name: 'Kenalan kata', fn: 'Arti, bunyi, dan warna 16 kata' },
+  { id: 'artikel', name: 'der, die, das', fn: 'Pilih warna yang cocok' },
+  { id: 'regel', name: 'Aturannya', fn: 'Tata bahasa gedung ini' },
+  { id: 'satz', name: 'Susun kalimat', fn: 'Urutan kata yang benar' },
+  { id: 'endung', name: 'Pilih bentuk', fn: 'Akhiran dan bentuk yang pas' },
+  { id: 'hoeren', name: 'Dengar', fn: 'Susun yang kamu dengar' },
+  { id: 'jamak', name: 'Bentuk jamak', fn: 'Dari satu menjadi banyak' },
+  { id: 'werk', name: 'Gabung kata', fn: 'Dua kata menjadi satu' },
+  { id: 'fehler', name: 'Cari yang salah', fn: 'Temukan dan perbaiki' },
+  { id: 'gespraech', name: 'Ngobrol', fn: 'Balas dengan nada yang tepat' },
+  { id: 'lesen', name: 'Baca teks', fn: 'Tunjuk kalimat jawabannya' },
+  { id: 'schreiben', name: 'Tulis sendiri', fn: 'Tambahan, tidak wajib' },
 ]
-/** Pekerjaan di satu gedung. "Gandakan balok" hanya ada bila cukup banyak katanya yang punya jamak. */
+/** Langkah di satu gedung. "Bentuk jamak" hanya ada bila cukup banyak katanya yang punya jamak. */
 export const workOf = (u: { words: Word[] }) => WORK.filter(w => w.id !== 'jamak' || u.words.filter(jamakOf).length >= 4)

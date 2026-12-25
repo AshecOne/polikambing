@@ -2,28 +2,41 @@
 
 Ruang Jerman di [Polikambing](../README.md): game belajar bahasa Jerman A1 sampai C2 untuk penutur bahasa Indonesia.
 
-Kata adalah balok. Satu unit adalah satu gedung dari 16 balok, satu level adalah satu jalan, dan enam level adalah satu hari di kota: A1 subuh, C2 malam. Balok datang sebagai kayu polos. Setelah kamu tahu katanya, ia tercat menurut gendernya: **der** biru, **die** merah, **das** hijau, jamak kuning. Warna tidak dipakai untuk hal lain.
+Kata adalah balok. Satu unit adalah satu gedung dari 16 balok, satu level adalah satu jalan, dan enam level adalah satu hari di kota: A1 subuh, C2 malam. Balok datang sebagai kayu polos. Setelah kamu tahu katanya, ia tercat menurut gendernya: **der** biru polos, **die** merah bergaris, **das** hijau berbintik, jamak ungu bersilang. Warna kata tidak dipakai untuk hal lain. Tombol emas selalu berarti langkah berikutnya, dan satu layar paling banyak punya satu.
+
+## Alurnya
+1. Pengguna baru langsung ditanya: sudah pernah belajar bahasa Jerman? Belum: mulai dari kata pertama. Sudah: tes penempatan mencari levelnya.
+2. Langkah dalam satu gedung dibuka berurutan, lalu ditutup tes gedung. Lulus tes gedung (80%) membuka gedung berikutnya. Delapan gedung lolos, atau tes level 60%, membuka level berikutnya.
+3. Yang terkunci tetap bisa dilihat. Untuk masuk lebih cepat ada tes lompat.
+4. Tes penempatan dengan hasil B1 membuka semua isi A1 dan A2, lalu B1 dimulai dari gedung pertama.
+5. Yang sudah pernah dikerjakan tidak pernah terkunci lagi.
+
+Semua aturannya di `src/lib/jalur.ts`. Pertama kali sebuah permainan dibuka, kambing memperagakan cara mainnya; sesudahnya lewat tombol kambing di kepala layar.
 
 ## Isi
 | Bagian | Fungsi |
 |---|---|
-| Cat balok | arti kata dan der/die/das |
-| Baca denah | aturan tata bahasa unit, dengan jebakan khas orang Indonesia |
-| Rel kalimat | urutan kata, lalu bangun ulang dengan awal yang berbeda |
-| Gulungan | akhiran dan bentuk kata |
-| Radio tukang | menangkap bunyi |
-| Gandakan balok | bentuk jamak; muncul di gedung yang cukup banyak katanya punya jamak |
-| Sambung kata | kata majemuk dan awalan |
-| Cari retakan | menemukan dan memperbaiki kesalahan |
+| Kenalan kata | melihat dan mendengar 16 kata gedung sebelum ditanya apa pun |
+| der, die, das | artikel tiap kata |
+| Aturannya | aturan tata bahasa unit, dengan jebakan khas orang Indonesia |
+| Susun kalimat | urutan kata, lalu bangun ulang dengan awal yang berbeda |
+| Pilih bentuk | akhiran dan bentuk kata |
+| Dengar | menangkap bunyi |
+| Bentuk jamak | muncul di gedung yang cukup banyak katanya punya jamak |
+| Gabung kata | kata majemuk dan awalan |
+| Cari yang salah | menemukan dan memperbaiki kesalahan |
 | Ngobrol | percakapan dengan nada yang tepat (du/Sie) |
-| Cari bukti | membaca teks asli dan menunjuk kalimat buktinya |
-| Buku proyek | menulis bebas |
-| Perbaiki balok | ulangan berkala, paling banyak 10 kata sekali jalan |
-| Keliling jalan / kota | campuran satu level atau semua level |
-| Cari levelku | tes pendek untuk tahu mulai dari level mana |
+| Baca teks | membaca teks asli dan menunjuk kalimat buktinya |
+| Tulis sendiri | menulis bebas; tambahan, tidak wajib |
+| Tes gedung, tes lompat | membuktikan satu atau beberapa gedung sekaligus |
+| Ulang kata | ulangan berkala, paling banyak 10 kata sekali jalan |
+| Latihan campuran | satu level atau semua level yang sudah terbuka |
+| Cek levelku | tes penempatan |
 | Tes level (Bauabnahme) | simulasi ringkas format Goethe, hasilnya daftar gedung yang perlu diulang |
 
-Tidak ada yang terkunci, tidak ada nyawa, dan tidak ada hitungan hari beruntun.
+Tidak ada nyawa dan tidak ada hitungan hari beruntun.
+
+Kotanya 3D (`src/kota3d`, three.js): denah 16 balok yang sama di `src/buildings` dibentuk menjadi balok kayu, dan kambingnya model yang sama dengan halaman depan. Perangkat tanpa WebGL mendapat gambar datarnya.
 
 Menjalankan, membangun APK, dan tes: lihat [README utama](../README.md). Perintah di bawah dijalankan dari folder utama repo. Kode yang hanya berlaku di Android ada di `src/lib/native.ts`.
 

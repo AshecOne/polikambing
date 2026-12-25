@@ -1,15 +1,16 @@
 import type { Rule } from '../lib/types'
-import { From, Say } from '../ui/bits'
+import { From, Kaki, Papan, Say } from '../ui/bits'
 const Hi = ({ de, hi }: { de: string; hi: string[] }) => {
   const parts: (string | { h: string })[] = [de]
   hi.forEach(h => { const i = parts.findIndex(p => typeof p === 'string' && p.includes(h)); if (i < 0) return; const s = parts[i] as string, a = s.indexOf(h); parts.splice(i, 1, s.slice(0, a), { h }, s.slice(a + h.length)) })
   return <>{parts.map((p, i) => (typeof p === 'string' ? p : <mark key={i}>{p.h}</mark>))}</>
 }
+/** Aturan tata bahasa gedung ini: langkah bernomor, contoh yang bisa didengar, tabel, lalu satu kesalahan yang sering terjadi. */
 export function Regel({ r, unit, done }: { r: Rule; unit: string; done: () => void }) {
-  return <><article class="sheet rule"><h2 lang="de">{r.title}</h2>
-    {r.say.map((s, i) => <p key={i}>{s}</p>)}
-    <div class="show">{r.show.map(x => <div key={x.de}><p lang="de"><Hi de={x.de} hi={x.hi} /> <Say de={x.de} unit={unit} /></p><small>{x.id}</small></div>)}</div>
-    {r.table && <div class="scroll"><table><thead><tr>{r.table.head.map((h, i) => <th key={i}>{h}</th>)}</tr></thead><tbody>{r.table.rows.map((w, i) => <tr key={i}>{w.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table></div>}
-    <p class="trap"><b>Jebakan.</b> {r.trap}</p><From src={r.refs} /></article>
-    <footer class="foot"><div class="note">Aturan ini langsung dipakai di permainan berikutnya.</div><button class="btn inv" onClick={done}>Paham</button></footer></>
+  return <><Papan kelas="lebar" perintah="Baca aturannya"><article class="sheet rule"><h3 lang="de">{r.title}</h3>
+    <ol class="langkah">{r.say.map((s, i) => <li key={i}>{s}</li>)}</ol>
+    <div class="bukti"><div class="show">{r.show.map(x => <div key={x.de}><Say de={x.de} unit={unit} /><p lang="de"><Hi de={x.de} hi={x.hi} /></p><small>{x.id}</small></div>)}</div>
+      {r.table && <div class="scroll"><table><thead><tr>{r.table.head.map((h, i) => <th key={i}>{h}</th>)}</tr></thead><tbody>{r.table.rows.map((w, i) => <tr key={i}>{w.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table></div>}</div>
+    <div class="trap"><b>Hati-hati</b><p>{r.trap}</p></div><From src={r.refs} /></article></Papan>
+    <Kaki aksi={<button type="button" class="btn" onClick={done}>Paham</button>} /></>
 }

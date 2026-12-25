@@ -55,6 +55,8 @@ export interface Unit {
   schreiben: Schreiben
 }
 
+/** Langkah di satu gedung selain permainannya: kenal = kenalan 16 kata, regel = aturan. Penutupnya tes gedung (lib/jalur.ts). */
+export type LangkahId = GameId | 'regel' | 'kenal'
 export type GameId = 'artikel' | 'jamak' | 'satz' | 'endung' | 'hoeren' | 'gespraech' | 'fehler' | 'werk' | 'lesen' | 'schreiben'
 
 /** Tes level, mengikuti bentuk Goethe-Zertifikat */

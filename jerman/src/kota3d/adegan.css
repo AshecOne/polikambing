@@ -1,0 +1,30 @@
+/* Kota 3D. Kanvasnya tembus; matahari atau bulannya lingkaran CSS di belakangnya. */
+.adegan{position:absolute;inset:0;overflow:hidden;background:var(--sky);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;transition:background-color .6s}
+.adegan:active{cursor:grabbing}.adegan.kambing{cursor:default}
+.adegan canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s}.adegan.ya canvas{opacity:1}
+@keyframes adg-muncul{from{opacity:0}}
+/* Selama kotanya dimuat: rumah kecil yang disusun balok demi balok, di tengah bagian yang nanti berisi gedungnya. Hanya opacity dan translate, supaya tetap mulus saat WebGL disiapkan. */
+.adg-muat{position:absolute;display:grid;place-items:center;pointer-events:none;animation:adg-muncul .25s backwards;transition:opacity .3s}.adegan:is(.ya,.datar) .adg-muat{opacity:0}
+.adg-muat span{position:relative;width:104px;height:92px}
+.adg-muat span::before{content:"";position:absolute;inset:auto 0 0;height:12px;border-radius:6px;background:#fffaf3;box-shadow:inset 0 -4px 0 #0000001f}
+.adg-muat i{position:absolute;height:26px;border-radius:5px;background:#efd0a2;box-shadow:inset 0 2px 0 #ffffff73,inset 0 -5px 0 #0000001c;animation:adg-susun 2.2s calc(var(--n)*.15s) cubic-bezier(.3,.7,.4,1) infinite backwards}
+.adg-muat i:nth-child(1){--n:0;left:16px;bottom:12px;width:35px}.adg-muat i:nth-child(2){--n:1;right:16px;bottom:12px;width:35px}.adg-muat i:nth-child(3){--n:2;left:16px;bottom:39px;width:72px}
+.adg-muat i:nth-child(4){--n:3;left:10px;bottom:66px;width:84px;border-radius:0;background:#dcb079;box-shadow:none;clip-path:polygon(50% 0,100% 100%,0 100%)}
+@keyframes adg-susun{0%{opacity:0;translate:0 -34px}12%{opacity:1;translate:0 0}16%{translate:0 -3px}20%,78%{opacity:1;translate:0 0}90%,100%{opacity:0;translate:0 0}}
+.adegan::before{content:"";position:absolute;left:var(--sx);top:calc(var(--sy)*.62);width:clamp(120px,24vmin,260px);aspect-ratio:1;border-radius:50%;translate:-50% 0;background:var(--sun);opacity:.85;transition:left .8s var(--luncur),top .8s var(--luncur),background-color .6s}
+.adg-langit{position:absolute;color:var(--sky);visibility:hidden}
+.adg-datar{position:absolute;inset:0;display:grid;place-items:end center;padding:70px 24px 24px}
+.adg-datar .bld{--u:min(calc(70cqw/var(--w)),calc(60cqh/var(--h)),30px);width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u))}.adegan.datar{container-type:size}
+/* Penanda baru tampil setelah tahu letak gedungnya. Tanpa WebGL (.datar) semuanya sebaris di atas */
+.adg-tanda{position:absolute;inset:0;pointer-events:none;visibility:hidden}.adegan:is(.ya,.datar) .adg-tanda{visibility:visible;animation:adg-muncul .35s .15s backwards}
+.adegan.datar .adg-tanda{display:flex;gap:6px;justify-content:center;align-items:flex-start;padding-top:64px}
+.adg-no{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;will-change:transform}
+.adegan.datar .adg-no{position:relative;width:44px;height:44px}.adegan.datar .adg-no span{left:50%;top:3px;margin-left:-19px}
+.adg-no span{position:absolute;left:-19px;top:-38px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--kertas);color:var(--ink);font:850 17px/1 var(--disp);box-shadow:0 4px 0 #0000002b;pointer-events:auto;transition:scale .25s var(--ease),background-color .2s}
+.adg-no span::before{content:"";position:absolute;inset:-6px}
+.adg-no span::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;translate:-50% 0;rotate:45deg;background:inherit;border-radius:2px;z-index:-1}
+.adg-no svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.adg-no.lolos span{background:#1f7a4d;color:#fff}.adg-no.kunci span{color:var(--soft)}
+.adg-no[aria-pressed=true] span{scale:1.28}
+.adg-no:focus-visible{outline:0}.adg-no:focus-visible span{outline:3px solid var(--onsky);outline-offset:3px}
+@media(hover:hover){.adg-no:hover span{scale:1.14}.adg-no[aria-pressed=true]:hover span{scale:1.28}}

@@ -93,7 +93,7 @@ npm run apk -- pasang    # sama, lalu pasang ke HP yang tersambung USB
 
 Situs yang sama, dibungkus dengan [Capacitor](https://capacitorjs.com). Perlu Android Studio (SDK dan JDK 21). APK ini untuk mencoba di HP sendiri; Play Store meminta AAB yang ditandatangani dengan kunci rilis.
 
-- **Folder `android/`, APK, dan AAB sengaja tidak masuk git.** Ikon, izin, dan pengaturan Gradle ada di sana, jadi simpan cadangannya sendiri.
+- **Folder `android/`, APK, dan AAB sengaja tidak masuk git.** Ikon, izin, kunci potret, dan pengaturan Gradle ada di sana, jadi simpan cadangannya sendiri.
 - Nomor versi diatur di `package.json` saja, dan harus naik di setiap rilis. Angka kedua dan ketiga paling besar 99.
 - Jangan ubah `appId` di `capacitor.config.json` setelah aplikasi terbit: Play Store menganggapnya aplikasi lain. Menambah `hostname` atau `androidScheme` di sana menghapus progres pengguna.
 
