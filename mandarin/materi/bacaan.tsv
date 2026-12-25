@@ -1,0 +1,579 @@
+#	n1	Halo
+0	Halo!
+1	Saya Li Ming.
+2	Saya orang Tiongkok.
+3	Siapa namamu?
+4	Nama saya Wang Xiaowen.
+5	Senang berkenalan denganmu.
+#	n2	Keluargaku
+0	Ada empat orang di keluargaku.
+1	Ayah, ibu, kakak perempuan, dan aku.
+2	Ayah seorang dokter.
+3	Ibu seorang guru.
+4	Kakak perempuanku seorang pelajar.
+5	Aku sayang keluargaku.
+#	n3	Makan
+0	Aku lapar.
+1	Aku ingin makan.
+2	Aku suka makan nasi.
+3	Aku juga suka mi.
+4	Masakan Ibu enak sekali.
+5	Terima kasih, Bu!
+#	n12	Hariku
+0	Saya bangun pukul tujuh setiap hari.
+1	Setelah bangun, saya sarapan.
+2	Saya berangkat kerja pukul delapan.
+3	Siang hari saya makan di kantor.
+4	Sore hari saya sangat sibuk.
+5	Pukul enam saya pulang.
+6	Malam hari saya menonton TV dan juga membaca buku.
+7	Saya tidur pukul sebelas.
+#	n14	Temanku
+0	Aku punya seorang teman baik.
+1	Namanya Xiaomei.
+2	Dia orang Tiongkok dan tinggal di Beijing.
+3	Xiaomei tinggi dan juga cantik.
+4	Dia suka menonton film.
+5	Kami sering makan bersama.
+6	Bahasa Mandarinnya sangat bagus, sedangkan bahasa Mandarinku kurang bagus.
+7	Jadi, dia mengajariku bahasa Mandarin.
+#	daily-2026-08-27-easy	Aku Bertanya kepada Seseorang
+0	Hari ini aku bertanya kepada seseorang.
+1	Dia tinggal di sebelah rumahku.
+2	Aku bertanya, "Kucing ini punya siapa?"
+3	Dia menjawab, "Punya Guru Li."
+4	Dia berkata, "Beliau ada di rumah sakit."
+5	Aku melihat Xiaobai. Ia masih di luar pintu.
+#	daily-2026-08-31-easy	Mi Buatan Ibu
+0	Sekarang aku tidak tinggal di rumah.
+1	Aku ingin sekali makan mi buatan Ibu.
+2	Hari ini aku melihat beberapa tulisan di dalam buku.
+3	Itu tulisan Ibu.
+4	Di situ tertulis cara membuat mi.
+5	Aku senang sekali.
+#	daily-2026-09-02-easy	Aku Menelepon Ibu
+0	Aku menelepon Ibu.
+1	Aku berkata, "Aku sudah membuat mi resep Ibu."
+2	Aku berkata, "Tapi rasanya tidak enak."
+3	Ibu tertawa.
+4	Ibu berkata, "Semuanya sudah tertulis di situ."
+5	Aku berkata, "Ada satu yang kurang."
+#	n5	Belajar Bahasa Mandarin
+0	Saya belajar bahasa Mandarin.
+1	Bahasa Mandarin sangat menarik.
+2	Guru saya orang Tiongkok.
+3	Dia sangat baik.
+4	Saya belajar setiap hari.
+5	Saya ingin pergi ke Tiongkok.
+#	n7	Guruku
+0	Guruku bermarga Wang.
+1	Beliau masih sangat muda.
+2	Beliau mengajari kami bahasa Inggris.
+3	Pelajarannya sangat menarik.
+4	Kami semua sangat menyukainya.
+5	Beliau sering tersenyum.
+#	n13	Naik Bus
+0	Rumahku jauh dari kantor.
+1	Setiap hari aku naik bus ke tempat kerja.
+2	Halte bus ada di depan rumahku.
+3	Aku naik bus nomor tiga.
+4	Penumpang di dalam bus banyak.
+5	Aku sering berdiri.
+6	Dua puluh menit kemudian, aku sampai di kantor.
+7	Naik bus tidak mahal, hanya dua yuan.
+#	n17	Pergi ke Sekolah
+0	Aku seorang pelajar, tahun ini berumur dua belas tahun.
+1	Sekolahku tidak jauh.
+2	Setiap hari aku berjalan kaki ke sekolah.
+3	Perjalanannya memakan waktu lima belas menit.
+4	Aku sampai di sekolah pukul delapan pagi.
+5	Pagi hari kami ada empat jam pelajaran.
+6	Aku paling suka pelajaran bahasa Mandarin.
+7	Pukul empat sore aku pulang.
+#	b13	Menelepon
+0	Halo, apakah ini Xiao Li?
+1	Ya, ini aku. Kamu siapa?
+2	Aku teman sekelasmu, Xiao Wang.
+3	Besok kamu ada waktu?
+4	Aku ingin mengajakmu makan.
+5	Boleh, pukul berapa?
+6	Pukul tujuh malam, di tempat biasa.
+7	Oke, sampai besok.
+8	Sampai jumpa.
+#	b17	Menanyakan Jalan
+0	Permisi, stasiun kereta bawah tanah ada di mana?
+1	Stasiunnya ada di depan.
+2	Jalan lurus terus selama lima menit.
+3	Lalu belok kanan.
+4	Nanti kamu akan melihatnya.
+5	Terima kasih.
+6	Sama-sama.
+7	Permisi, apakah bandara jauh dari sini?
+8	Tidak terlalu jauh, tiga puluh menit naik bus.
+#	b19	Naik Bus
+0	Di tempat tinggalku tidak ada kereta bawah tanah.
+1	Jadi, aku sering naik bus.
+2	Halte bus ada tepat di depan pintu rumahku.
+3	Aku naik bus nomor tiga ke sekolah.
+4	Harga tiketnya dua yuan.
+5	Kadang-kadang penumpang di dalam bus banyak.
+6	Biasanya aku memberikan tempat duduk kepada orang lanjut usia.
+7	Bus sedikit lebih lambat daripada kereta bawah tanah.
+8	Tetapi lebih murah daripada kereta bawah tanah.
+#	b20	Rencana Akhir Pekan
+0	Besok hari Sabtu.
+1	Aku ingin pergi jalan-jalan bersama teman.
+2	Pagi hari kami akan berlari di taman.
+3	Siang hari kami akan makan di restoran.
+4	Sore hari kami akan menonton film.
+5	Filmnya baru dan sangat bagus.
+6	Malam hari kami akan memasak bersama.
+7	Kami memasak masakan Tiongkok dan Jepang.
+8	Akhir pekan kami berlalu dengan sangat menyenangkan.
+#	c1	Burung Kecil Minum Air
+0	Seekor burung kecil sangat haus.
+1	Ia ingin minum air.
+2	Ia melihat sebuah botol.
+3	Di dalam botol ada air, tetapi airnya sedikit sekali.
+4	Burung kecil itu tidak bisa menjangkau airnya.
+5	Ia berpikir sejenak, lalu melihat kerikil di dekatnya.
+6	Burung kecil itu memasukkan kerikil satu per satu ke dalam botol.
+7	Air pun perlahan-lahan naik.
+8	Akhirnya, burung kecil itu bisa minum.
+9	Burung kecil itu pintar sekali!
+#	n16	Empat Musim
+0	Dalam setahun ada empat musim.
+1	Musim semi tidak dingin dan tidak panas.
+2	Bunga-bunga musim semi sangat indah.
+3	Musim panas sangat panas, aku sering berenang.
+4	Cuaca musim gugur paling enak.
+5	Pada musim gugur ada banyak buah.
+6	Musim dingin sangat dingin, kadang-kadang turun salju.
+7	Aku paling suka musim gugur.
+#	n15	Di Restoran
+0	Hari ini aku dan temanku pergi makan ke restoran.
+1	Pelayan memberi kami daftar menu.
+2	Aku melihat-lihat, tetapi tidak tahu mau makan apa.
+3	Temanku berkata, "Ikan di sini enak sekali."
+4	Kami memesan ikan dan sayur hijau.
+5	Kami juga meminta dua mangkuk nasi.
+6	Makanannya segera datang.
+7	Kami makan dengan puas, semuanya delapan puluh yuan.
+#	b2	Pergi ke Beijing
+0	Bulan depan aku akan berwisata ke Beijing.
+1	Aku ingin melihat Tembok Besar.
+2	Aku juga ingin makan bebek panggang Beijing.
+3	Temanku tinggal di Beijing.
+4	Dia akan mengajakku ke banyak tempat.
+5	Aku sudah membeli tiket pesawat.
+6	Aku sangat menantikannya!
+#	b15	Berobat ke Dokter
+0	Hari ini aku kurang enak badan.
+1	Kepalaku sakit sekali.
+2	Ibu bilang aku sebaiknya pergi ke rumah sakit.
+3	Dokter bertanya kepadaku, "Apa keluhanmu?"
+4	Aku bilang kepalaku sakit dan aku juga batuk.
+5	Dokter menyuruhku minum obat dan banyak minum air.
+6	Katanya aku perlu beristirahat.
+7	Sore hari aku tidur di rumah.
+8	Malam harinya aku merasa agak baikan.
+#	b18	Meminjam Buku
+0	Aku sering pergi ke perpustakaan.
+1	Buku di perpustakaan banyak sekali.
+2	Hari ini aku meminjam tiga buku.
+3	Satu buku berbahasa Mandarin.
+4	Satu buku berbahasa Inggris.
+5	Satu lagi buku tentang sejarah.
+6	Untuk meminjam buku harus memakai kartu perpustakaan.
+7	Buku boleh dipinjam selama dua minggu.
+8	Aku suka membaca buku di rumah.
+#	c5	Surat Xiaomei
+0	Ayah dan Ibu tersayang:
+1	Sudah tiga bulan aku berada di Beijing.
+2	Kehidupan di Beijing sangat berbeda dengan di rumah.
+3	Musim dingin di sini jauh lebih dingin daripada di selatan.
+4	Aku sering memakai mantel tebal dan syal.
+5	Sekolahku ada di bagian utara kota.
+6	Setiap hari aku naik kereta bawah tanah ke kelas.
+7	Guru-gurunya sangat sungguh-sungguh, dan teman-teman sekelas juga ramah.
+8	Akhir pekan lalu, aku dan teman-teman pergi ke Tembok Besar.
+9	Tembok Besar benar-benar panjang dan juga megah.
+10	Aku memotret banyak foto, nanti kalau pulang akan kutunjukkan.
+11	Walaupun kadang-kadang rindu rumah, aku hidup dengan sangat gembira di sini.
+12	Ayah dan Ibu jangan khawatirkan aku.
+13	Nanti kalau libur, aku akan pulang menengok kalian.
+14	Putri yang menyayangi kalian, Xiaomei.
+#	i15	Mengikuti Wawancara Kerja
+0	Hari ini aku pergi wawancara di sebuah perusahaan.
+1	Pukul tujuh aku sudah bangun.
+2	Aku memakai pakaian terbaikku.
+3	Tempat wawancaranya agak jauh dari rumahku.
+4	Aku berangkat satu jam lebih awal.
+5	Sesampainya di perusahaan, aku menunggu sepuluh menit di meja resepsionis.
+6	Lalu pewawancara memanggilku masuk ke ruangannya.
+7	Dia mengajukan banyak pertanyaan kepadaku.
+8	Beberapa pertanyaan cukup sulit dijawab.
+9	Aku berusaha menjawab dengan jujur.
+10	Wawancaranya berlangsung selama empat puluh menit.
+11	Dia bilang akan mengabariku minggu depan.
+12	Aku berharap bisa mendapatkan pekerjaan ini.
+#	c2	Panda Raksasa
+0	Panda raksasa adalah harta nasional Tiongkok.
+1	Panda tinggal di pegunungan di barat daya Tiongkok.
+2	Bulunya berwarna hitam dan putih.
+3	Panda paling suka makan bambu.
+4	Setiap hari mereka makan bambu selama belasan jam.
+5	Pagi hari mereka tidur, sore hari memanjat pohon.
+6	Bayi panda berwarna merah muda saat baru lahir.
+7	Banyak wisatawan dari seluruh dunia datang untuk melihat mereka.
+8	Panda sungguh menggemaskan!
+#	c3	Selamat Tahun Baru Imlek
+0	Tahun Baru Imlek adalah hari raya terpenting di Tiongkok.
+1	Setiap Januari atau Februari, kami merayakan Imlek.
+2	Sebelum Imlek, seluruh keluarga bersama-sama membersihkan rumah.
+3	Kami menempelkan sajak berpasangan berwarna merah di pintu.
+4	Pada malam Tahun Baru, seluruh keluarga makan malam bersama.
+5	Semua orang suka makan pangsit dan ikan.
+6	Anak-anak menerima angpau dan gembira sekali.
+7	Malam hari kami bersama-sama menonton acara gala Imlek.
+8	Pukul dua belas, di luar ada banyak kembang api.
+9	Keesokan harinya, kami pergi ke rumah kerabat untuk mengucapkan selamat tahun baru.
+10	Semua orang saling mengucapkan "Selamat Tahun Baru".
+11	Imlek sungguh meriah!
+#	c6	Empat Musim di Tiongkok
+0	Tiongkok adalah negara yang sangat besar dengan empat musim yang jelas berbeda.
+1	Pada musim semi, segala sesuatu hidup kembali.
+2	Daun-daun baru tumbuh di pohon dan bunga pun bermekaran.
+3	Orang-orang pergi berjalan-jalan di taman dan melihat bunga sakura.
+4	Musim panas terasa panas dan lembap.
+5	Banyak orang berenang di pantai atau pergi ke pegunungan untuk menghindari panas.
+6	Musim panas di utara sedikit lebih singkat daripada di selatan.
+7	Musim gugur adalah musim yang paling nyaman.
+8	Cuacanya tidak dingin dan tidak panas, langitnya tinggi dan biru.
+9	Di Bukit Xiangshan di Beijing, daun merah musim gugur sangat indah.
+10	Pada musim dingin, di utara turun salju.
+11	Anak-anak suka membuat manusia salju dan perang bola salju.
+12	Musim dingin di selatan jarang turun salju, tetapi juga sangat dingin.
+13	Setiap musim memiliki keindahannya sendiri.
+#	i1	Perjalanan yang Tak Terlupakan
+0	Musim panas tahun lalu aku dan keluargaku pergi ke Yunnan.
+1	Pemandangan Yunnan sangat indah.
+2	Kami mendaki sebuah gunung yang sangat tinggi.
+3	Saat memandang ke bawah dari gunung, semuanya tampak seperti lukisan.
+4	Malam harinya kami menginap di sebuah desa kecil.
+5	Penduduk setempat sangat ramah.
+6	Mereka menjamu kami dengan banyak masakan khas daerah.
+7	Itu pertama kalinya aku mencoba masakan-masakan tersebut.
+8	Perjalanan ini membuatku belajar banyak hal.
+9	Aku tidak akan pernah melupakannya.
+#	i7	Kota dan Desa
+0	Banyak orang memperdebatkan mana yang lebih baik, kota atau desa.
+1	Di kota banyak peluang kerja dan transportasinya mudah.
+2	Tetapi tekanannya juga besar dan udaranya kurang bagus.
+3	Kehidupan di desa lebih lambat dan lebih tenang.
+4	Kita bisa menghirup udara segar.
+5	Tetapi pekerjaan sulit dicari.
+6	Pilihan setiap orang berbeda-beda.
+7	Aku lebih suka kota, tetapi sering pergi ke desa saat akhir pekan.
+#	i14	Belajar Menyetir
+0	Belakangan ini aku sedang belajar menyetir.
+1	Aku mendaftar di sebuah sekolah mengemudi.
+2	Instrukturnya sangat berpengalaman dan juga sabar.
+3	Saat pertama kali menyetir, aku gugup sekali.
+4	Tanganku terus gemetar.
+5	Instruktur menyuruhku untuk rileks.
+6	Lambat laun aku mulai terbiasa.
+7	Sekarang aku sudah belajar selama dua bulan.
+8	Bulan depan aku akan ujian.
+9	Kalau lulus, aku boleh menyetir di jalan raya.
+10	Aku berencana membeli sebuah mobil kecil.
+11	Kalau sudah punya mobil, bepergian akan jauh lebih mudah.
+#	u3	Masa-Masa Mencari Kerja
+0	Bulan lalu aku lulus kuliah dan mulai mencari pekerjaan.
+1	Aku mengirim lebih dari tiga puluh lamaran, tetapi hanya mendapat tiga panggilan wawancara.
+2	Setiap wawancara membuatku gugup, tetapi juga mengajariku banyak hal.
+3	Kadang-kadang aku bertanya-tanya apakah aku salah memilih jurusan.
+4	Teman-teman menasihatiku agar tidak terburu-buru, karena segala sesuatu memang sulit di awal.
+5	Kemarin aku akhirnya mendapatkan pekerjaan yang cukup memuaskan.
+6	Kalau dilihat lagi sekarang, masa-masa menunggu itu tidak sia-sia.
+7	Aku masih ingat bagaimana diriku saat wawancara pertama.
+8	Aku sudah tiba di bawah gedung perusahaan satu jam lebih awal.
+9	Karena terlalu gugup, aku mondar-mandir di luar.
+10	Pewawancara bertanya mengapa aku ingin melakukan pekerjaan ini.
+11	Jawaban yang sudah lama kusiapkan malah kusampaikan dengan berantakan.
+12	Belakangan barulah aku paham bahwa wawancara bukan sekadar menjawab pertanyaan.
+13	Mereka lebih ingin tahu orang seperti apa dirimu.
+14	Sekarang, saat duduk di meja kerjaku sendiri, aku masih sering teringat hari-hari itu.
+#	u10	Menyewa Rumah
+0	Setelah datang ke Beijing untuk bekerja, urusan besar pertama yang kulakukan adalah menyewa rumah.
+1	Aku melihat banyak foto rumah di internet, tetapi fotonya sering lebih bagus daripada aslinya.
+2	Kemudian seorang teman mengenalkanku kepada seorang agen.
+3	Dalam satu sore, dia mengajakku melihat empat rumah.
+4	Rumah pertama sangat dekat dengan stasiun kereta bawah tanah, tetapi terlalu mahal.
+5	Rumah kedua sewanya murah, tetapi gedungnya terlalu tua dan dapurnya kecil sekali.
+6	Rumah ketiga menghadap ke utara, sepanjang hari tidak terkena sinar matahari.
+7	Rumah terakhir ada di lantai enam tanpa lift, tetapi kamarnya bersih dan terang.
+8	Aku berdiri di depan jendela dan melihat sebatang pohon besar di bawah.
+9	Pohon itulah yang membuatku memutuskan untuk menyewanya.
+10	Saat menandatangani kontrak, aku membacanya dengan sangat teliti.
+11	Uang jaminannya sebesar sewa dua bulan, hal yang sangat lazim di Beijing.
+12	Pada malam pertama setelah pindah, aku duduk di lantai yang kosong sambil makan mi instan.
+13	Walaupun tidak ada perabot sama sekali, hatiku terasa sangat tenteram.
+#	i9	Festival Pertengahan Musim Gugur
+0	Festival Pertengahan Musim Gugur adalah hari raya yang sangat penting di Tiongkok.
+1	Biasanya jatuh pada bulan September atau Oktober.
+2	Pada hari itu bulan tampak bulat dan terang.
+3	Seluruh keluarga menikmati keindahan bulan bersama.
+4	Kami juga makan kue bulan.
+5	Kue bulan punya banyak rasa yang berbeda.
+6	Aku paling suka yang berisi pasta biji teratai dan kuning telur.
+7	Makna Festival Pertengahan Musim Gugur adalah berkumpulnya keluarga.
+8	Karena itu, banyak orang pulang kampung untuk merayakannya.
+#	u4	Jam Sibuk Pagi di Kereta Bawah Tanah Beijing
+0	Pukul delapan pagi, setiap gerbong kereta bawah tanah Beijing penuh sesak.
+1	Ada yang melihat ponsel, ada yang belum sepenuhnya terjaga.
+2	Saat kereta tiba di stasiun transit, semua orang serentak mendesak ke depan.
+3	Aku memeluk tasku erat-erat, takut terpisah dari barang-barangku.
+4	Pengeras suara berulang kali mengingatkan, "Jaga barang bawaan Anda, berdirilah dengan mantap dan berpegangan."
+5	Walaupun berdesakan, tidak ada yang mengeluh.
+6	Inilah irama kota: sebuah tekanan, sekaligus semacam gairah hidup yang kaya.
+7	Jalur 10 adalah salah satu jalur tersibuk di Beijing.
+8	Kadang-kadang harus menunggu dua atau tiga kereta baru bisa berdesakan naik.
+9	Di peron ada petugas yang membantu mendorong penumpang masuk ke gerbong.
+10	Di dalam gerbong hampir tidak ada yang berbicara.
+11	Yang terdengar hanya pengumuman dan suara ponsel.
+12	Di Stasiun Guomao, sebagian besar penumpang turun sekaligus.
+13	Gerbong mendadak lengang, dan akhirnya aku mendapat tempat duduk.
+14	Tetapi dua stasiun lagi, aku juga harus turun.
+#	u5	Tradisi Tahun Baru Imlek
+0	Tahun Baru Imlek adalah hari raya tradisional terpenting di Tiongkok.
+1	Di mana pun berada, orang akan berusaha pulang untuk berkumpul dengan keluarga.
+2	Pada malam menjelang Tahun Baru Imlek, seluruh keluarga berkumpul untuk makan malam bersama.
+3	Pangsit adalah hidangan wajib di utara, lambang keberuntungan.
+4	Setelah makan, anak-anak menyalakan petasan, sedangkan orang dewasa menonton gala Imlek.
+5	Pada hari pertama tahun baru, orang-orang saling berkunjung dan memberi ucapan selamat.
+6	Di balik adat ini ada penghargaan orang Tiongkok terhadap keluarga.
+7	Sebelum Imlek, setiap rumah tangga harus membersihkan rumah.
+8	Ini disebut "menyapu debu", artinya menyapu keluar tahun yang lama.
+9	Di pintu ditempelkan sajak Imlek merah dan aksara "fu" (berkah).
+10	Ada juga yang menempelkan aksara "fu" secara terbalik.
+11	Sebab kata "terbalik" dan "tiba" bunyinya sama, menandakan berkah telah tiba.
+12	Orang yang lebih tua memberi anak-anak angpau berisi uang tahun baru.
+13	Dari tanggal satu sampai lima belas, para kerabat saling berkunjung.
+14	Baru pada Festival Lampion (Cap Go Meh) perayaan Imlek benar-benar berakhir.
+#	u6	Kisah Tembok Besar
+0	Tembok Besar adalah salah satu bangunan paling terkenal di Tiongkok.
+1	Awalnya, tembok ini dibangun untuk menahan serangan suku-suku dari utara.
+2	Sejak Zaman Musim Semi dan Gugur, banyak kerajaan vasal mulai membangun tembok pertahanan.
+3	Setelah Qin Shi Huang mempersatukan Tiongkok, ia menyambungkan tembok-tembok itu menjadi satu.
+4	Tembok Besar yang kita lihat sekarang sebagian besar dibangun pada masa Dinasti Ming.
+5	Pembangunannya menguras tenaga pekerja yang tak terhitung dan menelan banyak nyawa.
+6	Kini, ia tidak lagi menjadi benteng pertahanan, melainkan saksi sejarah.
+7	Tembok Besar bukanlah sebuah tembok yang sederhana.
+8	Ia mencakup dinding benteng, gerbang pos, menara api suar, dan benteng tempat pasukan.
+9	Menara api suar adalah sarana komunikasi tercepat pada zaman kuno.
+10	Saat musuh terlihat, asap dikepulkan pada siang hari dan api dinyalakan pada malam hari.
+11	Satu isyarat bisa diteruskan sangat jauh dalam beberapa jam.
+12	Ada pepatah lama, "Belum ke Tembok Besar, belum jadi pahlawan sejati."
+13	Kini setiap tahun lebih dari sepuluh juta orang datang mendaki Tembok Besar.
+14	Barulah saat berdiri di atas tembok dan memandang jauh, kita paham betapa panjangnya.
+#	u7	Budaya Teh Tiongkok
+0	Tiongkok adalah salah satu tanah asal teh, dengan sejarah minum teh ribuan tahun.
+1	Jenis tehnya banyak, ada teh hijau, oolong, pu'er, teh putih, dan lain-lain.
+2	Teh yang berbeda memerlukan cara seduh dan suhu air yang berbeda.
+3	Di Tiongkok selatan, minum teh juga merupakan cara bergaul.
+4	Teman-teman bertemu di kedai teh, minum sambil mengobrol, bisa sepanjang sore.
+5	Seni minum teh mengutamakan "keharmonisan, rasa hormat, kemurnian, dan ketenangan".
+6	Teh bukan hanya minuman, melainkan juga sikap hidup.
+7	Orang Tiongkok minum teh dengan tiga langkah: melihat, mencium, dan mencicipi.
+8	Pertama, amati warna dan bentuk daun tehnya.
+9	Lalu cium aromanya.
+10	Terakhir, seruput sedikit-sedikit dan biarkan teh berdiam sebentar di mulut.
+11	Setelah minum teh yang bagus, akan muncul rasa manis di mulut.
+12	Teh adalah hadiah yang sangat umum untuk orang yang lebih tua.
+13	Namun, saat memberi hadiah perlu diingat, jangan memberikan teh yang terlalu murah.
+14	Di banyak keluarga, menyeduh sepoci teh adalah cara menyambut tamu.
+#	a3	Pagi di Gang Permukiman Shanghai
+0	Pagi di gang-gang permukiman Shanghai dimulai sangat awal.
+1	Saat langit baru terang, kedai sarapan di sudut jalan sudah mengepulkan uap panas.
+2	Ibu-ibu menawar demi seekor ikan segar: memilih, bertanya, mencela.
+3	Para lansia keluar membawa sangkar burung, berkumpul dengan teman untuk minum teh dan mengobrol.
+4	Anak-anak bertas sekolah yang masih mengantuk ditarik orang tuanya menuju sekolah.
+5	Di balik satu tembok, gedung-gedung tinggi kota belum sepenuhnya terbangun.
+6	Di dalam gang-gang itu tersembunyi wajah lain Shanghai yang lebih lambat.
+7	Gangnya sempit, dua orang yang berjalan berdampingan saja sudah agak berdesakan.
+8	Kabel listrik merambat di dinding, dan deretan pakaian bergantungan di luar jendela.
+9	Ada yang membentangkan galah bambu di antara jendela kedua sisi untuk menjemur selimut.
+10	Matahari pagi menyinari selimut, menguarkan aroma yang bersih.
+11	Pak tukang sol sepatu menggelar perkakasnya di depan pintu.
+12	Penjual susu kedelai mendorong gerobaknya, berjalan sambil berseru.
+13	Semua suara yang berbaur itu adalah jam weker gang.
+14	Penghuni di sini kebanyakan sudah saling kenal selama puluhan tahun.
+15	Kalau anak seseorang diterima di universitas, seluruh gang tahu.
+16	Beberapa tahun ini, banyak gang dibongkar dan diganti gedung baru.
+17	Gang-gang yang tersisa menjadi tempat wisatawan berfoto.
+#	v10	Dua Puluh Empat Periode Surya
+0	Sebelum ada jam dan kalender, orang Tiongkok menandai waktu dengan dua puluh empat periode surya.
+1	Periode-periode itu membagi setahun menjadi dua puluh empat bagian, masing-masing sekitar lima belas hari.
+2	Namanya saja sudah seperti puisi: Awal Musim Semi, Serangga Terbangun, Cerah dan Terang (Qingming), Bulir Berjanggut, Embun Beku Turun, Dingin Besar.
+3	Serangga Terbangun berarti guntur musim semi telah berbunyi dan serangga yang berhibernasi terkejut bangun.
+4	Sekitar Qingming, orang menanam melon dan kacang; petani tahu saatnya turun ke ladang.
+5	Bulir Berjanggut adalah masa paling sibuk: gandum harus dipanen dan bibit padi harus ditanam.
+6	Setelah Embun Beku Turun, cuaca menjadi dingin dan daun-daun mulai berguguran.
+7	Setiap periode surya berkaitan dengan suatu posisi di langit dan pekerjaan tani di bumi.
+8	Orang dahulu tidak punya alat canggih; mereka mengandalkan pengamatan dan ingatan turun-temurun.
+9	Mereka mengubah jalur yang ditempuh matahari menjadi kalimat yang bisa dihafalkan.
+10	Kini kebanyakan orang tidak lagi bertani, dan periode surya seakan jauh dari kehidupan.
+11	Namun setiap Titik Balik Musim Dingin tiba, orang utara tetap membuat pangsit.
+12	Setiap Qingming (Ceng Beng) tiba, orang masih pergi membersihkan makam leluhur.
+13	Prakiraan cuaca jauh lebih akurat daripada periode surya, tetapi periode surya menyimpan hal lain.
+14	Ia mengingatkan kita bahwa waktu bukanlah angka, melainkan perubahan angin, hujan, dan cahaya.
+15	Pada tahun 2016, dua puluh empat periode surya ditetapkan sebagai warisan budaya takbenda dunia.
+#	v11	Li Bai dan Bulan
+0	Di antara para penyair Tiongkok, tak ada yang lebih mencintai bulan daripada Li Bai.
+1	Konon sepanjang hidupnya ia menulis ribuan sajak, lebih dari tiga ratus di antaranya menyebut bulan.
+2	Bulan adalah teman minumnya, sekaligus cerminnya.
+3	Sajaknya yang paling terkenal hanya terdiri atas dua puluh aksara, dan hampir setiap anak Tiongkok hafal.
+4	"Di depan ranjang cahaya bulan terang, kukira embun beku di lantai. Kuangkat kepala memandang bulan, kutundukkan kepala rindu kampung halaman."
+5	Bahasanya sesederhana percakapan, tetapi melukiskan habis perasaan semua perantau.
+6	Seumur hidup ia selalu dalam perjalanan, jarang berhenti.
+7	Ia pernah ke Chang'an dan menjadi pejabat di sisi kaisar, lalu segera diusir.
+8	Ia tidak cocok dengan dunia pejabat, sebagaimana dunia pejabat tidak cocok dengannya.
+9	Maka ia terus mengembara, minum arak, menulis sajak, dan berteman.
+10	Dalam salah satu sajaknya, ia minum sendirian di antara bunga, lalu mengundang bulan untuk menemaninya.
+11	"Kuangkat cawan mengundang bulan terang, bersama bayanganku jadilah kami bertiga."
+12	Saat kesepiannya memuncak, ia menuliskan kesepian itu menjadi keramaian.
+13	Menurut legenda, ia akhirnya tenggelam saat hendak meraih bulan di dalam air.
+14	Kisah ini kemungkinan besar tidak benar, tetapi orang-orang mau memercayainya.
+15	Sebab bagi Li Bai, mati demi bulan tampaknya adalah akhir yang paling pas.
+#	a5	Asal-Usul Festival Perahu Naga
+0	Festival Perahu Naga jatuh pada tanggal lima bulan kelima kalender Imlek.
+1	Konon hari raya ini untuk mengenang Qu Yuan, penyair patriot zaman kuno.
+2	Saat negaranya runtuh, Qu Yuan yang berduka dan murka menceburkan diri ke Sungai Miluo.
+3	Setelah mendengarnya, rakyat setempat mendayung perahu untuk mencarinya.
+4	Agar ikan tidak merusak jasadnya, orang-orang melemparkan beras ke sungai.
+5	Kedua peristiwa itu kemudian berkembang menjadi tradisi balap perahu naga dan makan bakcang.
+6	Kini Festival Perahu Naga bukan lagi sekadar peringatan, melainkan telah menjadi lambang identitas budaya.
+7	Qu Yuan adalah menteri Negara Chu pada Zaman Negara-Negara Berperang.
+8	Ia menganjurkan persekutuan untuk melawan Qin, tetapi difitnah orang-orang licik dan dibuang.
+9	Selama pengasingan, ia menulis Li Sao dan sajak-sajak abadi lainnya.
+10	Sajak-sajak itu hingga kini masih menjadi puncak sastra Tiongkok.
+11	Pada tahun pasukan Qin merebut ibu kota Chu, ia akhirnya putus asa.
+12	Pada tanggal lima bulan kelima, ia berjalan masuk ke sungai sambil memeluk batu.
+13	Balap perahu naga kini telah menjadi pertandingan internasional.
+14	Begitu genderang berbunyi, dayung puluhan orang serentak menghunjam air.
+15	Rasa bakcang berbeda antara utara dan selatan: di utara umumnya manis, di selatan umumnya asin.
+16	Soal bakcang manis atau asin, setiap tahun orang selalu berdebat.
+17	Sebuah kisah dari lebih dari dua ribu tahun lalu pun tetap hidup sampai hari ini.
+#	a6	Jalur Sutra
+0	Jalur Sutra adalah jalur perdagangan kuno yang menghubungkan Tiongkok dengan Barat.
+1	Jalur ini bermula pada masa Dinasti Han Barat, dibuka oleh diplomat Zhang Qian.
+2	Kafilah dagang membawa sutra, porselen, dan teh dari Chang'an ke Barat.
+3	Saat kembali, mereka membawa anggur, kenari, barang kaca, dan musik.
+4	Pertukaran di Jalur Sutra bukan hanya soal perniagaan, melainkan juga agama dan seni.
+5	Agama Buddha masuk ke Dataran Tengah Tiongkok melalui jalur ini.
+6	Perjalanan melintasi gurun sangat berbahaya; badai pasir, perampok, dan penyakit merenggut tak terhitung nyawa.
+7	Namun justru pertukaran yang berat itulah yang membentuk kekayaan keragaman budaya Eurasia.
+8	Pada misi pertamanya, Zhang Qian ditangkap orang Xiongnu dan ditahan lebih dari sepuluh tahun.
+9	Ia tidak melepaskan tugasnya; kemudian ia mendapat kesempatan kabur dan melanjutkan perjalanan ke barat.
+10	Saat kembali ke Chang'an, rombongan yang semula seratus orang lebih hanya tersisa dua orang.
+11	Sutra sangat mahal di Romawi, konon harganya setara emas.
+12	Lama sekali orang Romawi tidak tahu bagaimana sutra dibuat.
+13	Mereka mengira sutra tumbuh di pohon.
+14	Banyak kota bermunculan di sepanjang jalur, misalnya Dunhuang dan Samarkand.
+15	Di Gua Mogao, Dunhuang, tersimpan lukisan dinding berusia seribu tahun.
+16	Pada lukisan dinding itu terlihat wajah dan busana berbagai bangsa.
+17	Nama "Sabuk dan Jalan" saat ini berasal dari jalur kuno tersebut.
+#	a7	Ujian Kekaisaran Tiongkok Kuno
+0	Keju adalah sistem seleksi pejabat pada zaman Tiongkok kuno.
+1	Sistem ini bermula pada Dinasti Sui dan berlangsung selama lebih dari seribu tiga ratus tahun.
+2	Lewat ujian bertingkat, peserta diuji dalam kitab klasik, puisi dan prosa, serta pertimbangan pemerintahan.
+3	Secara teori, pelajar miskin sekalipun bisa mengubah nasib lewat belajar.
+4	Namun kenyataannya, biaya persiapan ujian sangat mahal.
+5	Banyak orang mempelajari kitab klasik seumur hidup tanpa pernah lulus.
+6	Keju membentuk bayangan orang Tiongkok bahwa "yang unggul dalam belajar akan menjadi pejabat".
+7	Bahkan hari ini, ujian masuk perguruan tinggi masih dianggap sebagai kelanjutannya.
+8	Ujiannya terdiri atas beberapa tingkat, mulai dari kabupaten sampai ke ibu kota.
+9	Tingkat terendah disebut tongshi, dan yang lulus disebut xiucai.
+10	Di atasnya ada ujian provinsi dan ujian pusat, terakhir ujian istana yang dipimpin langsung oleh kaisar.
+11	Peringkat pertama ujian istana disebut zhuangyuan, impian semua pelajar di negeri itu.
+12	Tempat ujiannya berupa bilik-bilik mungil, masing-masing hanya seluas sebuah meja.
+13	Peserta harus tinggal di dalamnya beberapa hari beberapa malam, makan dan tidur di situ.
+14	Untuk mencegah kecurangan, peserta digeledah sebelum masuk.
+15	Ada yang menulis contekan di lapisan dalam pakaian, bahkan di gagang kuas.
+16	Ada pula yang ikut ujian seumur hidup, sampai rambut memutih masih juga ikut.
+17	Fan Jin dalam novel Rulin Waishi menjadi gila karena girang saat lulus ujian provinsi.
+#	v4	Hutong Beijing Lama
+0	Hutong adalah jiwa Beijing lama.
+1	Lorong batunya yang sempit memuat cerita ratusan tahun.
+2	Ibu-ibu menjemur pakaian, orang tua bermain catur, anak-anak berkejaran.
+3	Pemandangan biasa ini dulu adalah wajah sehari-hari Beijing.
+4	Namun seiring meluasnya kota, hutong terus-menerus dibongkar.
+5	Gedung tinggi menggantikan rumah halaman siheyuan, dan keakraban bertetangga pun lenyap bersama temboknya.
+6	Sebagian hutong yang tersisa menjadi tempat singgah wisatawan.
+7	Tetapi setelah penduduk aslinya pergi, hutong menjadi panggung tanpa pemain.
+8	Kata hutong konon berasal dari bahasa Mongol, arti asalnya sumur.
+9	Di mana ada air, di situ ada rumah tangga; di mana ada rumah tangga, jadilah gang.
+10	Hutong tersempit di Beijing lebarnya kurang dari satu meter, dua orang harus memiringkan badan untuk berpapasan.
+11	Setiap hutong punya nama sendiri, ada yang sangat kampungan.
+12	Misalnya "Hutong Sangrai Kacang" dan "Hutong Ekor Anjing".
+13	Di dalam namanya tersimpan mata pencaharian orang yang dulu tinggal di sana.
+14	Di depan pintu rumah siheyuan sering ada dua umpak batu.
+15	Orang tua berkata, dari umpak pintunya kita tahu apakah keluarga itu dulu pejabat sipil atau militer.
+16	Di hutong pada musim dingin, asap tungku batu bara naik perlahan dari atap.
+17	Bau seperti itu sudah tidak bisa dicium anak-anak zaman sekarang.
+#	v6	Tembok Merah Kota Terlarang
+0	Tembok merah dan genting kuning Kota Terlarang bisa disebut gambaran ringkas arsitektur kekaisaran.
+1	Merah melambangkan wibawa dan kemuliaan, kuning melambangkan kekuasaan kaisar.
+2	Aku pernah berdiri di bawah tembok-tembok tinggi ini pada suatu pagi di awal musim dingin.
+3	Sinar matahari bergerak perlahan di dinding, seperti air pasang tanpa suara.
+4	Burung gagak terbang melintasi atap keemasan, meninggalkan beberapa pekikan nyaring.
+5	Para penguasa dinasti sudah lama menjadi debu di sini.
+6	Namun tembok merah itu masih berdiri tegak, menyaksikan aliran waktu yang lambat.
+7	Keluar dari gerbang istana, tiba-tiba aku merasakan semacam ketenangan dunia manusia.
+8	Kota Terlarang memiliki lebih dari sembilan ribu ruangan; butuh berhari-hari untuk menjelajahi semuanya.
+9	Orang yang dulu tinggal di sini belum tentu beberapa kali melihat kaisar seumur hidupnya.
+10	Kebanyakan dayang masuk istana saat berumur tiga belas atau empat belas tahun.
+11	Banyak di antara mereka tidak pernah lagi melangkah keluar dari gerbang ini.
+12	Warna merah tembok itu sebenarnya harus dicat ulang setiap beberapa tahun.
+13	Menurut para perajin, warna merah itu dibuat dari bijih mineral yang digiling menjadi bubuk, lalu dilapiskan berulang-ulang.
+14	Terlalu lama dijemur matahari, warnanya pudar, dan air hujan juga melunturkan sebagian.
+15	Jadi, merah yang kita lihat adalah hasil tambalan terus-menerus dari generasi ke generasi.
+16	Bangunan tidak bisa bertahan hidup sendiri; ada orang yang terus merawatnya.
+17	Barangkali ini juga sebuah cara mengingat.
+#	v9	Tiga Ngarai
+0	Sungai Yangtze mengalir deras turun dari Dataran Tinggi Tibet, lalu terjepit erat di antara pegunungan Xiling, Wu, dan Qutang.
+1	Jalur air sepanjang dua ratus kilometer itu disebut Tiga Ngarai oleh orang dahulu.
+2	Tebing di kedua tepinya begitu tinggi hingga langit hampir tak terlihat, dan air sungai memeras jalan sempit di tengahnya.
+3	Seribu lima ratus tahun lalu, Li Daoyuan menulis dalam Catatan atas Kitab Perairan: "Tebing bersusun, puncak berlapis, menutupi langit dan menghalangi matahari."
+4	Li Bai dari Dinasti Tang juga meninggalkan larik di sini: "Pekik kera di kedua tepi tak henti-henti, perahu ringan telah melewati selaksa gunung."
+5	Itulah kegembiraan meluncur ke hilir setelah mendapat pengampunan, seribu li dalam sehari.
+6	Selama ribuan tahun, Tiga Ngarai merupakan pemandangan luar biasa sekaligus jalur berbahaya.
+7	Di sungai sering beredar legenda kapal karam, dan para penarik kapal bertelanjang kaki menghela perahu maju di dinding tebing.
+8	Pada akhir abad kedua puluh, sebuah bendungan raksasa mulai dibangun di sini.
+9	Bendungan itu menghadirkan pembangkit listrik tenaga air terbesar di dunia, juga kemampuan mengendalikan banjir.
+10	Namun permukaan air naik lebih dari seratus meter, menenggelamkan lebih dari seribu desa dan kota kecil.
+11	Lebih dari satu juta orang meninggalkan tanah yang dihuni leluhur mereka turun-temurun.
+12	Sebagian situs bersejarah dipindahkan utuh ke tempat tinggi, sebagian tenggelam selamanya di bawah air.
+13	Kini kapal pesiar melaju dengan tenang, para penumpang mengangkat ponsel untuk memotret.
+14	Permukaan sungai lebih lebar daripada dahulu, juga lebih sunyi daripada dahulu.
+15	Pekik kera itu sudah lama tak terdengar, hanya gunung-gunung yang masih berdiri di tempat semula.
+#	v5	Su Dongpo dan Huangzhou
+0	Pada tahun 1080 Masehi, Su Shi diturunkan jabatannya dan dibuang ke Huangzhou.
+1	Hidupnya terperosok ke titik terendah; ia difitnah telah mencela istana.
+2	Di Huangzhou ia kekurangan sandang dan pangan, lalu menggarap sendiri sebidang tanah di lereng.
+3	Ia menamai tanah itu "Dongpo" (Lereng Timur) dan menyebut dirinya "Dongpo Jushi".
+4	Justru pada masa inilah ia menulis karya-karyanya yang paling agung.
+5	"Mengenang Masa Lalu di Tebing Merah" diselesaikan pada masa ini.
+6	Ia tidak lagi meratapi ketidakadilan nasib, malah belajar tersenyum kepadanya.
+7	Huangzhou menghancurkan Su Shi sang politikus, tetapi menyempurnakan Dongpo sang sastrawan.
+8	Pada tahun kedua di Huangzhou, ia membuka lima puluh mu lahan tandus di timur kota.
+9	Ia menulis surat kepada temannya bahwa sekarang ia seorang petani.
+10	Ia juga menciptakan sebuah masakan: daging babi yang direbus perlahan dengan api kecil.
+11	Masakan itu kemudian disebut daging Dongpo dan diwariskan sampai sekarang.
+12	Seorang pejabat buangan mengajari orang Tiongkok cara makan daging.
+13	Kaligrafi Hanshi Tie yang ditulisnya di Huangzhou disebut karya aksara sambung terbaik ketiga di dunia.
+14	Dari tulisan itu terlihat pasang surut perasaannya saat menulis.
+15	Suatu kali ia berperahu malam ke Tebing Merah bersama teman, dan tiba-tiba hatinya tercerahkan.
+16	Katanya, angin sejuk di atas sungai dan bulan terang di antara gunung tak akan habis dinikmati.
+17	Itu semua ditinggalkan Sang Pencipta untuk semua orang, tanpa perlu membayar sepeser pun.

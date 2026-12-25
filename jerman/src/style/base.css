@@ -1,0 +1,71 @@
+/* Warna hanya untuk tata bahasa: der biru, die merah, das hijau, jamak kuning. Selain itu: tinta, putih, dan langit.
+   Tiap warna punya pembeda kedua untuk yang sulit membedakan merah dan hijau: der polos, die bergaris, das berbintik, jamak polos dan jauh lebih terang.
+   Tulisan putih di atas ketiga warna itu minimal 4,5 banding 1. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fff,#15161a);--ink:light-dark(#17181c,#f3f1ec);--soft:light-dark(#5b5d66,#a9abb5);--line:light-dark(#d9d9dc,#34363e);--fill:light-dark(#f1f1f2,#22242b);
+  --der:#2f5fe0;--die:#d8361f;--das:#0d7a4d;--pl:#f2b41c;--verb:light-dark(#17181c,#f3f1ec);--etc:light-dark(#b98f63,#c79f73);
+  --onverb:light-dark(#fff,#15161a);
+  --raw:#fff8f0;--rawline:#00000026;
+  --disp:"Anybody Variable","Arial Black",sans-serif;--text:"Fira Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.3,1.4,.5,1);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Enam level = satu hari, dari subuh sampai malam */
+[data-sky=a1]{--sky:light-dark(#f6b39d,#8d4a3f);--far:light-dark(#efa089,#7b3e35);--sun:light-dark(#ffe3c7,#f2b38c);--sx:12%;--sy:62%}
+[data-sky=a2]{--sky:light-dark(#a9dcd6,#2f6a69);--far:light-dark(#8fcdc7,#285a5a);--sun:light-dark(#fff6d6,#f0dca0);--sx:28%;--sy:32%}
+[data-sky=b1]{--sky:light-dark(#79c3ec,#24587c);--far:light-dark(#5fb2df,#1e4b6b);--sun:light-dark(#fffbe8,#f4e6ad);--sx:50%;--sy:16%}
+[data-sky=b2]{--sky:light-dark(#f3a765,#8f5426);--far:light-dark(#e7934c,#7c471f);--sun:light-dark(#fff0c4,#f6c987);--sx:72%;--sy:32%}
+[data-sky=c1]{--sky:light-dark(#8c5f86,#54364f);--far:light-dark(#7a4f75,#472d43);--sun:light-dark(#ffb38a,#e89570);--sx:86%;--sy:60%}
+[data-sky=c2]{--sky:light-dark(#26335c,#141c38);--far:light-dark(#1e2a4e,#0f162d);--sun:light-dark(#f3f0dc,#dcd9c4);--sx:78%;--sy:20%}
+[data-sky=c1],[data-sky=c2]{--der:#4169e8;--onsky:#fff}
+[data-sky=c1] .bld,[data-sky=c2] .bld{--der:#5c86ff}/* balok gedung tidak bertulisan, jadi boleh lebih terang di langit malam */
+[data-sky]{--onsky:light-dark(#17181c,#fff)}
+[data-sky=c1],[data-sky=c2]{--onsky:#fff}
+:root[data-theme=dark]{--raw:#e9e1d6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--raw:#e9e1d6}}
+
+*{box-sizing:border-box;min-width:0}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--text);overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:800;font-stretch:112%;line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(30px,7vw,46px)}h2{font-size:24px}h3{font-size:18px}
+p{margin:0;text-wrap:pretty}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:3px}
+[lang=de]{hyphens:manual;overflow-wrap:break-word}
+.soft{color:var(--soft)}
+/* Aplikasi digambar sampai ke tepi layar HP: beri ruang untuk jam di atas, kamera di samping, dan garis gestur di bawah. Di peramban semuanya 0. */
+:root{--atas:env(safe-area-inset-top,0px);--bawah:env(safe-area-inset-bottom,0px)}
+body{padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+main::before{content:"";position:fixed;inset:0 0 auto;height:var(--atas);z-index:4;background:var(--sky,var(--bg));transition:background .6s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* tombol = balok yang bisa ditekan */
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 22px 14px;background:var(--ink);color:var(--bg);font:700 17px/1.1 var(--disp);font-stretch:105%;box-shadow:inset 0 -5px 0 light-dark(#ffffff38,#00000038);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -2px 0 light-dark(#ffffff38,#00000038)}
+.btn[disabled]{background:var(--fill);color:var(--soft);box-shadow:none;cursor:default;transform:none}
+.btn.alt{background:var(--fill);color:var(--ink);box-shadow:inset 0 -5px 0 light-dark(#00000014,#ffffff14)}
+.icon{display:grid;place-items:center;width:44px;height:44px;flex:none}.icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:square}
+
+/* balok gedung */
+.bld{display:block;overflow:visible}
+.brk .face{fill:var(--c)}.brk .shade{fill:#00000026}.brk .glint{fill:#ffffff52}.brk .pane{fill:#00000047}.brk .pane.lit{fill:#ffe39a}
+.brk .face{stroke:#00000022;stroke-width:.06}
+.k-raw{--c:var(--raw)}.k-raw .shade{fill:#6b4a3624}.k-raw .pane{fill:#6b4a3638}
+.motif{fill:none;stroke:#ffffffb8;stroke-width:.15}.k-n .motif{stroke-width:.33;stroke-linecap:round}
+.brk:focus{outline:none}.cincin{fill:none;stroke:var(--onsky);stroke-width:.34;stroke-dasharray:.7 .35;pointer-events:none}
+/* --m: motif di bibir bawah balok bertulisan; --b: motif sebidang penuh untuk kotak kecil */
+:root,.k-m,.k-p,.k-v,.k-x,.k-raw{--m:linear-gradient(#0000 0 0);--b:linear-gradient(#0000 0 0)}
+.k-f{--m:linear-gradient(#ffffffb8 0 0) 0 calc(100% - 2px)/100% 2px no-repeat;--b:repeating-linear-gradient(#0000 0 2.5px,#ffffffb8 2.5px 4px,#0000 4px 5px)}
+.k-n{--m:radial-gradient(circle,#ffffffcc 1.4px,#0000 1.9px) 0 100%/8px 6px round no-repeat;--b:radial-gradient(circle,#ffffffcc 1.5px,#0000 2px) 0 0/7px 7px round}
+.k-m{--c:var(--der)}.k-f{--c:var(--die)}.k-n{--c:var(--das)}.k-p{--c:var(--pl)}.k-v{--c:#24262e}.k-x{--c:#c0966a}
+[data-sky=c2] .k-v,[data-sky=c1] .k-v{--c:#0d0f16}[data-sky=c2] .brk.k-v .face,[data-sky=c1] .brk.k-v .face{stroke:#ffffff59}
+.brk.wet .glint{fill:#ffffffa6}
+.brk.due{transform:translate(.28px,-.12px) rotate(1.2deg);transform-box:fill-box;transform-origin:0 100%}
+.brk{transition:transform .25s var(--ease)}
+.bld-dark .brk{--c:#17181c}.bld-dark .shade{fill:#ffffff14}.bld-dark .glint{fill:#ffffff2e}.bld-dark .pane{fill:#ffffff2b}.bld-dark .pane.lit{fill:#ffe39a}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,419 @@
+#!/usr/bin/env python3
+"""Rakit public/mandarin/data dari sumber terbuka + terjemahan di materi/.
+
+  mandarin/alat/ambil_sumber.sh                 # sekali: unduh sumber mentah dan pustakanya ke sumber/
+  sumber/.venv/bin/python mandarin/alat/bangun_data.py [audio|data|goresan|font]...
+
+Tanpa pilihan, keempatnya dikerjakan berurutan. Pakai folder sumber lain: SUMBER=/folder/lain.
+Isi folder sumber (alamat dan lisensinya di SUMBER.md):
+  repo-hsk30/  repo-sent/  repo-audio-cmn/  mmh/dictionary.txt  hanzi-writer-data/  wenkai.woff2
+Pustaka: pypinyin, jieba, fonttools, brotli, numpy; ffmpeg untuk audio.
+"""
+import collections, csv, json, os, re, subprocess, sys, unicodedata
+from concurrent.futures import ThreadPoolExecutor
+AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SB = os.environ.get('SUMBER', os.path.join(os.path.dirname(AKAR), 'sumber'))
+KE = os.path.join(os.path.dirname(AKAR), 'public/mandarin')
+HAN = re.compile('[\u4e00-\u9fff]')
+def tsv(p): return [l.rstrip('\n').split('\t') for l in open(os.path.join(AKAR, 'materi', p), encoding='utf-8') if l.strip()]
+def jtulis(p, o):
+    p = os.path.join(KE, p); os.makedirs(os.path.dirname(p), exist_ok=True)
+    json.dump(o, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    return os.path.getsize(p)
+def jbaca(*p): return json.load(open(os.path.join(*p), encoding='utf-8'))
+def datar(p):
+    """pinyin tanpa spasi, apostrof, dan huruf besar, untuk membandingkan bacaan"""
+    return re.sub("[\\s'’·-]", '', unicodedata.normalize('NFC', p.lower()))
+
+KELAS = {'名':'kata benda','动':'kata kerja','形':'kata sifat','副':'kata keterangan','代':'kata ganti','数':'bilangan','量':'kata bantu bilangan','介':'kata depan','连':'kata sambung','助':'partikel','叹':'seruan','拟声':'tiruan bunyi','前缀':'awalan','后缀':'akhiran','数量':'bilangan + satuan'}
+TEMA = [('diri','Orang & keluarga'),('fungsi','Kata kecil'),('angka','Angka & takaran'),('waktu','Waktu'),('makan','Makan & minum'),('rumah','Di rumah'),('belanja','Belanja'),('jalan','Di jalan'),('sekolah','Sekolah'),('bicara','Bicara'),('gerak','Gerak'),('sifat','Sifat'),('rasa','Perasaan & pikiran'),('tubuh','Tubuh & kesehatan'),('alam','Alam & cuaca'),('hobi','Waktu luang'),('kerja','Kerja'),('tekno','Teknologi'),('masyarakat','Masyarakat')]
+NT = dict(TEMA)
+GABUNG = {'tekno':'kerja','masyarakat':'kerja','kerja':'sekolah','alam':'tubuh','rasa':'sifat','gerak':'sifat','hobi':'sekolah','rumah':'belanja','tubuh':'sifat','angka':'fungsi','belanja':'makan','bicara':'sekolah','waktu':'fungsi','makan':'belanja'}
+TARGET = {1:16, 2:17, 3:20, 4:22, 5:24, 6:24}
+
+def kosakata():
+    arti = {int(r[0]): r for r in tsv('arti.tsv')}
+    K = []
+    for r in csv.DictReader(open(os.path.join(SB, 'repo-hsk30/corpus/syllabus2025/syllabus2025_entries.tsv'), encoding='utf-8'), delimiter='\t'):
+        if r['level'] not in '123456': continue
+        i = int(r['index']); kel = re.split('[、,，/（）()]+', r['pos'])
+        K.append(dict(i=i, l=int(r['level']), h=r['word'], p=r['pinyin'].strip(), k=', '.join(dict.fromkeys(KELAS[x] for x in kel if x in KELAS)), a=arti[i][1].strip(), t=arti[i][2].strip()))
+    return K
+
+TITIK = {',':'，','.':'。','!':'！','?':'？',';':'；',':':'：','(':'（',')':'）'}
+def rapikan(tokens):
+    """terapkan RAPI pada [{word, pinyin}]; suku kata pinyin dibagikan ulang per aksara"""
+    s = '/' + '/'.join(t['word'] for t in tokens) + '/'
+    for a, b in RAPI.items(): s = s.replace(f'/{a}/', f'/{b}/')
+    kata = s.strip('/').split('/')
+    if kata == [t['word'] for t in tokens]: return tokens
+    suku = [x for t in tokens for x in (t['pinyin'].split() if len(t['pinyin'].split()) == len(t['word']) else [t['pinyin']] + [''] * (len(t['word']) - 1))]
+    out = []
+    for w in kata: out.append(dict(word=w, pinyin=' '.join(suku[:len(w)]).strip())); suku = suku[len(w):]
+    return out
+def pecah_tanda(h, p):
+    """'水。' -> [{水,shuǐ},{。,''}]"""
+    h = ''.join(TITIK.get(c, c) for c in h if not c.isspace())
+    out = []
+    for m in re.finditer(r'[\u4e00-\u9fffA-Za-z0-9%·°]+|[^\u4e00-\u9fffA-Za-z0-9%·°]+', h):
+        x = m.group()
+        out.append(dict(h=x, p=p if HAN.search(x) or x.isalnum() else ''))
+    if sum(1 for t in out if t['p']) > 1:  # tanda baca di tengah frasa: bagi pinyin per aksara
+        s = p.split(); suku = lambda w: len(re.findall('[aeiou]+', unicodedata.normalize('NFD', re.sub('[\u0300-\u036f]', '', unicodedata.normalize('NFD', w.lower()))))) or 1
+        for t in out:
+            if t['p']:
+                x = []
+                while s and sum(map(suku, x)) < len(t['h']): x.append(s.pop(0))
+                t['p'] = ' '.join(x)
+    return out
+
+# ── pemenggalan kata untuk teks tanpa anotasi (Tatoeba dan contoh pola) ──
+ANGKA = {c: n for n, c in enumerate('零一二三四五六七八九')} | {'〇': 0, '两': 2}
+SATUAN = {'十': 10, '百': 100, '千': 1000, '万': 10000}
+def nilai(s):
+    """'二十五' -> 25, '一九六二' -> 1962; None kalau bukan bilangan yang wajar (两三, 一一)"""
+    if all(c in ANGKA for c in s): return int(''.join(str(ANGKA[c]) for c in s)) if len(s) == 4 and '两' not in s else None
+    if s[-1:] == '万' and len(s) > 1: x = nilai(s[:-1]) if len(s) > 2 else ANGKA.get(s[0], SATUAN.get(s[0])); return x and x * 10000
+    tot = 0; kini = None; batas = 10**9
+    for c in s:
+        if c in SATUAN:
+            if SATUAN[c] >= batas or kini == 0 or (kini is None and c != '十'): return None
+            tot += (1 if kini is None else kini) * SATUAN[c]; batas = SATUAN[c]; kini = None
+        elif c in ANGKA:
+            if kini: return None
+            kini = ANGKA[c] or None
+        else: return None
+    return tot + (kini or 0)
+def sebut(n):
+    """bilangan dalam bahasa Indonesia; tahun ditulis dengan angka"""
+    S = ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas']
+    if n < 12: return S[n]
+    if n < 20: return S[n-10] + ' belas'
+    for b, nama in ((1000000, 'juta'), (1000, 'ribu'), (100, 'ratus'), (10, 'puluh')):
+        if n >= b:
+            q, r = divmod(n, b); return ('se' + nama if q == 1 and b < 1000000 else sebut(q) + ' ' + nama) + (' ' + sebut(r) if r else '')
+
+# Gabungan di glosarium yang berasal dari bacaan: tetap punya arti saat diketuk, tetapi tidak dipakai untuk memenggal kalimat lain
+LEPAS = re.compile(r'(一|两|三|四|几|每|每一|这|那)(个|只|本|条|辆|座|份|位|句|家|种|套|棵|场|项|壶|声|级|次|幅|墙|碗|站)|[一二三四五六七八九十几两]+点|很.|.*[^真爱]的|.+了|[去做考走]过|一年|(一|两)个(小时|月)|两个人|两块钱|小时内|这个词|的人|得多|年前|[那也]是|(就|都|还)[会要]|不[好冷热贵远到]|不太好|最[低大快忙窄]|住在|[站背倒举]着|[车山家]里|[车桌山树]上|在家里|落下|个月|远不远|是不是|好找|球员|[^从]*不[想算准停清住难]|半个|一(层|号|面|早|心)|第一轮|好几|真是|没什么|总有|本期|往前|传来|千年|二十多|五十')
+# Penggalan keliru di anotasi bawaan hsk-sentences-audio (diawali dan diakhiri batas kata)
+RAPI = {'老/虎': '老虎', '国有': '国/有', '把手/机': '把/手机', '这位/老师/傅': '这/位/老/师傅', '百米': '百/米', '万名': '万/名', '几分/钟': '几/分钟',
+    '分钱': '分/钱', '三门': '三/门', '他用': '他/用', '美的': '美/的', '见过': '见/过', '受过': '受/过', '五颗星': '五/颗/星', '摇/了/摇头': '摇/了/摇/头',
+    '化/干戈/为/玉/帛': '化干戈为玉帛', '重/归于/好': '重归于好', '不/客气': '不客气', '后/年': '后年', '他/老/是': '他/老是', '扫/码': '扫码', '五十/万': '五十万'}
+TETAP = {'怎么了', '极了', '受够了', '太好了', '是的', '很多'}
+PENGGAL = {  # penggalan yang tidak bisa ditebak dari kekerapan kata saja
+    '我学中文学了': '我/学/中文/学/了', '跟我一起来唱': '跟/我/一起/来/唱', '老师的话': '老师/的/话', '说的话': '说/的/话',
+    '一只眼看不见': '一/只/眼/看不见', '往回收': '往/回/收', '什么大不了的': '什么/大不了/的', '我得了': '我/得/了',
+}
+BUNYI = {('鞋带', '散'): 'sǎn', ('刀', '还'): 'huán'}  # (kata sebelumnya, aksara): bacaan yang benar di sana
+NAMA = re.compile(r'\((nama|kota|ibu kota|negara|provinsi)|^(bahasa|orang|masakan) [A-Z]|^(Jepang|Kanada|Ukraina|Prancis|Jerman|Latvia|Amerika|Gunung|Samudra|Universitas|Sungai)')
+class Pemenggal:
+    """Memenggal hanya menjadi kata yang punya arti: kata silabus atau glosarium."""
+    def __init__(self, perH, glos):
+        import jieba, pypinyin
+        jieba.setLogLevel(60)
+        self.py = lambda w: [x[0] for x in pypinyin.pinyin(w, style=pypinyin.Style.TONE)]
+        self.perH, self.glos, self.tunggal = perH, glos, collections.Counter(k['h'] for k in perH.semua)
+        kenal = set(perH) | {w for w in glos if w in TETAP or not LEPAS.fullmatch(w)}
+        self.j = j = jieba.Tokenizer(); j.initialize()
+        for w in j.FREQ:
+            if w not in kenal: j.FREQ[w] = 0
+        for w in kenal:  # kata glosarium selalu utuh; kata silabus memakai kekerapan bawaan jieba
+            if not j.FREQ.get(w) or w in glos and len(w) > 1: j.add_word(w)
+    def penggal(self, teks):
+        for a, b in PENGGAL.items():
+            if a in teks:
+                x, y = teks.split(a, 1); return (self.penggal(x) if x else []) + b.split('/') + (self.penggal(y) if y else [])
+        W = []; lari = []
+        def tutup():
+            g = ''.join(lari)
+            if len(lari) > 1 and nilai(g) is not None: W.append(g); self.glos.setdefault(g, f'(tahun) {nilai(g)}' if len(g) == 4 and all(c in ANGKA for c in g) else sebut(nilai(g)))
+            else: W.extend(lari)
+            lari.clear()
+        for w in self.j.cut(teks, HMM=False):
+            if all(c in ANGKA or c in SATUAN for c in w) and w not in ('万一', '一一'): lari.append(w)
+            else:
+                tutup()
+                if w == '个人' and W and (W[-1] in ('几', '多少') or nilai(W[-1]) is not None): W += ['个', '人']
+                else: W.append(w)
+        tutup(); return W
+    def bunyi(self, w):
+        if w in self.perH and (len(w) > 1 or self.tunggal[w] == 1) and w not in '不一': return self.perH[w]['p'].split('/')[0]
+        p = ''.join(("'" if i and re.match('[aāáǎàoōóǒòeēéěè]', x) else '') + x for i, x in enumerate(self.py(w)))
+        return p[0].upper() + p[1:] if NAMA.search(self.glos.get(w, '')) else p
+    def __call__(self, teks):
+        teks = ''.join(TITIK.get(c, c) for c in teks if not c.isspace())
+        T = [dict(h=w, p=self.bunyi(w) if HAN.search(w) else w if w.isalnum() else '') for w in self.penggal(teks)]
+        GANTI = {'我', '你', '他', '她', '它', '我们', '你们', '他们', '她们', '咱们', '大家', '您', '，', '', '到', '就', '也', '都', '还', '又', '可'}
+        for i, t in enumerate(T):  # aksara berbunyi ganda yang salah ditebak
+            lalu, nanti = (T[i-1]['h'] if i else ''), (T[i+1]['h'] if i+1 < len(T) else '')
+            if (lalu, t['h']) in BUNYI: t['p'] = BUNYI[lalu, t['h']]
+            elif t['h'] == '得': t['p'] = 'de' if lalu not in GANTI else 'dé' if nanti == '了' else 'děi'
+            elif t['h'] == '过': t['p'] = 'guò' if lalu in ('', '，', '。') else 'guo'
+            elif t['h'] == '地': t['p'] = 'dì' if lalu in {'把', '块', '的', '在', '种', '土', '', '，'} or lalu.endswith(('块', '片')) else 'de'
+            elif t['h'] == '觉' and '睡' in teks: t['p'] = 'jiào'
+            elif t['h'] == '长': t['p'] = 'zhǎng' if nanti in {'在', '大', '出', '出来', '得', '成', '满', '高'} else 'cháng'
+            elif t['h'] == '只': t['p'] = 'zhī' if lalu in {'这', '那', '几', '每', '半'} or lalu and all(c in ANGKA or c in SATUAN or c.isdigit() for c in lalu) else 'zhǐ'
+        for a, b in zip(T, T[1:]):  # sandi nada 不
+            if a['h'] == '不' and b['p']: a['p'] = 'bú' if re.search('\u0300', unicodedata.normalize('NFD', b['p'])[:6]) else 'bù'
+        return T
+
+class Kamus(dict):
+    """kata silabus menurut hanzinya (yang levelnya paling rendah); .semua = seluruh entri"""
+    def __init__(self, K):
+        super().__init__(); self.semua = K
+        for k in K: self.setdefault(k['h'], k)
+
+def bangun_data():
+    K = kosakata(); perH = Kamus(K); glos = {r[0]: r[1] for r in tsv('glosarium.tsv') if r[0] not in perH}
+    anotasi = Pemenggal(perH, glos)
+
+    asal = {s['id']: s for s in jbaca(SB, 'repo-sent/dist/sentences.json')}
+    lv = {i: l for l, i in jbaca(AKAR, 'materi/kalimat-pilihan.json')}
+    kal = []; lihat = set()
+    for r in tsv('kalimat.tsv'):
+        if len(r) > 2 and r[2].strip() or r[0] in lihat: continue
+        lihat.add(r[0]); s = asal[r[0]]; teks = s['chinese']; T = []; pos = 0
+        for t in rapikan(s['tokens']):
+            j = teks.find(t['word'], pos)
+            if j < 0: raise SystemExit(f'token hilang {r[0]} {t}')
+            if j > pos: T += pecah_tanda(teks[pos:j], '')
+            p = t['pinyin']; w = perH.get(t['word'])
+            if w and len(t['word']) > 1: p = w['p']
+            elif not w: p = p.replace(' ', '') if len(t['word']) < 5 else p
+            T.append(dict(h=t['word'], p=p)); pos = j + len(t['word'])
+        if pos < len(teks): T += pecah_tanda(teks[pos:], '')
+        kal.append(dict(i=r[0], l=lv[r[0]], t=T, a=r[1].strip(), s='hsa'))
+    for r in jbaca(AKAR, 'materi/tatoeba.json'):
+        if 'buang' in r: continue
+        kal.append(dict(i='t'+r['cmn_id'], l=r['level'], t=anotasi(r['zh']), a=r['id'].strip(), s='tat'))
+    # frekuensi kata di korpus: urutan belajar dalam satu tema
+    fr = collections.Counter(t['word'] for s in asal.values() for t in s['tokens'])
+    contoh = collections.defaultdict(dict)
+    for s in kal:
+        for t in s['t']: contoh[t['h']].setdefault(s['i'], (s, set()))[1].add(datar(t['p']))
+    bacaan = collections.defaultdict(set)   # 还 hái dan 还 huán: contohnya harus berbunyi sama
+    for k in K: bacaan[k['h']].add(datar(k['p']))
+    khusus = {int(r[0]): r[1].split() for r in tsv('contoh-khusus.tsv') if r[0] != '#'}
+    for k in K:
+        pas = [s for s, bunyi in contoh[k['h']].values() if len(bacaan[k['h']]) < 2 or datar(k['p']) in bunyi]
+        if k['i'] in khusus: c = sorted((s for s in pas if s['i'] in khusus[k['i']]), key=lambda s: khusus[k['i']].index(s['i']))
+        else:  # yang setara levelnya dulu; kalimat dari level lebih tinggi hanya kalau tidak ada yang lain
+            c = sorted((s for s in pas if s['l'] <= max(k['l'], 2)), key=lambda s: (s['s'] != 'hsa', abs(s['l']-k['l']), len(s['t'])))[:3] \
+                or sorted(pas, key=lambda s: (s['l'], s['s'] != 'hsa', len(s['t'])))[:3]
+        if c: k['c'] = [s['i'] for s in c]
+
+    pola = []
+    for f in ('pola-1.json', 'pola-2.json'):
+        if not os.path.exists(os.path.join(AKAR, 'materi', f)): print('  belum ada', f); continue
+        for g in jbaca(AKAR, 'materi', f):
+            pola.append(dict(id='p'+g['id'], l=g['level'], judul=g['judul'], pola=g['pola'], inti=g['inti'], **{x: g[x] for x in ('awas', 'awasDari', 'level2025', 'catatanLevel') if g.get(x)}, contoh=[dict(t=anotasi(c['zh']), a=c['id']) for c in g['contoh']], sumber=g['sumber']))
+
+    baca = {}
+    for n in ('hsk30_graded_readers', 'hsk30_heldout'):
+        for l in open(os.path.join(SB, f'repo-hsk30/corpus/{n}.jsonl'), encoding='utf-8'): r = json.loads(l); baca[r['id']] = r
+    terj = collections.defaultdict(dict); kini = None
+    for r in tsv('bacaan.tsv'):
+        if r[0] == '#': kini = r[1]; terj[kini]['j'] = r[2]
+        else: terj[kini][int(r[0])] = r[1]
+    cerita = []
+    for l, ids in jbaca(AKAR, 'materi/bacaan-pilihan.json').items():
+        for i in ids.split():
+            r = baca[i]
+            cerita.append(dict(id='c'+re.sub('[^a-z0-9]', '', i), l=int(l), j=r['title']['hz'], jp=r['title']['py'], ja=terj[i]['j'], k=[dict(t=[t for w in s['words'] for t in pecah_tanda(w['hz'], w['py'])], a=terj[i][n]) for n, s in enumerate(r['sentences'])]))
+
+    soal = jbaca(AKAR, 'materi/soal-bacaan.json')
+    for c in cerita:
+        for q in soal.get(c['id'], []):
+            if len(set(q['o'])) != 4 or not 0 <= q['b'] < 4 or not 0 <= q['k'] < len(c['k']): raise SystemExit(f"soal bacaan rusak: {c['id']} {q['t']}")
+    asing = set(soal) - {c['id'] for c in cerita}
+    if asing: raise SystemExit(f'soal untuk bacaan yang tidak ada: {asing}')
+    jtulis('data/soal-bacaan.json', soal)
+
+    pau = audio_peta()
+    for k in K:
+        if k['i'] in pau['kata']: k['au'] = pau['kata'][k['i']]
+    for s in kal:
+        if s['i'] in pau['kalimat']: s['au'] = pau['kalimat'][s['i']]
+    tanpa = collections.Counter(t['h'] for t in (t for b in [s['t'] for s in kal] + [c['t'] for p in pola for c in p['contoh']] + [k['t'] for c in cerita for k in c['k']] for t in b) if HAN.search(t['h']) and t['h'] not in perH and t['h'] not in glos)
+    if tanpa: raise SystemExit(f'{len(tanpa)} potongan kata tanpa arti; tambahkan ke materi/glosarium.tsv: ' + ' '.join(tanpa))
+    for l in range(1, 7):
+        kl = [k for k in K if k['l'] == l]; per = collections.defaultdict(list)
+        for k in kl: per[k['t']].append(k)
+        for t, ke in GABUNG.items():
+            if 0 < len(per[t]) < 8 and per[ke]: per[ke] += per.pop(t)
+        bab = []
+        for t, nama in TEMA:
+            ks = sorted(per.get(t, []), key=lambda k: -fr[k['h']])
+            if not ks: continue
+            n = max(1, round(len(ks)/TARGET[l])); q = -(-len(ks)//n)
+            for j in range(n):
+                bagian = ks[j*q:(j+1)*q]
+                if bagian: bab.append(dict(id=f'b{l}-{t}-{j+1}', l=l, judul=nama + (f' {j+1}' if n > 1 else ''), tema=t, kata=[k['i'] for k in bagian], _u=(j, )))
+        # selang-seling tema: semua bagian 1 dulu, lalu bagian 2, dst.
+        bab.sort(key=lambda b: b.pop('_u'))
+        z = jtulis(f'data/l{l}.json', dict(l=l, kata=kl, bab=bab, kalimat=[s for s in kal if s['l'] == l], pola=[p for p in pola if p['l'] == l], cerita=[c for c in cerita if c['l'] == l]))
+        print(f"  HSK {l}: {len(kl)} kata, {len(bab)} bab ({min(len(b['kata']) for b in bab)}-{max(len(b['kata']) for b in bab)}), {sum(s['l']==l for s in kal)} kalimat, {sum(p['l']==l for p in pola)} pola, {sum(c['l']==l for c in cerita)} cerita, contoh {sum('c' in k for k in kl)}, audio {sum('au' in k for k in kl)}, {z//1024} KB")
+    jtulis('data/glosarium.json', glos)
+    # kontributor Tatoeba untuk halaman Sumber: [nama, id kalimat Mandarin...] dan [nama, id kalimat Indonesia...]
+    orang = dict(zh=collections.defaultdict(list), id=collections.defaultdict(list)); sunting = 0
+    for r in jbaca(AKAR, 'materi/tatoeba.json'):
+        if 'buang' in r: continue
+        orang['zh'][r['cmn_user']].append(int(r['cmn_id'])); orang['id'][r['ind_user']].append(int(r['ind_id'])); sunting += r['disunting']
+    rapi = {b: sorted(([n, *sorted(set(i))] for n, i in o.items()), key=lambda x: (-len(x), x[0].lower())) for b, o in orang.items()}
+    suara = collections.defaultdict(list)   # rekaman Lingua Libre: [nama, lisensi, [hanzi, nama berkas di Commons]...]
+    for r in jbaca(AKAR, 'materi/rekaman-wiki.json'): suara[r['oleh'], r['lisensi']].append([r['h'], r['berkas']])
+    jtulis('data/kontributor.json', dict(kalimat=sum(s['s'] == 'tat' for s in kal), disunting=sunting, **rapi, rekaman=[[*o, *x] for o, x in sorted(suara.items(), key=lambda x: -len(x[1]))]))
+
+# ── audio ────────────────────────────────────────────────────────────────
+NADA = {'\u0304':1, '\u0301':2, '\u030c':3, '\u0300':4}
+def suku_nomor(p):
+    d = unicodedata.normalize('NFD', p.lower()); n = next((NADA[c] for c in d if c in NADA), 5)
+    b = unicodedata.normalize('NFC', ''.join(c for c in d if c not in NADA)).replace('ü', 'v')
+    return b, n
+def audio_peta():
+    p = os.path.join(AKAR, 'materi', 'audio-peta.json')
+    if not os.path.exists(p): print('  (tanpa audio: jalankan target audio)'); return dict(kata={}, kalimat={})
+    o = jbaca(p); return dict(kata={int(k): v for k, v in o['kata'].items()}, kalimat=o['kalimat'])
+def bangun_audio():
+    import numpy as np
+    LJ = 24000; A = os.path.join(SB, 'repo-audio-cmn/64k')
+    ada = set(os.listdir(A + '/hsk')); sk = set(os.listdir(A + '/syllabs'))
+    def pcm(f):
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(LJ), '-f', 's16le', '-'], capture_output=True).stdout
+        x = np.frombuffer(r, '<i2').astype(np.float32)/32768
+        if not len(x): return x
+        w = LJ//100; n = len(x)//w; e = np.sqrt((x[:n*w].reshape(n, w)**2).mean(1)); m = np.where(e > max(e.max()*0.03, 0.002))[0]
+        if len(m): x = x[max(0, m[0]-3)*w:(m[-1]+7)*w]
+        ucap = e[e > e.max()*0.1]; g = 0.11/(np.sqrt((ucap**2).mean())+1e-6)
+        return x*min(g, 0.97/(np.abs(x).max()+1e-6))
+    def paket(nama, berkas, laju):
+        out = {}; potong = []; t = 0.15; potong.append(np.zeros(int(0.15*LJ), np.float32))
+        for kunci, f in berkas:
+            x = pcm(f)
+            if len(x) < LJ*0.08: continue
+            out[kunci] = [nama, round(t, 3), round(len(x)/LJ, 3)]
+            potong += [x, np.zeros(int(0.12*LJ), np.float32)]; t += len(x)/LJ + int(0.12*LJ)/LJ
+        os.makedirs(KE + '/audio', exist_ok=True)
+        b = (np.concatenate(potong)*32767).astype('<i2').tobytes()
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(LJ), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', laju, f'{KE}/audio/{nama}.mp3'], input=b, check=True)
+        return out
+    # Paket lama dipakai lagi apa adanya: hanya rekaman yang belum ada di peta yang dirakit, jadi berkas
+    # yang tidak berubah tidak ikut berganti di git. Rakit semuanya dari awal: ULANG=1
+    peta = audio_peta() if not os.environ.get('ULANG') else dict(kata={}, kalimat={})
+    punya = {f[:-4] for f in os.listdir(KE + '/audio')} if os.path.isdir(KE + '/audio') else set()
+    kerja = []; kata = []
+    def bagi(jenis, awal, x, isi):
+        """x = [(kunci, berkas)]; yang sudah ada di paket dilewati, sisanya masuk paket bernomor baru"""
+        lama = {i: v for i, v in peta[jenis].items() if v[0].startswith(awal + '-')}; ada_x = dict(x)
+        for i in lama:
+            if lama[i][0] not in punya or i not in ada_x: del peta[jenis][i]
+        baru = [(i, f) for i, f in x if i not in peta[jenis]]
+        n = max([int(v[0].split('-')[1]) for v in lama.values()], default=-1) + 1
+        kerja.extend((jenis, f'{awal}-{n + j//isi}', baru[j:j+isi], '32k') for j in range(0, len(baru), isi))
+    for k in kosakata():
+        f = None
+        if len(k['h']) == 1:
+            b, n = suku_nomor(k['p']); c = f'cmn-{b}{n}.mp3'
+            if n < 5 and c in sk: f = f'{A}/syllabs/{c}'
+        if not f and f"cmn-{k['h']}.mp3" in ada: f = f"{A}/hsk/cmn-{k['h']}.mp3"
+        if f: kata.append((k['l'], k['i'], f))
+    for l in range(1, 7): bagi('kata', f'k{l}', [(i, f) for a, i, f in kata if a == l], 50)
+    # kata yang tidak ada di Audio-cmn: rekaman relawan Lingua Libre di Wikimedia Commons, di paket tersendiri (ll-*)
+    punya_kata = {i for _, i, _ in kata}; wiki = [(r['i'], f"{SB}/commons/{r['berkas']}") for r in jbaca(AKAR, 'materi/rekaman-wiki.json') if r['i'] not in punya_kata]
+    if not all(os.path.exists(f) for _, f in wiki):  # berkas mentahnya tidak diunduh (REKAMAN=1): paket ll yang ada dipertahankan
+        peta['kata'].update({i: v for i, v in audio_peta()['kata'].items() if v[0].startswith('ll-')})
+        kurang = [f for i, f in wiki if i not in peta['kata'] and not os.path.exists(f)]
+        if kurang: raise SystemExit(f'{len(kurang)} rekaman belum diunduh; jalankan REKAMAN=1 mandarin/alat/ambil_sumber.sh')
+    bagi('kata', 'll', wiki, 50)
+    lv = jbaca(AKAR, 'materi/kalimat-pilihan.json'); buang = {r[0] for r in tsv('kalimat.tsv') if len(r) > 2 and r[2].strip()}
+    for l in range(1, 7):
+        x = list(dict.fromkeys(i for a, i in lv if a == l and i not in buang))
+        bagi('kalimat', f's{l}', [(i, f'{SB}/repo-sent/dist/audio/{i}.mp3') for i in x], 25)
+    s4 = collections.defaultdict(dict)
+    for f in sk:
+        m = re.match(r'cmn-([a-z]+)([1-4])\.mp3$', f)
+        if m: s4[m[1]][m[2]] = f
+    dasar = 'ma ba pa da ta ga ka fa la na bi pi di ti ni li mi ji qi xi zi ci si zhi chi shi ri bu pu du tu gu ku hu lu zhu chu shu ju qu xu yu ye wo yi wu ai ei ao bao pao mao dao tao gao kao hao zhao chao shao rao zao cao sao jiao qiao xiao liao fan tan man lan han ren men wen zhen shen chen cen jin qin xin lin zhang chang shang tang tong dong zhong chong jiang qiang xiang jie qie xie zhou chou shou guo huo duo tuo zhe che she ge ke he le jia qia xia'.split()
+    x = {b+n: f'{A}/syllabs/{s4[b][n]}' for b in dasar if len(s4.get(b, {})) == 4 for n in '1234'}
+    # tombol pembanding di Dikte: suku yang sering muncul di kalimat, dan semua suku ber-ü. Di nama berkas sumbernya ü ditulis v.
+    dipakai = {i for _, i in lv} - buang
+    pakai = collections.Counter(suku_nomor(s) for r in jbaca(SB, 'repo-sent/dist/sentences.json') if r['id'] in dipakai for t in r['tokens'] for s in t['pinyin'].split())
+    for (b, n), kali in sorted(pakai.items(), key=lambda y: -y[1]):
+        if kali >= 10 and str(n) in s4.get(b, {}): x.setdefault(f"{b.replace('v', 'ü')}{n}", f'{A}/syllabs/{s4[b][str(n)]}')
+    for b in ('lv', 'nv', 'lve', 'nve'):
+        for n, f in s4[b].items(): x.setdefault(b.replace('v', 'ü') + n, f'{A}/syllabs/{f}')
+    if os.path.exists(f'{A}/hsk/cmn-句.mp3'): x.setdefault('ju4', f'{A}/hsk/cmn-句.mp3')   # tidak ada di folder syllabs
+    peta['suku'] = jbaca(KE, 'data/suku.json') if os.path.exists(KE + '/data/suku.json') and not os.environ.get('ULANG') else {}
+    bagi('suku', 'n', list(x.items()), 60)
+    with ThreadPoolExecutor(4) as ex:
+        for (j, *_), o in zip(kerja, ex.map(lambda w: paket(w[1], w[2], w[3]), kerja)): peta[j].update(o)
+    pakai = {v[0] for o in peta.values() for v in o.values()}
+    for f in os.listdir(KE + '/audio'):  # paket yang tidak dirujuk lagi
+        if f.endswith('.mp3') and f[:-4] not in pakai: os.remove(f'{KE}/audio/{f}')
+    jtulis('data/suku.json', peta.pop('suku'))
+    json.dump(peta, open(os.path.join(AKAR, 'materi', 'audio-peta.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    print('  paket baru', len(kerja), 'dari', len(pakai), 'kata', len(peta['kata']), 'kalimat', len(peta['kalimat']), 'MB', sum(os.path.getsize(KE+'/audio/'+f) for f in os.listdir(KE+'/audio'))/1e6)
+
+# ── huruf ────────────────────────────────────────────────────────────────
+def huruf_dasar():
+    """(berkas ttf, aksara yang dipunyainya). woff2 dibuka sekali saja: memotong huruf langsung darinya makan beberapa menit per paket"""
+    from fontTools.ttLib import TTFont
+    d = os.path.join(SB, 'wenkai.ttf')
+    if not os.path.exists(d):
+        f = TTFont(os.path.join(SB, 'wenkai.woff2')); f.flavor = None; f.save(d + '.sebagian'); os.replace(d + '.sebagian', d)
+    return d, set(TTFont(d, lazy=True).getBestCmap())
+
+# ── goresan & komponen ───────────────────────────────────────────────────
+def aksara():
+    lv = {}
+    for k in kosakata():
+        for c in k['h']:
+            if HAN.match(c): lv[c] = min(lv.get(c, 9), k['l'])
+    return sorted(lv, key=lambda c: (lv[c], c)), lv
+def bangun_goresan():
+    A, lv = aksara(); peta = {}; tot = 0; H = os.path.join(SB, 'hanzi-writer-data/package')
+    A = [c for c in A if os.path.exists(f'{H}/{c}.json')]
+    for n in range(0, len(A), 100):
+        o = {}
+        for c in A[n:n+100]: o[c] = jbaca(H, c+'.json'); peta[c] = n//100
+        tot += jtulis(f'data/goresan/{n//100}.json', o)
+    jtulis('data/goresan/peta.json', peta)
+    D = {}
+    for l in open(os.path.join(SB, 'mmh/dictionary.txt'), encoding='utf-8'): r = json.loads(l); D[r['character']] = r['decomposition']
+    K = {}
+    for c in A:
+        d = D.get(c, '？')
+        if len(d) == 3 and d[0] in '⿰⿱⿸⿹⿺⿵⿷⿴⿶' and '？' not in d: K[c] = dict(s=d[0], b=[d[1], d[2]])
+        elif len(d) == 5 and '？' not in d and d[0] in '⿰⿱⿸⿺⿵':  # satu tingkat di dalam: cari aksara utuh untuk sisi majemuk
+            for a, b in ((d[1:4], d[4]), (d[1], d[2:5])):
+                x = a if len(a) == 3 else b
+                u = next((q for q in D if D[q] == x), None) if x[0] in '⿰⿱⿸⿺⿵⿹⿴' else None
+                if u: K[c] = dict(s=d[0], b=[u, b] if len(a) == 3 else [a, u]); break
+    punya = huruf_dasar()[1]; K = {c: k for c, k in K.items() if all(ord(b) in punya for b in k['b'])}  # uraian yang memakai aksara di luar huruf buku ini dibuang
+    print('  aksara', len(peta), 'paket', len(set(peta.values())), f'{tot/1e6:.1f} MB; komponen', len(K), jtulis('data/komponen.json', K)//1024, 'KB')
+
+def bangun_font():
+    dasar, punya = huruf_dasar(); teks = set()
+    for d, _, fs in os.walk(KE + '/data'):
+        for f in fs:
+            if 'goresan' not in d and f != 'kontributor.json': teks |= set(open(os.path.join(d, f), encoding='utf-8').read())
+    for d, _, fs in os.walk(os.path.join(AKAR, 'src')):
+        for f in fs: teks |= set(open(os.path.join(d, f), encoding='utf-8').read())
+    _, lv = aksara(); latin = {chr(c) for c in range(0x20, 0x250)} | set('–—‘’“”…·×✓✗→←↑↓•')
+    inti = latin | {c for c in teks if not HAN.match(c) and ord(c) > 0x2000} | {c for c in lv if lv[c] <= 2} | set('全一二三四五六田字格本')
+    sisa = {c for c in teks if HAN.match(c) or 0x2e80 <= ord(c) < 0x3000 or 0x31c0 <= ord(c) < 0x3200 or 0x3400 <= ord(c) < 0x4e00} - inti
+    b3 = {c for c in sisa if lv.get(c, 9) <= 4}; b6 = sisa - b3; css = []
+    for n, s in ((1, inti), (2, b3), (3, b6)):
+        s = {c for c in s if ord(c) in punya}; o = f'{KE}/font/wenkai-{n}.woff2'; os.makedirs(KE+'/font', exist_ok=True)
+        subprocess.run([sys.executable, '-m', 'fontTools.subset', dasar, '--unicodes=' + ','.join('%X' % ord(c) for c in sorted(s)), '--flavor=woff2', f'--output-file={o}', '--layout-features=*'], check=True)
+        u = sorted(ord(c) for c in s); r = []
+        for c in u:
+            if r and r[-1][1] == c-1: r[-1][1] = c
+            else: r.append([c, c])
+        css.append("@font-face{font-family:WenKai;src:url(/mandarin/font/wenkai-%d.woff2) format('woff2');font-display:swap;unicode-range:%s}" % (n, ','.join('U+%X' % a if a == b else 'U+%X-%X' % (a, b) for a, b in r)))
+        print('  font', n, len(s), 'glif', os.path.getsize(o)//1024, 'KB')
+    open(os.path.join(AKAR, 'src/huruf.css'), 'w').write('/* dibuat oleh alat/bangun_data.py font */\n' + '\n'.join(css) + '\n')
+
+if __name__ == '__main__':
+    for t in sys.argv[1:] or ['audio', 'data', 'goresan', 'font']:
+        print(t); globals()['bangun_' + t]()

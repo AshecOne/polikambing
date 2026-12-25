@@ -1,4 +1,6 @@
-// Bungkus dist/ menjadi APK Android: npm run apk  (tambah "-- pasang" untuk langsung memasangnya di HP yang tersambung USB)
+// Bungkus dist/ menjadi aplikasi Android.
+//   npm run apk             APK untuk dicoba sendiri (tambah "-- pasang" untuk langsung memasangnya di HP yang tersambung USB)
+//   npm run aab             AAB bertanda tangan kunci rilis, untuk diunggah ke Play Console. Naikkan "version" di package.json tiap kali mengunggah.
 import { spawnSync } from 'node:child_process'
 import { copyFileSync, existsSync, readFileSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -11,9 +13,11 @@ if (!jdk) { console.error('JDK 21 tidak ditemukan. Pasang Android Studio, atau a
 const sdk = process.env.ANDROID_HOME ?? homedir() + '/Android/Sdk'
 if (!existsSync(sdk)) { console.error(`Android SDK tidak ada di ${sdk}. Pasang lewat Android Studio, atau atur ANDROID_HOME.`); process.exit(1) }
 if (!existsSync(R + 'android')) { console.error('Folder android/ tidak ada. Folder ini tidak ikut di git; salin dari cadangan, atau buat baru dengan: npx cap add android'); process.exit(1) }
+const aab = process.argv.includes('aab'), kunci = homedir() + '/.config/polikambing/rilis.properties'
+if (aab && !existsSync(kunci)) { console.error(`Kunci rilis belum ada di ${kunci}. Tanpa itu AAB tidak bertanda tangan dan ditolak Play Console.`); process.exit(1) }
 run('npx', ['cap', 'sync', 'android'])
-run('./gradlew', ['assembleDebug', '--console=plain', '-q'], R + 'android', { ...process.env, JAVA_HOME: jdk, ANDROID_HOME: sdk })
-const v = JSON.parse(readFileSync(R + 'package.json', 'utf8')).version, apk = `${R}empatnada-${v}.apk`
-copyFileSync(R + 'android/app/build/outputs/apk/debug/app-debug.apk', apk)
-console.log(`\nJadi: ${apk} (${(statSync(apk).size / 1e6).toFixed(1)} MB)`)
-if (process.argv.includes('pasang')) run(sdk + '/platform-tools/adb', ['install', '-r', apk])
+run('./gradlew', [aab ? 'bundleRelease' : 'assembleDebug', '--console=plain', '-q'], R + 'android', { ...process.env, JAVA_HOME: jdk, ANDROID_HOME: sdk })
+const v = JSON.parse(readFileSync(R + 'package.json', 'utf8')).version, hasil = `${R}polikambing-${v}.${aab ? 'aab' : 'apk'}`
+copyFileSync(R + 'android/app/build/outputs/' + (aab ? 'bundle/release/app-release.aab' : 'apk/debug/app-debug.apk'), hasil)
+console.log(`\nJadi: ${hasil} (${(statSync(hasil).size / 1e6).toFixed(1)} MB)`)
+if (!aab && process.argv.includes('pasang')) run(sdk + '/platform-tools/adb', ['install', '-r', hasil])

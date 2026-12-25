@@ -1,0 +1,67 @@
+# Tes otomatis di setiap perubahan. Sama dengan menjalankan `npm run tes` di komputer sendiri, hanya dibagi supaya bersamaan.
+name: Cek
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cek-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bangun:
+    name: tipe, data, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run tes -- data
+
+  browser:
+    name: ${{ matrix.grup }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        # Nama grup dari `npm run tes -- --daftar`. Bahasa baru: tambahkan grupnya di sini.
+        grup: [mandarin, jerman, jalur, gabungan]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Versi Playwright
+        id: playwright
+        run: echo "versi=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.versi }}
+      - run: npx playwright install --with-deps chromium
+      - name: ffmpeg untuk tes Garis Nada
+        if: matrix.grup == 'mandarin'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: npm run tes -- ${{ matrix.grup }} --proses 2
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: hasil-${{ matrix.grup }}
+          path: |
+            tes/hasil
+            !tes/hasil/situs
+          retention-days: 7

@@ -1,0 +1,12 @@
+.lpr{display:flex;flex-wrap:wrap;column-gap:20px;align-items:center}
+.lpr p{flex-basis:100%;font-size:14px;line-height:20px}
+.lpr textarea{flex-basis:100%;width:100%;padding:8px;font-size:14px;background:var(--kertas);border:2px solid var(--tin)}
+.lpr-ok{background:var(--kertas)}
+.lpr-ok>p{font-size:15px;line-height:20px;color:var(--teks)}
+/* kaki permainan: tombol utama lebar, tombol kedua tautan di sebelahnya */
+.kaki-main{position:sticky;bottom:0;z-index:5;margin:0 calc(var(--u)*-1);padding:10px var(--u) max(12px,var(--bawah));background:var(--kertas);box-shadow:0 -1px 0 var(--garis);display:flex;align-items:center;gap:16px}
+.kaki-main .tbl{flex:1;padding:0 10px;white-space:nowrap;min-height:max(44px,calc(var(--u)*1.25))}
+.kaki-main .taut{flex:0 1 auto;max-width:9.5em;font-size:15px;line-height:19px;text-align:left}
+/* asal sebuah aturan atau catatan, ditulis kecil */
+.asal{font-size:13px;line-height:18px;color:var(--redup);background:var(--kertas)}
+.asal a{color:inherit;text-decoration-thickness:1px;display:inline-block;padding:4px 0;margin:-4px 0}

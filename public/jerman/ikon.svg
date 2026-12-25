@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 23.5 60 60">
+  <!-- Gambar yang sama dengan ikon Android: ic_launcher_foreground.xml di atas warna langit A1. Setelah diubah, jalankan node tools/pratinjau.mjs untuk membuat ulang ikon.png. -->
+  <path fill="#f6b39d" d="M24 23.5h60v60H24z"/>
+  <path fill="#2f5fe0" d="M33 63h23v16H33z"/><path fill="#fff8f0" d="M56 63h19v16H56z"/>
+  <path fill="#118a5a" d="M33 47h15v16H33z"/><path fill="#e5402a" d="M48 47h27v16H48z"/>
+  <path fill="#f2b41c" d="M30 47L54 28L78 47z"/>
+  <path fill-opacity=".149" d="M52 63h4v16h-4zM71 63h4v16h-4zM44 47h4v16h-4zM71 47h4v16h-4zM54 28L78 47H60z"/>
+  <path fill="#fff" fill-opacity=".322" d="M33 63h23v2H33zM56 63h19v2H56zM33 47h15v2H33zM48 47h27v2H48z"/>
+  <path fill-opacity=".278" d="M57 51h8v8h-8z"/>
+</svg>

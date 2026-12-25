@@ -1,0 +1,109 @@
+import { diHP, hentikanUcap, ucapHP } from './android';
+import { baca } from './simpan';
+import type { Kalimat, Kata, Potong, Token } from './tipe';
+
+let ctx: AudioContext | null = null;
+export function konteks(): AudioContext {
+  ctx ??= new AudioContext();
+  if (ctx.state === 'suspended') void ctx.resume();
+  return ctx;
+}
+/* iOS & Chrome: audio baru boleh bunyi setelah sentuhan pertama */
+addEventListener('pointerdown', () => { try { konteks(); } catch { /* tanpa audio */ } }, { once: true });
+
+const paket = new Map<string, Promise<AudioBuffer>>();
+function muatPaket(n: string): Promise<AudioBuffer> {
+  let p = paket.get(n);
+  if (p) { paket.delete(n); paket.set(n, p); return p; }
+  p = fetch(`./audio/${n}.mp3`)
+    .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); })
+    .then(b => konteks().decodeAudioData(b));
+  p.catch(() => paket.delete(n));
+  paket.set(n, p);
+  if (paket.size > 8) paket.delete(paket.keys().next().value!);
+  return p;
+}
+/** Muat lebih awal supaya putar pertama tidak tersendat. */
+export const siapkan = (au?: Potong) => { if (au) void muatPaket(au[0]).catch(() => {}); };
+
+let kini: AudioBufferSourceNode | null = null;
+export function diam() {
+  try { kini?.stop(); } catch { /* sudah berhenti */ }
+  kini = null;
+  hentikanUcap();
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+/** Putar potongan rekaman; selesai saat bunyi habis. */
+export async function putar(au: Potong, laju = 1): Promise<void> {
+  const b = await muatPaket(au[0]);
+  diam();
+  const c = konteks(), s = c.createBufferSource();
+  s.buffer = b; s.playbackRate.value = laju; s.connect(c.destination);
+  kini = s;
+  return new Promise(r => { s.onended = () => r(); s.start(0, au[1], au[2]); });
+}
+/** Sampel mentah sebuah potongan, untuk analisis tinggi nada. */
+export async function sampel(au: Potong): Promise<{ data: Float32Array; laju: number }> {
+  const b = await muatPaket(au[0]);
+  const a = Math.floor(au[1] * b.sampleRate);
+  return { data: b.getChannelData(0).slice(a, a + Math.ceil(au[2] * b.sampleRate)), laju: b.sampleRate };
+}
+
+let suaraZh: SpeechSynthesisVoice | null | undefined;
+function cariSuara() {
+  if (!('speechSynthesis' in window)) return null;
+  const v = speechSynthesis.getVoices().filter(x => /^(zh|cmn)[-_]?(CN|Hans)?/i.test(x.lang) && !/HK|TW|yue/i.test(x.lang));
+  return v.find(x => /natural|premium|enhanced|Xiaoxiao|Tingting|Google/i.test(x.name)) ?? v[0] ?? null;
+}
+if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', () => { suaraZh = cariSuara(); });
+/** Suara sintetis perangkat, dipakai bila tidak ada rekaman. */
+export function ucap(teks: string, laju = 0.9): Promise<void> {
+  if (diHP) { diam(); return ucapHP(teks, laju); }
+  suaraZh ||= cariSuara();
+  if (!('speechSynthesis' in window)) return Promise.resolve();
+  diam();
+  return new Promise(r => {
+    const u = new SpeechSynthesisUtterance(teks);
+    u.lang = 'zh-CN'; u.rate = laju; if (suaraZh) u.voice = suaraZh;
+    u.onend = u.onerror = () => r();
+    setTimeout(r, 600 + teks.length * 450);
+    speechSynthesis.speak(u);
+  });
+}
+export const teksToken = (t: Token[]) => t.map(x => x.h).join('');
+export async function putarKata(k: Kata, laju = 1) {
+  if (k.au) { try { return await putar(k.au, laju); } catch { /* jatuh ke suara perangkat */ } }
+  return ucap(k.h, 0.85 * laju);
+}
+export async function putarKalimat(k: Pick<Kalimat, 't' | 'au'>, laju = 1) {
+  if (k.au) { try { return await putar(k.au, laju); } catch { /* jatuh ke suara perangkat */ } }
+  return ucap(teksToken(k.t), 0.9 * laju);
+}
+
+/* ── Bunyi antarmuka: pulpen, bukan game arcade ── */
+function desis(lama: number, f: number, keras: number, q = 1) {
+  const c = konteks(), n = Math.floor(c.sampleRate * lama), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2;
+  const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain();
+  s.buffer = b; fl.type = 'bandpass'; fl.frequency.value = f; fl.Q.value = q; g.gain.value = keras;
+  s.connect(fl).connect(g).connect(c.destination); s.start();
+}
+function nyanyi(dari: number, ke: number, lama: number, keras = 0.07) {
+  const c = konteks(), o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+  o.type = 'triangle'; o.frequency.setValueAtTime(dari, t); o.frequency.exponentialRampToValueAtTime(ke, t + lama);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(keras, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + lama);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + lama);
+}
+const bila = (fn: () => void) => () => { if (baca().atur.suara) try { fn(); } catch { /* tanpa audio */ } };
+export const sfx = {
+  /** tombol pulpen ditekan */
+  klik: bila(() => { desis(0.02, 3200, 0.35, 2); setTimeout(() => desis(0.02, 1900, 0.2, 2), 45); }),
+  /** ujung pena menyentuh kertas */
+  gores: bila(() => desis(0.09, 4200, 0.12)),
+  /** naik seperti nada 2 */
+  benar: bila(() => nyanyi(520, 780, 0.17)),
+  /** turun seperti nada 4 */
+  salah: bila(() => nyanyi(330, 190, 0.2)),
+  /** empat nada berurutan: putaran selesai */
+  tuntas: bila(() => { nyanyi(660, 660, 0.16); setTimeout(() => nyanyi(520, 740, 0.16), 160); setTimeout(() => nyanyi(430, 560, 0.2), 320); setTimeout(() => nyanyi(880, 500, 0.24), 520); }),
+};

@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Papan gambar pratinjau link, 1200 × 630. Dipotret oleh pratinjau.mjs; gedung, warna, dan hurufnya diambil langsung dari src/. -->
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Pratinjau Baukasten</title>
+<style>
+.papan{position:relative;width:1200px;height:630px;color:#17181c}
+.papan .judul{position:absolute;inset:46px 0 auto;z-index:2;text-align:center}
+.papan h1{font-size:78px;font-weight:900;font-stretch:120%;line-height:1}
+.papan p{font:600 53px/1.15 var(--text);margin-top:10px}
+.papan .street{overflow:visible;justify-content:center;padding:0 0 46px;--u:16px}
+.papan .plot{isolation:auto}
+</style>
+</head>
+<body>
+<script type="module">
+import { h, render } from 'preact'
+import '/src/style/fonts.css'
+import '/src/style/base.css'
+import '/src/style/stadt.css'
+import { Building } from '/src/ui/Building.tsx'
+import { Far } from '/src/screens/Stadt.tsx'
+import { planOf } from '/src/buildings/index.ts'
+
+// Enam gedung pertama jalan A1. Warna tiap balok = gender kata aslinya. Gedung terakhir baru setengah dicat.
+const units = (await (await fetch('/pack/index.json')).json()).filter(u => u.level === 'a1').slice(0, 6)
+const cat = (u, i) => u.n < 6 || i < 9 ? 2 : 0
+render(h('div', { class: 'papan sky', 'data-sky': 'a1' },
+  h('div', { class: 'sun' }), h(Far), h('div', { class: 'kerb' }),
+  h('div', { class: 'judul' }, h('h1', null, h('span', null, 'Baukasten')), h('p', null, h('span', null, 'Belajar bahasa Jerman'))),
+  h('div', { class: 'street' }, units.map(u => h('div', { class: 'plot', key: u.id }, h(Building, { plan: planOf('a1', u.n), slots: u.words.map((w, i) => ({ k: w.k, b: cat(u, i) })) }))))), document.body)
+await Promise.all(['900 78px "Anybody Variable"', '600 53px "Fira Sans"'].map(f => document.fonts.load(f)))
+document.body.dataset.siap = '1'
+</script>
+</body>
+</html>

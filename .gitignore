@@ -6,3 +6,11 @@ dist
 /android/
 *.apk
 *.aab
+# Cadangan proyek Android lama dan bahan mentah: hanya di komputer lokal
+/.cadangan/
+/sumber/
+.korpus/
+__pycache__
+*.db
+/public/jerman/pack/
+/tes/hasil/

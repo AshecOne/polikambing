@@ -1,87 +1,39 @@
-// Gambar pratinjau link (WhatsApp, X): public/pratinjau.jpg, 1200 × 630
-//   npm install --no-save playwright && npx playwright install chromium
-//   node alat/pratinjau.mjs
-// Warna, kotak, petak, dan hurufnya diambil langsung dari CSS aplikasi, jadi ikut berubah kalau tampilannya berubah.
-import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
-import { extname } from 'node:path'
-import { fileURLToPath } from 'node:url'
+// Gambar pratinjau link dan ikon toko: node alat/pratinjau.mjs
+//   public/pratinjau.jpg (1200 × 630) untuk WhatsApp dan X, toko/ikon-512.png dan toko/fitur-1024x500.png untuk Play Store,
+//   public/ikon-*.png untuk memasang situsnya di layar utama HP.
+// Kambing, warna, dan hurufnya diambil dari halaman depan, jadi ikut berubah kalau tampilannya berubah. Jalankan npm run build dulu.
+import { chromium } from 'playwright';
+import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const R = fileURLToPath(new URL('..', import.meta.url)), HASIL = R + 'public/pratinjau.jpg'
-const L = 1200, T = 630, U = 45          // U = sisi satu kotak: 14 baris pas setinggi gambar
-const HANZI = ['听', '读', '写', '问']      // nada 1, 2, 3, 4: sama dengan urutan nada dan tinta di nama "Ēmpát Nǎdà"
-const TINTA = ['biru', 'hijau', 'hitam', 'merah']
-const gagal = s => { console.error('Gagal: ' + s); process.exit(1) }
-
-const { chromium } = await import('playwright').catch(() => gagal('Playwright belum ada. Jalankan: npm install --no-save playwright && npx playwright install chromium'))
-
-// hanzi dan pinyin dari materi HSK 1 di aplikasi
-const { kata } = JSON.parse(readFileSync(R + 'public/data/l1.json', 'utf8'))
-const petak = HANZI.map((h, i) => {
-  const k = kata.find(x => x.h === h) ?? gagal(`${h} tidak ada di materi HSK 1`)
-  return `<span class="pt" style="--tin:var(--${TINTA[i]})"><span class="pyb"><span>${k.p}</span></span><span class="bar"><span class="kt"><span lang="zh-CN">${h}</span></span></span></span>`
-}).join('')
-const kosong = '<span class="pt"><span class="bar"><span class="kt"></span></span></span>'.repeat(3)
-// tulisan nama dari Kepala.tsx
-const nama = readFileSync(R + 'src/ui/Kepala.tsx', 'utf8').match(/class="logo"[^\n]*?>(<span class="g-biru">.*?)<\/button>/)?.[1] ?? gagal('tulisan nama tidak ditemukan di src/ui/Kepala.tsx')
-
-const html = `<!DOCTYPE html><html lang="id" data-theme="light"><meta charset="utf-8">
-<link rel="stylesheet" href="/src/gaya.css"><link rel="stylesheet" href="/src/ui/pulpen.css"><style>
-:root{--u:${U}px}
-body{width:${L}px;height:${T}px;min-height:0;overflow:hidden;position:relative;background-position:calc(50% + var(--u)/2) calc(var(--u)/2);transition:none}
-body>*{position:absolute;margin-top:calc(var(--u)/2);left:0;right:0;display:flex;justify-content:center;white-space:nowrap}
-.nama{top:calc(var(--u)*1);font:500 93px/calc(var(--u)*3) var(--kai)}
-.nama span{color:var(--g)}
-.nama>div{white-space:pre}
-.baris{top:calc(var(--u)*5)}
-.baris>*{flex:none;display:flex;align-items:flex-end}
-.pt{--s:calc(var(--u)*3);flex:none}
-.pt .pyb{height:var(--u)}
-.pt .pyb span{font-size:34px;line-height:calc(var(--u)*.9);color:var(--tin)}
-.kt{color:var(--tin)}
-.baris .teks{position:relative;z-index:1}
-.sisi{--tin:var(--jiplak)}
-.ket{top:calc(var(--u)*10);font:600 41px/calc(var(--u)*2) var(--sans)}
-.ket .stab{padding:0 .14em;margin-right:-.14em}
-</style>
-<body><div class="nama teks"><div>${nama}</div></div>
-<div class="baris"><span class="sisi">${kosong}</span><span class="teks">${petak}</span><span class="sisi">${kosong}</span></div>
-<div class="ket teks"><div>Belajar Mandarin <span class="stab">HSK 1–6</span></div></div></body></html>`
-
-const JENIS = { '.css': 'text/css', '.woff2': 'font/woff2' }
-const b = await chromium.launch()
-try {
-  const h = await b.newPage({ viewport: { width: L, height: T }, colorScheme: 'light' })
-  // tanpa server: berkas proyek dilayani langsung dari disk, selain itu ditolak
-  await h.route('**/*', r => {
-    const p = new URL(r.request().url()).pathname
-    if (p === '/') return r.fulfill({ contentType: 'text/html', body: html })
-    const f = [R + 'public' + p, R + p.slice(1)].find(existsSync)
-    return f && JENIS[extname(f)] ? r.fulfill({ contentType: JENIS[extname(f)], body: readFileSync(f) }) : r.abort()
-  })
-  await h.goto('http://pratinjau.test/')
-  await h.evaluate(() => document.fonts.ready)
-
-  // setiap huruf harus digambar oleh WenKai atau Onest dari public/font, bukan huruf pengganti dari komputer
-  const c = await h.context().newCDPSession(h)
-  await c.send('DOM.enable'); await c.send('CSS.enable')
-  const { root } = await c.send('DOM.getDocument', { depth: -1 })
-  const { nodeIds } = await c.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: 'body *' })
-  const huruf = new Set()
-  for (const nodeId of nodeIds) for (const f of (await c.send('CSS.getPlatformFontsForNode', { nodeId })).fonts) {
-    if (!f.isCustomFont) gagal(`ada tulisan yang digambar dengan huruf "${f.familyName}" dari komputer`)
-    huruf.add(f.familyName)
-  }
-
-  // semua tulisan harus di dalam kotak tengah, karena WhatsApp kadang memotong gambar jadi kotak
-  const [kiri, kanan] = await h.evaluate(() => {
-    const k = [...document.querySelectorAll('.teks')].map(e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect() })
-    return [Math.min(...k.map(x => x.left)), Math.max(...k.map(x => x.right))]
-  })
-  if (kiri < (L - T) / 2 || kanan > (L + T) / 2) gagal(`tulisan keluar dari kotak tengah (${kiri}–${kanan})`)
-
-  const jpg = await h.screenshot({ type: 'jpeg', quality: 95 })
-  if (jpg.length > 600_000) gagal(`gambar ${jpg.length} byte, lebih dari batas WhatsApp (600 KB)`)
-  writeFileSync(HASIL, jpg)
-  console.log(`Jadi: ${HASIL} (${(statSync(HASIL).size / 1000).toFixed(0)} KB)`)
-  console.log(`Huruf: ${[...huruf].join(', ')}. Tulisan di ${Math.round(kiri)}–${Math.round(kanan)} px, kotak tengah ${(L - T) / 2}–${(L + T) / 2} px.`)
-} finally { await b.close() }
+const R = fileURLToPath(new URL('..', import.meta.url)), D = R + 'dist/';
+const gagal = s => { console.error('Gagal: ' + s); process.exit(1); };
+if (!existsSync(D + 'index.html')) gagal('dist/ belum ada. Jalankan npm run build dulu.');
+const JENIS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+mkdirSync(R + 'toko', { recursive: true });
+const b = await chromium.launch();
+async function gambar(w, h, css, ke, opsi) {
+  const p = await b.newPage({ viewport: { width: w, height: h }, colorScheme: 'light', reducedMotion: 'reduce' });
+  await p.route('**/*', r => { const f = D + new URL(r.request().url()).pathname.slice(1); return existsSync(f) ? r.fulfill({ contentType: JENIS[extname(f)] ?? 'application/octet-stream', body: readFileSync(f) }) : r.abort(); });
+  await p.goto('http://pratinjau.test/index.html'); await p.waitForSelector('.kambing');
+  await p.evaluate(() => { const k = document.querySelector('.kambing').cloneNode(true); document.querySelector('main').innerHTML = '<div class="g"><h1>Polikambing</h1><p>Belajar Mandarin dan Jerman,<br>dalam bahasa Indonesia</p><div class="tebing"></div></div>'; document.querySelector('.tebing').append(k); });
+  await p.addStyleTag({ content: `body{padding:0}main{max-width:none;padding:0}.g{position:relative;width:${w}px;height:${h}px;overflow:hidden;background:var(--padang);text-align:center}.g h1{font-size:auto}.tebing{position:absolute;left:50%;translate:-50% 0;background:var(--rumput)}.kambing{position:absolute;left:50%;right:auto;translate:-50% 0;bottom:calc(100% - 3px)}` + css });
+  await p.evaluate(() => document.fonts.ready);
+  const [kiri, kanan] = await p.evaluate(() => { const k = [...document.querySelectorAll('.g h1,.g p')].map(e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }); return [Math.min(...k.map(x => x.left)), Math.max(...k.map(x => x.right))]; });
+  const aman = Math.min(w, Math.max(h, 600)); if (kiri < (w - aman) / 2 || kanan > (w + aman) / 2) gagal(`${ke}: tulisan keluar dari kotak tengah (${kiri.toFixed()} sampai ${kanan.toFixed()})`);
+  await p.screenshot({ path: R + ke, ...opsi }); await p.close();
+  const kb = statSync(R + ke).size / 1024; if (kb > 600) gagal(`${ke} ${kb.toFixed()} KB, di atas batas WhatsApp 600 KB`);
+  console.log(`Jadi: ${ke} (${w} × ${h}, ${kb.toFixed()} KB)`);
+}
+await Promise.all([
+  gambar(1200, 630, '.g h1{font-size:82px;padding-top:62px}.g p{font-size:33px;line-height:1.3;margin-top:14px}.tebing{width:1200px;height:92px;bottom:0}.kambing{width:290px}', 'public/pratinjau.jpg', { type: 'jpeg', quality: 88 }),
+  gambar(1024, 500, '.g h1{font-size:76px;padding-top:46px}.g p{font-size:28px;line-height:1.3;margin-top:10px}.tebing{width:1024px;height:62px;bottom:0}.kambing{width:222px}', 'toko/fitur-1024x500.png', {}),
+  // ikon: "maskable" diberi ruang lebih di tepi karena Android memotongnya menjadi lingkaran
+  ...[['toko/ikon-512.png', 512], ['public/ikon-512.png', 512], ['public/ikon-192.png', 192], ['public/ikon-maskable-512.png', 512, '8 8 92 92']].map(async ([ke, u, kotak]) => {
+    const p = await b.newPage({ viewport: { width: u, height: u } }), svg = readFileSync(R + 'public/ikon.svg', 'utf8');
+    await p.setContent(`<style>body{margin:0;background:#1f6b45}svg{display:block;width:${u}px}</style>${kotak ? svg.replace(/viewBox="[^"]*"/, `viewBox="${kotak}"`) : svg}`);
+    await p.screenshot({ path: R + ke }); await p.close(); console.log(`Jadi: ${ke}`);
+  }),
+]);
+await b.close();

@@ -1,0 +1,60 @@
+/* Lima Sebaris: papan memenuhi lebar layar HP supaya tiap petak cukup besar untuk jari (45 px di layar 360) */
+.lm{--c:calc(var(--u)*1.25)}
+.kertas.lm{padding-bottom:max(12px,var(--bawah))}
+.lm-papan{display:grid;grid-template-columns:repeat(8,var(--c));grid-auto-rows:var(--c);position:relative;width:calc(var(--c)*8);margin-inline:calc(var(--u)*-1);background:var(--kertas);box-shadow:0 1px 0 var(--jiplak)}
+/* hanya garis dalam yang ditebalkan, seperti papan yang digambar pena */
+.lm-papan button{display:grid;place-items:center;box-shadow:1px 0 0 var(--jiplak),0 1px 0 var(--jiplak);touch-action:manipulation}
+.lm-papan button:nth-child(8n){box-shadow:0 1px 0 var(--jiplak)}
+.lm-papan button:nth-child(n+57){box-shadow:1px 0 0 var(--jiplak)}
+.lm-papan button:nth-child(64){box-shadow:none}
+.lm-papan button:focus-visible{outline-offset:-3px}
+@media(hover:hover){.lm-papan:not(.tahan) button:empty:hover{background:color-mix(in srgb,var(--stabilo) 45%,transparent)}}
+.lm-papan .td{width:82%;height:82%;stroke-width:6}
+.lm-papan button.pilih{background:var(--stabilo)}
+.lm-papan button.luput{background:color-mix(in srgb,var(--merah) 12%,var(--kertas))}
+.lm-papan button.baru .td path{animation-duration:.45s}
+.lm-garis{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke-linecap:round}
+.lm-garis path{stroke-dasharray:1;animation:gambar .3s ease-out backwards}
+.lm-garis .awas{stroke:var(--merah);stroke-width:.055}
+.lm-garis .menang{stroke:var(--tin);stroke-width:.17;animation:gambar .8s .25s cubic-bezier(.5,0,.3,1) backwards}
+.lm-garis .menang.lawan{stroke:var(--merah)}
+
+.lm-petunjuk{margin-top:calc(var(--u)*.5);background:var(--kertas);font:500 20px/28px var(--kai);color:var(--tin)}
+.lm-petunjuk span{display:block;font:400 15px/21px var(--sans);color:var(--redup)}
+
+/* hitungan sebelum lawan menghadang */
+.lm-giliran{display:flex;align-items:center;gap:8px;min-height:26px;margin-top:4px;font-size:14px;line-height:18px;color:var(--redup);background:var(--kertas)}
+.lm-giliran>span{display:flex;gap:4px}
+.lm-giliran i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--tin)}
+.lm-giliran i.isi{background:var(--tin)}
+
+.lm-kata{display:flex;align-items:flex-end;padding-bottom:8px}
+.lm-hz{flex:none}
+.lm-hz .bar{display:flex;margin-left:0}
+.lm-py{display:flex;height:22px}
+.lm-py span{width:var(--s);text-align:center;white-space:nowrap;font:500 16px/22px var(--kai)}
+.lm-py span:not(:empty){background:var(--kertas)}
+.lm-sisi{flex:1;display:flex;gap:4px;align-items:center;justify-content:flex-end;min-height:max(44px,calc(var(--u)*1.5));padding-left:8px}
+.lm-sisi>span:not(.sr){flex:1;text-align:center;font:500 16px/22px var(--kai);color:var(--tin);background:var(--kertas);padding:0 4px}
+.lm-sisi .tbl{flex:1;max-width:220px;min-height:44px;padding:0 10px;white-space:nowrap}
+
+.lm-pil{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(48px,auto);background:var(--kertas);box-shadow:0 0 0 1px var(--jiplak)}
+.lm-pil button{position:relative;padding:6px 10px;text-align:center;font-size:15px;line-height:19px;display:grid;place-items:center;overflow-wrap:anywhere}
+.lm-pil button:nth-child(even){box-shadow:-1px 0 0 var(--jiplak)}
+.lm-pil button:nth-child(3){box-shadow:0 -1px 0 var(--jiplak)}
+.lm-pil button:nth-child(4){box-shadow:-1px -1px 0 var(--jiplak)}
+@media(hover:hover){.lm-pil button:not(:disabled):hover{background:color-mix(in srgb,var(--stabilo) 35%,var(--kertas))}}
+.lm-pil button.kunci{background:var(--stabilo)}
+.lm-pil button.lain{color:var(--redup)}
+.lm-pil .td{position:absolute;left:1px;top:1px;width:17px;height:17px}
+@media(max-height:700px){.lm-pil button{font-size:14px;line-height:17px;padding:3px 8px}}
+@media(min-width:560px){.lm{--c:calc(var(--u)*1.2)}.lm-papan{margin-inline:auto}}
+
+/* layar lebar: petak dua kotak, soal di sisi papan */
+@media(min-width:1100px) and (min-height:760px){
+  .kertas.lm{width:calc(var(--u)*26);display:grid;grid-template-columns:calc(var(--u)*16) calc(var(--u)*7);column-gap:var(--u);align-content:start;align-items:start;--c:calc(var(--u)*2);padding-bottom:0}
+  .lm-papan{grid-row:1/span 5;margin:0}
+  .lm-petunjuk,.lm-giliran{margin-top:calc(var(--u)*2)}
+  .lm-petunjuk,.lm-giliran,.lm>.lm-kata,.lm>.lm-pil{grid-column:2}
+  .lm-pil{grid-auto-rows:minmax(calc(var(--u)*1.5),auto)}
+}

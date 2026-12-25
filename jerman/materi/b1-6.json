@@ -1,0 +1,81 @@
+{
+"id": "b1-6",
+"level": "b1",
+"n": 6,
+"de": "Klima & Umwelt",
+"idn": "Iklim dan lingkungan",
+"goal": "Kamu bisa menjelaskan masalah lingkungan, menyebut sebabnya, dan mengusulkan jalan keluar.",
+"words": [
+  {"de": "Umweltschutz", "k": "m", "id": "perlindungan lingkungan", "pl": "—", "src": "dwds:Umweltschutz"},
+  {"de": "Abfall", "k": "m", "id": "sampah, limbah", "pl": "Abfälle", "src": "dwds:Abfall"},
+  {"de": "Kunststoff", "k": "m", "id": "plastik (bahan)", "pl": "Kunststoffe", "src": "dwds:Kunststoff"},
+  {"de": "Strom", "k": "m", "id": "listrik; arus", "pl": "—", "note": "Strom sparen = menghemat listrik", "src": "dwds:Strom"},
+  {"de": "Energie", "k": "f", "id": "energi", "pl": "Energien", "src": "dwds:Energie"},
+  {"de": "Ursache", "k": "f", "id": "penyebab", "pl": "Ursachen", "src": "dwds:Ursache"},
+  {"de": "Hitze", "k": "f", "id": "panas terik", "pl": "—", "src": "dwds:Hitze"},
+  {"de": "Umweltverschmutzung", "k": "f", "id": "pencemaran lingkungan", "pl": "—", "src": "dwds:Umweltverschmutzung"},
+  {"de": "Klima", "k": "n", "id": "iklim", "pl": "—", "src": "dwds:Klima"},
+  {"de": "Abgas", "k": "n", "id": "gas buang (knalpot, pabrik)", "pl": "Abgase", "note": "hampir selalu jamak: die Abgase", "src": "dwds:Abgas"},
+  {"de": "Kraftwerk", "k": "n", "id": "pembangkit listrik", "pl": "Kraftwerke", "src": "dwds:Kraftwerk"},
+  {"de": "verbrauchen", "k": "v", "id": "menghabiskan, memakai (energi, air)", "src": "dwds:verbrauchen"},
+  {"de": "schützen", "k": "v", "id": "melindungi", "note": "schützen vor + Dativ", "src": "dwds:schützen"},
+  {"de": "verzichten", "k": "v", "id": "merelakan, tidak memakai", "note": "verzichten auf + Akkusativ", "src": "dwds:verzichten"},
+  {"de": "ökologisch", "k": "x", "id": "ekologis, ramah lingkungan", "src": "dwds:ökologisch"},
+  {"de": "weltweit", "k": "x", "id": "di seluruh dunia", "src": "dwds:weltweit"}
+],
+"rule": {"title": "wegen + Genitiv und Futur I", "say": ["\"wegen\" berarti \"karena\" dan diikuti benda, bukan kalimat. Bendanya memakai Genitiv: wegen des Regens, wegen der Hitze.", "Genitiv itu mudah dikenali: der dan das jadi des (bendanya mendapat -s atau -es), die dan jamak jadi der.", "Untuk \"akan\", pakai Futur I: werden di posisi 2, Infinitiv di ujung. Cocok untuk ramalan dan janji.", "Kalau sudah ada kata waktu seperti morgen, kalimat biasa (Präsens) pun cukup: \"Morgen fahre ich nach Bonn.\""], "show": [{"de": "Die Schule war wegen des Schnees geschlossen.", "id": "Sekolah tutup karena salju.", "hi": ["wegen des Schnees"], "src": "tatoeba:1832944"}, {"de": "Die Erde wird bald nicht mehr alle Menschen ernähren.", "id": "Bumi tidak lama lagi tidak akan bisa memberi makan semua orang.", "hi": ["wird", "ernähren"], "src": "tatoeba:1063675"}, {"de": "Morgen wird das Wetter regnerisch sein.", "id": "Besok cuacanya akan hujan.", "hi": ["wird", "sein"], "src": "tatoeba:13773629"}], "table": {"head": ["Genitiv", "der / das", "die", "jamak"], "rows": [["der, die, das", "des Regens", "der Hitze", "der Staus"], ["ein, eine", "eines Unfalls", "einer Reise", "—"], ["mein, meine", "meines Autos", "meiner Arbeit", "meiner Kinder"]]}, "trap": "Kata \"karena\" bisa diikuti benda atau kalimat. Dalam bahasa Jerman dipisah: weil + kalimat (kata kerja di ujung), wegen + benda. Jadi bukan \"weil des Regens\" atau \"weil der Regen\", tetapi \"wegen des Regens\" atau \"weil es regnet\".", "refs": ["ref:gg-genitiv", "ref:gg-futur"]},
+"satz": [
+  {"chunks": [{"t": "wir", "k": "x"}, {"t": "mussten", "k": "v"}, {"t": "das Picknick", "k": "n"}, {"t": "wegen des Regens", "k": "m"}, {"t": "verschieben", "k": "v"}], "end": ".", "orders": [[0, 1, 2, 3, 4], [3, 1, 0, 2, 4], [2, 1, 0, 3, 4], [0, 1, 3, 2, 4]], "id": "Kami harus menunda pikniknya karena hujan.", "rail": "v2", "src": "tatoeba:12330910"},
+  {"chunks": [{"t": "nächstes Jahr", "k": "n"}, {"t": "werde", "k": "v"}, {"t": "ich", "k": "x"}, {"t": "in Osaka", "k": "x"}, {"t": "arbeiten", "k": "v"}], "end": ".", "orders": [[0, 1, 2, 3, 4], [2, 1, 0, 3, 4], [3, 1, 2, 0, 4]], "id": "Tahun depan aku akan bekerja di Osaka.", "rail": "v2", "src": "tatoeba:3452137"},
+  {"chunks": [{"t": "wir", "k": "x"}, {"t": "werden", "k": "v"}, {"t": "meinen Großvater", "k": "m"}, {"t": "diese Woche", "k": "f"}, {"t": "besuchen", "k": "v"}], "end": ".", "orders": [[0, 1, 2, 3, 4], [3, 1, 0, 2, 4], [2, 1, 0, 3, 4], [0, 1, 3, 2, 4]], "id": "Minggu ini kami akan mengunjungi kakekku.", "rail": "v2", "src": "tatoeba:1401095"},
+  {"chunks": [{"t": "wegen des schönen Wetters", "k": "n"}, {"t": "sind", "k": "v"}, {"t": "wir", "k": "x"}, {"t": "gestern", "k": "x"}, {"t": "wandern", "k": "v"}, {"t": "gegangen", "k": "v"}], "end": ".", "orders": [[0, 1, 2, 3, 4, 5], [3, 1, 2, 0, 4, 5], [2, 1, 3, 0, 4, 5], [2, 1, 0, 3, 4, 5]], "id": "Karena cuacanya bagus, kemarin kami pergi hiking.", "rail": "v2", "src": "tatoeba:653383"},
+  {"chunks": [{"t": "wir", "k": "x"}, {"t": "verbrauchen", "k": "v"}, {"t": "jeden Tag", "k": "m"}, {"t": "viel Wasser", "k": "n"}], "end": ".", "orders": [[0, 1, 2, 3], [2, 1, 0, 3], [3, 1, 0, 2]], "id": "Setiap hari kita memakai banyak air.", "rail": "v2", "src": "tatoeba:7324557"},
+  {"chunks": [{"t": "was", "k": "x"}, {"t": "können", "k": "v"}, {"t": "wir", "k": "x"}, {"t": "gegen den Klimawandel", "k": "m"}, {"t": "tun", "k": "v"}], "end": "?", "orders": [[0, 1, 2, 3, 4]], "id": "Apa yang bisa kita lakukan melawan perubahan iklim?", "rail": "v2", "src": "tatoeba:8466712"},
+  {"chunks": [{"t": "es", "k": "x"}, {"t": "ist", "k": "v"}, {"t": "sehr wichtig,", "k": "x"}, {"t": "den Müll", "k": "m"}, {"t": "zu trennen", "k": "v"}], "end": ".", "orders": [[0, 1, 2, 3, 4]], "id": "Memilah sampah itu penting sekali.", "rail": "vend", "src": "tatoeba:5557968"}
+],
+"endung": [
+  {"text": "Ich bin wegen {0} Unfalls zu spät gekommen.", "slots": [{"opts": ["ein", "eines", "einem", "einen"], "a": 1, "why": "wegen + Genitiv. der Unfall menjadi eines Unfalls, akhiran -s sudah kelihatan."}], "id": "Aku terlambat karena ada kecelakaan.", "src": "tatoeba:1488268"},
+  {"text": "Ich muss wegen {0} Arbeit immer eine Krawatte tragen.", "slots": [{"opts": ["mein", "meine", "meiner", "meines"], "a": 2, "why": "die Arbeit dalam Genitiv: meiner Arbeit. meines hanya untuk benda der atau das."}], "id": "Karena pekerjaanku, aku harus selalu pakai dasi.", "src": "tatoeba:1771076"},
+  {"text": "Der Zug hatte {0} des Taifuns Verspätung.", "slots": [{"opts": ["deshalb", "weil", "wegen", "denn"], "a": 2, "why": "Setelahnya hanya ada benda (des Taifuns), bukan kalimat lengkap. Jadi wegen."}], "id": "Keretanya terlambat karena topan.", "src": "tatoeba:10899933"},
+  {"text": "Das Gerüst ist wegen des {0} umgefallen.", "slots": [{"opts": ["Windes", "Winden", "Winde", "Wind"], "a": 0, "why": "Benda der dan das mendapat -s atau -es dalam Genitiv: des Windes."}], "id": "Perancah itu roboh karena angin.", "src": "tatoeba:12623955"},
+  {"text": "In den nächsten Tagen {0} wir heiteres Wetter haben.", "slots": [{"opts": ["wurden", "werden", "werdet", "wird"], "a": 1, "why": "Subjeknya wir, jadi werden. wurden itu bentuk lampau, padahal ini tentang hari-hari mendatang."}], "id": "Beberapa hari ke depan cuaca akan cerah.", "src": "tatoeba:3388860"},
+  {"text": "Bald wird die Sonne den Boden {0}.", "slots": [{"opts": ["erwärmt", "zu erwärmen", "erwärmen", "erwärmte"], "a": 2, "why": "Futur I = werden + Infinitiv tanpa zu, di ujung kalimat."}], "id": "Sebentar lagi matahari akan menghangatkan tanah.", "src": "tatoeba:4974447"},
+  {"text": "Er ist trotz {0} schlechten Wetters gekommen.", "slots": [{"opts": ["dem", "des", "der", "den"], "a": 1, "why": "trotz (meskipun ada) juga memakai Genitiv, seperti wegen. das Wetter menjadi des Wetters."}], "id": "Dia tetap datang meskipun cuacanya buruk.", "src": "tatoeba:1548880"}
+],
+"hoeren": [
+  {"de": "Bitte werfen Sie hier keinen Müll hin.", "id": "Tolong jangan buang sampah di sini.", "extra": ["kleinen", "werden"], "src": "tatoeba:10261584"},
+  {"de": "Fleischkonsum ist schlecht für die Umwelt.", "id": "Makan daging berdampak buruk bagi lingkungan.", "extra": ["vor", "schlicht"], "src": "tatoeba:10177066"},
+  {"de": "Wir mussten das Fenster wegen der Mücken schließen.", "id": "Kami harus menutup jendela karena nyamuk.", "extra": ["müssen", "Brücken"], "src": "tatoeba:13154556"},
+  {"de": "Mach bitte das Licht aus.", "id": "Tolong matikan lampunya.", "extra": ["nicht", "auf"], "src": "tatoeba:1009307"},
+  {"de": "Ich fahre mit dem Fahrrad zur Arbeit.", "id": "Aku berangkat kerja naik sepeda.", "extra": ["fuhr", "den"], "src": "tatoeba:540050"}
+],
+"gespraech": {"title": "Welche Tonne?", "place": "Halaman apartemen, di depan tempat sampah", "with": "Frau Pohl, tetangga", "formal": true, "src": "app", "turns": [
+  {"who": "Frau Pohl", "de": "Entschuldigung, wohnen Sie neu hier?", "id": "Permisi, Anda penghuni baru di sini?", "src": "app"},
+  {"who": "du", "de": "Ja, seit einer Woche.", "id": "Ya, sejak seminggu yang lalu.", "alt": ["Seit einer Woche, ja."], "src": "app"},
+  {"who": "Frau Pohl", "de": "Plastik gehört hier nicht in die Papiertonne.", "id": "Di sini plastik tidak boleh masuk tong kertas.", "src": "app"},
+  {"who": "du", "de": "Oh, das wusste ich nicht.", "id": "Oh, saya tidak tahu.", "pick": [{"de": "Das ist doch Ihr Problem.", "why": "Frau Pohl tersinggung: \"itu kan masalah Anda\". Padahal kamu yang salah memasukkan sampah."}, {"de": "Weißt du das denn nicht?", "why": "Frau Pohl heran. Dia justru sedang menjelaskan, dan tetangga yang belum kamu kenal dipanggil Sie."}], "src": "app"},
+  {"who": "Frau Pohl", "de": "Vielleicht kann ich Ihnen helfen.", "id": "Mungkin saya bisa bantu.", "src": "tatoeba:2975184"},
+  {"who": "du", "de": "Kommt das in die Gelbe Tonne?", "id": "Apakah ini masuk Tong Kuning?", "src": "tatoeba:8384533"},
+  {"who": "Frau Pohl", "de": "Ja, genau. Und wegen der Mäuse machen Sie bitte immer den Deckel zu.", "id": "Ya, betul. Dan karena ada tikus, tolong selalu tutup tongnya.", "src": "app"},
+  {"who": "du", "de": "Das werde ich machen. Danke für Ihre Hilfe!", "id": "Akan saya lakukan. Terima kasih atas bantuan Anda!", "pick": [{"de": "Das werde ich machen. Danke für deine Hilfe!", "why": "Hampir benar, tetapi \"deine\" itu bentuk du. Untuk Frau Pohl: Ihre Hilfe."}, {"de": "Ja, ja, das weiß ich schon.", "why": "Frau Pohl cemberut. \"Ja, ja\" terdengar tidak sabar, seperti \"iya, iya, udah tahu\"."}], "src": "app"},
+  {"who": "Frau Pohl", "de": "Gern. Einen schönen Tag noch!", "id": "Sama-sama. Semoga hari Anda menyenangkan!", "src": "app"},
+  {"who": "du", "de": "Danke, Ihnen auch!", "id": "Terima kasih, Anda juga!", "alt": ["Ihnen auch, danke!"], "src": "app"}]},
+"fehler": [
+  {"de": "Gestern haben sie weil der Regen nicht Tennis gespielt.", "wrong": "weil der Regen", "right": "wegen des Regens", "why": "Hanya benda, tanpa kata kerja, jadi wegen + Genitiv: wegen des Regens.", "id": "Kemarin mereka tidak main tenis karena hujan.", "src": "tatoeba:13843146"},
+  {"de": "Morgen wir werden miteinander spazieren gehen.", "wrong": "wir werden", "right": "werden wir", "why": "\"Morgen\" sudah di posisi 1, jadi werden harus langsung menyusul di posisi 2.", "id": "Besok kita akan jalan-jalan bersama.", "src": "tatoeba:1790860"},
+  {"de": "Unser Land muss etwas gegen den Klimawandel zu tun.", "wrong": "zu tun", "right": "tun", "why": "Setelah kata kerja modal (muss) tidak pernah ada zu.", "id": "Negara kita harus berbuat sesuatu melawan perubahan iklim.", "src": "tatoeba:4693292"},
+  {"de": "Diese Fabrik verschmutzen die Umwelt.", "wrong": "Fabrik", "right": "Fabriken", "why": "Kata kerjanya verschmutzen (jamak), jadi bendanya juga harus jamak: Fabriken. Jamak dalam bahasa Jerman harus tampak di katanya.", "id": "Pabrik-pabrik ini mencemari lingkungan.", "src": "tatoeba:2682489"},
+  {"de": "Wir müssen mehr für den Umweltschutz tun.", "wrong": null, "right": "", "why": "Sudah benar. für + Akkusativ: für den Umweltschutz, dan tun ada di ujung.", "id": "Kita harus berbuat lebih banyak untuk perlindungan lingkungan.", "src": "tatoeba:9084136"},
+  {"de": "Er fährt mit das Fahrrad zur Arbeit.", "wrong": "das", "right": "dem", "why": "mit selalu diikuti Dativ. das Fahrrad menjadi dem Fahrrad.", "id": "Dia berangkat kerja naik sepeda.", "src": "tatoeba:6128698"}
+],
+"werk": [
+  {"parts": ["umwelt", "freundlich"], "de": "umweltfreundlich", "k": "x", "lit": "ramah + lingkungan", "id": "ramah lingkungan", "extra": ["böse", "arm"], "src": "wikt:umweltfreundlich"},
+  {"parts": ["fett", "arm"], "de": "fettarm", "k": "x", "lit": "miskin + lemak", "id": "rendah lemak", "extra": ["reich", "klein"], "src": "wikt:fettarm"},
+  {"parts": ["vitamin", "reich"], "de": "vitaminreich", "k": "x", "lit": "kaya + vitamin", "id": "kaya vitamin", "extra": ["arm", "groß"], "src": "wikt:vitaminreich"},
+  {"parts": ["kinder", "freundlich"], "de": "kinderfreundlich", "k": "x", "lit": "ramah + anak-anak", "id": "ramah anak", "extra": ["lieb", "reich"], "src": "wikt:kinderfreundlich"},
+  {"parts": ["Klima", "wandel"], "de": "Klimawandel", "k": "m", "lit": "perubahan + iklim", "id": "perubahan iklim", "extra": ["Wetter", "zone"], "src": "wikt:Klimawandel"},
+  {"parts": ["Müll", "tonne"], "de": "Mülltonne", "k": "f", "lit": "tong + sampah", "id": "tong sampah", "extra": ["Papier", "tasche"], "src": "dwds:Mülltonne"}
+],
+"lesen": {"title": "Abfall ist nicht wertlos", "paras": [["Für Abfall hält man Dinge, die man nicht mehr braucht und die man loswerden will."], ["Vieles kann man aber auch wiederverwenden.", "Das gilt beispielsweise für Glasflaschen, die man auswaschen und neu befüllen kann.", "Das nennt man Wiederverwendung.", "Wird eine Flasche in den Glas-Container geworfen, eingeschmolzen und daraus eine neue Flasche geformt, nennt man das Wiederverwertung oder Recycling.", "Man merkt an diesem Ausdruck, dass Abfall oft noch einen Wert hat.", "Solche Dinge nennt man deshalb Wertstoffe.", "Was man wirklich nicht mehr brauchen kann, ist Restmüll."], ["Ein sorgfältiger Umgang mit Abfall hat viel mit Umweltschutz zu tun.", "Am besten versucht man so einzukaufen, dass möglichst wenig Abfall entsteht."], ["In Deutschland gibt es noch die „Gelbe Tonne“ für Verpackungen.", "Dazu gehören Shampoo-Flaschen, Milchtüten, Plastiktüten und so weiter.", "Knapp die Hälfte dieses Materials kann man wiederverwerten, der Rest wird verbrannt."]], "gloss": {"loswerden": "menyingkirkan", "wiederverwenden": "memakai lagi", "auswaschen": "mencuci bersih", "eingeschmolzen": "dilebur", "geformt": "dibentuk", "Restmüll": "sampah sisa", "sorgfältiger Umgang": "penanganan yang teliti", "möglichst": "sebisa mungkin", "Verpackungen": "kemasan", "Knapp": "hampir"}, "qs": [{"q": "Was passiert beim Recycling mit einer alten Flasche?", "id": "Apa yang terjadi pada botol bekas saat didaur ulang?", "ev": 4, "why": "Botol dilebur, lalu dibentuk jadi botol baru."}, {"q": "Worauf sollte man schon im Supermarkt achten?", "id": "Apa yang sebaiknya sudah diperhatikan di supermarket?", "ev": 9, "why": "Belanja sedemikian rupa supaya sampahnya sesedikit mungkin."}, {"q": "Welche Beispiele aus Bad und Küche nennt der Text?", "id": "Contoh apa dari kamar mandi dan dapur yang disebut teks?", "ev": 11, "why": "Botol sampo (kamar mandi) dan kotak susu (dapur)."}, {"q": "An welchem Tag wird der Müll abgeholt?", "id": "Hari apa sampahnya diangkut?", "ev": -1, "why": "Jadwal pengangkutan tidak disebut."}], "src": "ref:kl-abfall"},
+"schreiben": {"task": "Forum kota menanyakan: \"Sollen Autos in der Innenstadt verboten werden?\" Tulis pendapatmu (sekitar 80 kata, seperti Schreiben Teil 2 di ujian B1).", "points": ["Tulis apakah kamu setuju atau tidak", "Sebutkan satu masalah dengan wegen", "Usulkan satu jalan keluar", "Tulis apa yang akan terjadi nanti (pakai werden)"], "model": "Ich finde die Idee gut. Wegen der Abgase ist die Luft in der Innenstadt oft schlecht, und wegen des Lärms kann man kaum draußen sitzen. Mit weniger Autos wäre das Leben dort viel angenehmer.\n\nNatürlich brauchen manche Leute ihr Auto, zum Beispiel alte oder kranke Menschen. Für sie sollte es Ausnahmen geben. Außerdem müssten Busse öfter fahren und weniger kosten.\n\nIch glaube, am Anfang werden sich viele Leute ärgern. Aber nach ein paar Monaten werden sie merken, dass die Stadt schöner geworden ist.", "src": "app"}
+}

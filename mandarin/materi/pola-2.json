@@ -1,0 +1,2076 @@
+[
+ {
+  "id": "4-38",
+  "ids": [
+   "4-38"
+  ],
+  "level": 4,
+  "judul": "把: memperlakukan objek",
+  "pola": [
+   "Subjek",
+   "把",
+   "Objek",
+   "Kata kerja",
+   "Unsur tambahan"
+  ],
+  "inti": "Objek dipindah ke depan kata kerja dengan 把 untuk menekankan apa yang dilakukan terhadapnya. Objeknya sudah jelas bagi pendengar, dan kata kerjanya diikuti tambahan, misalnya pengulangan atau 了.",
+  "awas": "Kata kerjanya tidak boleh berdiri sendiri: 把地扫扫 atau 把地扫了, bukan 把地扫.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Using \"ba\" sentences",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASG2UB2B"
+  },
+  "contoh": [
+   {
+    "zh": "同学们再把试卷检查检查。",
+    "id": "Teman-teman, periksa lagi lembar ujiannya."
+   },
+   {
+    "zh": "你把地扫扫，我把桌子擦一擦。",
+    "id": "Kamu sapu lantainya, saya lap mejanya."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【四38】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Using \"ba\" sentences",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG2UB2B"
+   }
+  ]
+ },
+ {
+  "id": "4-39",
+  "ids": [
+   "4-39"
+  ],
+  "level": 4,
+  "level2025": 3,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 3.",
+  "judul": "被: kalimat pasif",
+  "pola": [
+   "Penerima",
+   "被",
+   "Pelaku",
+   "Kata kerja",
+   "Unsur tambahan"
+  ],
+  "inti": "Yang dikenai tindakan menjadi subjek, ditandai 被. Pelaku boleh disebut setelah 被 atau dihilangkan. Kata kerja biasanya diikuti tambahan yang menunjukkan hasil atau keadaan.",
+  "awas": "Penyangkal 没 atau 不 diletakkan sebelum 被, bukan sebelum kata kerja.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Using \"bei\" sentences",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASGHF9F1"
+  },
+  "contoh": [
+   {
+    "zh": "王老师被请去开会了。",
+    "id": "Guru Wang diminta pergi menghadiri rapat."
+   },
+   {
+    "zh": "教室的灯早就被关上了。",
+    "id": "Lampu ruang kelas sudah lama dimatikan."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【四39】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Using \"bei\" sentences",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGHF9F1"
+   }
+  ]
+ },
+ {
+  "id": "4-66",
+  "ids": [
+   "4-66"
+  ],
+  "level": 4,
+  "judul": "连……也/都……: bahkan",
+  "pola": [
+   "Subjek",
+   "连",
+   "Hal yang ditonjolkan",
+   "也/都",
+   "Predikat"
+  ],
+  "inti": "连 menandai hal yang paling tak terduga, lalu diikuti 也 atau 都. Artinya \"bahkan ... pun\". Sering dipakai dengan predikat negatif untuk menegaskan.",
+  "awas": "Dalam bahasa Indonesia cukup \"bahkan\", tetapi dalam Mandarin 连 harus berpasangan dengan 也 atau 都.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing \"even\" with \"lian\" and \"dou\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASGNP0WV"
+  },
+  "contoh": [
+   {
+    "zh": "他连这个作家的名字也没听说过。",
+    "id": "Nama penulis ini saja belum pernah dia dengar."
+   },
+   {
+    "zh": "我连最简单的汉字都写不出来。",
+    "id": "Aksara Han yang paling sederhana pun tidak bisa saya tulis."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【四66】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"even\" with \"lian\" and \"dou\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGNP0WV"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Advanced uses of \"lian\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGF273F"
+   }
+  ]
+ },
+ {
+  "id": "4-65",
+  "ids": [
+   "4-65"
+  ],
+  "level": 4,
+  "level2025": 3,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 3.",
+  "judul": "一 + kata bantu bilangan + 也/都 + 不/没: sama sekali tidak",
+  "pola": [
+   "Subjek",
+   "一",
+   "Kata bantu + Benda",
+   "也/都",
+   "没/不",
+   "Kata kerja"
+  ],
+  "inti": "Menyebut jumlah terkecil, yaitu satu, lalu menyangkalnya berarti sama sekali tidak ada. Pola ini memberi tekanan kuat: \"satu pun tidak\".",
+  "awas": "Susunan \"satu buku pun\" diletakkan sebelum kata kerja, dan 也 atau 都 tidak boleh dihilangkan.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing \"not even one\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASGUQ861"
+  },
+  "contoh": [
+   {
+    "zh": "我一本中文书也没看过。",
+    "id": "Satu buku berbahasa Mandarin pun belum pernah saya baca."
+   },
+   {
+    "zh": "我累得一步路都走不动了。",
+    "id": "Saya capek sampai selangkah pun tidak sanggup berjalan."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【四65】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"not even one\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGUQ861"
+   }
+  ]
+ },
+ {
+  "id": "4-44",
+  "ids": [
+   "4-44"
+  ],
+  "level": 4,
+  "judul": "既……又/也……: selain ... juga",
+  "pola": [
+   "Subjek",
+   "既",
+   "Sifat/Tindakan 1",
+   "又/也",
+   "Sifat/Tindakan 2"
+  ],
+  "inti": "Menyatakan dua sifat atau keadaan berlaku sekaligus pada satu subjek. 又 sering menghubungkan kata sifat atau frasa pendek; 也 juga bisa dipakai.",
+  "awas": "Kedua bagian sebaiknya sejenis dan seimbang, misalnya sama-sama kata sifat atau sama-sama kata kerja.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing \"both… and…\" with \"ji...you\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASGZRPCK"
+  },
+  "contoh": [
+   {
+    "zh": "这件新衣服既好看，又暖和。",
+    "id": "Baju baru ini bagus dan juga hangat."
+   },
+   {
+    "zh": "他既会学习，又会玩儿。",
+    "id": "Dia pandai belajar, pandai pula bermain."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【四44】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"both… and…\" with \"ji...you\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGZRPCK"
+   }
+  ]
+ },
+ {
+  "id": "4-43",
+  "ids": [
+   "4-43"
+  ],
+  "level": 4,
+  "judul": "不是……而是……: bukan ... melainkan",
+  "pola": [
+   "Subjek",
+   "不是",
+   "Hal yang disangkal",
+   "，而是",
+   "Hal yang benar"
+  ],
+  "inti": "Menyangkal satu hal lalu menggantinya dengan yang benar. Sepadan dengan \"bukan ... melainkan ...\".",
+  "awas": "Pasangan 不是 adalah 而是. Jangan tertukar dengan 不是……就是…… yang berarti \"kalau bukan ... ya ...\".",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing the only two possibilities",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASGEXR6R"
+  },
+  "contoh": [
+   {
+    "zh": "我不是不想去，而是没时间。",
+    "id": "Saya bukan tidak mau pergi, melainkan tidak punya waktu."
+   },
+   {
+    "zh": "这不是我的书，而是他的。",
+    "id": "Ini bukan buku saya, melainkan bukunya."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【四43】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Wiktionary: 而是",
+    "url": "https://en.wiktionary.org/wiki/%E8%80%8C%E6%98%AF"
+   }
+  ]
+ },
+ {
+  "id": "4-45",
+  "ids": [
+   "4-45"
+  ],
+  "level": 4,
+  "judul": "首先……其次……: pertama ... kedua",
+  "pola": [
+   "首先",
+   "Hal pertama",
+   "，其次",
+   "Hal kedua"
+  ],
+  "inti": "Mengurutkan langkah atau alasan: 首先 untuk yang pertama, 其次 untuk yang berikutnya. Cocok untuk penjelasan yang teratur.",
+  "awas": "其次 menyusun hal atau alasan. Untuk langkah yang berurutan waktunya, pasangan 首先 yang lazim adalah 然后.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 首先……，其次……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-4/shouxian-qici"
+  },
+  "contoh": [
+   {
+    "zh": "首先我们要读一遍课文，其次我们要根据课文做一个练习。",
+    "id": "Pertama kita harus membaca teks sekali, kedua kita harus mengerjakan latihan berdasarkan teks itu."
+   },
+   {
+    "zh": "我们球队问题很多，首先是队员不够团结，其次是训练时间很短。",
+    "id": "Tim kami punya banyak masalah: pertama anggotanya kurang kompak, kedua waktu latihannya terlalu singkat."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【四45】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Wiktionary: 首先",
+    "url": "https://en.wiktionary.org/wiki/%E9%A6%96%E5%85%88"
+   },
+   {
+    "nama": "Wiktionary: 其次",
+    "url": "https://en.wiktionary.org/wiki/%E5%85%B6%E6%AC%A1"
+   }
+  ]
+ },
+ {
+  "id": "4-46",
+  "ids": [
+   "4-46"
+  ],
+  "level": 4,
+  "judul": "……于是……: lalu, maka",
+  "pola": [
+   "Kejadian 1",
+   "，于是",
+   "Subjek",
+   "Kejadian 2"
+  ],
+  "inti": "于是 menyambung dua peristiwa: yang kedua muncul sebagai akibat langsung dari yang pertama. Sering dipakai saat bercerita tentang kejadian yang sudah berlalu.",
+  "awas": "Jangan dipakai untuk rencana masa depan. \"Maka\" dalam nasihat atau syarat bukan 于是.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing \"and then\" with \"yushi\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASG4FB55"
+  },
+  "contoh": [
+   {
+    "zh": "风停了，下起雨来，于是人们纷纷打起了雨伞。",
+    "id": "Angin berhenti dan hujan turun, maka orang-orang beramai-ramai membuka payung."
+   },
+   {
+    "zh": "他不喜欢这个工作，于是离开了这家公司。",
+    "id": "Dia tidak suka pekerjaan ini, lalu keluar dari perusahaan itu."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【四46】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"and then\" with \"yushi\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG4FB55"
+   }
+  ]
+ },
+ {
+  "id": "4-53",
+  "ids": [
+   "4-53",
+   "4-54"
+  ],
+  "level": 4,
+  "judul": "不管/无论……都/也……: tidak peduli",
+  "pola": [
+   "不管/无论",
+   "Keadaan apa pun",
+   "，Subjek",
+   "都/也",
+   "Hasil"
+  ],
+  "inti": "Hasil tetap sama apa pun keadaannya. Setelah 不管 atau 无论 dipakai kata tanya, pilihan, atau 多……, lalu 都 atau 也. 无论 lebih formal daripada 不管.",
+  "awas": "Setelah 不管/无论 jangan hanya memberi satu keadaan pasti; harus terbuka, misalnya 是否, 多难, atau 怎么.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing \"no matter\" with \"wulun\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASG6ZI8L"
+  },
+  "contoh": [
+   {
+    "zh": "不管明天是否下雨，我都要去看他。",
+    "id": "Tidak peduli besok hujan atau tidak, saya tetap akan menjenguknya."
+   },
+   {
+    "zh": "不管有多难，我也会坚持学下去。",
+    "id": "Sesulit apa pun, saya akan terus belajar."
+   },
+   {
+    "zh": "无论学习多么紧张，我都坚持每天锻炼一个小时。",
+    "id": "Sesibuk apa pun belajar, saya tetap berolahraga satu jam setiap hari."
+   },
+   {
+    "zh": "无论他怎么说，也没有人相信他。",
+    "id": "Apa pun yang dia katakan, tidak ada yang percaya kepadanya."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【四53】【四54】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"no matter\" with \"buguan\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG0NDS6"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"no matter\" with \"wulun\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG6ZI8L"
+   }
+  ]
+ },
+ {
+  "id": "4-55",
+  "ids": [
+   "4-55"
+  ],
+  "level": 4,
+  "judul": "既然……就……: karena sudah ... maka",
+  "pola": [
+   "既然",
+   "Fakta",
+   "，Subjek",
+   "就",
+   "Saran/Keputusan"
+  ],
+  "inti": "Bertolak dari fakta yang sudah diketahui, lalu menarik saran, keputusan, atau kesimpulan dengan 就.",
+  "awas": "Berbeda dengan 因为 yang menjelaskan sebab, 既然 memakai fakta yang sudah diterima untuk menyarankan sesuatu.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing \"since\" with \"jiran\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASGG4BX9"
+  },
+  "contoh": [
+   {
+    "zh": "既然这事你已经决定了，我就不说什么了。",
+    "id": "Karena hal ini sudah kamu putuskan, saya tidak akan berkomentar lagi."
+   },
+   {
+    "zh": "既然外面下雨了，我们就明天再去吧。",
+    "id": "Karena di luar hujan, kita pergi besok saja."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【四55】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"since\" with \"jiran\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGG4BX9"
+   }
+  ]
+ },
+ {
+  "id": "4-50",
+  "ids": [
+   "4-50"
+  ],
+  "level": 4,
+  "judul": "……否则……: kalau tidak",
+  "pola": [
+   "Hal yang perlu dilakukan",
+   "，否则",
+   "Akibat buruk"
+  ],
+  "inti": "否则 berarti \"kalau tidak\". Bagian pertama menyebut yang harus dilakukan, bagian kedua akibatnya bila itu tidak terjadi.",
+  "awas": "Sesudah 否则 tidak perlu lagi 如果不; maknanya sudah terkandung.",
+  "awasDari": {
+   "nama": "Wiktionary: 否則",
+   "url": "https://en.wiktionary.org/wiki/%E5%90%A6%E5%89%87"
+  },
+  "contoh": [
+   {
+    "zh": "我要认真复习，否则考试会不及格的。",
+    "id": "Saya harus mengulang pelajaran dengan sungguh-sungguh, kalau tidak ujiannya bisa tidak lulus."
+   },
+   {
+    "zh": "记得带卡，否则进不了办公室。",
+    "id": "Ingat bawa kartu, kalau tidak kamu tidak bisa masuk kantor."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【四50】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Wiktionary: 否則",
+    "url": "https://en.wiktionary.org/wiki/%E5%90%A6%E5%89%87"
+   }
+  ]
+ },
+ {
+  "id": "4-51",
+  "ids": [
+   "4-51",
+   "4-52"
+  ],
+  "level": 4,
+  "level2025": 5,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 5.",
+  "judul": "假如/万一……就……: seandainya, kalau-kalau",
+  "pola": [
+   "假如/万一",
+   "Pengandaian",
+   "，Subjek",
+   "就",
+   "Hasil"
+  ],
+  "inti": "假如 berarti \"seandainya\" dan agak formal. 万一 berarti \"kalau-kalau\", untuk kemungkinan kecil yang biasanya tidak diinginkan.",
+  "awas": "Jangan pakai 万一 untuk kemungkinan yang besar atau sangat diharapkan.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing \"what if\" with \"wanyi\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASG25773"
+  },
+  "contoh": [
+   {
+    "zh": "假如有困难，你一定要告诉我。",
+    "id": "Seandainya ada kesulitan, kamu harus memberi tahu saya."
+   },
+   {
+    "zh": "假如能通过这个考试，我就可以拿到学校的奖学金了。",
+    "id": "Seandainya bisa lulus ujian ini, saya akan mendapat beasiswa sekolah."
+   },
+   {
+    "zh": "万一我没来，你就自己先去吧。",
+    "id": "Kalau-kalau saya tidak datang, kamu pergi saja dulu."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【四51】【四52】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"if… then…\" with \"jiaru\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGHNDX4"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"what if\" with \"wanyi\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG25773"
+   }
+  ]
+ },
+ {
+  "id": "4-57",
+  "ids": [
+   "4-57"
+  ],
+  "level": 4,
+  "level2025": 5,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 5.",
+  "judul": "哪怕……也/还……: sekalipun",
+  "pola": [
+   "哪怕",
+   "Pengandaian",
+   "，Subjek",
+   "也/还",
+   "Tindakan tetap"
+  ],
+  "inti": "Menyatakan bahwa hasil atau tekad tidak berubah sekalipun terjadi keadaan berat. Nadanya lebih kuat daripada 即使 dan 就算.",
+  "awas": "哪怕 berpasangan dengan 也 atau 还, bukan dengan 但是.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 哪怕……，也……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-5/napa-ye-hai-even-if"
+  },
+  "contoh": [
+   {
+    "zh": "哪怕明天下雨，足球比赛也要继续进行。",
+    "id": "Sekalipun besok hujan, pertandingan sepak bola tetap dilangsungkan."
+   },
+   {
+    "zh": "哪怕再难，我也要坚持学下去。",
+    "id": "Sesulit apa pun, saya harus terus belajar."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【四57】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"even if…\" with \"napa\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGXX3NY"
+   }
+  ]
+ },
+ {
+  "id": "4-26",
+  "ids": [
+   "4-26"
+  ],
+  "level": 4,
+  "judul": "来得及/来不及: masih sempat / tidak sempat",
+  "pola": [
+   "Subjek/Waktu",
+   "来得及/来不及",
+   "(Kata kerja)"
+  ],
+  "inti": "来得及 berarti masih ada waktu untuk melakukan sesuatu; 来不及 berarti sudah tidak sempat atau terlambat.",
+  "awas": "Bentuk negatifnya 来不及, bukan 不来得及.",
+  "awasDari": {
+   "nama": "Wiktionary: 來得及",
+   "url": "https://en.wiktionary.org/wiki/%E4%BE%86%E5%BE%97%E5%8F%8A"
+  },
+  "contoh": [
+   {
+    "zh": "你别着急，时间来得及。",
+    "id": "Jangan khawatir, waktunya masih cukup."
+   },
+   {
+    "zh": "现在刚六点半，你马上去还来得及。",
+    "id": "Sekarang baru pukul setengah tujuh, kalau kamu pergi sekarang juga masih sempat."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【四26】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Wiktionary: 來得及",
+    "url": "https://en.wiktionary.org/wiki/%E4%BE%86%E5%BE%97%E5%8F%8A"
+   },
+   {
+    "nama": "Wiktionary: 來不及",
+    "url": "https://en.wiktionary.org/wiki/%E4%BE%86%E4%B8%8D%E5%8F%8A"
+   }
+  ]
+ },
+ {
+  "id": "4-64",
+  "ids": [
+   "4-64"
+  ],
+  "level": 4,
+  "judul": "双重否定: dua penyangkalan untuk menegaskan",
+  "pola": [
+   "Subjek",
+   "不/没有",
+   "Kata penyangkal + Predikat"
+  ],
+  "inti": "Dua penyangkalan menghasilkan pernyataan positif yang tegas, misalnya 不可能不 (tidak mungkin tidak) dan 没有……不…… (tidak ada yang tidak).",
+  "awas": "Pahami sebagai penegasan: 没有孩子不喜欢玩儿 berarti semua anak suka bermain.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing \"double negation\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASGEEA2D"
+  },
+  "contoh": [
+   {
+    "zh": "没有孩子不喜欢玩儿。",
+    "id": "Tidak ada anak yang tidak suka bermain."
+   },
+   {
+    "zh": "这么重要的活动我不可能不参加。",
+    "id": "Kegiatan sepenting ini, tidak mungkin saya tidak ikut."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【四64】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"double negation\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGEEA2D"
+   }
+  ]
+ },
+ {
+  "id": "4-42",
+  "ids": [
+   "4-42"
+  ],
+  "level": 4,
+  "level2025": 3,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 3.",
+  "judul": "是……的: menegaskan pendapat",
+  "pola": [
+   "Subjek",
+   "是",
+   "Pendapat/Penilaian",
+   "的"
+  ],
+  "inti": "是……的 membingkai pendapat atau sikap pembicara sehingga terdengar lebih yakin. Sering berisi 可以, 能, atau 会; kata 是 bisa dihilangkan.",
+  "awas": "Di sini 是……的 bukan penekanan waktu atau tempat kejadian lampau, dan tidak diterjemahkan \"adalah\".",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: The \"shi... de\" patterns: an overview",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASG8YTSF"
+  },
+  "contoh": [
+   {
+    "zh": "这个问题是可以解决的。",
+    "id": "Masalah ini pasti bisa diselesaikan."
+   },
+   {
+    "zh": "这道题是很简单的。",
+    "id": "Soal ini memang sangat mudah."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【四42】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: The \"shi... de\" patterns: an overview",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG8YTSF"
+   }
+  ]
+ },
+ {
+  "id": "5-39",
+  "ids": [
+   "5-39"
+  ],
+  "level": 5,
+  "level2025": 4,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 4.",
+  "judul": "把: perlakuan yang lebih rinci",
+  "pola": [
+   "Subjek",
+   "把",
+   "Objek",
+   "Keterangan",
+   "Kata kerja",
+   "Unsur tambahan"
+  ],
+  "inti": "Pola 把 tingkat lanjut: di antara objek dan kata kerja bisa ada keterangan seperti 到处 atau 往回, untuk menjelaskan bagaimana objek diperlakukan.",
+  "awas": "Keterangan tindakan seperti 到处 diletakkan setelah objek 把, sebelum kata kerja.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 把 with an adverbial",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-4/ba-sentence-adverbial"
+  },
+  "contoh": [
+   {
+    "zh": "他总是把东西到处乱扔。",
+    "id": "Dia selalu melempar barang sembarangan ke mana-mana."
+   },
+   {
+    "zh": "下雨了，她赶紧把外面的东西往回收。",
+    "id": "Hujan turun, dia cepat-cepat memasukkan kembali barang-barang di luar."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【五39】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Using \"ba\" sentences",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG2UB2B"
+   }
+  ]
+ },
+ {
+  "id": "5-40",
+  "ids": [
+   "5-40"
+  ],
+  "level": 5,
+  "level2025": 2,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 2.",
+  "judul": "意念被动: pasif tanpa 被",
+  "pola": [
+   "Hal yang dikenai",
+   "Kata kerja",
+   "Hasil",
+   "了"
+  ],
+  "inti": "Benda yang dikenai tindakan diletakkan di depan sebagai topik, tanpa 被. Makna pasifnya dipahami dari konteks.",
+  "awas": "Jangan otomatis menambah 被 setiap menerjemahkan \"di-\" atau \"ter-\"; 蛋糕吃光了 sudah wajar.",
+  "awasDari": {
+   "nama": "Universitas Oxford, CTCFL: Passive without 被, 让, 叫, 给",
+   "url": "https://www.ctcfl.ox.ac.uk/materials_grammar-exercises_bei2"
+  },
+  "contoh": [
+   {
+    "zh": "蛋糕吃光了。",
+    "id": "Kuenya sudah habis dimakan."
+   },
+   {
+    "zh": "衣服穿破了。",
+    "id": "Bajunya sudah robek karena lama dipakai."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【五40】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Universitas Oxford, CTCFL: Passive without 被, 让, 叫, 给",
+    "url": "https://www.ctcfl.ox.ac.uk/materials_grammar-exercises_bei2"
+   }
+  ]
+ },
+ {
+  "id": "5-35",
+  "ids": [
+   "5-35"
+  ],
+  "level": 5,
+  "judul": "动词+得/不得: boleh atau tidak boleh",
+  "pola": [
+   "Subjek",
+   "Kata kerja",
+   "得/不得"
+  ],
+  "inti": "Kata kerja + 得 atau 不得 menyatakan apakah suatu tindakan boleh atau aman dilakukan. 不得 sering berupa peringatan.",
+  "awas": "吃不得 berarti \"tidak boleh dimakan\" karena berisiko. \"Tidak sanggup makan\" adalah 吃不下 atau 吃不了.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 动词+得/不得",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-5/potential-complement-2"
+  },
+  "contoh": [
+   {
+    "zh": "这种药吃得还是吃不得，得听医生的。",
+    "id": "Obat ini boleh diminum atau tidak, harus ikut kata dokter."
+   },
+   {
+    "zh": "这些东西你可拿不得，很危险的。",
+    "id": "Barang-barang ini jangan kamu sentuh, sangat berbahaya."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【五35】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 动词+得/不得",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-5/potential-complement-2"
+   }
+  ]
+ },
+ {
+  "id": "5-37",
+  "ids": [
+   "5-37"
+  ],
+  "level": 5,
+  "judul": "得 + frasa: sampai-sampai",
+  "pola": [
+   "Subjek",
+   "Kata sifat/Kata kerja",
+   "得",
+   "Frasa akibat"
+  ],
+  "inti": "Setelah 得, sebuah frasa menggambarkan keadaan akibat tingkat perasaan atau tindakan. Sepadan dengan \"begitu ... sampai ...\".",
+  "awas": "得 tidak boleh hilang: 气得说不出话, bukan 气说不出话.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Degree complement",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASG79STE"
+  },
+  "contoh": [
+   {
+    "zh": "他难过得吃不下饭。",
+    "id": "Dia sedih sampai tidak bisa makan."
+   },
+   {
+    "zh": "她气得说不出话来。",
+    "id": "Dia marah sampai tidak bisa berkata-kata."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【五37】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Degree complement",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG79STE"
+   }
+  ]
+ },
+ {
+  "id": "5-26",
+  "ids": [
+   "5-26",
+   "5-31"
+  ],
+  "level": 5,
+  "catatanLevel": "Di silabus HSK 2025, 在……看来 ada di HSK 3 dan 从……来看 di HSK 5.",
+  "judul": "从……来看 / 在……看来: dari sudut pandang",
+  "pola": [
+   "从/在",
+   "Dasar/Orang",
+   "来看/看来",
+   "，Penilaian"
+  ],
+  "inti": "Pakai 从……来看 untuk menyebut dasar penilaianmu, misalnya nilai ujian atau sudut pandang. Pakai 在……看来 untuk menyebut siapa yang berpendapat, seperti \"menurut saya\".",
+  "awas": "Pasangannya jangan tertukar: 从 dengan 来看 untuk dasar penilaian, 在 dengan 看来 untuk pendapat orang.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 从……来看",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-5/cong-laikan"
+  },
+  "contoh": [
+   {
+    "zh": "从这个角度来看，很多问题都可以解决。",
+    "id": "Dilihat dari sudut ini, banyak masalah bisa diselesaikan."
+   },
+   {
+    "zh": "从他的考试成绩来看，他平时根本没有认真学习。",
+    "id": "Dilihat dari nilai ujiannya, dia sama sekali tidak belajar dengan sungguh-sungguh selama ini."
+   },
+   {
+    "zh": "在我看来，这次中文考试实在是太难了。",
+    "id": "Menurut saya, ujian bahasa Mandarin kali ini benar-benar terlalu sulit."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【五26】【五31】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Assessing situations with \"kanlai\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGJPQ0Q"
+   }
+  ]
+ },
+ {
+  "id": "5-29",
+  "ids": [
+   "5-29"
+  ],
+  "level": 5,
+  "level2025": 4,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 4.",
+  "judul": "拿……来说: ambil contoh",
+  "pola": [
+   "拿",
+   "Contoh/Aspek",
+   "来说",
+   "，Penjelasan"
+  ],
+  "inti": "拿……来说 mengangkat satu contoh atau aspek untuk dibahas: \"ambil contoh ...\" atau \"kalau soal ...\".",
+  "awas": "拿 di sini tidak berarti mengambil benda. Jangan tertukar dengan 对……来说 \"bagi ...\".",
+  "awasDari": {
+   "nama": "Mandarin Temple: 拿……来说",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-5/na-laishuo"
+  },
+  "contoh": [
+   {
+    "zh": "拿成绩来说，他绝对是第一。",
+    "id": "Soal nilai, dia jelas nomor satu."
+   },
+   {
+    "zh": "拿这件事来说，你没有做错什么。",
+    "id": "Ambil contoh hal ini, kamu tidak melakukan kesalahan apa pun."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【五29】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Laoshi: 拿…来说",
+    "url": "https://laoshi.io/grammar/en/318/"
+   },
+   {
+    "nama": "Mandarin Temple: 拿……来说",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-5/na-laishuo"
+   }
+  ]
+ },
+ {
+  "id": "5-09",
+  "ids": [
+   "5-09"
+  ],
+  "level": 5,
+  "level2025": 4,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 4.",
+  "judul": "随着: seiring dengan",
+  "pola": [
+   "随着",
+   "Perubahan",
+   "，Subjek",
+   "Predikat"
+  ],
+  "inti": "随着 menunjukkan bahwa sesuatu berubah mengikuti perkembangan lain. Yang mengikuti 随着 berupa kata benda atau frasa benda, misalnya 时间的推进.",
+  "awas": "Ubah klausa menjadi frasa benda dengan 的: 冬天的到来, bukan hanya 冬天来了.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing \"along with…\" with \"suizhe\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASGHVFRA"
+  },
+  "contoh": [
+   {
+    "zh": "随着时间的推进，我慢慢理解了他的做法。",
+    "id": "Seiring berjalannya waktu, saya perlahan memahami caranya bertindak."
+   },
+   {
+    "zh": "随着冬天的到来，房间越来越冷。",
+    "id": "Seiring datangnya musim dingin, kamar makin lama makin dingin."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【五09】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"along with…\" with \"suizhe\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGHVFRA"
+   }
+  ]
+ },
+ {
+  "id": "5-51",
+  "ids": [
+   "5-51"
+  ],
+  "level": 5,
+  "level2025": 4,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 4.",
+  "judul": "即使……也……: sekalipun",
+  "pola": [
+   "即使",
+   "Pengandaian",
+   "，Subjek",
+   "也",
+   "Hasil"
+  ],
+  "inti": "Bagian setelah 即使 adalah pengandaian, sedangkan bagian setelah 也 menyatakan bahwa hasilnya tetap tidak berubah.",
+  "awas": "即使 membuka pengandaian. Kalau keadaannya memang sudah begitu, pakai 虽然.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing \"even if…\" with \"jishi\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASGBUXN7"
+  },
+  "contoh": [
+   {
+    "zh": "即使天气不好，爬长城的人也不会少。",
+    "id": "Sekalipun cuacanya buruk, orang yang mendaki Tembok Besar tidak akan sedikit."
+   },
+   {
+    "zh": "他即使生病了，也坚持工作。",
+    "id": "Sekalipun sakit, dia tetap bekerja."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【五51】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"even if…\" with \"jishi\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGBUXN7"
+   }
+  ]
+ },
+ {
+  "id": "5-45",
+  "ids": [
+   "5-45"
+  ],
+  "level": 5,
+  "level2025": 4,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 4.",
+  "judul": "尽管……但是/可是……: meskipun",
+  "pola": [
+   "尽管",
+   "Fakta",
+   "，但是/可是",
+   "Subjek",
+   "Hasil"
+  ],
+  "inti": "Mengakui sebuah fakta lalu menyatakan hal yang berlawanan dengan dugaan. 尽管 sedikit lebih kuat daripada 虽然.",
+  "awas": "Tidak seperti kebiasaan baku Indonesia \"meskipun\" tanpa \"tetapi\", dalam Mandarin 但是/可是 lazim dipakai bersamaan.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing \"although\" with \"jinguan\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASGW863F"
+  },
+  "contoh": [
+   {
+    "zh": "尽管这次考试很难，但是很多人都通过了。",
+    "id": "Meskipun ujian kali ini sulit, banyak orang yang lulus."
+   },
+   {
+    "zh": "尽管外面在下雨，可是他一定要去超市买东西。",
+    "id": "Meskipun di luar hujan, dia tetap bersikeras pergi ke supermarket untuk berbelanja."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【五45】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"although\" with \"jinguan\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGW863F"
+   }
+  ]
+ },
+ {
+  "id": "5-46",
+  "ids": [
+   "5-46"
+  ],
+  "level": 5,
+  "judul": "一旦……就……: begitu (sekali) ... langsung",
+  "pola": [
+   "一旦",
+   "Syarat",
+   "，Subjek",
+   "就",
+   "Akibat"
+  ],
+  "inti": "Menyatakan bahwa sekali suatu keadaan terjadi, akibat tertentu akan mengikuti. Sering untuk perubahan penting yang belum terjadi.",
+  "awas": "一旦 bukan \"satu kali\" sebagai jumlah; artinya \"sekali sudah terjadi\" atau \"begitu\".",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing \"once...then...\" with \"yidan...jiu...\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASGU3ZV1"
+  },
+  "contoh": [
+   {
+    "zh": "一旦考试不及格，我就要延期毕业了。",
+    "id": "Sekali saya tidak lulus ujian, saya harus menunda kelulusan."
+   },
+   {
+    "zh": "一旦地铁建成，堵车的情况就可大大缓解。",
+    "id": "Begitu kereta bawah tanah selesai dibangun, kemacetan akan jauh berkurang."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【五46】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"once...then...\" with \"yidan...jiu...\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGU3ZV1"
+   }
+  ]
+ },
+ {
+  "id": "5-48",
+  "ids": [
+   "5-48",
+   "5-49"
+  ],
+  "level": 5,
+  "level2025": 6,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 6.",
+  "judul": "除非……才/否则……: hanya jika, kecuali",
+  "pola": [
+   "除非",
+   "Syarat",
+   "，才/否则/不然",
+   "Hasil"
+  ],
+  "inti": "除非 menyebut satu-satunya syarat. Dengan 才: hasil baru terjadi bila syarat dipenuhi. Dengan 否则 atau 不然: tanpa syarat itu, terjadi sebaliknya.",
+  "awas": "Perhatikan kata pasangannya: sesudah 才 hasil yang diinginkan, sesudah 否则 akibat bila syarat tidak dipenuhi.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing \"unless\" with \"chufei\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASGMD0YY"
+  },
+  "contoh": [
+   {
+    "zh": "除非你答应我，我才和你一起去。",
+    "id": "Hanya kalau kamu berjanji kepada saya, barulah saya mau pergi bersamamu."
+   },
+   {
+    "zh": "除非你努力学习，才有可能考上大学。",
+    "id": "Hanya kalau kamu belajar keras, barulah ada kemungkinan diterima di universitas."
+   },
+   {
+    "zh": "除非坐飞机去，否则肯定来不及了。",
+    "id": "Kecuali naik pesawat, pasti tidak akan sempat."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【五48】【五49】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"unless\" with \"chufei\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGMD0YY"
+   }
+  ]
+ },
+ {
+  "id": "5-55",
+  "ids": [
+   "5-55"
+  ],
+  "level": 5,
+  "judul": "再……也……: sekalipun sangat",
+  "pola": [
+   "Subjek",
+   "再",
+   "Kata sifat",
+   "也",
+   "Tindakan tetap"
+  ],
+  "inti": "再 di sini menyatakan tingkat setinggi apa pun; setelah 也 disebut hal yang tetap dilakukan. Artinya \"se-... apa pun, tetap ...\".",
+  "awas": "再 di pola ini bukan \"lagi\". Kata sifat diletakkan sesudah 再.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 再……也……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-5/zai-ye-no-matter-how"
+  },
+  "contoh": [
+   {
+    "zh": "这件事再难也要坚持下去。",
+    "id": "Sesulit apa pun hal ini, tetap harus diteruskan."
+   },
+   {
+    "zh": "雨下得再大我也要去上班。",
+    "id": "Sederas apa pun hujannya, saya tetap harus berangkat kerja."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【五55】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 再……也……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-5/zai-ye-no-matter-how"
+   }
+  ]
+ },
+ {
+  "id": "5-54",
+  "ids": [
+   "5-54"
+  ],
+  "level": 5,
+  "judul": "没有……就没有……: tanpa ... tidak ada ...",
+  "pola": [
+   "没有",
+   "Syarat mutlak",
+   "就没有",
+   "Hasil"
+  ],
+  "inti": "Menyatakan bahwa hal pertama adalah syarat mutlak bagi hal kedua: tanpa A, tidak akan ada B.",
+  "awas": "Yang mengikuti 没有 di kedua bagian adalah kata atau frasa benda: 没有水, 没有你的帮助.",
+  "awasDari": {
+   "nama": "Laoshi: 没有…就没有…",
+   "url": "https://laoshi.io/grammar/en/653/"
+  },
+  "contoh": [
+   {
+    "zh": "没有你的帮助就没有我的成功。",
+    "id": "Tanpa bantuanmu, tidak akan ada keberhasilan saya."
+   },
+   {
+    "zh": "没有水就没有生命的存在。",
+    "id": "Tanpa air tidak akan ada kehidupan."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【五54】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Laoshi: 没有…就没有…",
+    "url": "https://laoshi.io/grammar/en/653/"
+   },
+   {
+    "nama": "Mandarin Temple: 没有……就没有……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-5/meiyou-jiu-meiyou"
+   }
+  ]
+ },
+ {
+  "id": "5-52",
+  "ids": [
+   "5-52",
+   "5-53"
+  ],
+  "level": 5,
+  "catatanLevel": "Di silabus HSK 2025, 为的是 ada di HSK 5 dan 以便 di HSK 6.",
+  "judul": "为的是 / 以便: agar, supaya",
+  "pola": [
+   "Tindakan",
+   "，为的是/以便",
+   "Tujuan"
+  ],
+  "inti": "Tindakan disebut lebih dulu, tujuannya menyusul. 为的是 menjelaskan \"tujuannya adalah\"; 以便 bersifat formal, \"agar memudahkan\".",
+  "awas": "Tindakan disebut lebih dulu, baru 以便. Kalau tujuan ingin di depan, pakai 为了.",
+  "awasDari": {
+   "nama": "Mandarin Temple: ……，以便……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-6/yibian-so-that"
+  },
+  "contoh": [
+   {
+    "zh": "我把车停在外面，为的是走的时候方便。",
+    "id": "Saya memarkir mobil di luar supaya mudah saat pergi."
+   },
+   {
+    "zh": "她给你发这个信息，为的是提醒你注意安全。",
+    "id": "Dia mengirim pesan ini kepadamu untuk mengingatkanmu agar memperhatikan keselamatan."
+   },
+   {
+    "zh": "我们要早一点儿出门，以便乘坐第一班公交车。",
+    "id": "Kita harus berangkat lebih awal agar bisa naik bus pertama."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【五52】【五53】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Facilitating an outcome with \"yibian\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGXU2H4"
+   }
+  ]
+ },
+ {
+  "id": "5-50",
+  "ids": [
+   "5-50"
+  ],
+  "level": 5,
+  "judul": "……因而……: sehingga, oleh karena itu",
+  "pola": [
+   "Sebab",
+   "，因而",
+   "Akibat"
+  ],
+  "inti": "因而 menghubungkan sebab dengan akibat, berarti \"sehingga\" atau \"oleh karena itu\". Cocok untuk ragam tulis.",
+  "awas": "因而 diletakkan di depan akibat, bukan di depan sebab seperti 因为.",
+  "awasDari": {
+   "nama": "Mandarin Temple: ……，因而……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-5/yiner-therefore"
+  },
+  "contoh": [
+   {
+    "zh": "他生病了，因而没来上课。",
+    "id": "Dia sakit, sehingga tidak masuk kelas."
+   },
+   {
+    "zh": "她按时完成了任务，因而受到公司的奖励。",
+    "id": "Dia menyelesaikan tugas tepat waktu sehingga mendapat penghargaan dari perusahaan."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【五50】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Wiktionary: 因而",
+    "url": "https://en.wiktionary.org/wiki/%E5%9B%A0%E8%80%8C"
+   }
+  ]
+ },
+ {
+  "id": "5-57",
+  "ids": [
+   "5-57"
+  ],
+  "level": 5,
+  "level2025": 4,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 4.",
+  "judul": "再也不/没: tidak pernah lagi",
+  "pola": [
+   "Subjek",
+   "再也",
+   "不/没",
+   "Kata kerja"
+  ],
+  "inti": "再也不 menyatakan sesuatu tidak akan dilakukan lagi, sering diakhiri 了. 再也没 menyatakan sejak suatu saat belum pernah terjadi lagi.",
+  "awas": "Urutannya 再也不, bukan 不再也. Pakai 没 untuk yang sudah lewat, 不 untuk ke depan.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing \"never again\" with \"zai ye bu\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASG7R8US"
+  },
+  "contoh": [
+   {
+    "zh": "从今天开始，我再也不会出这种错了。",
+    "id": "Mulai hari ini, saya tidak akan membuat kesalahan seperti ini lagi."
+   },
+   {
+    "zh": "他再也没跟我联系过。",
+    "id": "Dia tidak pernah menghubungi saya lagi."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【五57】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"never again\" with \"zai ye bu\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG7R8US"
+   }
+  ]
+ },
+ {
+  "id": "6-40",
+  "ids": [
+   "6-40"
+  ],
+  "level": 6,
+  "judul": "把: menyebabkan perubahan",
+  "pola": [
+   "Penyebab",
+   "把",
+   "Yang terdampak",
+   "Kata kerja",
+   "Akibat"
+  ],
+  "inti": "Di sini 把 menyatakan sebab-akibat: subjek, sering berupa benda atau peristiwa, membuat objek mengalami suatu hasil.",
+  "awas": "Subjeknya tidak harus pelaku yang sengaja; 声音把我吵醒了 wajar walau Indonesia memilih \"saya terbangun karena suara\".",
+  "awasDari": {
+   "nama": "Mandarin Temple: 把 with a thing as the cause",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-6/ba-sentence-causative"
+  },
+  "contoh": [
+   {
+    "zh": "这双鞋把脚磨破了。",
+    "id": "Sepatu ini membuat kaki saya lecet."
+   },
+   {
+    "zh": "外面的声音把我吵醒了。",
+    "id": "Suara di luar membuat saya terbangun."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【六40】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Using \"ba\" sentences",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG2UB2B"
+   }
+  ]
+ },
+ {
+  "id": "6-41",
+  "ids": [
+   "6-41"
+  ],
+  "level": 6,
+  "level2025": 5,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 5.",
+  "judul": "被/叫/让……给……: pasif lisan",
+  "pola": [
+   "Penerima",
+   "被/叫/让",
+   "Pelaku",
+   "给",
+   "Kata kerja",
+   "Unsur tambahan"
+  ],
+  "inti": "Kalimat pasif dengan 被, 叫, atau 让 dapat ditambah 给 sebelum kata kerja. Bentuk ini menonjolkan pasif dan bernuansa percakapan.",
+  "awas": "让 dan 叫 di sini bukan \"menyuruh\". 给 di sini bukan \"memberi\" atau \"untuk\".",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing passive voice with \"gei\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASGEZ2HN"
+  },
+  "contoh": [
+   {
+    "zh": "杯子被她不小心给摔碎了。",
+    "id": "Cangkir itu tidak sengaja dipecahkan olehnya."
+   },
+   {
+    "zh": "自行车叫小偷儿给偷走了。",
+    "id": "Sepedanya dicuri maling."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【六41】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing passive voice with \"gei\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGEZ2HN"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Using \"bei\" sentences",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGHF9F1"
+   }
+  ]
+ },
+ {
+  "id": "6-45",
+  "ids": [
+   "6-45"
+  ],
+  "level": 6,
+  "level2025": 5,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 5.",
+  "judul": "不但不/没有……反而……: bukannya ... malah",
+  "pola": [
+   "Subjek",
+   "不但不/不但没有",
+   "Harapan",
+   "，反而",
+   "Kebalikannya"
+  ],
+  "inti": "Yang diharapkan tidak terjadi, malah kebalikannya. 反而 adalah kata keterangan yang memperkenalkan hasil berlawanan.",
+  "awas": "Jika klausa kedua punya subjek, 反而 diletakkan sesudah subjek, tidak sebelumnya.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing \"on the contrary\" with \"fan'er\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASGX5QTV"
+  },
+  "contoh": [
+   {
+    "zh": "他不但不帮我，反而还给我添麻烦。",
+    "id": "Dia bukannya membantu saya, malah menambah repot."
+   },
+   {
+    "zh": "夏天过去了，天气不但没有凉快，反而更热了。",
+    "id": "Musim panas sudah lewat, cuaca bukannya sejuk malah makin panas."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【六45】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"on the contrary\" with \"fan'er\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGX5QTV"
+   }
+  ]
+ },
+ {
+  "id": "6-46",
+  "ids": [
+   "6-46"
+  ],
+  "level": 6,
+  "level2025": 5,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 5.",
+  "judul": "不是……还/还是……: bukan sekadar ... masih harus",
+  "pola": [
+   "不是",
+   "Anggapan",
+   "，还/还是",
+   "Yang sebenarnya perlu"
+  ],
+  "inti": "Menyangkal anggapan bahwa sesuatu sudah cukup atau bisa sesuka hati, lalu 还 atau 还是 menyebut hal yang masih perlu dilakukan.",
+  "awas": "还是 di sini bukan \"atau\" dalam pertanyaan pilihan.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 不是……，还/还是……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-5/bushi-hai-haishi"
+  },
+  "contoh": [
+   {
+    "zh": "不是读完了就可以了，还应该写一篇作文。",
+    "id": "Bukan berarti selesai membaca sudah cukup, masih harus menulis sebuah karangan."
+   },
+   {
+    "zh": "这事不是你想做就能做的，还是要听听老板的意见。",
+    "id": "Hal ini bukan bisa kamu lakukan sesukamu, tetap harus mendengar pendapat bos."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【六46】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 不是……，还/还是……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-5/bushi-hai-haishi"
+   }
+  ]
+ },
+ {
+  "id": "6-48",
+  "ids": [
+   "6-48"
+  ],
+  "level": 6,
+  "judul": "要么……要么……: kalau tidak ... ya ...",
+  "pola": [
+   "要么",
+   "Pilihan A",
+   "，要么",
+   "Pilihan B"
+  ],
+  "inti": "Menawarkan pilihan yang tegas: ambil salah satu. Bisa dipakai untuk perintah maupun pernyataan.",
+  "awas": "Untuk bertanya \"A atau B?\" pakai 还是, bukan 要么.",
+  "awasDari": "penyusun",
+  "contoh": [
+   {
+    "zh": "你要么跟他一组，要么自己一个人一组，尽快决定吧。",
+    "id": "Kamu satu kelompok dengannya atau sendirian dalam satu kelompok, cepat putuskan."
+   },
+   {
+    "zh": "面对困难，我们要么被它吓倒，要么战胜它。",
+    "id": "Menghadapi kesulitan, pilihannya dua: kita gentar, atau kita mengalahkannya."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【六48】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"either... or...\" with \"yaome\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG30A60"
+   }
+  ]
+ },
+ {
+  "id": "6-49",
+  "ids": [
+   "6-49"
+  ],
+  "level": 6,
+  "judul": "虽……但/可/却/也……: walau",
+  "pola": [
+   "Subjek",
+   "虽",
+   "Fakta",
+   "，但/可/却/也",
+   "Kebalikan"
+  ],
+  "inti": "虽 adalah bentuk ringkas \"walaupun\", lazim dalam ragam tulis. Klausa kedua memakai 但, 可, 却, atau 也.",
+  "awas": "却 adalah kata keterangan: letakkan sesudah subjek, tidak sebelumnya.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: The \"however\" adverb \"que\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASGEG2QB"
+  },
+  "contoh": [
+   {
+    "zh": "他年纪虽小，但经验不少。",
+    "id": "Walau usianya masih muda, pengalamannya tidak sedikit."
+   },
+   {
+    "zh": "我虽没得到奖励，可仍然对自己充满信心。",
+    "id": "Walau tidak mendapat penghargaan, saya tetap percaya diri."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【六49】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: The \"however\" adverb \"que\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGEG2QB"
+   }
+  ]
+ },
+ {
+  "id": "6-50",
+  "ids": [
+   "6-50"
+  ],
+  "level": 6,
+  "level2025": 5,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 5.",
+  "judul": "……要不然/不然……: kalau tidak",
+  "pola": [
+   "Saran/Keharusan",
+   "，要不然/不然",
+   "Akibat/Alternatif"
+  ],
+  "inti": "要不然 atau 不然 berarti \"kalau tidak\". Sesudahnya disebut akibat yang akan terjadi atau jalan lain yang ditawarkan.",
+  "awas": "Tidak selalu berisi akibat buruk: 不然 juga bisa menawarkan jalan lain, seperti \"atau saya temani saja\".",
+  "awasDari": {
+   "nama": "Mandarin Temple: ……，要不然/不然……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-5/yaoburan-otherwise"
+  },
+  "contoh": [
+   {
+    "zh": "大家要认真对待考试，要不然会影响毕业的。",
+    "id": "Semua harus serius menghadapi ujian, kalau tidak kelulusan bisa terpengaruh."
+   },
+   {
+    "zh": "你不用太担心，不然我和你一起去。",
+    "id": "Kamu tidak perlu terlalu khawatir, atau saya temani saja."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【六50】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Wiktionary: 要不然",
+    "url": "https://en.wiktionary.org/wiki/%E8%A6%81%E4%B8%8D%E7%84%B6"
+   }
+  ]
+ },
+ {
+  "id": "6-51",
+  "ids": [
+   "6-51"
+  ],
+  "level": 6,
+  "judul": "凡是……都……: semua yang ..., tanpa kecuali",
+  "pola": [
+   "凡是",
+   "Cakupan",
+   "，Subjek",
+   "都",
+   "Predikat"
+  ],
+  "inti": "凡是 diletakkan di awal untuk mencakup semua hal dalam suatu kelompok tanpa pengecualian, lalu diikuti 都.",
+  "awas": "Jangan taruh 凡是 di tengah seperti \"semua\"; ia membuka kalimat.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing \"all\" with \"fanshi\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASG38F8A"
+  },
+  "contoh": [
+   {
+    "zh": "凡是听到高兴的事，他都和朋友分享。",
+    "id": "Setiap kali mendengar hal yang menyenangkan, dia membaginya kepada teman."
+   },
+   {
+    "zh": "凡是跟他合作，都能顺利完成任务。",
+    "id": "Siapa pun yang bekerja sama dengannya pasti bisa menyelesaikan tugas dengan lancar."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【六51】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"all\" with \"fanshi\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG38F8A"
+   }
+  ]
+ },
+ {
+  "id": "6-52",
+  "ids": [
+   "6-52"
+  ],
+  "level": 6,
+  "catatanLevel": "Di silabus HSK 2025, 就是……也…… ada di HSK 4 dan 就算……也…… di HSK 6.",
+  "judul": "就算/就是……也……: kalaupun",
+  "pola": [
+   "就算/就是",
+   "Pengandaian",
+   "也",
+   "Hasil"
+  ],
+  "inti": "Pengandaian ragam lisan: kalaupun hal itu benar atau terjadi, kesimpulan setelah 也 tetap berlaku.",
+  "awas": "就是 di sini bukan \"yaitu\" atau \"memang\"; bila berpasangan dengan 也 artinya \"sekalipun\".",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing \"even if…\" with \"jiushi\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASGF1TQ2"
+  },
+  "contoh": [
+   {
+    "zh": "就算成绩最好的同学也无法回答这个问题。",
+    "id": "Bahkan siswa dengan nilai terbaik pun tidak bisa menjawab pertanyaan ini."
+   },
+   {
+    "zh": "就是你想马上瘦下来也不能每天不吃饭。",
+    "id": "Sekalipun kamu ingin cepat kurus, tidak bisa dengan tidak makan setiap hari."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【六52】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"even if…\" with \"jiusuan\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGLI513"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing \"even if…\" with \"jiushi\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGF1TQ2"
+   }
+  ]
+ },
+ {
+  "id": "6-42",
+  "ids": [
+   "6-42",
+   "6-43"
+  ],
+  "level": 6,
+  "catatanLevel": "Di silabus HSK 2025, 一时……一时…… ada di HSK 6, sedangkan 时而 baru di HSK 7-9.",
+  "judul": "时而/一时……时而/一时……: sebentar ... sebentar ...",
+  "pola": [
+   "Subjek",
+   "时而/一时",
+   "Keadaan 1",
+   "时而/一时",
+   "Keadaan 2"
+  ],
+  "inti": "Menggambarkan dua keadaan yang silih berganti. 时而 berarti \"kadang ... kadang\"; 一时 dipakai berpasangan untuk naik-turun dalam waktu singkat.",
+  "awas": "Kalau berdiri sendiri, 一时 berarti \"sesaat\" atau \"untuk sementara\", bukan \"sebentar … sebentar …\".",
+  "awasDari": {
+   "nama": "Wiktionary: 一時",
+   "url": "https://en.wiktionary.org/wiki/%E4%B8%80%E6%99%82"
+  },
+  "contoh": [
+   {
+    "zh": "这儿的天气变来变去，时而晴天，时而下雨。",
+    "id": "Cuaca di sini berubah-ubah, kadang cerah, kadang hujan."
+   },
+   {
+    "zh": "生活就是这样，时而让人失望，时而让人充满信心。",
+    "id": "Hidup memang begitu, kadang membuat kecewa, kadang membuat penuh percaya diri."
+   },
+   {
+    "zh": "年纪太大了，身体一时好一时坏。",
+    "id": "Usianya sudah sangat tua, kesehatannya sebentar baik sebentar buruk."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【六42】【六43】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Wiktionary: 時而",
+    "url": "https://en.wiktionary.org/wiki/%E6%99%82%E8%80%8C"
+   },
+   {
+    "nama": "Mandarin Temple: 一时……一时……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-6/yishi-yishi"
+   }
+  ]
+ },
+ {
+  "id": "6-53",
+  "ids": [
+   "6-53"
+  ],
+  "level": 6,
+  "level2025": 5,
+  "catatanLevel": "Silabus HSK 2025 menempatkan 不……不…… di HSK 5 dan 不X不……，一X…… di HSK 6.",
+  "judul": "不……不……: kalau tidak ..., tidak ...",
+  "pola": [
+   "不",
+   "Tindakan",
+   "不",
+   "Hasil"
+  ],
+  "inti": "Bentuk padat untuk \"kalau tidak A, tidak akan B\". Muncul dalam ungkapan seperti 不打不成交 dan 不问不知道.",
+  "awas": "Bagian pertama adalah syarat, bukan daftar: 不问不知道 berarti \"kalau tidak bertanya, tidak tahu\". Bandingkan 不大不小, \"tidak besar, tidak kecil\".",
+  "awasDari": {
+   "nama": "Mandarin Temple: 不……不……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-5/bu-bu-tight-compound"
+  },
+  "contoh": [
+   {
+    "zh": "你们两个人可真是不打不成交。",
+    "id": "Kalian berdua ini benar-benar: tanpa bertengkar dulu tidak akan jadi kawan."
+   },
+   {
+    "zh": "这里的房价不问不知道，一问吓一跳。",
+    "id": "Harga rumah di sini, kalau tidak tanya tidak tahu, begitu tanya langsung kaget."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【六53】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Laoshi: 不A不B",
+    "url": "https://laoshi.io/grammar/en/384/"
+   },
+   {
+    "nama": "Mandarin Temple: 不……不……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-5/bu-bu-tight-compound"
+   }
+  ]
+ },
+ {
+  "id": "6-55",
+  "ids": [
+   "6-55"
+  ],
+  "level": 6,
+  "catatanLevel": "非……不可 tidak tercantum dalam daftar tata bahasa silabus HSK 2025.",
+  "judul": "非……不可: harus, mesti",
+  "pola": [
+   "Subjek",
+   "非",
+   "Tindakan",
+   "不可"
+  ],
+  "inti": "Menyatakan tekad atau keharusan yang kuat. 非要 sering bernada bersikeras; dalam percakapan 不可 kadang dihilangkan setelah 非要.",
+  "awas": "非 di sini bukan \"bukan\"; bersama 不可 maknanya positif: harus.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Adding emphasis with \"fei....buke\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASG50DR1"
+  },
+  "contoh": [
+   {
+    "zh": "不管天气怎么样，我们非去不可。",
+    "id": "Bagaimanapun cuacanya, kami harus pergi."
+   },
+   {
+    "zh": "还有这么长准备时间呢，你非要现在写完不可吗？",
+    "id": "Waktu persiapannya masih panjang, haruskah kamu menulisnya sekarang juga?"
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【六55】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Adding emphasis with \"fei....buke\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG50DR1"
+   }
+  ]
+ },
+ {
+  "id": "6-37",
+  "ids": [
+   "6-37"
+  ],
+  "level": 6,
+  "level2025": 4,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 4.",
+  "judul": "为了……而……: demi ... (lalu) ...",
+  "pola": [
+   "Subjek",
+   "为了",
+   "Tujuan/Sebab",
+   "而",
+   "Tindakan"
+  ],
+  "inti": "Menegaskan tujuan atau alasan suatu tindakan atau perasaan. 而 menghubungkan alasan itu dengan tindakannya.",
+  "awas": "而 di sini tidak berarti \"tetapi\". Alasan disebut sebelum tindakan.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 为了……而……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-4/weile-er-for-sake"
+  },
+  "contoh": [
+   {
+    "zh": "为了这么一件小事而生气，不值得。",
+    "id": "Marah hanya karena hal sekecil ini tidak ada gunanya."
+   },
+   {
+    "zh": "他为了这次比赛而努力了很久。",
+    "id": "Dia sudah lama berusaha keras demi pertandingan ini."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【六37】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Explaining purpose with \"wei... er...\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG6509E"
+   }
+  ]
+ },
+ {
+  "id": "6-31",
+  "ids": [
+   "6-31"
+  ],
+  "level": 6,
+  "judul": "好（不）容易: dengan susah payah",
+  "pola": [
+   "Subjek",
+   "好（不）容易",
+   "Hasil"
+  ],
+  "inti": "好容易 dan 好不容易 sama-sama berarti \"dengan susah payah\". Sering diikuti 才 untuk menyatakan hasil yang akhirnya tercapai.",
+  "awas": "Walau 好容易 terlihat seperti \"sangat mudah\", di sini artinya justru sangat susah.",
+  "awasDari": {
+   "nama": "Chinese Grammar Wiki: Expressing difficulty with \"hao (bu) rongyi\"",
+   "url": "https://resources.allsetlearning.com/chinese/grammar/ASG81QV3"
+  },
+  "contoh": [
+   {
+    "zh": "我好不容易给你争取来这个机会，你怎么能不抓住呢？",
+    "id": "Saya susah payah memperjuangkan kesempatan ini untukmu, bagaimana bisa tidak kamu ambil?"
+   },
+   {
+    "zh": "你好容易走到这一步，怎么能说放弃就放弃呢？",
+    "id": "Kamu sudah susah payah sampai di tahap ini, mana bisa begitu saja menyerah?"
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【六31】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Chinese Grammar Wiki: Expressing difficulty with \"hao (bu) rongyi\"",
+    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG81QV3"
+   }
+  ]
+ },
+ {
+  "id": "6-57",
+  "ids": [
+   "6-57",
+   "6-66"
+  ],
+  "level": 6,
+  "catatanLevel": "Di silabus HSK 2025, X就X吧 ada di HSK 4 dan X了就X了 di HSK 6.",
+  "judul": "X就X吧 / X了就X了: ya sudahlah",
+  "pola": [
+   "X",
+   "就/了就",
+   "X",
+   "吧/了",
+   "，Alasan menerima"
+  ],
+  "inti": "Kata yang sama diulang untuk menerima keadaan. X就X吧: pasrah karena tidak ada pilihan lain. X了就X了: sudah terjadi, tidak perlu dipersoalkan.",
+  "awas": "X就X吧 untuk hal yang masih akan dijalani; X了就X了 untuk hal yang sudah terjadi.",
+  "awasDari": {
+   "nama": "Mandarin Temple: X了就X了",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-6/x-le-jiu-x-le"
+  },
+  "contoh": [
+   {
+    "zh": "等等就等等吧，没有别的办法了。",
+    "id": "Kalau harus menunggu ya menunggu saja, tidak ada cara lain."
+   },
+   {
+    "zh": "少点儿就少点儿吧，总比没有强。",
+    "id": "Kurang sedikit ya sudah, masih lebih baik daripada tidak ada."
+   },
+   {
+    "zh": "坏了就坏了，有什么大不了的？",
+    "id": "Rusak ya sudah rusak, memangnya kenapa?"
+   },
+   {
+    "zh": "输了就输了，没有什么好难过的。",
+    "id": "Kalah ya sudah, tidak ada yang perlu disedihkan."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【六57】【六66】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Laoshi: A就A",
+    "url": "https://laoshi.io/grammar/en/195/"
+   },
+   {
+    "nama": "Mandarin Temple: X了就X了",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-6/x-le-jiu-x-le"
+   }
+  ]
+ },
+ {
+  "id": "6-65",
+  "ids": [
+   "6-65"
+  ],
+  "level": 6,
+  "level2025": 5,
+  "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 5.",
+  "judul": "X来X去，都是/就是……: bolak-balik ..., tetap saja",
+  "pola": [
+   "Kata kerja",
+   "来",
+   "Kata kerja",
+   "去",
+   "，都是/就是",
+   "Kesimpulan"
+  ],
+  "inti": "Kata kerja diulang dengan 来 dan 去 untuk tindakan berkali-kali, lalu 都是 atau 就是 menyatakan kesimpulan yang tetap sama.",
+  "awas": "来 dan 去 di sini bukan \"datang\" dan \"pergi\", melainkan menandai pengulangan.",
+  "awasDari": {
+   "nama": "Mandarin Temple: X来X去，都是/就是……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-6/x-lai-x-qu-doushi"
+  },
+  "contoh": [
+   {
+    "zh": "不管我们怎么争来争去，都是没有用的。",
+    "id": "Sebagaimanapun kita berdebat, tidak ada gunanya."
+   },
+   {
+    "zh": "说来说去，就是没有统一的意见。",
+    "id": "Sudah dibicarakan berkali-kali, tetap saja tidak ada kata sepakat."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "GF0025-2021 【六65】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: X来X去，都是/就是……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-6/x-lai-x-qu-doushi"
+   }
+  ]
+ }
+]

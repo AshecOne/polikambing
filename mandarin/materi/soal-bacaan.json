@@ -1,0 +1,237 @@
+{
+ "cn1": [
+  {"t": "Siapa nama orang yang berbicara lebih dulu?", "o": ["Li Ming", "Wang Xiaowen", "Wang Ming", "Li Xiaowen"], "b": 0, "k": 1},
+  {"t": "Dari mana Li Ming berasal?", "o": ["Indonesia", "Tiongkok", "Korea", "Jepang"], "b": 1, "k": 2},
+  {"t": "Apa yang ditanyakan Li Ming?", "o": ["Pekerjaan lawan bicaranya", "Umur lawan bicaranya", "Nama lawan bicaranya", "Alamat lawan bicaranya"], "b": 2, "k": 3}
+ ],
+ "cn2": [
+  {"t": "Ada berapa orang di keluarga ini?", "o": ["Lima", "Enam", "Tiga", "Empat"], "b": 3, "k": 0},
+  {"t": "Siapa yang bekerja sebagai dokter?", "o": ["Ibu", "Ayah", "Kakak perempuan", "Tokoh \"aku\""], "b": 1, "k": 2},
+  {"t": "Apa pekerjaan ibu?", "o": ["Guru", "Pedagang", "Dokter", "Pelayan"], "b": 0, "k": 3}
+ ],
+ "cn3": [
+  {"t": "Kenapa tokoh ini ingin makan?", "o": ["Dia baru pulang kerja", "Dia diajak temannya", "Dia lapar", "Hari ini ulang tahunnya"], "b": 2, "k": 0},
+  {"t": "Selain nasi, makanan apa yang dia suka?", "o": ["Ikan", "Roti", "Pangsit", "Mi"], "b": 3, "k": 3},
+  {"t": "Masakan siapa yang enak sekali?", "o": ["Masakannya sendiri", "Masakan Ayah", "Masakan kakaknya", "Masakan Ibu"], "b": 3, "k": 4}
+ ],
+ "cn12": [
+  {"t": "Apa yang dilakukan tokoh ini setelah bangun?", "o": ["Langsung berangkat kerja", "Sarapan", "Membaca buku", "Menonton TV"], "b": 1, "k": 1},
+  {"t": "Di mana dia makan siang?", "o": ["Di kantor", "Di rumah temannya", "Di restoran", "Di rumah"], "b": 0, "k": 3},
+  {"t": "Pukul berapa dia pulang?", "o": ["Pukul delapan", "Pukul tujuh", "Pukul enam", "Pukul sebelas"], "b": 2, "k": 5}
+ ],
+ "cn14": [
+  {"t": "Di mana Xiaomei tinggal?", "o": ["Di Guangzhou", "Di Beijing", "Di Shanghai", "Di Jakarta"], "b": 1, "k": 2},
+  {"t": "Apa yang sering mereka lakukan bersama?", "o": ["Makan", "Berbelanja", "Bepergian", "Berolahraga"], "b": 0, "k": 5},
+  {"t": "Kenapa Xiaomei mengajari tokoh ini bahasa Mandarin?", "o": ["Mereka akan ikut ujian bersama", "Tokoh ini membayarnya setiap bulan", "Xiaomei bekerja sebagai guru di sekolahnya", "Bahasa Mandarin tokoh ini kurang bagus"], "b": 3, "k": 6}
+ ],
+ "cdaily20260827easy": [
+  {"t": "Di mana orang yang ditanya itu tinggal?", "o": ["Di seberang sekolah", "Di dekat rumah sakit", "Di sebelah rumah tokoh ini", "Di rumah Guru Li"], "b": 2, "k": 1},
+  {"t": "Kucing itu milik siapa?", "o": ["Orang yang ditanya", "Guru Li", "Seorang dokter", "Tokoh ini"], "b": 1, "k": 3},
+  {"t": "Di mana pemilik kucing itu sekarang?", "o": ["Di sekolah", "Di luar pintu", "Di rumah sakit", "Di luar kota"], "b": 2, "k": 4}
+ ],
+ "cdaily20260831easy": [
+  {"t": "Apa yang sangat ingin dimakan tokoh ini?", "o": ["Kue ulang tahun", "Pangsit dari restoran", "Nasi buatan Ibu", "Mi buatan Ibu"], "b": 3, "k": 1},
+  {"t": "Apa yang dia temukan di dalam buku?", "o": ["Tulisan Ibu", "Surat dari temannya", "Uang", "Foto Ibu"], "b": 0, "k": 3},
+  {"t": "Apa isi tulisan itu?", "o": ["Daftar belanja", "Cara membuat mi", "Cerita masa kecil", "Alamat rumah"], "b": 1, "k": 4}
+ ],
+ "cdaily20260902easy": [
+  {"t": "Bagaimana mi yang dibuat tokoh ini?", "o": ["Enak sekali", "Sudah dingin", "Terlalu sedikit", "Tidak enak"], "b": 3, "k": 2},
+  {"t": "Bagaimana reaksi Ibu?", "o": ["Menutup telepon", "Menangis", "Tertawa", "Marah"], "b": 2, "k": 3},
+  {"t": "Menurut tokoh ini, ada apa dengan resep Ibu?", "o": ["Ada satu yang kurang", "Tulisannya tidak terbaca", "Bahannya terlalu mahal", "Caranya terlalu rumit"], "b": 0, "k": 5}
+ ],
+ "cn5": [
+  {"t": "Bagaimana bahasa Mandarin menurut tokoh ini?", "o": ["Membosankan", "Tidak berguna", "Menarik", "Sangat sulit"], "b": 2, "k": 1},
+  {"t": "Dari mana gurunya berasal?", "o": ["Indonesia", "Tiongkok", "Amerika", "Jepang"], "b": 1, "k": 2},
+  {"t": "Apa keinginan tokoh ini?", "o": ["Menjadi guru", "Membeli banyak buku", "Pindah sekolah", "Pergi ke Tiongkok"], "b": 3, "k": 5}
+ ],
+ "cn7": [
+  {"t": "Apa yang diajarkan Guru Wang?", "o": ["Bahasa Inggris", "Matematika", "Bahasa Mandarin", "Sejarah"], "b": 0, "k": 2},
+  {"t": "Bagaimana pelajaran Guru Wang?", "o": ["Sangat sulit", "Membosankan", "Sangat menarik", "Terlalu lama"], "b": 2, "k": 3},
+  {"t": "Apa yang sering dilakukan Guru Wang?", "o": ["Tersenyum", "Bernyanyi", "Datang terlambat", "Marah"], "b": 0, "k": 5}
+ ],
+ "cn13": [
+  {"t": "Kenapa tokoh ini perlu naik bus ke kantor?", "o": ["Dia suka melihat pemandangan", "Bus gratis untuk pekerja", "Mobilnya rusak", "Rumahnya jauh dari kantor"], "b": 3, "k": 0},
+  {"t": "Apa yang sering dia lakukan di dalam bus?", "o": ["Membaca", "Berdiri", "Tidur", "Menelepon"], "b": 1, "k": 5},
+  {"t": "Berapa lama perjalanannya?", "o": ["Lima belas menit", "Dua puluh menit", "Tiga puluh menit", "Satu jam"], "b": 1, "k": 6}
+ ],
+ "cn17": [
+  {"t": "Bagaimana tokoh ini pergi ke sekolah?", "o": ["Berjalan kaki", "Diantar ayahnya", "Naik sepeda", "Naik bus"], "b": 0, "k": 2},
+  {"t": "Pukul berapa dia sampai di sekolah?", "o": ["Pukul sembilan pagi", "Pukul tujuh pagi", "Pukul empat sore", "Pukul delapan pagi"], "b": 3, "k": 4},
+  {"t": "Pelajaran apa yang paling dia suka?", "o": ["Olahraga", "Bahasa Inggris", "Bahasa Mandarin", "Matematika"], "b": 2, "k": 6}
+ ],
+ "cb13": [
+  {"t": "Siapa Xiao Wang?", "o": ["Guru Xiao Li", "Adik Xiao Li", "Teman sekelas Xiao Li", "Rekan kerja Xiao Li"], "b": 2, "k": 2},
+  {"t": "Kenapa Xiao Wang menelepon?", "o": ["Ingin meminjam buku", "Ingin mengajak makan", "Ingin menanyakan tugas", "Ingin meminta maaf"], "b": 1, "k": 4},
+  {"t": "Kapan dan di mana mereka akan bertemu?", "o": ["Malam ini, di tempat biasa", "Besok pagi, di sekolah", "Lusa malam, di rumah Xiao Li", "Besok malam, di tempat biasa"], "b": 3, "k": 6}
+ ],
+ "cb17": [
+  {"t": "Tempat apa yang dicari lebih dulu?", "o": ["Stasiun kereta bawah tanah", "Bandara", "Restoran di dekat stasiun", "Halte bus di depan stasiun"], "b": 0, "k": 0},
+  {"t": "Apa yang harus dilakukan setelah berjalan lurus lima menit?", "o": ["Belok kiri", "Belok kanan", "Naik bus", "Menyeberang jalan"], "b": 1, "k": 3},
+  {"t": "Berapa lama ke bandara, dan naik apa?", "o": ["Tiga puluh menit naik bus", "Lima menit berjalan kaki", "Tiga puluh menit naik kereta", "Lima menit naik taksi"], "b": 0, "k": 8}
+ ],
+ "cb19": [
+  {"t": "Kenapa tokoh ini sering naik bus?", "o": ["Bus lebih cepat daripada kereta bawah tanah", "Dia takut naik kereta bawah tanah", "Naik bus gratis untuk pelajar", "Di tempatnya tidak ada kereta bawah tanah"], "b": 3, "k": 0},
+  {"t": "Kepada siapa dia memberikan tempat duduk?", "o": ["Sopir bus", "Anak kecil", "Orang lanjut usia", "Teman sekelas"], "b": 2, "k": 6},
+  {"t": "Apa kelebihan bus dibanding kereta bawah tanah?", "o": ["Lebih bersih", "Lebih murah", "Lebih sepi", "Lebih cepat"], "b": 1, "k": 8}
+ ],
+ "cb20": [
+  {"t": "Apa rencana mereka pada pagi hari?", "o": ["Berlari di taman", "Makan di restoran", "Memasak bersama", "Menonton film"], "b": 0, "k": 2},
+  {"t": "Mana urutan kegiatan yang benar?", "o": ["Makan, berlari, memasak, menonton film", "Menonton film, berlari, makan, memasak", "Memasak, makan, berlari, menonton film", "Berlari, makan, menonton film, memasak"], "b": 3, "k": 6},
+  {"t": "Masakan apa yang mereka buat?", "o": ["Jepang dan Italia", "Indonesia dan Tiongkok", "Tiongkok dan Jepang", "Tiongkok dan Korea"], "b": 2, "k": 7}
+ ],
+ "cc1": [
+  {"t": "Kenapa burung itu tidak bisa langsung minum?", "o": ["Airnya terlalu kotor", "Botolnya sudah pecah", "Airnya sedikit sekali", "Botolnya tertutup rapat"], "b": 2, "k": 3},
+  {"t": "Apa yang dimasukkan burung itu ke dalam botol?", "o": ["Ranting", "Pasir", "Daun", "Kerikil"], "b": 3, "k": 6},
+  {"t": "Apa yang terjadi setelah itu?", "o": ["Airnya tumpah", "Air naik perlahan", "Burung lain datang", "Botolnya jatuh"], "b": 1, "k": 7}
+ ],
+ "cn16": [
+  {"t": "Apa yang sering dilakukan tokoh ini pada musim panas?", "o": ["Berenang", "Bermain salju", "Melihat bunga", "Memetik buah"], "b": 0, "k": 3},
+  {"t": "Apa yang banyak pada musim gugur?", "o": ["Salju", "Hujan", "Bunga", "Buah"], "b": 3, "k": 5},
+  {"t": "Musim apa yang paling dia suka?", "o": ["Musim dingin", "Musim panas", "Musim gugur", "Musim semi"], "b": 2, "k": 7}
+ ],
+ "cn15": [
+  {"t": "Kenapa tokoh ini tidak langsung memesan?", "o": ["Dia menunggu temannya", "Dia tidak tahu mau makan apa", "Menunya belum datang", "Dia tidak lapar"], "b": 1, "k": 2},
+  {"t": "Siapa yang berkata ikannya enak?", "o": ["Temannya", "Pelayan", "Tamu lain", "Tokoh ini sendiri"], "b": 0, "k": 3},
+  {"t": "Berapa harga makanan mereka semuanya?", "o": ["Delapan puluh yuan", "Delapan yuan", "Delapan ratus yuan", "Delapan belas yuan"], "b": 0, "k": 7}
+ ],
+ "cb2": [
+  {"t": "Apa yang ingin dia makan di Beijing?", "o": ["Pangsit", "Mi", "Kue bulan", "Bebek panggang"], "b": 3, "k": 2},
+  {"t": "Siapa yang akan mengajaknya ke banyak tempat?", "o": ["Seorang pemandu wisata", "Temannya di Beijing", "Orang tuanya", "Guru sekolahnya"], "b": 1, "k": 4},
+  {"t": "Apa yang sudah dia siapkan?", "o": ["Mantel tebal", "Kamar hotel", "Tiket pesawat", "Tiket kereta"], "b": 2, "k": 5}
+ ],
+ "cb15": [
+  {"t": "Siapa yang menyuruhnya ke rumah sakit?", "o": ["Temannya", "Guru", "Ibu", "Ayah"], "b": 2, "k": 2},
+  {"t": "Apa keluhannya?", "o": ["Sakit kepala dan batuk", "Kaki terluka", "Sakit perut dan demam", "Sakit gigi"], "b": 0, "k": 4},
+  {"t": "Bagaimana keadaannya pada malam hari?", "o": ["Makin parah", "Agak baikan", "Harus menginap di rumah sakit", "Tidak bisa tidur"], "b": 1, "k": 8}
+ ],
+ "cb18": [
+  {"t": "Berapa buku yang dia pinjam hari ini?", "o": ["Empat", "Satu", "Dua", "Tiga"], "b": 3, "k": 2},
+  {"t": "Buku yang ketiga tentang apa?", "o": ["Masakan", "Musik", "Sejarah", "Olahraga"], "b": 2, "k": 5},
+  {"t": "Apa yang diperlukan untuk meminjam buku?", "o": ["Uang jaminan", "Pasfoto", "Surat dari sekolah", "Kartu perpustakaan"], "b": 3, "k": 6}
+ ],
+ "cc5": [
+  {"t": "Sudah berapa lama Xiaomei di Beijing?", "o": ["Tiga bulan", "Satu tahun", "Tiga minggu", "Tiga tahun"], "b": 0, "k": 1},
+  {"t": "Apa yang Xiaomei katakan tentang musim dingin di Beijing?", "o": ["Lebih pendek daripada di selatan", "Jauh lebih dingin daripada di selatan", "Tidak sedingin di selatan", "Hampir tidak ada musim dingin"], "b": 1, "k": 3},
+  {"t": "Kapan Xiaomei akan pulang?", "o": ["Saat libur", "Setelah lulus", "Besok pagi", "Akhir pekan ini"], "b": 0, "k": 13}
+ ],
+ "ci15": [
+  {"t": "Kenapa dia berangkat satu jam lebih awal?", "o": ["Temannya sudah menunggu", "Tempat wawancaranya agak jauh", "Jam di rumahnya rusak", "Dia ingin sarapan di jalan"], "b": 1, "k": 3},
+  {"t": "Apa yang terjadi setelah dia menunggu sepuluh menit?", "o": ["Dia diminta mengisi formulir", "Resepsionis menyuruhnya pulang", "Pewawancara memanggilnya masuk", "Dia menelepon ibunya"], "b": 2, "k": 6},
+  {"t": "Kapan dia akan mendapat kabar?", "o": ["Hari itu juga", "Bulan depan", "Besok", "Minggu depan"], "b": 3, "k": 11}
+ ],
+ "cc2": [
+  {"t": "Di mana panda raksasa tinggal?", "o": ["Padang rumput di utara Tiongkok", "Gurun di barat laut Tiongkok", "Pegunungan di barat daya Tiongkok", "Pantai di timur Tiongkok"], "b": 2, "k": 1},
+  {"t": "Apa yang dilakukan panda pada sore hari?", "o": ["Berenang", "Tidur", "Mandi di sungai", "Memanjat pohon"], "b": 3, "k": 5},
+  {"t": "Apa warna bayi panda saat baru lahir?", "o": ["Merah muda", "Hitam putih", "Abu-abu", "Cokelat"], "b": 0, "k": 6}
+ ],
+ "cc3": [
+  {"t": "Apa yang dilakukan seluruh keluarga sebelum Imlek?", "o": ["Menyalakan kembang api", "Membersihkan rumah", "Membagikan angpau", "Mengunjungi kerabat"], "b": 1, "k": 2},
+  {"t": "Apa yang ditempelkan di pintu?", "o": ["Sajak berpasangan warna merah", "Amplop angpau yang kosong", "Gambar ikan warna emas", "Foto seluruh keluarga"], "b": 0, "k": 3},
+  {"t": "Apa yang mereka lakukan keesokan harinya?", "o": ["Membersihkan rumah", "Menonton acara gala Imlek", "Membeli baju baru", "Pergi ke rumah kerabat"], "b": 3, "k": 9}
+ ],
+ "cc6": [
+  {"t": "Kenapa banyak orang pergi ke pegunungan pada musim panas?", "o": ["Memetik buah", "Menghindari panas", "Melihat daun merah", "Melihat salju"], "b": 1, "k": 5},
+  {"t": "Musim apa yang paling nyaman menurut bacaan?", "o": ["Musim dingin", "Musim panas", "Musim gugur", "Musim semi"], "b": 2, "k": 7},
+  {"t": "Bagaimana musim dingin di selatan?", "o": ["Hangat dan kering", "Lebih panjang daripada di utara", "Jarang bersalju, tetapi sangat dingin", "Sering bersalju"], "b": 2, "k": 12}
+ ],
+ "ci1": [
+  {"t": "Dengan siapa tokoh ini pergi ke Yunnan?", "o": ["Keluarganya", "Teman kuliahnya", "Rekan kerjanya", "Sendirian"], "b": 0, "k": 0},
+  {"t": "Di mana mereka menginap?", "o": ["Di hotel di kota", "Di sebuah desa kecil", "Di rumah kerabat", "Di tenda di puncak gunung"], "b": 1, "k": 4},
+  {"t": "Bagaimana penduduk setempat menjamu mereka?", "o": ["Dengan oleh-oleh", "Dengan teh dan kue bulan", "Dengan tarian dan nyanyian", "Dengan masakan khas daerah"], "b": 3, "k": 6}
+ ],
+ "ci7": [
+  {"t": "Apa kelebihan kota menurut bacaan?", "o": ["Hidupnya tenang", "Banyak peluang kerja", "Udaranya segar", "Tekanannya kecil"], "b": 1, "k": 1},
+  {"t": "Apa kesulitan hidup di desa?", "o": ["Sulit mencari pekerjaan", "Terlalu bising", "Udaranya kotor", "Orangnya tidak ramah"], "b": 0, "k": 5},
+  {"t": "Apa pilihan tokoh ini?", "o": ["Lebih suka desa, tetapi bekerja di kota", "Tidak menyukai keduanya", "Akan pindah ke desa", "Lebih suka kota, tetapi sering ke desa"], "b": 3, "k": 7}
+ ],
+ "ci14": [
+  {"t": "Bagaimana perasaannya saat pertama kali menyetir?", "o": ["Gembira", "Bosan", "Gugup sekali", "Marah"], "b": 2, "k": 3},
+  {"t": "Apa yang disuruh instrukturnya?", "o": ["Rileks", "Berhenti belajar", "Menambah kecepatan", "Membeli mobil sendiri"], "b": 0, "k": 5},
+  {"t": "Apa yang akan dia lakukan bulan depan?", "o": ["Mengganti instruktur", "Mendaftar di sekolah mengemudi", "Ikut ujian", "Membeli mobil kecil"], "b": 2, "k": 8}
+ ],
+ "cu3": [
+  {"t": "Berapa panggilan wawancara yang dia dapat?", "o": ["Lebih dari tiga puluh", "Tiga", "Satu", "Sepuluh"], "b": 1, "k": 1},
+  {"t": "Kenapa dia mondar-mandir di luar gedung?", "o": ["Dia tersesat", "Gedungnya belum dibuka", "Dia menunggu temannya", "Dia terlalu gugup"], "b": 3, "k": 9},
+  {"t": "Apa yang lebih ingin diketahui pewawancara?", "o": ["Orang seperti apa dirinya", "Siapa temannya di perusahaan itu", "Berapa gaji yang dia minta", "Di mana dia kuliah"], "b": 0, "k": 13}
+ ],
+ "cu10": [
+  {"t": "Apa kekurangan rumah pertama?", "o": ["Tidak ada lift", "Terlalu mahal", "Jauh dari stasiun", "Dapurnya kecil"], "b": 1, "k": 4},
+  {"t": "Apa yang membuatnya memutuskan menyewa rumah terakhir?", "o": ["Harganya paling murah", "Perabotnya lengkap", "Ada lift baru", "Pohon besar di bawah jendela"], "b": 3, "k": 9},
+  {"t": "Apa yang dia lakukan pada malam pertama?", "o": ["Menata perabot baru", "Mengundang teman makan", "Makan mi instan di lantai", "Membaca kontrak"], "b": 2, "k": 12}
+ ],
+ "ci9": [
+  {"t": "Kapan biasanya festival ini jatuh?", "o": ["Mei atau Juni", "Desember", "September atau Oktober", "Januari atau Februari"], "b": 2, "k": 1},
+  {"t": "Kue bulan isi apa yang paling dia suka?", "o": ["Cokelat dan kacang tanah", "Pasta biji teratai dan kuning telur", "Kacang merah dan kelapa parut", "Daging dan sayur"], "b": 1, "k": 6},
+  {"t": "Kenapa banyak orang pulang kampung?", "o": ["Festival ini berarti berkumpulnya keluarga", "Bulan lebih terang di kampung", "Kue bulan hanya dijual di kampung", "Mereka harus membantu panen"], "b": 0, "k": 7}
+ ],
+ "cu4": [
+  {"t": "Kenapa tokoh ini memeluk tasnya erat-erat?", "o": ["Tasnya robek", "Dia kedinginan", "Isi tasnya mudah pecah", "Takut terpisah dari barangnya"], "b": 3, "k": 3},
+  {"t": "Apa tugas petugas di peron?", "o": ["Memeriksa tiket penumpang yang turun", "Mendorong penumpang masuk ke gerbong", "Menjual sarapan di dekat tangga", "Membersihkan gerbong yang kosong"], "b": 1, "k": 9},
+  {"t": "Kenapa gerbong mendadak lengang?", "o": ["Banyak penumpang turun di Guomao", "Penumpang disuruh pindah gerbong", "Jam sibuk pagi sudah lewat", "Keretanya rusak di tengah jalan"], "b": 0, "k": 12}
+ ],
+ "cu5": [
+  {"t": "Apa arti \"menyapu debu\" sebelum Imlek?", "o": ["Mengusir hama dari rumah", "Menyambut tamu dari jauh", "Menyapu keluar tahun yang lama", "Menghormati leluhur"], "b": 2, "k": 8},
+  {"t": "Kenapa aksara \"fu\" ada yang ditempel terbalik?", "o": ["Untuk menandai rumah yang kosong", "Karena pintunya dibuka ke atas", "Supaya terbaca dari dalam rumah", "Kata \"terbalik\" berbunyi sama dengan \"tiba\""], "b": 3, "k": 11},
+  {"t": "Kapan perayaan Imlek benar-benar berakhir?", "o": ["Setelah makan malam bersama", "Pada hari pertama tahun baru", "Pada Festival Lampion", "Setelah rumah dibersihkan"], "b": 2, "k": 14}
+ ],
+ "cu6": [
+  {"t": "Untuk apa Tembok Besar awalnya dibangun?", "o": ["Mencegah banjir", "Menandai jalur dagang", "Menarik wisatawan", "Menahan serangan dari utara"], "b": 3, "k": 1},
+  {"t": "Siapa yang menyambungkan tembok-tembok itu?", "o": ["Suku-suku dari utara", "Qin Shi Huang", "Para wisatawan", "Kaisar Dinasti Ming"], "b": 1, "k": 3},
+  {"t": "Apa tanda bahaya pada malam hari?", "o": ["Api", "Kibaran bendera", "Asap", "Bunyi genderang"], "b": 0, "k": 10}
+ ],
+ "cu7": [
+  {"t": "Apa langkah pertama menikmati teh?", "o": ["Mencicipinya sedikit-sedikit", "Menambahkan gula", "Mencium aromanya", "Mengamati warna dan bentuk daunnya"], "b": 3, "k": 8},
+  {"t": "Apa yang perlu diingat saat memberi teh sebagai hadiah?", "o": ["Teh harus sudah diseduh", "Jangan memberi teh hijau", "Jangan memberi teh yang terlalu murah", "Teh harus berasal dari selatan"], "b": 2, "k": 13},
+  {"t": "Apa arti menyeduh sepoci teh di banyak keluarga?", "o": ["Merayakan ulang tahun", "Menyambut tamu", "Meminta maaf", "Mengakhiri makan malam"], "b": 1, "k": 14}
+ ],
+ "ca3": [
+  {"t": "Siapa yang menawar harga ikan?", "o": ["Ibu-ibu", "Penjual susu kedelai", "Tukang sol sepatu", "Para lansia"], "b": 0, "k": 2},
+  {"t": "Apa yang disebut \"jam weker gang\"?", "o": ["Kicau burung", "Lonceng sekolah", "Jam besar di sudut jalan", "Semua suara pagi yang berbaur"], "b": 3, "k": 13},
+  {"t": "Apa yang terjadi pada banyak gang beberapa tahun ini?", "o": ["Dicat ulang untuk wisatawan", "Dilebarkan untuk mobil", "Dibongkar dan diganti gedung baru", "Dijadikan sekolah"], "b": 2, "k": 16}
+ ],
+ "cv10": [
+  {"t": "Apa pekerjaan petani pada masa Bulir Berjanggut?", "o": ["Membersihkan makam leluhur", "Memanen gandum dan menanam padi", "Menanam melon dan kacang", "Beristirahat karena salju"], "b": 1, "k": 5},
+  {"t": "Apa yang diandalkan orang dahulu untuk menyusun periode surya?", "o": ["Pengamatan dan ingatan turun-temurun", "Jam dan kalender buatan istana", "Alat pengukur yang canggih", "Catatan ilmuwan dari negeri lain"], "b": 0, "k": 8},
+  {"t": "Apa yang dibuat orang utara saat Titik Balik Musim Dingin?", "o": ["Kue bulan", "Bakcang", "Mi", "Pangsit"], "b": 3, "k": 11}
+ ],
+ "cv11": [
+  {"t": "Apa yang terjadi setelah Li Bai menjadi pejabat?", "o": ["Ia berhenti menulis sajak", "Ia menjadi guru kaisar", "Ia segera diusir", "Ia menetap di Chang'an sampai tua"], "b": 2, "k": 7},
+  {"t": "Siapa yang ia undang untuk menemaninya minum?", "o": ["Kaisar", "Bulan", "Keluarganya", "Penyair lain"], "b": 1, "k": 10},
+  {"t": "Bagaimana kisah ia tenggelam menurut penulis?", "o": ["Kemungkinan besar tidak benar", "Terbukti dari catatan istana", "Diceritakan oleh Li Bai sendiri", "Sudah dilupakan orang"], "b": 0, "k": 14}
+ ],
+ "ca5": [
+  {"t": "Kenapa orang melemparkan beras ke sungai?", "o": ["Untuk memberi makan pendayung", "Agar ikan tidak merusak jasad Qu Yuan", "Agar panen berikutnya melimpah", "Untuk menenangkan arus sungai"], "b": 1, "k": 4},
+  {"t": "Kenapa Qu Yuan dibuang?", "o": ["Ia mencuri harta negara", "Ia kalah dalam perang", "Ia difitnah orang-orang licik", "Ia menolak menulis sajak"], "b": 2, "k": 8},
+  {"t": "Bagaimana umumnya rasa bakcang di utara?", "o": ["Asin", "Pedas", "Pahit", "Manis"], "b": 3, "k": 15}
+ ],
+ "ca6": [
+  {"t": "Apa yang dialami Zhang Qian pada misi pertamanya?", "o": ["Ditangkap dan ditahan orang Xiongnu", "Kapalnya tenggelam", "Tiba di Romawi dengan selamat", "Tersesat lalu langsung pulang"], "b": 0, "k": 8},
+  {"t": "Berapa orang dari rombongannya yang kembali ke Chang'an?", "o": ["Sepuluh", "Lima puluh", "Lebih dari seratus", "Dua"], "b": 3, "k": 10},
+  {"t": "Apa dugaan orang Romawi tentang sutra?", "o": ["Dibuat dari emas", "Digali dari gunung", "Tumbuh di pohon", "Berasal dari bulu domba"], "b": 2, "k": 13}
+ ],
+ "ca7": [
+  {"t": "Apa hambatan bagi pelajar miskin?", "o": ["Biaya persiapannya sangat mahal", "Kitabnya hanya ada di istana", "Mereka dilarang ikut ujian", "Ujiannya hanya untuk anak pejabat"], "b": 0, "k": 4},
+  {"t": "Apa sebutan peringkat pertama ujian istana?", "o": ["Xiucai", "Zhuangyuan", "Tongshi", "Keju"], "b": 1, "k": 11},
+  {"t": "Kenapa peserta digeledah sebelum masuk?", "o": ["Untuk memeriksa penyakit", "Untuk mengambil uang ujian", "Untuk mencari senjata", "Untuk mencegah kecurangan"], "b": 3, "k": 14}
+ ],
+ "cv4": [
+  {"t": "Kenapa hutong terus-menerus dibongkar?", "o": ["Kota terus meluas", "Penduduknya ingin pindah ke desa", "Sumurnya kering", "Banyak yang terbakar"], "b": 0, "k": 4},
+  {"t": "Apa arti asal kata \"hutong\"?", "o": ["Tembok", "Sumur", "Halaman", "Pintu"], "b": 1, "k": 8},
+  {"t": "Apa yang terlihat dari umpak batu di depan pintu?", "o": ["Berapa keluarga yang tinggal di situ", "Nama hutong tempat rumah itu", "Keluarganya pejabat sipil atau militer", "Rumahnya dibangun tahun berapa"], "b": 2, "k": 15}
+ ],
+ "cv6": [
+  {"t": "Apa yang dilambangkan warna kuning?", "o": ["Kekuasaan kaisar", "Kesuburan tanah", "Wibawa dan kemuliaan", "Kekayaan pedagang"], "b": 0, "k": 1},
+  {"t": "Bagaimana nasib banyak dayang istana?", "o": ["Menjadi perajin tembok", "Sering bertemu kaisar", "Tidak pernah keluar lagi dari istana", "Pulang setelah beberapa tahun"], "b": 2, "k": 11},
+  {"t": "Kenapa tembok merah perlu dicat ulang?", "o": ["Catnya dicuri orang", "Setiap kaisar memilih warna baru", "Temboknya sering dipindahkan", "Warnanya pudar oleh matahari dan hujan"], "b": 3, "k": 14}
+ ],
+ "cv9": [
+  {"t": "Kapan bendungan raksasa mulai dibangun?", "o": ["Seribu lima ratus tahun lalu", "Akhir abad kedua puluh", "Awal abad kesembilan belas", "Zaman Dinasti Tang"], "b": 1, "k": 8},
+  {"t": "Apa akibat naiknya permukaan air?", "o": ["Kapal pesiar tidak bisa lewat lagi", "Seribu lebih desa dan kota kecil tenggelam", "Sungai menjadi lebih sempit dan deras", "Gunung di kedua tepinya longsor"], "b": 1, "k": 10},
+  {"t": "Suara apa yang sudah lama tidak terdengar?", "o": ["Pekik kera", "Lonceng kapal", "Suara ombak", "Bunyi genderang"], "b": 0, "k": 15}
+ ],
+ "cv5": [
+  {"t": "Kenapa Su Shi dibuang ke Huangzhou?", "o": ["Ia kalah dalam perang", "Ia menolak menulis sajak", "Ia difitnah mencela istana", "Ia gagal dalam ujian"], "b": 2, "k": 1},
+  {"t": "Dari mana nama \"Dongpo\" berasal?", "o": ["Dari nama gurunya", "Dari kampung halamannya", "Dari perahu yang dinaikinya", "Dari tanah yang digarapnya"], "b": 3, "k": 3},
+  {"t": "Masakan apa yang ia ciptakan?", "o": ["Ikan sungai yang dikukus utuh", "Sup sayur dari kebunnya sendiri", "Mi dengan kuah pedas", "Daging babi yang direbus perlahan"], "b": 3, "k": 10}
+ ]
+}
