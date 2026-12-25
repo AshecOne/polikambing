@@ -1007,9 +1007,9 @@
 1007	tepat waktu	waktu
 1008	menurut; sesuai dengan	fungsi
 1009	arak putih (baijiu)	makan
-1010	bekerja di kantor; mengurus dinas	kerja
+1010	bekerja di kantor; menangani urusan kantor	kerja
 1011	mengurus; memproses (administrasi)	kerja
-1012	mengurus urusan	kerja
+1012	menyelesaikan urusan; mengurus sesuatu	kerja
 1013	hebat; bagus; tongkat	sifat
 1014	melindungi; perlindungan	masyarakat
 1015	menjamin; jaminan	masyarakat
@@ -1089,7 +1089,7 @@
 1089	pintu keluar; ekspor	jalan
 1090	muncul; timbul	gerak
 1091	bepergian	jalan
-1092	menyewakan; menyewa	rumah
+1092	menyewakan; disewakan	rumah
 1093	dapur	rumah
 1094	koki; juru masak	makan
 1095	jendela (dalam gabungan kata)	rumah
@@ -1100,7 +1100,7 @@
 1100	kali ini	waktu
 1101	selain itu	fungsi
 1102	sejak itu; sejak kini	waktu
-1103	selama ini; tidak pernah	fungsi
+1103	sejak dulu; (tidak) pernah	fungsi
 1104	dari situ; di antaranya	fungsi
 1105	tebal; besar (diameter); kasar	sifat
 1106	ceroboh; teledor	sifat
@@ -1126,7 +1126,7 @@
 1126	kompetisi besar	hobi
 1127	aula; lobi	rumah
 1128	kira-kira; sekitar	fungsi
-1129	alam raya	alam
+1129	alam; alam bebas	alam
 1130	tinggal; berdiam	gerak
 1131	dokter; tabib	tubuh
 1132	kantong; tas	belanja
@@ -1137,7 +1137,7 @@
 1137	pisau; golok	rumah
 1138	pemandu wisata	jalan
 1139	sebenarnya (dalam tanya); akhirnya	fungsi
-1140	kedatangan; tiba	waktu
+1140	tiba; datang (saat, musim)	waktu
 1141	menuang; terbalik; malah	gerak
 1142	jalan; cara; kata bantu untuk soal, hidangan	fungsi
 1143	jalan raya; jalur	jalan
@@ -1159,7 +1159,7 @@
 1159	sepeda/motor listrik	jalan
 1160	serial TV; drama TV	hobi
 1161	menyelidiki; survei	masyarakat
-1162	jatuh; hilang; (hasil) lenyap	gerak
+1162	jatuh; hilang; pelengkap: sampai habis	gerak
 1163	memesan; berlangganan	belanja
 1164	menetapkan; menentukan	gerak
 1165	bagian timur	jalan
@@ -1188,7 +1188,7 @@
 1188	hukum; undang-undang	masyarakat
 1189	menerjemahkan; penerjemah	bicara
 1190	kesal; jengkel; merepotkan	rasa
-1191	risau; kegundahan	rasa
+1191	risau; gundah	rasa
 1192	menentang; tidak setuju	masyarakat
 1193	segi; aspek; pihak	fungsi
 1194	cara; pola	fungsi
@@ -1311,7 +1311,7 @@
 1311	hidup; pekerjaan	kerja
 1312	kegiatan; bergerak	hobi
 1313	lincah; ceria	sifat
-1314	api; panas dalam	alam
+1314	api; sedang populer, laris	alam
 1315	barang dagangan	belanja
 1316	memperoleh; meraih	gerak
 1317	memenangkan penghargaan	hobi
@@ -1350,7 +1350,7 @@
 1350	meringankan	gerak
 1351	berkurang; mengurangi jumlah	angka
 1352	menyarankan; saran	bicara
-1353	berolahraga; kebugaran	hobi
+1353	berolahraga; menjaga kebugaran	hobi
 1354	pusat kebugaran; gym	hobi
 1355	sungai besar	alam
 1356	akan; (penanda objek)	fungsi
@@ -1484,7 +1484,7 @@
 1484	mengalir	alam
 1485	lancar; fasih	bicara
 1486	populer; mewabah	masyarakat
-1487	melewati; mampir lewat	jalan
+1487	lewat; melewati	jalan
 1488	penginapan; hotel kecil	jalan
 1489	pelancong; penumpang	jalan
 1490	bepergian; perjalanan wisata	hobi
@@ -1566,13 +1566,13 @@
 1566	tengah semester	sekolah
 1567	kedua; selanjutnya	fungsi
 1568	di antaranya	fungsi
-1569	menimbulkan (peran/efek)	gerak
+1569	memainkan (peran); memberi (efek)	gerak
 1570	udara; gas; marah	rasa
 1571	iklim	alam
 1572	suhu udara	alam
 1573	minuman soda	makan
 1574	kilogram	angka
-1575	jangan sampai; sepuluh juta	fungsi
+1575	pokoknya harus; sekali-kali (jangan)	fungsi
 1576	visa	jalan
 1577	depan; arah depan	jalan
 1578	sekitar; dari awal sampai akhir	fungsi
@@ -1688,7 +1688,7 @@
 1688	matang; akrab; mahir	sifat
 1689	mengenal baik; akrab dengan	rasa
 1690	liburan musim panas	sekolah
-1691	rimba kecil; kumpulan pohon	alam
+1691	hutan kecil; pepohonan	alam
 1692	angka; bilangan; beberapa	angka
 1693	jumlah; kuantitas	angka
 1694	angka; digit	angka
@@ -1710,7 +1710,7 @@
 1710	seiring dengan	fungsi
 1711	cucu perempuan (dari anak laki-laki)	diri
 1712	cucu laki-laki (dari anak laki-laki)	diri
-1713	semua; segala milik	fungsi
+1713	semua; milik	fungsi
 1714	kata bantu untuk mesin; panggung	fungsi
 1715	mengangkat (benda berat)	gerak
 1716	mengangkat kepala; mendongak	tubuh
@@ -1729,7 +1729,7 @@
 1729	menyediakan; memberikan	gerak
 1730	lebih awal; memajukan (jadwal)	waktu
 1731	mengingatkan	bicara
-1732	pemeriksaan kesehatan	tubuh
+1732	memeriksakan kesehatan; cek kesehatan	tubuh
 1733	suhu badan	tubuh
 1734	berat badan	tubuh
 1735	mengisi (formulir)	kerja
@@ -1920,7 +1920,7 @@
 1920	tanggung jawab	kerja
 1921	menambah; meningkatkan	angka
 1922	bertumbuh; meningkat	angka
-1923	merekrut; lowongan	kerja
+1923	merekrut; membuka lowongan	kerja
 1924	terkena; (api) menyala	gerak
 1925	kebakaran; terbakar	rumah
 1926	orang yang …; pelaku (partikel)	fungsi
@@ -1950,7 +1950,7 @@
 1950	tumbuhan; tanaman	alam
 1951	terpaksa; hanya bisa	fungsi
 1952	tisu	rumah
-1953	menunjuk; merujuk; jari	tubuh
+1953	menunjuk; merujuk pada	tubuh
 1954	menunjukkan; mengemukakan	bicara
 1955	setidaknya; paling sedikit	fungsi
 1956	mutu; kualitas; massa	sifat
@@ -1970,7 +1970,7 @@
 1970	belok; berputar; meneruskan	jalan
 1971	meneruskan (pesan); membagikan ulang	tekno
 1972	ganti pesawat; transit	jalan
-1973	mencari untung; menghasilkan uang	kerja
+1973	mendapat untung; menghasilkan (uang)	kerja
 1974	memuat; memasang; berpura-pura	gerak
 1975	akurat; tepat; pasti	sifat
 1976	akurat; tepat	sifat
@@ -1983,7 +1983,7 @@
 1983	percaya diri	rasa
 1984	belajar otodidak	sekolah
 1985	merangkum; ringkasan	kerja
-1986	menyewa; uang sewa	rumah
+1986	menyewa; menyewakan	rumah
 1987	kelompok; kata bantu untuk set	fungsi
 1988	akhir; pada akhirnya	waktu
 1989	menghormati; menghargai	rasa
@@ -1995,7 +1995,7 @@
 1995	fungsi; peran; pengaruh	fungsi
 1996	penulis (karya tertentu)	hobi
 1997	tempat duduk; kata bantu untuk gunung, gedung	fungsi
-1998	kursi; tempat duduk (penumpang)	jalan
+1998	kursi; tempat duduk	jalan
 1999	cara mengerjakan	fungsi
 2000	bermimpi (saat tidur); berkhayal	rasa
 2001	hei! (menarik perhatian atau heran)	bicara
