@@ -22,6 +22,9 @@ export function RailBoard({ pieces, placed, set, paint, bad, clamp, joined, lock
     if (f) ref.current?.querySelector<HTMLElement>(`.rail [data-flip="${f}"]`)?.focus({ preventScroll: true })
     else if (p && document.activeElement === document.body) (ref.current?.querySelector<HTMLElement>('.tray button') ?? document.querySelector<HTMLElement>('.foot .btn'))?.focus({ preventScroll: true })
   }, [placed])
+  // Relnya ikut meninggi. Kalau layarnya tidak cukup lagi, tempat kosong bekas balok disingkirkan supaya balok yang belum dipasang tidak terdorong ke bawah tombol
+  const [sesak, setSesak] = useState(false)
+  useLayoutEffect(() => { if (!locked && document.documentElement.scrollHeight > innerHeight + 1) setSesak(true) }, [placed])
   const ganti = (p: number[]) => { sfx('tap'); pindah.current = true; set(p) }
   const tap = (i: number) => { if (locked || i === tetap || performance.now() - usai.current < 150) return; ganti(placed.includes(i) ? placed.filter(x => x !== i) : [...placed, i]) }
 
@@ -73,7 +76,7 @@ export function RailBoard({ pieces, placed, set, paint, bad, clamp, joined, lock
   }
 
   const muka = (i: number, pos: number) => (pos === 0 && !joined ? cap(pieces[i].t) : pieces[i].t), diam = (i: number) => locked || i === tetap, kelas = (i: number) => (seret?.i === i ? 'angkat' : !locked && i === tetap ? 'paku' : undefined)
-  return <div class={`board${huruf > 60 ? ' banyak' : ''}${huruf > 95 ? ' padat' : ''}${locked ? ' beres' : ''}${seret ? ' menyeret' : ''}`} ref={ref} onPointerDown={mulai} onKeyDown={panah}>
+  return <div class={`board${huruf > 60 ? ' banyak' : ''}${huruf > 95 || sesak ? ' padat' : ''}${locked ? ' beres' : ''}${seret ? ' menyeret' : ''}`} ref={ref} onPointerDown={mulai} onKeyDown={panah}>
     <div class={`rail${joined ? ' joined' : ''}${sisip ? ' sasaran' : ''}`} role="group" aria-label={joined ? 'Kata yang kamu susun' : 'Kalimat yang kamu susun'}>
       {placed.map((i, pos) => <Piece key={i} id={'p' + i} k={pieces[i].k} paint={paint} bad={bad === pos} kelas={kelas(i)} onClick={diam(i) ? undefined : () => tap(i)}>{muka(i, pos)}{bad === pos && <span class="sr" lang="id"> mulai meleset di sini</span>}</Piece>)}
       {clamp && !placed.length && <span class="slot2 one">awal kalimat</span>}{clamp && placed.length < 2 && <span class="slot2">kata kerja</span>}

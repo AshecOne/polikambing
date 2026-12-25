@@ -24,7 +24,7 @@ export function KataGedung({ unit }: { unit: string }) {
   const dengar = (i: number) => { void say(full(u!.words[i]), unit, () => setBunyi(x => (x === i ? null : x))); setBunyi(i) }
   return <main class="ktg" data-sky={levelOf(unit)}>
     <header class="hlm-atas"><button type="button" class="icon" aria-label="Kembali ke gedung" onClick={() => go(unit)}><Back /></button>
-      <div><h1>16 kata</h1><p>{kenal ? `${kenal} sudah kamu kenal. ` : ''}Ketuk untuk mendengar.</p></div></header>
+      <div><h1>16 kata</h1><p>{kenal ? `${kenal} sudah dikenal. ` : ''}Ketuk untuk mendengar.</p></div></header>
     {u && slots ? <ol class="ktg-isi">{u.words.map((w, i) => <li key={w.de}><button type="button" class={`ktg-b k-${slots[i].b ? w.k : 'raw'}${panjang(full(w)) ? ' pj' : ''}${bunyi === i ? ' on' : ''}`} onClick={() => dengar(i)}><b lang="de">{full(w)}</b><span>{w.id}</span></button></li>)}</ol>
       : <div class="ktg-isi">{err && <Gagal apa="Katanya" ulang={ulangi} />}</div>}
     {aksi && <div class="hs-bar"><Kambing lebar={44} /><button class="btn" onClick={() => { sfx('tap'); go(aksi.ke) }}>{aksi.label}{aksi.nama && `: ${aksi.nama}`}</button></div>}

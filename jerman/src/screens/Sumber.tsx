@@ -4,8 +4,7 @@ import { Back } from '../ui/icons'
 import { Kepala } from '../ui/Kepala'
 const BASE: [string, string, string, string][] = [
   ['Tatoeba', 'https://tatoeba.org', 'CC BY 2.0 FR', 'Hampir semua kalimat latihan. Hanya kalimat dari penutur asli Jerman yang dipakai; nomor kalimatnya tertera di tiap soal.'],
-  ['DWDS, daftar kata Goethe-Zertifikat A1–B1', 'https://www.dwds.de/lemma/wortschatz-goethe-zertifikat', 'rujukan', 'Dasar pemilihan kosakata A1 sampai B1 beserta artikelnya.'],
-  ['Wiktionary bahasa Jerman', 'https://de.wiktionary.org', 'CC BY-SA 4.0', 'Gender, bentuk jamak, dan kosakata B2 ke atas, lewat data kaikki.org.'],
+  ['Wiktionary bahasa Jerman', 'https://de.wiktionary.org', 'CC BY-SA 4.0', 'Rujukan semua kosakata: kata, artikel, dan bentuk jamaknya, lewat data kaikki.org.'],
   ['Goethe-Institut', 'https://www.goethe.de/de/spr/prf.html', 'rujukan', 'Bentuk dan bobot ujian tiap level. Tidak ada soal asli yang disalin.'],
   ['DW Learn German, Nicos Weg', 'https://learngerman.dw.com', 'rujukan', 'Urutan tema dan tata bahasa A1 sampai B1.'],
   ['Erkundungen B2, C1, C2 (Schubert-Verlag)', 'https://www.schubert-verlag.de', 'rujukan', 'Urutan tema dan tata bahasa B2 sampai C2.'],
