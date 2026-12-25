@@ -58,7 +58,8 @@ pre{margin:0 0 16px;padding:12px;background:var(--rumput);font:400 13px/1.5 ui-m
 <dt>Rekaman ${rekaman.length} kata lain</dt><dd>${a('Lingua Libre', 'https://lingualibre.org/')} lewat Wikimedia Commons, dipotong dan disamakan kerasnya. ${perekam(false)}: ${a('CC BY-SA 4.0', CC + 'by-sa/4.0/deed.id')}. ${perekam(true)}: CC0. Berkas asalnya disebut satu per satu di halaman Sumber materi.</dd>
 <dt>Penjelasan pola kalimat</dt><dd>Sebagian besar ditulis ulang dengan rujukan ${a('AllSet Learning Chinese Grammar Wiki', 'https://resources.allsetlearning.com/chinese/grammar/')}. ${a('CC BY-NC-SA 3.0', CC + 'by-nc-sa/3.0/deed.id')}: sama seperti di atas, tetapi tidak boleh untuk tujuan komersial. Rujukan tiap pola ada di bawah polanya. Bagian ini berdiri sendiri dan tidak dilebur dengan materi CC BY-SA.</dd>
 <dt>Bacaan</dt><dd>HSK 3.0 Graded Reader Corpus, Alvaro Serrano. Diterjemahkan ke bahasa Indonesia. ${a('CC BY 4.0', CC + 'by/4.0/deed.id')}.</dd>
-<dt>Kalimat Tatoeba</dt><dd>${n(mandarin.length)} pasang kalimat Mandarin dan Indonesia; sebagian terjemahannya disunting. ${a('CC BY 2.0 FR', CC + 'by/2.0/fr/deed.id')}. Nama penulisnya ada di bawah.</dd>
+<dt>Kalimat Tatoeba</dt><dd>${n(mandarin.length)} kalimat Mandarin dengan terjemahan Indonesia; sebagian terjemahannya disunting atau dibuat dengan bantuan AI. ${a('CC BY 2.0 FR', CC + 'by/2.0/fr/deed.id')}. Nama penulisnya ada di bawah.</dd>
+<dt>Gambar di tes</dt><dd>175 gambar dari ${a('OpenMoji', 'https://openmoji.org/')}, versi garis hitam, dirapikan dan dipotong pas ke gambarnya. ${a('CC BY-SA 4.0', CC + 'by-sa/4.0/deed.id')}.</dd>
 <dt>Goresan dan bagian hanzi</dt><dd>${a('Make Me a Hanzi', 'https://github.com/skishore/makemeahanzi')}. Bentuk goresannya Arphic Public License, uraian bagiannya LGPL 3 atau yang lebih baru. Dipaket ulang tanpa mengubah goresannya.</dd>
 </dl>
 
