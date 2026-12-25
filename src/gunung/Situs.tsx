@@ -12,7 +12,7 @@ import { BERKAS, JUDUL, STASIUN, TERANG, stasiunBahasa, type Halaman, type NamaS
 import type { Cara, Dunia, Tata } from './dunia';
 import diam from './aset/diam.webp?url';
 
-const REPO = 'https://github.com/AshecOne/tutor-mandarin', HP = Capacitor.isNativePlatform();
+const REPO = 'https://github.com/AshecOne/polikambing', HP = Capacitor.isNativePlatform();
 const TENANG = matchMedia('(prefers-reduced-motion: reduce)').matches, LEBAR = matchMedia('(min-width: 700px) and (min-aspect-ratio: 1/1)');   // sama dengan di gunung.css
 const LAYAR: Record<Halaman, NamaStasiun[]> = {
   utama: ['dasar', ...BAHASA.map(b => stasiunBahasa(b.id)).filter(n => n !== 'dasar'), 'puncak'],
