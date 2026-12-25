@@ -5,8 +5,8 @@ Dokumen ini untuk siapa pun yang mengubah materi Jerman (**Baukasten**, bagian b
 ## Mengubah materi
 Semua perintah dijalankan dari akar repo. Berkas unduhan masuk ke `.korpus/` (di-gitignore, ±1,5 GB) dan boleh dihapus kapan saja.
 
-1. **Siapkan alatnya, sekali saja.** `bash jerman/alat/siapkan.sh korpus` mengunduh Tatoeba, daftar kata Goethe di DWDS, dan Wiktionary, lalu menyusunnya menjadi `.korpus/corpus.db` (sekitar 2 menit dengan internet cepat). Perlu `bash`, `curl`, `bzip2`, dan `python3`.
-2. **Cari kalimatnya.** `python3 jerman/alat/corpus/c.py` tanpa argumen menampilkan bantuan. Contoh: `python3 jerman/alat/corpus/c.py s "Bahnhof" -l A1 -u 0 -n 4-8 -k 20` mencari kalimat 4 sampai 8 kata yang semua katanya ada di daftar A1.
+1. **Siapkan alatnya, sekali saja.** `bash jerman/alat/siapkan.sh korpus` mengunduh Tatoeba dan Wiktionary, lalu menyusunnya menjadi `.korpus/corpus.db` (sekitar 2 menit dengan internet cepat). Perlu `bash`, `curl`, `bzip2`, dan `python3`.
+2. **Cari kalimatnya.** `python3 jerman/alat/corpus/c.py` tanpa argumen menampilkan bantuan. Contoh: `python3 jerman/alat/corpus/c.py s "Bahnhof" -l A1 -u 0 -n 4-8 -k 20` mencari kalimat 4 sampai 8 kata yang semua katanya diperkirakan setingkat A1.
 3. **Ubah berkasnya** di `jerman/materi/`. Bentuk datanya ada di `jerman/src/lib/types.ts`, aturan isinya di bawah.
 4. **Periksa.** `python3 jerman/alat/verify.py a1`, atau `python3 jerman/alat/verify.py a1 a1-3` untuk satu unit. Harus `0 gagal`. Setelah menambah soal gudang rakit, jalankan juga dengan `--pengecoh` dan pastikan kata lain yang bisa dirangkai artinya jelas berbeda.
 5. **Rekam suaranya** bila ada kalimat Jerman yang berubah. Sekali saja: `bash jerman/alat/siapkan.sh suara` (perlu `ffmpeg`). Lalu `.korpus/venv/bin/python jerman/alat/audio.py a1-3`. Hanya unit yang berubah yang direkam ulang. Dengarkan kalimat yang dicetak sebagai `kurang jelas`. Kata yang tekanan atau bunyinya salah dibetulkan di `jerman/alat/ucapan.json`; penulisan bunyinya bisa dicontoh dari kolom IPA di Wiktionary. Terakhir `python3 jerman/alat/audio.py --cek`: tiap kalimat yang diucapkan aplikasi harus punya potongan suara.
@@ -28,20 +28,20 @@ Silabus 8 unit, tema, tata bahasa, dan format ujian: `jerman/docs/riset-ujian-da
 | Untuk | Sumber | `src` |
 |---|---|---|
 | Kalimat | Tatoeba (penutur asli saja) lewat `c.py s ...` | `tatoeba:ID` |
-| Kata, artikel, jamak | Daftar Goethe di DWDS / Wiktionary lewat `c.py w Kata` dan `c.py g A1` | `dwds:Lemma` bila ada di daftar Goethe, selain itu `wikt:Lemma` |
+| Kata, artikel, jamak | Wiktionary lewat `c.py w Kata` | `wikt:Lemma` |
 | Teks baca A2–B1 | Klexikon (CC BY-SA 4.0) | `ref:...` |
 | Teks baca B1–C2 | Wikipedia, Wikivoyage, Wikibooks (CC BY-SA 4.0), Wikinews (CC BY 2.5), Wikisource domain publik, teks undang-undang di gesetze-im-internet.de (karya resmi) | `ref:...` |
 | Dialog/teks A1–A2 | Wikibooks German (CC BY-SA 4.0), COERLL Grimm Grammar (CC BY 4.0), atau dirangkai dari kalimat Tatoeba (tiap `turn` punya `src`) | |
 | Tata bahasa | Rujuk (jangan salin) halaman yang benar-benar kamu buka: Grimm Grammar, grammis.ids-mannheim.de, DW Learn German, Wikibooks | `ref:...` di `rule.refs` |
 
-**Tidak boleh disalin:** Goethe-Institut, telc, DW, Schubert/Erkundungen, Hueber, Deutsch im Blick. Boleh jadi rujukan tautan saja.
+**Tidak boleh disalin:** Goethe-Institut (termasuk daftar katanya, juga yang ada di DWDS), telc, DW, Schubert/Erkundungen, Hueber, Deutsch im Blick. Boleh jadi rujukan tautan saja.
 
-`c.py` di tabel ini berarti `python3 jerman/alat/corpus/c.py`. Filter `-l A1 -u 0` memberi kalimat yang semua katanya ada di daftar Goethe sampai level itu. Kalimat yang muncul hanya dari penutur asli Jerman di Tatoeba.
+`c.py` di tabel ini berarti `python3 jerman/alat/corpus/c.py`. Filter `-l A1 -u 0` memberi kalimat yang semua katanya diperkirakan sampai level itu. Perkiraannya dihitung sendiri oleh `build_sent.py` dari kata yang sudah diajarkan di `jerman/materi` dan seberapa sering kata itu muncul di Tatoeba. Daftar kata ujian (Goethe, telc) tidak dipakai, karena hak ciptanya milik penerbitnya. Kalimat yang muncul hanya dari penutur asli Jerman di Tatoeba.
 
 `src: "app"` hanya untuk bagian yang memang harus ditulis sendiri: contoh jawaban menulis, kalimat penghubung dialog, soal tentang teks, pengecoh, arti harfiah. Aplikasi menampilkannya jujur sebagai "disusun untuk aplikasi ini". Usahakan sesedikit mungkin.
 
 ## Isi per unit
-- `words`: **tepat 16**, unik di seluruh level, inti tema dari daftar Goethe. Sekitar 9–11 kata benda dengan campuran der/die/das (jangan menumpuk satu gender), 3–4 verba (infinitif), sisanya `x`. Kata benda `de` tanpa artikel; `k` = m/f/n (`p` hanya bila memang selalu jamak); `pl` bentuk jamak lengkap ("Häuser") atau "—".
+- `words`: **tepat 16**, unik di seluruh level, kata sehari-hari yang menjadi inti temanya. Sekitar 9–11 kata benda dengan campuran der/die/das (jangan menumpuk satu gender), 3–4 verba (infinitif), sisanya `x`. Kata benda `de` tanpa artikel; `k` = m/f/n (`p` hanya bila memang selalu jamak); `pl` bentuk jamak lengkap ("Häuser") atau "—".
 - `rule`: jelaskan dalam bahasa Indonesia sehari-hari, 2–4 langkah pendek, seperti kakak kelas yang sabar. Tiga contoh `show`; `hi` = potongan persis dari `de` yang disorot. `table` bila membantu (maks 5 baris × 4 kolom). `trap` = satu kesalahan khas Indonesia, konkret dengan salah → benar.
 - Jumlah soal di bawah ini paling sedikit untuk satu ronde. Kolamnya boleh lebih besar (A1 dan A2 kira-kira dua kali ronde: `satz` 14, `endung` 14, `hoeren` 10, `fehler` 12, `werk` 12); aplikasi mendahulukan soal yang belum pernah muncul.
 - `satz` 7: 4–8 potongan, satu unsur kalimat = satu potongan ("am Montag" satu potongan). Huruf kecil kecuali kata benda/nama/Sie (aplikasi yang membesarkan awal kalimat). `k`: verba berkonjugasi & bagian verba lain `v`; frasa benda memakai gender bendanya; lainnya `x`. Koma menempel pada potongan sebelumnya. `orders`: semua urutan yang benar secara wajar; minimal 4 dari 7 punya urutan kedua dengan potongan pertama yang berbeda (untuk putaran "bangun ulang").

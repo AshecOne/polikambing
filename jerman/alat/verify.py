@@ -39,7 +39,7 @@ def main(lv,only):
                 t=page(S[k]['url'])
                 if not t:W(w,'halaman sumber tidak terbaca: '+S[k]['url'])
                 elif n(de) not in t:F(w,f'tidak ditemukan di {S[k]["url"]}: {de[:90]}')
-        elif s.startswith(('dwds:','wikt:')):pass
+        elif s.startswith('wikt:'):pass
         else:F(w,'src tidak dikenal: '+s)
     def dup(w,de):
         k=n(de)
@@ -66,12 +66,12 @@ def main(lv,only):
             if not w.get('id'):F(a,'tanpa arti')
             g=db.execute("select gender,plural from wikt where word=? and pos='noun' and formof='' and gender<>''",(w['de'],)).fetchall()
             if w['k'] in G:
-                gs={x for r in g for x in r[0].split(',')}|{r[0] for r in db.execute('select art from goethe where word=?',(w['de'],)) if r[0]}
+                gs={x for r in g for x in r[0].split(',')}
                 if not gs:W(a,'tidak ada di kamus lokal')
                 elif G[w['k']] not in gs:F(a,f'{G[w["k"]]} ≠ kamus {gs}')
                 ps={p for r in g for p in r[1].split(' / ') if p}
                 if w.get('pl') and w['pl'] not in('—','-') and ps and w['pl'] not in ps:W(a,f'jamak {w["pl"]} ≠ {ps}')
-            if w['src'].startswith('dwds:') and not db.execute('select 1 from goethe where word=?',(w['src'][5:],)).fetchone():F(a,'tidak ada di daftar Goethe DWDS; pakai wikt:')
+            if w['src'].startswith('wikt:') and not db.execute("select 1 from wikt where word=? and formof=''",(w['src'][5:],)).fetchone():F(a,'tidak ada di Wiktionary')
         if sum(kc.get(k,0) for k in 'mfnp')<8:W(u,f'kata benda sedikit {kc}')
         r=d['rule']
         if not r.get('refs'):F(u,'rule.refs kosong')

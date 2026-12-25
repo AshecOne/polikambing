@@ -3,8 +3,8 @@
   c.py s  "<fts query>" [-l A1|A2|B1] [-u maxUnknown] [-n min-max words] [-k limit] [-id] [-re regex]   sentences (Tatoeba, CC BY 2.0 FR; native German contributors only)
         fts query examples:  'obwohl'   '"gehe ich"'   'weil AND krank'   'NEAR(steht auf, 4)'
   c.py id <tatoebaId> [...]                                              show sentence(s) by id
-  c.py w  <Lemma> [...]                                                  dictionary entry (Wiktionary CC BY-SA: article, plural, id/en meanings, gloss) + Goethe level (DWDS list)
-  c.py g  A1|A2|B1 [-p Substantiv|Verb|Adjektiv..] [-re regex]           Goethe word list by level (DWDS)
+  c.py w  <Lemma> [...]                                                  dictionary entry (Wiktionary CC BY-SA: article, plural, id/en meanings, gloss) + estimated level
+  c.py g  A1|A2|B1 [-p noun|verb|adj..] [-re regex]           common words by estimated level (own estimate: words taught in jerman/materi, then Tatoeba frequency)
 Columns for s: id | level(A1/A2/B1 = highest list level found) | unknown words | German | Indonesian (if on Tatoeba) or English"""
 import sqlite3,sys,re,os
 DB=os.environ.get('KORPUS') or os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../../.korpus/corpus.db')
@@ -35,8 +35,8 @@ elif c=='id':
     for i in a:print(db.execute('select id,de,idn,en,user from sent where id=?',(i,)).fetchone())
 elif c=='w':
     for x in a:
-        lv=db.execute('select level,art,url from goethe where word=?',(x,)).fetchall();print('##',x,'Goethe:',lv or 'not in A1-B1 lists')
+        lv=db.execute('select level,n from tingkat where word=?',(x,)).fetchone();print('##',x,'level:',f'{lv[0]} ({lv[1]} sentences)' if lv else 'above B1 or rare')
         for r in db.execute("select pos,gender,plural,idn,en,ipa,gloss,formof from wikt where word=? and formof='' limit 4",(x,)):print('  ',*r,sep=' | ')
 elif c=='g':
     lv=a.pop(0);p=opt('-p');rx=opt('-re')
-    print(', '.join((f'{r[1]} ' if r[1] else '')+r[0] for r in db.execute('select word,art from goethe where level=?'+(' and pos=?' if p else '')+' order by word',(lv,p) if p else (lv,)) if not rx or re.search(rx,r[0])))
+    print(', '.join((f'{r[1]} ' if r[1] else '')+r[0] for r in db.execute('select word,art from tingkat where level=?'+(' and pos=?' if p else '')+' order by n desc',(lv,p) if p else (lv,)) if not rx or re.search(rx,r[0])))

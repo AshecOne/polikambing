@@ -7,7 +7,7 @@
 set -euo pipefail
 R=$(cd "$(dirname "$0")/../.." && pwd); K=$R/.korpus; D=$K/dl; ALAT=$R/jerman/alat
 bagian=${1:-semua}
-mkdir -p "$D/tatoeba" "$D/dwds" "$K/suara" "$K/pages"
+mkdir -p "$D/tatoeba" "$K/suara" "$K/pages"
 perlu() { command -v "$1" >/dev/null || { echo "Belum ada: $1. Pasang dulu, lalu jalankan lagi." >&2; exit 1; }; }
 for x in curl python3; do perlu $x; done
 # ambil <url> <berkas>: unduh ke berkas sementara dulu, supaya unduhan yang putus tidak dianggap selesai
@@ -21,15 +21,13 @@ korpus() {
     [ -s "$D/tatoeba/$(basename $x).tsv" ] && continue
     ambil "$T/$x.tsv.bz2" "$D/tatoeba/$(basename $x).tsv.bz2"; bunzip2 -f "$D/tatoeba/$(basename $x).tsv.bz2"
   done
-  # Daftar kata ujian Goethe A1 sampai B1 di DWDS
-  for x in A1 A2 B1; do ambil "https://www.dwds.de/api/lemma/goethe/$x.csv" "$D/dwds/$x.csv"; done
   # Wiktionary Jerman (CC BY-SA) olahan kaikki.org: 310 MB terkompresi, disaring sambil mengalir, tidak disimpan mentah
   if [ ! -e "$K/.wikt-selesai" ]; then
     echo 'saring Wiktionary (beberapa menit)'
     curl -fsSL --retry 3 -A 'Mozilla/5.0 (compatible; content-fetch)' https://kaikki.org/dictionary/downloads/de/de-extract.jsonl.gz | gzip -dc | python3 -I "$ALAT/corpus/parse_wikt.py" "$K/corpus.db"
-    touch "$K/.wikt-selesai"; rm -f "$K/.kalimat-selesai"
+    touch "$K/.wikt-selesai"; rm -f "$K/.kalimat-2"
   fi
-  if [ ! -e "$K/.kalimat-selesai" ]; then python3 -I "$ALAT/corpus/build_sent.py" "$K"; touch "$K/.kalimat-selesai"; fi
+  if [ ! -e "$K/.kalimat-2" ]; then python3 -I "$ALAT/corpus/build_sent.py" "$K"; touch "$K/.kalimat-2"; fi
 }
 
 suara() {

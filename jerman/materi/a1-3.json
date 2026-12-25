@@ -6,22 +6,22 @@
 "idn": "Barang dan rumah",
 "goal": "Kamu bisa menyebut barang, bilang punya atau tidak punya, dan menggambarkan tempat tinggalmu.",
 "words": [
-  {"de": "Tisch", "k": "m", "id": "meja", "pl": "Tische", "src": "dwds:Tisch"},
-  {"de": "Schrank", "k": "m", "id": "lemari", "pl": "Schränke", "src": "dwds:Schrank"},
-  {"de": "Schlüssel", "k": "m", "id": "kunci", "pl": "Schlüssel", "src": "dwds:Schlüssel"},
-  {"de": "Balkon", "k": "m", "id": "balkon", "pl": "Balkons", "src": "dwds:Balkon"},
-  {"de": "Wohnung", "k": "f", "id": "apartemen, tempat tinggal", "pl": "Wohnungen", "src": "dwds:Wohnung"},
-  {"de": "Küche", "k": "f", "id": "dapur", "pl": "Küchen", "note": "Jangan tertukar dengan Kuchen (kue).", "src": "dwds:Küche"},
-  {"de": "Tasche", "k": "f", "id": "tas; saku", "pl": "Taschen", "src": "dwds:Tasche"},
-  {"de": "Miete", "k": "f", "id": "uang sewa", "pl": "Mieten", "src": "dwds:Miete"},
-  {"de": "Zimmer", "k": "n", "id": "kamar, ruangan", "pl": "Zimmer", "src": "dwds:Zimmer"},
-  {"de": "Bett", "k": "n", "id": "tempat tidur", "pl": "Betten", "src": "dwds:Bett"},
-  {"de": "Buch", "k": "n", "id": "buku", "pl": "Bücher", "src": "dwds:Buch"},
-  {"de": "suchen", "k": "v", "id": "mencari", "src": "dwds:suchen"},
-  {"de": "brauchen", "k": "v", "id": "membutuhkan", "src": "dwds:brauchen"},
-  {"de": "finden", "k": "v", "id": "menemukan; menganggap", "src": "dwds:finden"},
-  {"de": "groß", "k": "x", "id": "besar", "src": "dwds:groß"},
-  {"de": "klein", "k": "x", "id": "kecil", "src": "dwds:klein"}
+  {"de": "Tisch", "k": "m", "id": "meja", "pl": "Tische", "src": "wikt:Tisch"},
+  {"de": "Schrank", "k": "m", "id": "lemari", "pl": "Schränke", "src": "wikt:Schrank"},
+  {"de": "Schlüssel", "k": "m", "id": "kunci", "pl": "Schlüssel", "src": "wikt:Schlüssel"},
+  {"de": "Balkon", "k": "m", "id": "balkon", "pl": "Balkons", "src": "wikt:Balkon"},
+  {"de": "Wohnung", "k": "f", "id": "apartemen, tempat tinggal", "pl": "Wohnungen", "src": "wikt:Wohnung"},
+  {"de": "Küche", "k": "f", "id": "dapur", "pl": "Küchen", "note": "Jangan tertukar dengan Kuchen (kue).", "src": "wikt:Küche"},
+  {"de": "Tasche", "k": "f", "id": "tas; saku", "pl": "Taschen", "src": "wikt:Tasche"},
+  {"de": "Miete", "k": "f", "id": "uang sewa", "pl": "Mieten", "src": "wikt:Miete"},
+  {"de": "Zimmer", "k": "n", "id": "kamar, ruangan", "pl": "Zimmer", "src": "wikt:Zimmer"},
+  {"de": "Bett", "k": "n", "id": "tempat tidur", "pl": "Betten", "src": "wikt:Bett"},
+  {"de": "Buch", "k": "n", "id": "buku", "pl": "Bücher", "src": "wikt:Buch"},
+  {"de": "suchen", "k": "v", "id": "mencari", "src": "wikt:suchen"},
+  {"de": "brauchen", "k": "v", "id": "membutuhkan", "src": "wikt:brauchen"},
+  {"de": "finden", "k": "v", "id": "menemukan; menganggap", "src": "wikt:finden"},
+  {"de": "groß", "k": "x", "id": "besar", "src": "wikt:groß"},
+  {"de": "klein", "k": "x", "id": "kecil", "src": "wikt:klein"}
 ],
 "rule": {"title": "einen, keinen, meinen", "say": ["Benda yang dicari, dibeli, atau dipunyai berada di posisi Akkusativ. Kabar baiknya, hanya kata der yang berubah: der jadi den, ein jadi einen.", "Kata die, das, dan jamak tetap sama: eine Tasche, ein Bett.", "Tidak punya atau bukan (sebuah benda) = kein, dengan ekor seperti ein. Kata milik juga ikut: mein, meine, meinen.", "Selain itu pakai nicht, misalnya untuk kata sifat dan sebelum mein: nicht groß, nicht mein Schlüssel."], "show": [{"de": "Ihr braucht einen Schlüssel.", "id": "Kalian butuh kunci.", "hi": ["einen"], "src": "tatoeba:2649978"}, {"de": "Ich brauche eine Tasche.", "id": "Aku butuh tas.", "hi": ["eine"], "src": "tatoeba:12529449"}, {"de": "Ich habe kein Gepäck.", "id": "Aku tidak punya bagasi.", "hi": ["kein"], "src": "tatoeba:10164988"}], "table": {"head": ["", "der", "die", "das"], "rows": [["Ini …", "ein Tisch", "eine Tasche", "ein Bett"], ["Aku butuh …", "einen Tisch", "eine Tasche", "ein Bett"], ["Aku tidak punya …", "keinen Tisch", "keine Tasche", "kein Bett"], ["Aku mencari …-ku", "meinen Tisch", "meine Tasche", "mein Bett"]]}, "trap": "Bahasa Indonesia tidak mengubah bendanya, jadi ekor -en sering lupa. Salah: Ich brauche ein Schlüssel. Benar: Ich brauche einen Schlüssel.", "refs": ["ref:a1-gg-akkusativ", "ref:a1-gg-artikel", "ref:a1-gg-negation"]},
 "satz": [
@@ -94,8 +94,8 @@
   {"de": "Er sucht keinen neuen Partner.", "wrong": null, "right": "", "why": "Kalimat ini sudah benar: Partner berjenis der dan di sini yang dicari, jadi keinen.", "id": "Dia (laki-laki) tidak mencari pasangan baru.", "src": "tatoeba:14105216"}
 ],
 "werk": [
-  {"parts": ["Schlaf", "zimmer"], "de": "Schlafzimmer", "k": "n", "lit": "tidur-kamar", "id": "kamar tidur", "extra": ["Bett", "haus"], "src": "dwds:Schlafzimmer"},
-  {"parts": ["Kühl", "schrank"], "de": "Kühlschrank", "k": "m", "lit": "dingin-lemari", "id": "kulkas", "extra": ["Kalt", "tisch"], "src": "dwds:Kühlschrank"},
+  {"parts": ["Schlaf", "zimmer"], "de": "Schlafzimmer", "k": "n", "lit": "tidur-kamar", "id": "kamar tidur", "extra": ["Bett", "haus"], "src": "wikt:Schlafzimmer"},
+  {"parts": ["Kühl", "schrank"], "de": "Kühlschrank", "k": "m", "lit": "dingin-lemari", "id": "kulkas", "extra": ["Kalt", "tisch"], "src": "wikt:Kühlschrank"},
   {"parts": ["Schreib", "tisch"], "de": "Schreibtisch", "k": "m", "lit": "tulis-meja", "id": "meja tulis", "extra": ["Buch", "stuhl"], "src": "wikt:Schreibtisch"},
   {"parts": ["Hand", "tasche"], "de": "Handtasche", "k": "f", "lit": "tangan-tas", "id": "tas tangan", "extra": ["Fuß", "koffer"], "src": "wikt:Handtasche"},
   {"parts": ["Haus", "tür"], "de": "Haustür", "k": "f", "lit": "rumah-pintu", "id": "pintu rumah", "extra": ["Wohn", "fenster"], "src": "wikt:Haustür"},
@@ -105,7 +105,7 @@
   {"parts": ["Kleider", "schrank"], "de": "Kleiderschrank", "k": "m", "lit": "pakaian-lemari", "id": "lemari pakaian", "extra": ["bügel", "Kühl"], "src": "wikt:Kleiderschrank"},
   {"parts": ["Kinder", "zimmer"], "de": "Kinderzimmer", "k": "n", "lit": "anak-anak-kamar", "id": "kamar anak", "extra": ["garten", "Gäste"], "src": "wikt:Kinderzimmer"},
   {"parts": ["Haus", "schlüssel"], "de": "Hausschlüssel", "k": "m", "lit": "rumah-kunci", "id": "kunci rumah", "extra": ["nummer", "Auto"], "src": "wikt:Hausschlüssel"},
-  {"parts": ["Hand", "tuch"], "de": "Handtuch", "k": "n", "lit": "tangan-kain", "id": "handuk", "extra": ["schuh", "Tisch"], "src": "dwds:Handtuch"}
+  {"parts": ["Hand", "tuch"], "de": "Handtuch", "k": "n", "lit": "tangan-kain", "id": "handuk", "extra": ["schuh", "Tisch"], "src": "wikt:Handtuch"}
 ],
 "lesen": {"title": "Meine neue Wohnung", "paras": [["Ich habe eine neue Wohnung!", "Sie ist nicht sehr groß.", "Die Wohnung hat zwei Zimmer, eine Küche und ein Bad."], ["Auf dem Balkon steht eine Bank.", "In meinem Zimmer steht ein großer Schrank.", "Ich habe noch keinen Tisch.", "Ich frühstücke in der Küche."], ["Leider ist die Miete sehr hoch.", "Aber das Haus ist ruhig, und ich finde die Wohnung schön."]], "gloss": {"neue": "baru", "Bank": "di sini: bangku", "großer Schrank": "lemari besar", "noch keinen": "belum ada", "frühstücke": "sarapan", "Leider": "sayangnya", "hoch": "tinggi", "ruhig": "tenang"}, "qs": [{"q": "Wo kann man draußen sitzen?", "id": "Di mana orang bisa duduk di luar?", "ev": 3, "why": "Di balkon ada bangku."}, {"q": "Was fehlt noch?", "id": "Barang apa yang masih kurang?", "ev": 5, "why": "\"Noch keinen Tisch\" berarti belum punya meja."}, {"q": "Kostet die Wohnung viel Geld?", "id": "Apakah apartemennya mahal?", "ev": 7, "why": "Uang sewanya tinggi, jadi mahal."}, {"q": "Wie viele Personen wohnen dort?", "id": "Berapa orang yang tinggal di sana?", "ev": -1, "why": "Jumlah penghuninya tidak disebut."}], "src": "ref:a1-3-teks", "adapted": true},
 "schreiben": {"task": "Kamu baru pindah. Tulis pesan pendek kepada temanmu, Lena, tentang tempat tinggal barumu.", "points": ["Seberapa besar dan berapa kamarnya?", "Apa yang ada di kamarmu?", "Apa yang belum kamu punya?"], "model": "Hallo Lena, ich habe eine neue Wohnung! Sie ist klein, aber schön. Sie hat ein Zimmer, eine Küche und ein Bad. Ich habe ein Bett und einen Schrank. Aber ich habe noch keinen Tisch. Viele Grüße, Sari", "src": "app"}
