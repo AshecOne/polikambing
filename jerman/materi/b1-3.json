@@ -6,22 +6,22 @@
 "idn": "Dunia kerja",
 "goal": "Kamu bisa meminta tukar sif, menulis email ke perusahaan, dan menelepon nomor darurat.",
 "words": [
-  {"de": "Lebenslauf", "k": "m", "id": "daftar riwayat hidup (CV)", "pl": "Lebensläufe", "src": "dwds:Lebenslauf"},
-  {"de": "Betrieb", "k": "m", "id": "perusahaan, tempat usaha", "pl": "Betriebe", "src": "dwds:Betrieb"},
-  {"de": "Notruf", "k": "m", "id": "panggilan darurat", "pl": "Notrufe", "src": "dwds:Notruf"},
-  {"de": "Lohn", "k": "m", "id": "upah", "pl": "Löhne", "src": "dwds:Lohn"},
-  {"de": "Unterlage", "k": "f", "id": "dokumen, berkas", "pl": "Unterlagen", "note": "hampir selalu jamak: die Unterlagen", "src": "dwds:Unterlage"},
-  {"de": "Kündigung", "k": "f", "id": "pemutusan kerja, pengunduran diri", "pl": "Kündigungen", "src": "dwds:Kündigung"},
-  {"de": "Überstunde", "k": "f", "id": "jam lembur", "pl": "Überstunden", "note": "Überstunden machen = lembur", "src": "dwds:Überstunde"},
-  {"de": "Feuerwehr", "k": "f", "id": "pemadam kebakaran", "pl": "Feuerwehren", "src": "dwds:Feuerwehr"},
-  {"de": "Vorstellungsgespräch", "k": "n", "id": "wawancara kerja", "pl": "Vorstellungsgespräche", "src": "dwds:Vorstellungsgespräch"},
-  {"de": "Werkzeug", "k": "n", "id": "alat, perkakas", "pl": "Werkzeuge", "src": "dwds:Werkzeug"},
-  {"de": "Einkommen", "k": "n", "id": "penghasilan", "pl": "Einkommen", "src": "dwds:Einkommen"},
-  {"de": "einstellen", "k": "v", "id": "mempekerjakan, menerima karyawan", "note": "terpisah: Die Firma stellt mich ein.", "src": "dwds:einstellen"},
-  {"de": "entlassen", "k": "v", "id": "memberhentikan (karyawan)", "src": "dwds:entlassen"},
-  {"de": "übernehmen", "k": "v", "id": "mengambil alih", "note": "tidak terpisah: Ich übernehme die Schicht.", "src": "dwds:übernehmen"},
-  {"de": "zuverlässig", "k": "x", "id": "bisa diandalkan", "src": "dwds:zuverlässig"},
-  {"de": "berufstätig", "k": "x", "id": "bekerja, punya pekerjaan", "src": "dwds:berufstätig"}
+  {"de": "Lebenslauf", "k": "m", "id": "daftar riwayat hidup (CV)", "pl": "Lebensläufe", "src": "wikt:Lebenslauf"},
+  {"de": "Betrieb", "k": "m", "id": "perusahaan, tempat usaha", "pl": "Betriebe", "src": "wikt:Betrieb"},
+  {"de": "Notruf", "k": "m", "id": "panggilan darurat", "pl": "Notrufe", "src": "wikt:Notruf"},
+  {"de": "Lohn", "k": "m", "id": "upah", "pl": "Löhne", "src": "wikt:Lohn"},
+  {"de": "Unterlage", "k": "f", "id": "dokumen, berkas", "pl": "Unterlagen", "note": "hampir selalu jamak: die Unterlagen", "src": "wikt:Unterlage"},
+  {"de": "Kündigung", "k": "f", "id": "pemutusan kerja, pengunduran diri", "pl": "Kündigungen", "src": "wikt:Kündigung"},
+  {"de": "Überstunde", "k": "f", "id": "jam lembur", "pl": "Überstunden", "note": "Überstunden machen = lembur", "src": "wikt:Überstunde"},
+  {"de": "Feuerwehr", "k": "f", "id": "pemadam kebakaran", "pl": "Feuerwehren", "src": "wikt:Feuerwehr"},
+  {"de": "Vorstellungsgespräch", "k": "n", "id": "wawancara kerja", "pl": "Vorstellungsgespräche", "src": "wikt:Vorstellungsgespräch"},
+  {"de": "Werkzeug", "k": "n", "id": "alat, perkakas", "pl": "Werkzeuge", "src": "wikt:Werkzeug"},
+  {"de": "Einkommen", "k": "n", "id": "penghasilan", "pl": "Einkommen", "src": "wikt:Einkommen"},
+  {"de": "einstellen", "k": "v", "id": "mempekerjakan, menerima karyawan", "note": "terpisah: Die Firma stellt mich ein.", "src": "wikt:einstellen"},
+  {"de": "entlassen", "k": "v", "id": "memberhentikan (karyawan)", "src": "wikt:entlassen"},
+  {"de": "übernehmen", "k": "v", "id": "mengambil alih", "note": "tidak terpisah: Ich übernehme die Schicht.", "src": "wikt:übernehmen"},
+  {"de": "zuverlässig", "k": "x", "id": "bisa diandalkan", "src": "wikt:zuverlässig"},
+  {"de": "berufstätig", "k": "x", "id": "bekerja, punya pekerjaan", "src": "wikt:berufstätig"}
 ],
 "rule": {"title": "Zweiteilige Konnektoren und um ... zu", "say": ["Beberapa kata sambung selalu datang berpasangan. Kalau kamu sudah menulis yang pertama, pendengar menunggu yang kedua: \"nicht nur Englisch, sondern auch Deutsch\".", "Hafalkan sebagai pasangan, seperti \"baik ... maupun ...\" dalam bahasa Indonesia. Pasangannya tidak bisa ditukar-tukar.", "\"weder ... noch\" sudah berarti \"tidak ... dan juga tidak\". Jangan ditambah nicht lagi.", "Untuk menyebut tujuan (\"supaya\", \"untuk melakukan sesuatu\") pakai um ... zu + Infinitiv. \"zu\" berdiri tepat di depan kata kerja di ujung."], "show": [{"de": "Er war nicht nur ein guter Chef, sondern auch ein guter Freund.", "id": "Dia bukan hanya atasan yang baik, tetapi juga teman yang baik.", "hi": ["nicht nur", "sondern auch"], "src": "tatoeba:10028461"}, {"de": "Es ist weder gut noch schlecht.", "id": "Itu tidak bagus, tidak buruk juga.", "hi": ["weder", "noch"], "src": "tatoeba:657131"}, {"de": "Wir arbeiten, um Geld zu verdienen.", "id": "Kita bekerja untuk mencari uang.", "hi": ["um", "zu verdienen"], "src": "tatoeba:1450343"}], "table": {"head": ["Pasangan", "Artinya"], "rows": [["nicht nur ... sondern auch", "tidak hanya ... tetapi juga"], ["sowohl ... als auch", "baik ... maupun"], ["entweder ... oder", "kalau bukan ini, itu (pilih satu)"], ["weder ... noch", "tidak ini, tidak juga itu"], ["je ... desto", "semakin ... semakin"]]}, "trap": "\"Untuk\" dalam bahasa Indonesia dipakai di depan benda dan di depan kata kerja. Dalam bahasa Jerman, für hanya di depan benda. Jadi bukan \"Ich arbeite für Geld verdienen\", tetapi \"Ich arbeite, um Geld zu verdienen.\"", "refs": ["ref:gg-koord", "ref:gg-infinitiv"]},
 "satz": [
@@ -70,11 +70,11 @@
 ],
 "werk": [
   {"parts": ["Arbeit", "geber"], "de": "Arbeitgeber", "k": "m", "lit": "pemberi + kerja", "id": "majikan, pemberi kerja", "extra": ["nehmen", "Lohn"], "src": "wikt:Arbeitgeber"},
-  {"parts": ["Kranken", "pfleger"], "de": "Krankenpfleger", "k": "m", "lit": "perawat + orang sakit", "id": "perawat (laki-laki)", "extra": ["Betten", "lehrer"], "src": "dwds:Krankenpfleger"},
+  {"parts": ["Kranken", "pfleger"], "de": "Krankenpfleger", "k": "m", "lit": "perawat + orang sakit", "id": "perawat (laki-laki)", "extra": ["Betten", "lehrer"], "src": "wikt:Krankenpfleger"},
   {"parts": ["Arbeits", "vertrag"], "de": "Arbeitsvertrag", "k": "m", "lit": "kontrak + kerja", "id": "kontrak kerja", "extra": ["Miet", "antrag"], "src": "wikt:Arbeitsvertrag"},
   {"parts": ["Schicht", "arbeit"], "de": "Schichtarbeit", "k": "f", "lit": "kerja + sif", "id": "kerja sif", "extra": ["Pausen", "zeit"], "src": "wikt:Schichtarbeit"},
   {"parts": ["Bewerbungs", "schreiben"], "de": "Bewerbungsschreiben", "k": "n", "lit": "tulisan + lamaran", "id": "surat lamaran", "extra": ["Lebens", "lesen"], "src": "wikt:Bewerbungsschreiben"},
-  {"parts": ["Teil", "zeit"], "de": "Teilzeit", "k": "f", "lit": "waktu + bagian", "id": "kerja paruh waktu", "extra": ["Voll", "tag"], "src": "dwds:Teilzeit"}
+  {"parts": ["Teil", "zeit"], "de": "Teilzeit", "k": "f", "lit": "waktu + bagian", "id": "kerja paruh waktu", "extra": ["Voll", "tag"], "src": "wikt:Teilzeit"}
 ],
 "lesen": {"title": "112: Hilfe holen", "paras": [["Mit einem Notruf zeigt man, dass man Hilfe braucht.", "Die Hilfe braucht man selbst oder jemand anders.", "In ganz Europa ist „112“ die Notrufnummer.", "Wenn es nötig ist, kommt dann die Feuerwehr, die Polizei oder ein Krankenwagen."], ["Wer einen Notruf abschickt, gibt an, wo man ist und was genau passiert ist, zum Beispiel ein Unfall.", "Wichtig ist es zu sagen, ob jemand verletzt wurde.", "Man sagt auch seinen Namen und eine Nummer, unter der man erreichbar ist."], ["Es gibt auch Notruftelefone, mit denen man nur Notrufe senden kann.", "Sie stehen manchmal in der Stadt, oft aber auch an wichtigen Straßen."], ["Manche Menschen machen einen Notruf ohne Grund, nur so aus Spaß.", "Das ist ein falscher Gebrauch, ein Missbrauch.", "Dafür wird man streng bestraft, in manchen Ländern sogar mit Gefängnis.", "Wenn etwa ein Krankenwagen zu einem falschen Ort geschickt wird, ist er nicht da, wenn man ihn wirklich braucht."]], "gloss": {"Notrufnummer": "nomor darurat", "nötig": "perlu", "verletzt": "terluka", "erreichbar": "bisa dihubungi", "Unfall": "kecelakaan", "Grund": "alasan", "Gebrauch": "penggunaan", "Missbrauch": "penyalahgunaan", "bestraft": "dihukum", "Gefängnis": "penjara"}, "qs": [{"q": "Kann man diese Nummer auch in Spanien wählen?", "id": "Apakah nomor ini juga bisa dipakai di Spanyol?", "ev": 2, "why": "Berlaku di seluruh Eropa, jadi di Spanyol juga."}, {"q": "Welche persönlichen Angaben braucht die Person am Telefon?", "id": "Data pribadi apa yang dibutuhkan orang di telepon?", "ev": 6, "why": "Nama dan nomor yang bisa dihubungi."}, {"q": "Was droht Leuten, die nur zum Scherz anrufen?", "id": "Apa risikonya bagi orang yang menelepon hanya untuk bercanda?", "ev": 11, "why": "Mereka dihukum berat, di beberapa negara bahkan dipenjara."}, {"q": "Wie viele Minuten braucht die Feuerwehr bis zum Unfallort?", "id": "Berapa menit pemadam kebakaran sampai di lokasi kecelakaan?", "ev": -1, "why": "Teks tidak menyebut waktu tempuh."}], "src": "ref:kl-notruf"},
 "schreiben": {"task": "Kamu diundang wawancara kerja hari Kamis pukul 10.00 oleh Frau Kaiser dari sebuah hotel, tetapi tidak bisa datang. Tulis email setengah resmi (sekitar 40 kata, seperti Schreiben Teil 3 di ujian B1).", "points": ["Ucapkan terima kasih atas undangannya", "Jelaskan dengan sopan kenapa kamu tidak bisa", "Usulkan waktu lain", "Pakai salam pembuka dan penutup yang resmi"], "model": "Sehr geehrte Frau Kaiser,\n\nvielen Dank für die Einladung zum Vorstellungsgespräch. Leider habe ich am Donnerstag um 10 Uhr eine Prüfung und kann nicht kommen. Hätten Sie vielleicht am Freitag Zeit? Ich könnte den ganzen Tag.\n\nIch interessiere mich sehr für die Stelle und freue mich auf Ihre Antwort.\n\nMit freundlichen Grüßen\nPutri Lestari", "src": "app"}

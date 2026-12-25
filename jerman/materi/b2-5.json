@@ -69,7 +69,7 @@
   {"de": "Hätten Sie Lust, nach der Arbeit etwas zu unternehmen?", "wrong": null, "right": "", "why": "Sudah benar: nach der Arbeit (Dativ), dan \"zu\" berdiri tepat sebelum unternehmen.", "id": "Apakah Anda mau melakukan sesuatu bersama sepulang kerja?", "src": "tatoeba:8395735"}
 ],
 "werk": [
-  {"parts": ["vor", "lesen"], "de": "vorlesen", "k": "v", "lit": "baca di depan orang", "id": "membacakan", "extra": ["vier", "leser"], "src": "dwds:vorlesen"},
+  {"parts": ["vor", "lesen"], "de": "vorlesen", "k": "v", "lit": "baca di depan orang", "id": "membacakan", "extra": ["vier", "leser"], "src": "wikt:vorlesen"},
   {"parts": ["durch", "lesen"], "de": "durchlesen", "k": "v", "lit": "baca menembus sampai akhir", "id": "membaca sampai selesai", "extra": ["durst", "leben"], "src": "wikt:durchlesen"},
   {"parts": ["nach", "lesen"], "de": "nachlesen", "k": "v", "lit": "baca menyusul", "id": "membaca ulang untuk mengecek", "extra": ["nacht", "legen"], "src": "wikt:nachlesen"},
   {"parts": ["ab", "lesen"], "de": "ablesen", "k": "v", "lit": "baca dari sesuatu", "id": "membaca angka pada alat; membaca dari catatan", "extra": ["auf", "lösen"], "src": "wikt:ablesen"},

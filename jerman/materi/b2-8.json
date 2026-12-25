@@ -72,7 +72,7 @@
   {"parts": ["Treib", "haus", "effekt"], "de": "Treibhauseffekt", "k": "m", "lit": "efek rumah kaca", "id": "efek rumah kaca", "extra": ["trieb", "maus"], "src": "wikt:Treibhauseffekt"},
   {"parts": ["Luft", "verschmutzung"], "de": "Luftverschmutzung", "k": "f", "lit": "pengotoran udara", "id": "polusi udara", "extra": ["lust", "verschnitt"], "src": "wikt:Luftverschmutzung"},
   {"parts": ["Kranken", "versicherung"], "de": "Krankenversicherung", "k": "f", "lit": "asuransi orang sakit", "id": "asuransi kesehatan", "extra": ["krank", "versicher"], "src": "wikt:Krankenversicherung"},
-  {"parts": ["Schmerz", "mittel"], "de": "Schmerzmittel", "k": "n", "lit": "sarana nyeri", "id": "obat pereda nyeri", "extra": ["scherz", "mitte"], "src": "dwds:Schmerzmittel"},
+  {"parts": ["Schmerz", "mittel"], "de": "Schmerzmittel", "k": "n", "lit": "sarana nyeri", "id": "obat pereda nyeri", "extra": ["scherz", "mitte"], "src": "wikt:Schmerzmittel"},
   {"parts": ["schmerz", "stillend"], "de": "schmerzstillend", "k": "x", "lit": "menenangkan nyeri", "id": "pereda nyeri (sifat)", "extra": ["stehlend", "scherz"], "src": "wikt:schmerzstillend"},
   {"parts": ["gesundheits", "schädlich"], "de": "gesundheitsschädlich", "k": "x", "lit": "merugikan kesehatan", "id": "berbahaya bagi kesehatan", "extra": ["gesund", "schändlich"], "src": "wikt:gesundheitsschädlich"}
 ],

@@ -69,7 +69,7 @@
   {"de": "Rom ist eine Stadt, die einen Besuch wert ist.", "wrong": null, "right": "", "why": "Sudah benar: \"die\" merujuk pada \"eine Stadt\" dan \"ist\" berdiri di akhir.", "id": "Roma adalah kota yang layak dikunjungi.", "src": "tatoeba:1004899"}
 ],
 "werk": [
-  {"parts": ["Fuß", "gänger", "zone"], "de": "Fußgängerzone", "k": "f", "lit": "zona pejalan kaki", "id": "kawasan khusus pejalan kaki", "extra": ["fuss", "gang"], "src": "dwds:Fußgängerzone"},
+  {"parts": ["Fuß", "gänger", "zone"], "de": "Fußgängerzone", "k": "f", "lit": "zona pejalan kaki", "id": "kawasan khusus pejalan kaki", "extra": ["fuss", "gang"], "src": "wikt:Fußgängerzone"},
   {"parts": ["Stadt", "rund", "fahrt"], "de": "Stadtrundfahrt", "k": "f", "lit": "perjalanan berkeliling kota", "id": "tur keliling kota", "extra": ["staat", "fall"], "src": "wikt:Stadtrundfahrt"},
   {"parts": ["Zwischen", "stopp"], "de": "Zwischenstopp", "k": "m", "lit": "berhenti di antara", "id": "persinggahan, transit", "extra": ["schwer", "stoff"], "src": "wikt:Zwischenstopp"},
   {"parts": ["fluss", "abwärts"], "de": "flussabwärts", "k": "x", "lit": "sungai ke arah bawah", "id": "ke arah hilir", "extra": ["flug", "aufwärts"], "src": "wikt:flussabwärts"},

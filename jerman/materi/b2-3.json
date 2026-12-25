@@ -70,7 +70,7 @@
 ],
 "werk": [
   {"parts": ["Un", "abhängig", "keit"], "de": "Unabhängigkeit", "k": "f", "lit": "hal tidak bergantung", "id": "kemandirian, kemerdekaan", "extra": ["heit", "abhang"], "src": "wikt:Unabhängigkeit"},
-  {"parts": ["Ent", "täusch", "ung"], "de": "Enttäuschung", "k": "f", "lit": "hal lepas dari ilusi", "id": "kekecewaan", "extra": ["tausch", "keit"], "src": "dwds:Enttäuschung"},
+  {"parts": ["Ent", "täusch", "ung"], "de": "Enttäuschung", "k": "f", "lit": "hal lepas dari ilusi", "id": "kekecewaan", "extra": ["tausch", "keit"], "src": "wikt:Enttäuschung"},
   {"parts": ["Lebens", "erfahrung"], "de": "Lebenserfahrung", "k": "f", "lit": "pengalaman hidup", "id": "pengalaman hidup", "extra": ["leber", "fahrung"], "src": "wikt:Lebenserfahrung"},
   {"parts": ["Schuld", "gefühl"], "de": "Schuldgefühl", "k": "n", "lit": "perasaan bersalah", "id": "rasa bersalah", "extra": ["schule", "gefahr"], "src": "wikt:Schuldgefühl"},
   {"parts": ["Gesichts", "punkt"], "de": "Gesichtspunkt", "k": "m", "lit": "titik penglihatan", "id": "segi, sudut pandang", "extra": ["geschichts", "punkte"], "src": "wikt:Gesichtspunkt"},
