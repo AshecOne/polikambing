@@ -234,6 +234,12 @@ def bangun_data():
         if k['i'] in pau['kata']: k['au'] = pau['kata'][k['i']]
     for s in kal:
         if s['i'] in pau['kalimat']: s['au'] = pau['kalimat'][s['i']]
+    # suara sintetis (paket x*) hanya mengisi yang belum punya rekaman; tandanya `sin`
+    isi = {f"kata:{k['i']}": k for k in K} | {f"kal:{s['i']}": s for s in kal} | {f"cerita:{c['id']}:{n}": k for c in cerita for n, k in enumerate(c['k'])} | {f"pola:{p['id']}:{n}": c for p in pola for n, c in enumerate(p['contoh'])}
+    sin = sintetis(); usang = [k for k in sin if k not in isi]
+    if usang: print(f'  {len(usang)} suara sintetis tanpa isi, dilewati:', *usang[:5])
+    for k, v in sin.items():
+        if k in isi and 'au' not in isi[k]: isi[k].update(au=v, sin=1)
     tanpa = collections.Counter(t['h'] for t in (t for b in [s['t'] for s in kal] + [c['t'] for p in pola for c in p['contoh']] + [k['t'] for c in cerita for k in c['k']] for t in b) if HAN.search(t['h']) and t['h'] not in perH and t['h'] not in glos)
     if tanpa: raise SystemExit(f'{len(tanpa)} potongan kata tanpa arti; tambahkan ke materi/glosarium.tsv: ' + ' '.join(tanpa))
     for l in range(1, 7):
@@ -274,6 +280,10 @@ def audio_peta():
     p = os.path.join(AKAR, 'materi', 'audio-peta.json')
     if not os.path.exists(p): print('  (tanpa audio: jalankan target audio)'); return dict(kata={}, kalimat={})
     o = jbaca(p); return dict(kata={int(k): v for k, v in o['kata'].items()}, kalimat=o['kalimat'])
+def sintetis():
+    """peta suara sintetis {kunci: [paket x*, mulai, lama]}; nomor pola boleh ditulis 1-36 atau p1-36"""
+    p = os.path.join(AKAR, 'materi', 'suara-sintetis.json')
+    return {re.sub('^pola:p?', 'pola:p', k): v for k, v in jbaca(p).items()} if os.path.exists(p) else {}
 def bangun_audio():
     import numpy as np
     LJ = 24000; A = os.path.join(SB, 'repo-audio-cmn/64k')
@@ -348,11 +358,11 @@ def bangun_audio():
     with ThreadPoolExecutor(4) as ex:
         for (j, *_), o in zip(kerja, ex.map(lambda w: paket(w[1], w[2], w[3]), kerja)): peta[j].update(o)
     pakai = {v[0] for o in peta.values() for v in o.values()}
-    for f in os.listdir(KE + '/audio'):  # paket yang tidak dirujuk lagi
-        if f.endswith('.mp3') and f[:-4] not in pakai: os.remove(f'{KE}/audio/{f}')
+    for f in os.listdir(KE + '/audio'):  # paket yang tidak dirujuk lagi; x* milik suara_sintetis.py
+        if f.endswith('.mp3') and f[:-4] not in pakai and f[0] != 'x': os.remove(f'{KE}/audio/{f}')
     jtulis('data/suku.json', peta.pop('suku'))
     json.dump(peta, open(os.path.join(AKAR, 'materi', 'audio-peta.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
-    print('  paket baru', len(kerja), 'dari', len(pakai), 'kata', len(peta['kata']), 'kalimat', len(peta['kalimat']), 'MB', sum(os.path.getsize(KE+'/audio/'+f) for f in os.listdir(KE+'/audio'))/1e6)
+    print('  paket baru', len(kerja), 'dari', len(pakai), 'kata', len(peta['kata']), 'kalimat', len(peta['kalimat']), 'MB', sum(os.path.getsize(KE+'/audio/'+f) for f in os.listdir(KE+'/audio') if f[0] != 'x')/1e6)
 
 # ── huruf ────────────────────────────────────────────────────────────────
 def huruf_dasar():
