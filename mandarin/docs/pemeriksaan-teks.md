@@ -1,6 +1,6 @@
 # Pemeriksaan teks materi Mandarin
 
-Diperiksa oleh AI (Claude) pada 24 Desember 2026 untuk issue #1, #2, #9, dan #10. **Belum diperiksa penutur asli atau guru.** Yang dicocokkan adalah teks dengan silabus HSK 2025, kamus, dan halaman tata bahasa. Itu bisa menemukan arti yang salah atau kaku, tetapi tidak menggantikan telinga penutur asli. Bagian terakhir berisi hal yang paling perlu ditanyakan.
+Diperiksa oleh AI (Claude) pada 24 Desember 2026 untuk issue #1, #2, #9, dan #10. Arti kata diperiksa sekali lagi pada 25 Desember 2026 (lihat "Putaran kedua"). **Belum diperiksa penutur asli atau guru.** Yang dicocokkan adalah teks dengan silabus HSK 2025, kamus, dan halaman tata bahasa. Itu bisa menemukan arti yang salah atau kaku, tetapi tidak menggantikan telinga penutur asli. Bagian terakhir berisi hal yang paling perlu ditanyakan.
 
 ## Yang dibaca
 
@@ -8,11 +8,11 @@ Diperiksa oleh AI (Claude) pada 24 Desember 2026 untuk issue #1, #2, #9, dan #10
 |---|---|---|
 | Arti kata HSK 1 dan 2 | semua, 500 kata | lihat tabel di bawah |
 | Arti kata HSK 3 | semua, 500 kata | lihat tabel di bawah |
-| Arti kata HSK 4 sampai 6 | semua kata satu aksara (728), semua kata bertulisan sama tetapi berarti beda, dan sampel acak 200 kata lain per level | lihat tabel di bawah |
+| Arti kata HSK 4 sampai 6 | semua kata satu aksara (728), semua kata bertulisan sama tetapi berarti beda, dan sampel acak 200 kata lain per level; di putaran kedua semua, 4.400 kata | lihat tabel di bawah dan "Putaran kedua" |
 | Pola kalimat | semua, 96 pola dengan contohnya | 61 perubahan |
 | Bacaan | semua, 47 bacaan | 9 baris |
 
-Seluruhnya 115 dari 5.400 arti diubah. Di sampel acak, yang benar-benar salah sekitar 0,5 sampai 2,5 persen, tergantung level. Jadi di kata HSK 4 sampai 6 yang belum dibaca, masih mungkin ada puluhan arti yang kurang tepat.
+Di putaran pertama 115 dari 5.400 arti diubah. Di sampel acak waktu itu, yang benar-benar salah sekitar 0,5 sampai 2,5 persen, tergantung level. Karena itu semua kata HSK 4 sampai 6 dibaca di putaran kedua. Perkiraan sisa kesalahannya ada di bagian itu.
 
 Kira-kira 100 pasang sinonim memakai arti Indonesia yang sama persis. Itu dibiarkan karena artinya memang sama.
 
@@ -361,6 +361,114 @@ Ke-51 catatan punya rujukan (`DARI` di `catatan.ts`). Kata bantu bilangan meruju
 
 `soal-bacaan.json` berisi 141 soal, tiga untuk tiap bacaan. Pertanyaan dan pilihannya disusun AI dari teks bacaan. Tiap soal menunjuk kalimat buktinya, dan ke-141 pasangan jawaban dan kalimat bukti sudah dibaca ulang satu per satu. Letak jawaban benar terbagi rata (35, 35, 35, 36). Belum dicoba ke pelajar.
 
+## Putaran kedua
+
+Pemeriksaan kedua khusus arti kata, 25 Desember 2026, untuk issue #2. Ini tetap pemeriksaan AI, **bukan** penutur asli atau guru.
+
+| Bagian | Dibaca | Diubah |
+|---|---|---|
+| Arti kata HSK 1 dan 2 | semua, 500 kata, dibaca ulang | 3 |
+| Arti kata HSK 3 | hanya kata satu aksara, dilihat ulang | 0 |
+| Arti kata HSK 4 | semua, 1.000 kata | 22 |
+| Arti kata HSK 5 | semua, 1.600 kata | 16 |
+| Arti kata HSK 6 | semua, 1.800 kata | 25 |
+
+Tiap arti dibandingkan dengan kelas kata di silabus dan dengan CC-CEDICT. Skrip hanya dipakai untuk menandai aksara Han di dalam arti, arti yang sama persis, arti yang terlalu panjang, dan salah ketik. Hasil akhirnya: tidak ada aksara Han, tidak ada arti yang lebih dari 45 huruf, dan arti yang sama persis hanya ada pada kata yang memang sinonim.
+
+Seluruhnya 66 arti diubah. Banyak di antaranya bukan salah total: artinya milik kelas kata lain, urutannya kurang tepat, atau bahasa Indonesianya kaku.
+
+### Perkiraan sisa kesalahan
+
+Setelah semua dibaca, 200 kata acak HSK 4 sampai 6 yang lebih dari satu aksara dibaca sekali lagi. Dua masih perlu dibetulkan (劳动 dan 发病), jadi sekitar 1 persen. Semua kata satu aksara juga dilihat sekali lagi, dan tiga dibetulkan (唉, 串, 闪).
+
+Kalau angka itu berlaku untuk 4.400 kata, masih ada sekitar 40 arti yang kurang tepat di HSK 4 sampai 6. Sampelnya kecil, jadi angka sebenarnya bisa hanya beberapa atau lebih dari seratus. Pembacanya juga AI yang sama, sehingga kesalahan yang tidak disadarinya tidak ikut terhitung. Hanya guru atau penutur asli yang bisa memastikannya.
+
+### Terjemahan kalimat
+
+Sampel acak dibaca tanpa mengubah berkasnya. Usul perbaikan diserahkan ke pemegang berkas kalimat.
+
+| Sumber | Dibaca | Perlu diubah | Boleh dipertimbangkan |
+|---|---|---|---|
+| `kalimat.tsv` | 149 kalimat | 2 | 1 |
+| `tatoeba.json` | 100 kalimat | 5 | 3 |
+
+Pencarian pola di seluruh isi kedua berkas menemukan 6 lagi yang perlu diubah: 1 di `kalimat.tsv` dan 5 di `tatoeba.json`. Kebanyakan soal 您 yang diterjemahkan "kamu" dan "anda" yang ditulis dengan huruf kecil.
+
+### Arti yang diubah
+
+"Lama" adalah arti sesudah putaran pertama.
+
+| No | Kata | Level | Lama | Baru | Alasan |
+|---|---|---|---|---|---|
+| 79 | 很 | HSK 1 | sangat; (penghubung sebelum sifat) | sangat; penghubung sebelum kata sifat | "(penghubung sebelum sifat)" tidak jelas. |
+| 485 | 运动 | HSK 2 | olahraga; gerakan | olahraga; berolahraga | Silabus: kata kerja lebih dulu; arti kata kerjanya belum ada. |
+| 491 | 正 | HSK 2 | tepat; lurus; sedang | sedang; tepat; lurus | Silabus: terutama kata keterangan; arti yang paling sering didahulukan. |
+| 1010 | 办公 | HSK 4 | bekerja di kantor; mengurus dinas | bekerja di kantor; menangani urusan kantor | "Mengurus dinas" tidak alami. |
+| 1012 | 办事 | HSK 4 | mengurus urusan | menyelesaikan urusan; mengurus sesuatu | "Mengurus urusan" kaku. |
+| 1092 | 出租 | HSK 4 | menyewakan; menyewa | menyewakan; disewakan | 出租 hanya menyewakan; "menyewa" adalah 租. |
+| 1103 | 从来 | HSK 4 | selama ini; tidak pernah | sejak dulu; (tidak) pernah | "Tidak pernah" baru muncul kalau disertai 不 atau 没. |
+| 1129 | 大自然 | HSK 4 | alam raya | alam; alam bebas | "Alam raya" berarti alam semesta. |
+| 1140 | 到来 | HSK 4 | kedatangan; tiba | tiba; datang (saat, musim) | Silabus: kata kerja; "kedatangan" kata benda. |
+| 1162 | 掉 | HSK 4 | jatuh; hilang; (hasil) lenyap | jatuh; hilang; pelengkap: sampai habis | "(hasil) lenyap" tidak jelas. |
+| 1191 | 烦恼 | HSK 4 | risau; kegundahan | risau; gundah | Silabus: kata sifat; "kegundahan" kata benda. |
+| 1295 | 红包 | HSK 4 | angpao; amplop merah | angpau; amplop merah | Ejaan disamakan dengan entri 3320 dan KBBI. |
+| 1314 | 火 | HSK 4 | api; panas dalam | api; sedang populer, laris | Silabus: juga kata sifat (生意很火); "panas dalam" hanya dalam gabungan 上火. |
+| 1353 | 健身 | HSK 4 | berolahraga; kebugaran | berolahraga; menjaga kebugaran | Silabus: kata kerja; "kebugaran" kata benda. |
+| 1487 | 路过 | HSK 4 | melewati; mampir lewat | lewat; melewati | "Mampir" berarti singgah; 路过 hanya lewat. |
+| 1569 | 起到 | HSK 4 | menimbulkan (peran/efek) | memainkan (peran); memberi (efek) | Peran tidak "ditimbulkan"; 起到作用 berarti berperan atau berpengaruh. |
+| 1575 | 千万 | HSK 4 | jangan sampai; sepuluh juta | pokoknya harus; sekali-kali (jangan) | Silabus: kata keterangan. "Sepuluh juta" bilangan; "jangan sampai" adalah 千万别. |
+| 1691 | 树林 | HSK 4 | rimba kecil; kumpulan pohon | hutan kecil; pepohonan | "Rimba kecil" tidak alami. |
+| 1713 | 所有 | HSK 4 | semua; segala milik | semua; milik | "Segala milik" tidak alami. |
+| 1732 | 体检 | HSK 4 | pemeriksaan kesehatan | memeriksakan kesehatan; cek kesehatan | Silabus: kata kerja. |
+| 1923 | 招聘 | HSK 4 | merekrut; lowongan | merekrut; membuka lowongan | Silabus: kata kerja; "lowongan" kata benda. |
+| 1953 | 指 | HSK 4 | menunjuk; merujuk; jari | menunjuk; merujuk pada | Silabus: kata kerja; "jari" adalah 手指. |
+| 1973 | 赚 | HSK 4 | mencari untung; menghasilkan uang | mendapat untung; menghasilkan (uang) | "Mencari untung" baru berusaha; 赚 sudah mendapat. |
+| 1986 | 租 | HSK 4 | menyewa; uang sewa | menyewa; menyewakan | Silabus: kata kerja; "uang sewa" adalah 租金 atau 房租. |
+| 1998 | 座位 | HSK 4 | kursi; tempat duduk (penumpang) | kursi; tempat duduk | 座位 tidak hanya untuk penumpang. |
+| 2003 | 唉 | HSK 5 | hah (desah sedih atau menyesal) | yah (desah sedih atau menyesal) | "hah" dibaca sebagai seruan heran, bukan desah. |
+| 2019 | 薄 | HSK 5 | tipis; hambar (sikap) | tipis; dingin (sikap) | "Hambar" untuk rasa makanan, bukan sikap. |
+| 2121 | 朝 | HSK 5 | menghadap; ke arah; dinasti | menghadap; ke arah | Silabus: kata kerja dan kata depan; "dinasti" kata benda. |
+| 2141 | 成年 | HSK 5 | beranjak dewasa; akil balig | mencapai usia dewasa; dewasa | "Akil balig" berarti pubertas; 成年 adalah dewasa menurut hukum. |
+| 2168 | 丑 | HSK 5 | jelek; badut (peran opera) | jelek; buruk rupa | Silabus: kata sifat; "badut (peran opera)" kata benda. |
+| 2217 | 打听 | HSK 5 | mencari tahu; bertanya-tanya | mencari tahu; menanyakan | "Bertanya-tanya" biasanya berarti penasaran dalam hati. |
+| 2251 | 当成 | HSK 5 | menganggap sebagai (keliru) | menganggap sebagai; mengira | Tidak selalu anggapan yang keliru. |
+| 2264 | 等候 | HSK 5 | menunggu (dengan hormat) | menunggu (ragam resmi) | Bedanya dengan 等 adalah ragam bahasanya, bukan rasa hormat. |
+| 2396 | 格外 | HSK 5 | terutama; luar biasa | luar biasa; lebih dari biasanya | "Terutama" adalah 尤其. |
+| 2550 | 季度 | HSK 5 | kuartal; musim kompetisi | kuartal; triwulan | Musim kompetisi adalah 赛季. |
+| 2623 | 惊喜 | HSK 5 | kejutan menyenangkan | terkejut gembira; kejutan menyenangkan | Silabus: kata sifat; arti sebagai kata sifat belum ada. |
+| 2683 | 劳动 | HSK 5 | bekerja fisik; tenaga kerja | kerja (fisik); bekerja | "tenaga kerja" adalah 劳动力, bukan 劳动. |
+| 3322 | 押金 | HSK 5 | uang jaminan; uang muka | uang jaminan; deposit | "Uang muka" adalah 定金 atau 首付; 押金 dikembalikan. |
+| 3325 | 延长 | HSK 5 | memperpanjang; menunda | memperpanjang (waktu, jarak) | "Menunda" adalah 推迟. |
+| 3437 | 运 | HSK 5 | mengangkut; nasib | mengangkut; mengirim (barang) | Silabus: kata kerja; "nasib" kata benda (运气, 命运). |
+| 3513 | 制度 | HSK 5 | sistem; lembaga aturan | sistem; tata aturan | "Lembaga aturan" tidak alami. |
+| 3674 | 不曾 | HSK 6 | belum pernah (dulu) | belum pernah (ragam tulis) | "(dulu)" membingungkan; bedanya dengan 没有……过 adalah ragam bahasanya. |
+| 3779 | 冲 | HSK 6 | kuat (tajam); menghadap ke | menghadap ke; ke arah, terhadap | Silabus: kata kerja dan kata depan; "kuat (tajam)" kata sifat. |
+| 3809 | 串 | HSK 6 | merangkai; untai; tusuk (satuan) | untai; tusuk (satuan); untaian | Silabus: kata benda dan kata bantu bilangan, bukan kata kerja. |
+| 3911 | 定价 | HSK 6 | menetapkan harga; harga tetap | menetapkan harga; harga yang ditetapkan | "Harga tetap" bisa dibaca harga yang tidak berubah. |
+| 3927 | 端 | HSK 6 | ujung; membawa dengan dua tangan | membawa dengan dua tangan; menyajikan | Silabus: kata kerja; "ujung" kata benda. |
+| 3949 | 发病 | HSK 6 | kambuh; jatuh sakit | jatuh sakit; (penyakit) mulai timbul | "kambuh" berarti sakit lama muncul lagi (复发). |
+| 3989 | 粉 | HSK 6 | bubuk; bedak; bihun | bubuk; bedak; merah muda | Silabus: juga kata sifat; 粉 sebagai kata sifat berarti merah muda. |
+| 4027 | 钢笔 | HSK 6 | pulpen (mata pena) | pena tinta (bukan bolpoin) | "Pulpen" di Indonesia lazimnya bolpoin (圆珠笔). |
+| 4071 | 构造 | HSK 6 | struktur; susunan | menyusun, membangun; struktur | Silabus: kata kerja; arti kata kerjanya belum ada. |
+| 4122 | 含义 | HSK 6 | makna tersirat | makna; arti yang terkandung | Tidak harus tersirat: 词的含义 adalah arti kata. |
+| 4219 | 急切 | HSK 6 | tidak sabar (mendesak) | sangat ingin; mendesak | "Tidak sabar" adalah 不耐烦; 急切 bernada ingin sekali. |
+| 4229 | 加剧 | HSK 6 | semakin memperparah | semakin parah; memperparah | "Semakin memperparah" janggal, dan pemakaian tanpa objek belum ada. |
+| 4333 | 酒水 | HSK 6 | minuman | aneka minuman (termasuk beralkohol) | "Minuman" saja adalah 饮料. |
+| 4471 | 旅途 | HSK 6 | dalam perjalanan | perjalanan; di perjalanan | Silabus: kata benda. |
+| 4657 | 清晨 | HSK 6 | pagi buta; dini hari | pagi sekali; pagi buta | "Dini hari" adalah 凌晨. |
+| 4740 | 闪 | HSK 6 | mengelak; terkilir; berkilat | berkilat; mengelak; terkilir | Arti yang paling sering didahulukan. |
+| 4787 | 识 | HSK 6 | mengenal; pengetahuan | mengenal; mengetahui | Silabus: kata kerja; "pengetahuan" adalah 知识. |
+| 4984 | 温和 | HSK 6 | lunak; moderat; (cuaca) sejuk | kalem, lembut; (iklim) sedang | "Sejuk" menyesatkan: 气候温和 berarti tidak panas dan tidak dingin. |
+| 5173 | 益处 | HSK 6 | faedah; keuntungan baik | faedah; manfaat | "Keuntungan baik" tidak alami. |
+| 5196 | 用心 | HSK 6 | niat; sungguh-sungguh | sungguh-sungguh; sepenuh hati | Silabus: kata sifat; "niat" kata benda. |
+| 5269 | 招 | HSK 6 | merekrut; melambai; jurus | merekrut; melambai; mengundang (masalah) | Silabus: kata kerja; "jurus" kata benda. |
+| 5275 | 折 | HSK 6 | mematahkan; melipat; diskon | mematahkan; melipat | Silabus: kata kerja; diskon adalah 打折 atau 折扣. |
+| 5314 | 制 | HSK 6 | membuat; mengendalikan; sistem | membuat; mengendalikan | Silabus: kata kerja; "sistem" adalah 制度. |
+| 5319 | 智力 | HSK 6 | kecerdasan; intelegensi | kecerdasan; inteligensi | Ejaan baku: inteligensi. |
+| 5358 | 专科 | HSK 6 | bidang spesialis; sekolah kejuruan | bidang spesialis; program diploma (D3) | "Sekolah kejuruan" adalah 职业学校; 专科 pendidikan tinggi di bawah sarjana. |
+
+Pertanyaan lama tentang urutan 称 (entri 2132 dan 2133) dihapus dari daftar di bawah. Di silabus keduanya sama-sama HSK 5, kata kerja, dan berbunyi chēng, tanpa keterangan arti. Kalau urutannya tertukar, yang berubah hanya nomornya.
+
 ## Yang paling perlu ditanyakan ke guru atau penutur asli
 
 1. Bacaan "周末计划" (cb20): tujuh baris pertama berupa rencana, lalu dua baris terakhir memakai 了 dan 过得 seolah sudah terjadi. Apakah teksnya wajar, atau perlu diganti?
@@ -369,7 +477,7 @@ Ke-51 catatan punya rujukan (`DARI` di `catatan.ts`). Kata bantu bilangan meruju
 4. Pola 4-45: 首先……其次…… untuk langkah yang berurutan. Seberapa wajar dibanding 首先……然后……?
 5. Pola 2-20: "sesudah 才 jangan pakai 了". Adakah pengecualian yang sering terdengar?
 6. Pola 4-57 dan 6-50: catatan baru tentang 哪怕 (bukan dengan 但是) dan 不然 (bisa menawarkan jalan lain).
-7. Entri 2066 别 (arti kedua: berpisah, menyematkan) dan 2767 面 (mi, tepung): apakah ini arti yang dimaksud silabus?
-8. Entri 2132 dan 2133 称: apakah urutan dua artinya sudah sesuai dengan 称1 dan 称2 di silabus?
+7. Entri 2066 别 (berpisah, menyematkan) dan 2767 面 (mi, tepung): kelas katanya sudah cocok dengan silabus (kata kerja dan kata benda), tetapi silabus tidak menuliskan artinya. Apakah ini arti yang dimaksud?
+8. Entri 5358 专科: apakah "program diploma (D3)" padanan yang pas untuk jenjang 专科 di Tiongkok?
 9. Nama dua puluh empat periode surya di bacaan cv10. Belum ada padanan Indonesia yang baku, jadi terjemahannya pilihan penyusun.
 10. Padanan kata bantu bilangan di Sisip ("mirip ekor", "mirip butir"): apakah membantu atau menyesatkan?
