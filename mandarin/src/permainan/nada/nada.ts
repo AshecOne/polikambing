@@ -23,7 +23,7 @@ function beriNada(s: string, t: number) {
 }
 
 function dariKata(k: Kata): Soal | null {
-  if (!k.au) return null;
+  if (!k.au || k.sin) return null;   // nadanya dinilai dari rekaman orang, bukan suara sintetis
   const huruf = hanSaja(k.h), suku = pecahPinyin(k.p, huruf.length).map(x => x.toLowerCase());
   if (suku.length < 2 || suku.length > 3 || suku.some(x => !/^\p{L}+$/u.test(x))) return null;
   const asli = suku.map(nadaDari) as number[];

@@ -4,7 +4,7 @@ import type { PropsHal } from '../app';
 import type { DataLevel, Kata, Level, Sambung } from '../inti/tipe';
 import { useKembali } from '../inti/kembali';
 import { useBahan, useLevelAman } from '../inti/data';
-import { idIsi, judulIsi, jalur, letakKini, susunLompat, terbuka, tuntasIsi, type Isi } from '../inti/lompat';
+import { ditunggu, idIsi, judulIsi, jalur, letakKini, susunLompat, terbuka, tuntasIsi, type Isi } from '../inti/lompat';
 import { atur, baca, bukaLevel, dilewati, jatuhTempo, lewati, nomorPunya, sudahTutor, tandaiTutor, tinta, useSimpan } from '../inti/simpan';
 import { sfx } from '../inti/bunyi';
 import { angka, NAMA_LEVEL } from '../inti/util';
@@ -95,7 +95,7 @@ export function Belajar({ fokus, ke }: PropsHal) {
   if (buka && d) {
     const { x } = buka, id = idIsi(x), keluar = () => b(null), i = isi.findIndex(y => idIsi(y) === id);
     if (buka.j === 'lompat') return <Lompat key={id} d={d} isi={isi} tujuan={i} keluar={keluar} mulai={y => b({ j: 'isi', x: y })} />;
-    const berikut = isi.find(y => idIsi(y) !== id && !tuntasIsi(y)), atasnya = (lingkup + 1) as Level;
+    const berikut = ditunggu(isi).find(y => idIsi(y) !== id), atasnya = (lingkup + 1) as Level;
     const lanjut: Sambung | undefined = berikut ? { judul: judulIsi(berikut), buka: () => b({ j: 'isi', x: berikut }) } : lingkup && lingkup < 6 ? { judul: NAMA_LEVEL[atasnya], buka: () => naik(atasnya) } : undefined;
     if (buka.j === 'daftar' && x.j === 'bab') {
       const tutup = !bisa(lingkup, x, i, letakKini(isi)), bisaTes = tutup && susunLompat(isi, i, new Map(d.kata.map(k => [k.i, k]))).butir.length > 0;
@@ -116,7 +116,7 @@ export function Belajar({ fokus, ke }: PropsHal) {
 
 function Halaman({ l, d, isi, buka, terkunci, tuju, naik, ke, tertutup, senang, tunjuk, versi }: { naik: (l: Level) => void; ke: PropsHal['ke']; tertutup: boolean; l: Level; d: DataLevel; isi: Isi[]; buka: (x: Buka) => void; terkunci: (x: Isi) => void; tuju: () => void; senang: boolean; tunjuk: boolean; versi: number }) {
   const peta = useMemo(() => new Map(d.kata.map(k => [k.i, k])), [d]);
-  const kini = tertutup ? -1 : letakKini(isi), idKini = kini < 0 ? '' : idIsi(isi[kini]), n = d.kata.filter(k => tinta(k.i)).length, tempo = d.kata.some(k => tinta(k.i) && jatuhTempo(k.i));
+  const tunggu = new Set(ditunggu(isi)), kini = tertutup ? -1 : letakKini(isi), idKini = kini < 0 ? '' : idIsi(isi[kini]), n = d.kata.filter(k => tinta(k.i)).length, tempo = d.kata.some(k => tinta(k.i) && jatuhTempo(k.i));
   /** Bagian sekarang sedang di luar layar: di atas atau di bawahnya. */
   const [jauh, setJ] = useState<'' | 'atas' | 'bawah'>('');
   useEffect(() => {
@@ -133,7 +133,7 @@ function Halaman({ l, d, isi, buka, terkunci, tuju, naik, ke, tertutup, senang, 
       {kini < 0 && !tertutup && <div class="tmt"><Kambing senang={senang} />{l < 6 ? <button class="tbl" onClick={() => naik((l + 1) as Level)}>Lanjut ke {NAMA_LEVEL[l + 1]}</button> : <p>Semua bagian selesai.</p>}</div>}</div>
     <ol class="jalur">{isi.map((x, i) => {
       const ini = i === kini, id = idIsi(x), sdh = x.j === 'bab' ? x.b.kata.filter(i => tinta(i)).length : 0, tuntas = tuntasIsi(x), tutup = !bisa(l, x, i, kini);
-      const jumlah = x.j === 'bab' ? (sdh ? `${sdh} dari ${x.b.kata.length} kata` : `${x.b.kata.length} kata`) : x.j === 'pola' ? 'pola' : 'bacaan';
+      const jumlah = x.j === 'bab' ? (sdh ? `${sdh} dari ${x.b.kata.length} kata` : `${x.b.kata.length} kata`) : x.j === 'pola' ? (tunggu.has(x) ? 'pola' : 'pola baru') : 'bacaan';   // yang tidak ditunggu: pola susulan di bagian yang sudah terlewati
       return <li key={id} class={`it ${x.j} ${ini ? 'ini' : ''} ${tutup ? 'kunci' : ''}`} aria-current={ini ? 'step' : undefined}>
         {ini && <Kambing lebar={34} senang={senang} />}
         <button class="kpit" data-buka={`b:${id}`} aria-haspopup={tutup && !tertutup ? 'dialog' : undefined} onClick={() => tutup ? terkunci(x) : buka({ j: 'isi', x })}>

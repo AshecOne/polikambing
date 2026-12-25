@@ -3,7 +3,7 @@
 /* legenda tinta: tiga contoh hanzi, bukan kalimat */
 .lgd{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;width:max-content;max-width:100%;background:var(--kertas);font-size:14px;color:var(--redup)}
 .lgd li{display:flex;align-items:center;gap:5px}
-.lgd .ktk{--u:28px;display:block;width:var(--u)}
+.lgd .ktk{--u:33px;display:block;width:var(--u)}   /* hurufnya 24 px: tinta pucatnya sama dengan di buku dan hanya terbaca di ukuran besar */
 /* seluruh level tuntas */
 .tmt{display:flex;align-items:center;gap:14px;padding-top:calc(var(--u)*.5)}
 .jalur{list-style:none;margin:0;padding:0}

@@ -40,10 +40,12 @@ function Lembar({ pola, keluar, lanjut }: PropsPola) {
     {pola.catatanLevel && <p class="ctl">{pola.catatanLevel}</p>}
     <h2 class="t2">Contoh</h2>
     {pola.contoh.map((c, i) => <div class="contoh" key={i} style={{ marginTop: 0 }}><Dengar kalimat={c} /><div><KalimatKetuk t={c.t} pinyin={pola.l <= 3} saatKetuk={(t, a) => setArti(`${i}|${t.h} ${t.p}: ${a}`)} /><p>{c.a}</p><p class="gl" role="status">{arti.startsWith(`${i}|`) ? arti.split('|')[1] : ''}</p></div></div>)}
-    <p class="sbr">Sumber: {pola.sumber.map((s, i) => <span key={i}>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener">{s.nama}</a></span>)}. Contohnya dari standar resmi{pola.sumber.some(s => s.nama.startsWith('Contoh tambahan')) && ', kecuali yang bertanda contoh tambahan'}; penjelasan ditulis ulang dalam bahasa Indonesia.</p>
+    <p class="sbr">Sumber: {pola.sumber.map((s, i) => <span key={i}>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener">{s.nama}</a></span>)}. Contohnya dari {asalContoh(pola)}; penjelasan ditulis ulang dalam bahasa Indonesia.</p>
     <Kaki>{n > 0 ? <button class="tbl penuh" onClick={() => buka(0)}>Mulai latihan, {n} kalimat</button>
       : <button class="tbl penuh" onClick={() => { tuntas(pola.id); sfx.tuntas(); buka(0); }}>Selesai</button>}</Kaki>
   </article></main></>;
 }
 
+/** GF0025 adalah standar negara yang memuat contoh. Pola susulan sebagian contohnya, atau semuanya, dari sumber lain yang disebut satu per satu. */
+const asalContoh = ({ sumber }: Pola) => [sumber.some(s => s.nama.startsWith('GF0025')) && 'standar resmi GF0025', sumber.some(s => s.nama.startsWith('Contoh tambahan')) && 'sumber yang bertanda contoh tambahan'].filter(Boolean).join(' dan ');
 const Rumus = ({ pola }: { pola: Pola }) => <p class="slot">{pola.pola.map((q, i) => <span key={i} class={HAN.test(q) ? 'zh' : ''}>{q}</span>)}</p>;

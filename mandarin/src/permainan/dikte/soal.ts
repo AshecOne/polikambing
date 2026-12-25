@@ -14,13 +14,13 @@ export interface Baris {
 const kecil = (p: string) => p.toLowerCase().normalize('NFC');
 
 function dariKata(k: Kata): Baris | null {
-  if (!k.au) return null;
+  if (!k.au || k.sin) return null;
   const h = [...k.h], s = pecahPinyin(k.p, h.length).map(kecil);
   if (h.length !== 2 || s.length !== 2 || !h.every(c => HAN.test(c))) return null;
   return { l: k.l, au: k.au, huruf: h.map((c, i) => ({ h: c, p: s[i] })), arti: k.a, pinyin: k.p, kata: k };
 }
 function dariKalimat(k: Kalimat): Baris | null {
-  if (!k.au) return null;
+  if (!k.au || k.sin) return null;
   const huruf: Huruf[] = [], token: string[] = [], milik: number[] = [], py: string[] = [];
   for (const t of k.t) {
     if (!t.p) { if (/[0-9A-Za-z０-９]/.test(t.h)) return null; continue; }

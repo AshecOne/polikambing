@@ -84,6 +84,23 @@ cek('simpanan rusak sebagian: yang utuh tetap dipakai', !pulih.bunyi[1] && !!pul
   cek('pemain baru: katanya dari 20 yang pertama', putaran.every(a => a.length === 10 && new Set(a).size === 10 && a.every(k => dekat.has(k.i))));
 }
 
+/* ── pola susulan: pemain lama yang sudah melewati tempatnya tidak ditarik mundur ── */
+{
+  const { jalur, idIsi, ditunggu, letakKini, terbuka } = await I('lompat'), beda = [];
+  for (const d of data) {
+    s.hapusSemua(); const isi = jalur(d), id = isi.map(idIsi), susulan = id.filter(x => x.startsWith('p25-')), lama = id.filter(x => !x.startsWith('p25-'));
+    if (isi.some((_, i) => terbuka(isi[i], i, letakKini(isi)) !== (i === 0))) beda.push(`HSK ${d.l}: pemain baru tidak mulai dari satu bagian`);
+    if (!susulan.length) continue;
+    // di setiap titik jalur lama, bagian yang waktu itu sedang dikerjakan tetap terbuka
+    lama.forEach((x, n) => { const i = id.indexOf(x), k = letakKini(isi); if (!terbuka(isi[i], i, k) && !(susulan.includes(id[k]) && k < i && k > (n ? id.indexOf(lama[n - 1]) : -1))) beda.push(`HSK ${d.l}: ${x} terkunci`); s.tuntas(x); });
+    if (letakKini(isi) >= 0) beda.push(`HSK ${d.l}: level yang sudah selesai terbuka lagi di ${id[letakKini(isi)]}`);
+    if (!susulan.every(x => terbuka(isi[id.indexOf(x)], id.indexOf(x), -1))) beda.push(`HSK ${d.l}: pola susulan tidak bisa dibuka`);
+    // pemain baru tetap melewatinya berurutan
+    s.hapusSemua(); id.slice(0, id.indexOf(susulan[0])).forEach(x => s.tuntas(x)); if (id[letakKini(isi)] !== susulan[0] || ditunggu(isi).length !== id.length - id.indexOf(susulan[0])) beda.push(`HSK ${d.l}: pemain baru melompati ${susulan[0]}`);
+  }
+  cek('pola susulan tidak mengunci atau menarik mundur pemain lama, dan tetap berurutan untuk pemain baru', !beda.length, beda.slice(0, 5).join(' | ')); s.hapusSemua();
+}
+
 /* ── sesi Ulang ── */
 const { susunSesi } = await I('sesi'), kata = data[0].kata;
 s.hapusSemua(); const q = s.baca();
@@ -110,6 +127,43 @@ for (const d of data) for (const u of [{ ...UJIAN[d.l], tulis: TULIS(d.l) }, { d
   let ok = true, jumlah = 0;
   for (let i = 0; i < 25; i++) { const t = rakitTes({ kata: d.kata, kalimat: d.kalimat, pola: d.pola, cerita: d.cerita }, d.l, u, { dialog: d.l <= 3 ? dialog : [] }); jumlah = t.length; ok &&= t.length === u.dengar + u.baca + u.tulis && t.every(({ s: x }) => x.j !== 'pilih' || (x.kunci >= 0 && x.isi.length >= 3 && x.isi.every(o => o.h || o.t))); }
   cek(`HSK ${d.l}: tes ${jumlah} soal selalu lengkap (25 kali rakit)`, ok);
+}
+
+/* ── suara sintetis: boleh untuk menyimak, tidak untuk menilai nada dan dikte ── */
+{
+  const P = n => import(new URL(`mandarin/src/permainan/${n}.ts`, akar)), nada = await P('nada/nada'), dikte = await P('dikte/soal'), suku = JSON.parse(readFileSync(new URL('public/mandarin/data/suku.json', akar)));
+  // separuh isi level ini dijadikan sintetis: tidak satu pun boleh terpilih
+  const sin = x => x.map((k, i) => (k.au && i % 2 ? { ...k, sin: 1 } : k)), kata = sin(data[2].kata), kal = sin(data[2].kalimat), palsu = new Set([...kata, ...kal].filter(x => x.sin).map(x => x.au.join())); let n = 0, bocor = 0;
+  for (let i = 0; i < 40; i++) for (const x of [...nada.susun(kata, suku, 3), ...dikte.susun(kata, kal, 3)]) { n++; if (palsu.has(x.au.join())) bocor++; }
+  cek('suara sintetis tidak masuk Garis Nada dan Dikte', n > 300 && !bocor, `${bocor} dari ${n} soal`);
+}
+
+/* ── soal bergambar ── */
+{
+  const { existsSync, readdirSync } = await import('node:fs'), { kataBergambar, bisaDigambar, soalGambarKata, soalGambarKalimat, bentrok, namaGambar } = await I('gambar'), { GAMBAR } = await I('tes');
+  const tiga = data.slice(0, 3), kenal = new Map(); for (const k of tiga.flatMap(d => d.kata)) if (!kenal.has(k.h)) kenal.set(k.h, k);
+  const berkas = readdirSync(new URL('public/mandarin/gambar/', akar)).sort(), dipakai = [...new Set([...kataBergambar.values()].map(g => g.kode + '.svg'))].sort();
+  cek('gambar: semua kata ada di HSK 1 sampai 3, dan berkasnya persis yang dipakai', [...kataBergambar.keys()].every(h => kenal.has(h)) && berkas.join() === dipakai.join(), `${kataBergambar.size} kata, ${berkas.length} gambar`);
+  const isi = berkas.map(f => [f, readFileSync(new URL('public/mandarin/gambar/' + f, akar), 'utf8')]);
+  cek('gambar: kecil, satu warna, tanpa skrip atau rujukan keluar', isi.every(([, x]) => x.length < 6000 && !/<script|<style|href|url\(|#[0-9a-f]{3}|<image|<text/i.test(x)), `${Math.round(isi.reduce((n, [, x]) => n + x.length, 0) / 1024)} kB`);
+  cek('gambar: uraiannya tidak membocorkan hanzi atau pinyin', [...kataBergambar].every(([h, g]) => !/[\u4e00-\u9fff]/.test(g.nama) && !new RegExp(`\\b${kenal.get(h).p.normalize('NFD').replace(/[\u0300-\u036f\s]/g, '')}\\b`, 'i').test(g.nama)));
+  const kode = new Map(); for (const [h, g] of kataBergambar) kode.set(g.kode, [...(kode.get(g.kode) ?? []), h]);
+  cek('gambar: kata yang berbagi gambar memang searti', [...kode.values()].every(w => w.length === 1 || w.every(x => w.every(y => bentrok(x, y)))), [...kode.values()].filter(w => w.length > 1).map(w => w.join('/')).join(' '));
+  let salah = [], jumlah = 0;
+  const periksa = (x, h, ada, nama) => { jumlah++; const g = x?.isi.map(o => o.g) ?? []; if (g.length !== 3 || new Set(g).size !== 3 || g[x.kunci] !== kataBergambar.get(h).kode || g.some((k, i) => i !== x.kunci && (!namaGambar(k) || ada.some(a => kode.get(k).every(w => bentrok(a, w)))))) salah.push(nama); };
+  for (const [h] of kataBergambar) for (let i = 0; i < 30; i++) periksa(soalGambarKata(kenal.get(h), 3), h, [h], h);
+  const kal = tiga.flatMap(d => d.kalimat).flatMap(s => bisaDigambar(s).map(h => [s, h]));
+  for (const [s, h] of kal) for (let i = 0; i < 10; i++) periksa(soalGambarKalimat(s, h, 'dengar', 3, kenal), h, s.t.map(t => t.h), `${h}: ${s.t.map(t => t.h).join('')}`);
+  cek('gambar: tiga pilihan berbeda, satu yang benar, pengecohnya tidak pernah bisa dianggap benar', !salah.length, salah.length ? salah.slice(0, 5).join(' | ') : `${jumlah} soal, ${kal.length} pasang kalimat dan gambar`);
+  cek('gambar: arti lain dan yang diingkari tidak ditanyakan', !kal.some(([s, h]) => /他信道教|这间房子很大/.test(s.t.map(t => t.h).join('')) && /信|房子/.test(h)) && !kal.some(([s, h]) => /不是(一只|我家的)?猫/.test(s.t.map(t => t.h).join('')) && h === '猫'));
+  for (const d of tiga) for (const [nama, u] of [['ukuran ujian', UJIAN[d.l]], ['kilat', d.l === 1 ? { dengar: 7, baca: 8, tulis: 0 } : { dengar: 6, baca: 6, tulis: 3 }]]) {
+    const gambar = new Map([...kenal].filter(([, k]) => k.l <= d.l)), G = GAMBAR[d.l], mau = [Math.round(G.kata * u.dengar / UJIAN[d.l].dengar) + Math.round(G.kalimat * u.dengar / UJIAN[d.l].dengar), Math.round(G.baca * u.baca / UJIAN[d.l].baca)]; let ok = true;
+    for (let i = 0; i < 25 && ok; i++) {
+      const t = rakitTes({ kata: d.kata, kalimat: d.kalimat, pola: d.pola, cerita: d.cerita }, d.l, u, { dialog, gambar }), g = b => t.filter(x => x.s.b === b && x.s.isi?.[0].g), kunci = [...g('dengar'), ...g('baca')].map(x => x.s.isi[x.s.kunci].g), kalimat = t.filter(x => x.s.suara?.kalimat || x.s.teks).map(x => x.s.suara?.kalimat?.i).filter(Boolean);
+      ok = t.length === u.dengar + u.baca + u.tulis && g('dengar').length === mau[0] && g('baca').length === mau[1] && new Set(kunci).size === kunci.length && new Set(kalimat).size === kalimat.length && t.slice(0, u.dengar).every(x => x.s.b === 'dengar' && (x.s.suara.kata ?? x.s.suara.kalimat).au);
+    }
+    cek(`HSK ${d.l} ${nama}: porsi gambar seperti ujian resmi, tidak ada jawaban atau kalimat berulang`, ok, `${mau[0]} dari ${u.dengar} mendengar, ${mau[1]} dari ${u.baca} membaca`);
+  }
 }
 
 /* ── tes penempatan pada orang tiruan ── */

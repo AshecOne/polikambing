@@ -149,6 +149,12 @@ input,textarea{font:inherit;color:inherit}
 .pil.dua button:nth-child(2){box-shadow:-1px 0 0 var(--garis)}
 .pil.dua button:nth-child(n+3){box-shadow:0 -1px 0 var(--garis)}
 .pil.dua button:last-child:nth-child(odd){grid-column:1/-1}
+.pil.gbr{grid-template-columns:repeat(3,1fr)}.pil.gbr button{min-height:calc(var(--u)*2.8)}.pil.gbr button+button{box-shadow:-1px 0 0 var(--garis)}
+.pil.gbr i{position:absolute;inset:10px;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat;forced-color-adjust:none}
+/* gambarnya mengisi sisa layar: berjajar ke samping, atau ke bawah dan lebih besar di layar yang tinggi */
+.krt .bgb{flex:1;display:flex;flex-direction:column}.krt .bgb .pil{flex:1;max-height:calc(var(--u)*5)}
+@media(min-height:800px) and (max-width:759px){.pil.gbr{grid-template-columns:1fr}.krt .bgb .pil{max-height:none}.pil.gbr button{min-height:calc(var(--u)*2)}.pil.gbr button+button{box-shadow:0 -1px 0 var(--garis)}}
+@media(forced-colors:active){.pil.gbr i{background:ButtonText}}
 .pil.dua button:nth-child(4){box-shadow:-1px 0 0 var(--garis),0 -1px 0 var(--garis)}
 
 /* kalimat: kata per kata, bisa diketuk */

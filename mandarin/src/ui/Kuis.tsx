@@ -9,12 +9,13 @@ import { Susun } from './Susun';
 import { Hanzi } from './Hanzi';
 
 /** Teks soal: kata tunggal ditulis besar, kalimat mengalir, bagian kosong jadi petak. */
+const TANDA = /^[，。！？；：、）》”’…]+$/;   // ikut kata di depannya, supaya tidak jatuh sendirian ke baris baru
 export function TeksSoal({ s, isi }: { s: Extract<Soal, { teks?: unknown }>; isi?: string }) {
   const t = s.teks; if (!t) return null;
   if (t.length === 1) return <p class="besar han" lang="zh-CN">{t[0].h}</p>;
-  return <p class="kal soalkal" lang="zh-CN">{t.map((x, i) => i !== s.kosong ? <span key={i} class="tk">{x.h}</span>
-    : s.j === 'tulis' ? <span key={i} class="tk">{[...x.h].map((c, j) => j === s.ke ? <span class="lob" key={j}>{isi ?? <small>{s.pinyin}</small>}</span> : c)}</span>
-      : <span key={i} class="tk"><span class="lob" style={{ minWidth: `${Math.max(1.4, x.h.length)}em` }}>{isi}</span></span>)}</p>;
+  return <p class="kal soalkal" lang="zh-CN">{t.map((x, i) => i > 0 && TANDA.test(x.h) ? null : <span key={i} class="tk">{i !== s.kosong ? x.h
+    : s.j === 'tulis' ? [...x.h].map((c, j) => j === s.ke ? <span class="lob" key={j}>{isi ?? <small>{s.pinyin}</small>}</span> : c)
+      : <span class="lob" style={{ minWidth: `${Math.max(1.4, x.h.length)}em` }}>{isi}</span>}{TANDA.test(t[i + 1]?.h ?? '') && t[i + 1].h}</span>)}</p>;
 }
 
 /** Satu soal dengan umpan balik langsung (dipakai di pelajaran). Untuk tes, lihat halaman Tes.
