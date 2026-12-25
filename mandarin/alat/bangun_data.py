@@ -103,14 +103,20 @@ RAPI = {'老/虎': '老虎', '国有': '国/有', '把手/机': '把/手机', '�
     '公/交': '公交', '特/地带/着': '特地/带/着', '增/设': '增设', '出新/的': '出/新/的', '转/过身': '转/过/身', '把手/里': '把/手/里', '新手/机': '新/手机',
     '古建/筑': '古/建筑', '小女/孩': '小/女孩', '主/动向/老师': '主动/向/老师', '极/大地': '极大/地', '一/回事': '一回事', '这位': '这/位', '两国': '两/国', '三代': '三/代',
     '几天': '几/天', '一周': '一/周', '最高': '最/高', '一遍': '一/遍', '一块/空地': '一/块/空地', '不下/雨': '不/下雨', '不了': '不/了', '十分/钟': '十/分钟', '入/职': '入职',
-    '理/应': '理应', '主/路': '主路', '新/作': '新作', '原/作': '原作', '变/故': '变故', '算/法': '算法', '新/任': '新任', '桌/上': '桌上', '新品/发布会': '新/品/发布会', '一部分': '一/部分', '变得': '变/得', '爬上': '爬/上'}
+    '理/应': '理应', '主/路': '主路', '新/作': '新作', '原/作': '原作', '变/故': '变故', '算/法': '算法', '新/任': '新任', '桌/上': '桌上', '新品/发布会': '新/品/发布会', '一部分': '一/部分', '变得': '变/得', '爬上': '爬/上',
+    '去/报/到': '去/报到', '出毛病': '出/毛病', '公共场所': '公共/场所', '大/于/五': '大于/五', '二手车': '二手/车', '改/天/去': '改天/去', '每隔': '每/隔', '泪/水': '泪水',
+    '轻/重/缓/急': '轻重/缓急', '天天/排长/队': '天天/排/长队', '标/识': '标识', '向/上/爬': '向上/爬', '由此可见': '由此/可见', '旧版/本': '旧/版本', '倒/是/他': '倒是/他', '跟/随着/主人': '跟随/着/主人',
+    '一系列/优惠': '一/系列/优惠', '颈椎病': '颈椎/病', '上班族': '上班/族', '游泳池': '游泳/池', '雷声': '雷/声', '胸前': '胸/前', '有/的/人/喝': '有的/人/喝', '海底': '海/底',
+    '个人/人/夸': '个/人人/夸', '换/乘': '换乘'}
 CAINENG = re.compile('/才能/(?=[\u4e00-\u9fff])(?![的和很]/)')   # "baru bisa", bukan kata benda 才能 "bakat", kalau masih ada kata sesudahnya
 TETAP = {'怎么了', '极了', '受够了', '太好了', '是的', '很多'}
 PENGGAL = {  # penggalan yang tidak bisa ditebak dari kekerapan kata saja
     '我学中文学了': '我/学/中文/学/了', '跟我一起来唱': '跟/我/一起/来/唱', '老师的话': '老师/的/话', '说的话': '说/的/话',
     '一只眼看不见': '一/只/眼/看不见', '往回收': '往/回/收', '什么大不了的': '什么/大不了/的', '我得了': '我/得/了',
+    '植物园': '植物/园', '幽默感': '幽默/感', '方向感': '方向/感', '广为人知': '广/为人知', '很有才。': '很/有/才/。', '有的人': '有的/人', '用肉眼看到': '用/肉眼/看到',
 }
-BUNYI = {('鞋带', '散'): 'sǎn', ('刀', '还'): 'huán'}  # (kata sebelumnya, aksara): bacaan yang benar di sana
+BUNYI = {('鞋带', '散'): 'sǎn', ('刀', '还'): 'huán', ('眼镜', '落'): 'là', ('伞', '落'): 'là', ('两', '卷'): 'juàn', ('五', '卷'): 'juàn', ('擦', '干'): 'gān', ('自己', '为'): 'wéi', ('没', '倒'): 'dǎo', ('太阳', '转'): 'zhuàn', ('你', '转'): 'zhuàn',
+    ('两', '行'): 'háng', ('一', '行'): 'háng', ('他', '重'): 'chóng', ('', '啊'): 'ā', ('', '长野'): 'Chángyě'}  # (kata sebelumnya, aksara): bacaan yang benar di sana
 NAMA = re.compile(r'\((nama|kota|ibu kota|negara|provinsi)|^(bahasa|orang|masakan) [A-Z]|^(Jepang|Kanada|Ukraina|Prancis|Jerman|Latvia|Amerika|Gunung|Samudra|Universitas|Sungai)')
 class Pemenggal:
     """Memenggal hanya menjadi kata yang punya arti: kata silabus atau glosarium."""
@@ -142,7 +148,7 @@ class Pemenggal:
                 if w == '个人' and W and (W[-1] in ('几', '多少') or nilai(W[-1]) is not None): W += ['个', '人']
                 elif w == '得了' and W and self.kerja(W[-1]): W += ['得', '了']   # 来得了
                 else: W.append(w)
-        tutup(); return CAINENG.sub('/才/能/', '/' + '/'.join(W) + '/')[1:-1].split('/') if W else W
+        tutup(); return CAINENG.sub('/才/能/', '/' + '/'.join(W) + '/')[1:-1].split('/') if '才能' in W else W
     def kerja(self, w): return w in self.perH and 'kata kerja' in self.perH[w]['k']
     def bunyi(self, w):
         if w in self.perH and (len(w) > 1 or self.tunggal[w] == 1) and w not in '不一': return self.perH[w]['p'].split('/')[0]
@@ -277,7 +283,8 @@ def bangun_data():
     orang = dict(zh=collections.defaultdict(list), id=collections.defaultdict(list)); sunting = 0
     for r in jbaca(AKAR, 'materi/tatoeba.json'):
         if 'buang' in r: continue
-        orang['zh'][r['cmn_user']].append(int(r['cmn_id'])); orang['id'][r['ind_user']].append(int(r['ind_id'])); sunting += r['disunting']
+        orang['zh'][r['cmn_user']].append(int(r['cmn_id'])); sunting += r.get('disunting', False)
+        if 'ind_id' in r: orang['id'][r['ind_user']].append(int(r['ind_id']))   # tanpa ind_id: terjemahannya disusun untuk aplikasi ini
     rapi = {b: sorted(([n, *sorted(set(i))] for n, i in o.items()), key=lambda x: (-len(x), x[0].lower())) for b, o in orang.items()}
     suara = collections.defaultdict(list)   # rekaman Lingua Libre: [nama, lisensi, [hanzi, nama berkas di Commons]...]
     for r in jbaca(AKAR, 'materi/rekaman-wiki.json'): suara[r['oleh'], r['lisensi']].append([r['h'], r['berkas']])

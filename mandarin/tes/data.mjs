@@ -36,7 +36,7 @@ periksa('tiap kata ada di tepat satu bab levelnya', L.flatMap(d => {
 periksa('id kalimat tidak kembar', kal.size === kalimat.length ? [] : ganda(kalimat.map(s => s.i)));
 periksa('tiap kalimat punya terjemahan', kalimat.filter(s => !s.a?.trim()).map(s => s.i));
 periksa('tiap kalimat contoh ada dan memuat katanya', kata.flatMap(k => (k.c ?? []).flatMap(i => !kal.has(i) ? [`${k.h} -> ${i} tidak ada`] : kal.get(i).t.some(t => t.h === k.h) ? [] : [`${k.h} tidak ada di ${i}`])));
-const CONTOH = [298, 200, 490, 975, 1440, 1310];   // batas bawah, supaya cakupan tidak diam-diam turun
+const CONTOH = [300, 200, 499, 992, 1584, 1742];   // batas bawah, supaya cakupan tidak diam-diam turun
 periksa('cakupan kalimat contoh', L.map((d, i) => [d.kata.filter(k => k.c?.length).length, CONTOH[i], d.l]).filter(([a, b]) => a < b).map(([a, b, l]) => `HSK ${l}: ${a}, sedikitnya ${b}`));
 
 // ── potongan kata yang bisa diketuk ──
@@ -75,7 +75,7 @@ periksa('suara sintetis terpasang hanya pada yang tanpa rekaman', [...sin.filter
 const auKal = new Map(kalimat.filter(s => s.au && !s.sin).map(s => [teks(s.t), s.au.join()]));
 periksa('contoh pola yang bersuara memakai audio kalimat yang sama', pola.flatMap(p => p.contoh.filter(c => c.au && !c.sin && auKal.get(teks(c.t)) !== c.au.join()).map(c => `${p.id}: ${teks(c.t)}`)));
 periksa('kalimat hsk-sentences-audio semuanya bersuara', kalimat.filter(s => s.s === 'hsa' && (!s.au || s.sin)).map(s => s.i));
-for (const [nama, x, batas] of [['rekaman', false, 47], ['suara sintetis', true, 35]]) {
+for (const [nama, x, batas] of [['rekaman', false, 55], ['suara sintetis', true, 35]]) {
   const mb = berkas.filter(f => (f[0] === 'x') === x).reduce((n, f) => n + statSync(A + f).size, 0) / 1e6;
   periksa(`ukuran ${nama} di bawah ${batas} MB (${mb.toFixed(1)})`, mb < batas ? [] : [mb.toFixed(1)]);
 }
@@ -127,8 +127,10 @@ const orang = json(D + 'kontributor.json'), tat = kalimat.filter(s => s.s === 't
 periksa('penulis tiap kalimat Tatoeba tercatat', [...tat.filter(i => !disebut.has(i)).map(String), ...(orang.kalimat === tat.length ? [] : [`jumlah ${orang.kalimat}, seharusnya ${tat.length}`]), ...(orang.zh.concat(orang.id).every(o => o[0]) ? [] : ['ada nama kosong'])]);
 
 const ribu = n => n.toLocaleString('id-ID'), hal = [['Sumber.tsx', readFileSync(S + 'halaman/Sumber.tsx', 'utf8')], ['SUMBER.md', readFileSync(akar + 'mandarin/SUMBER.md', 'utf8')]];
+const tatAI = json(M + 'tatoeba.json').filter(r => !r.buang && !r.ind_id);
+periksa('terjemahan Tatoeba tanpa pasangan Indonesia ditandai buatan AI', tatAI.filter(r => r.kind !== 'ai' || r.ind_user).map(r => r.cmn_id));
 const manusia = kata.filter(k => k.au && !k.sin && !k.au[0].startsWith('ll-')).length, relawan = kata.filter(k => k.au?.[0].startsWith('ll-')).length;
-const angka = [['pola', pola.length], ['kalimat Tatoeba', tat.length], ['kalimat hsk-sentences-audio', kalimat.length - tat.length], ['rekaman Audio-cmn', manusia], ...(relawan ? [['rekaman Lingua Libre', relawan]] : [])];
+const angka = [['pola', pola.length], ['kalimat Tatoeba', tat.length], ['terjemahan AI untuk kalimat Tatoeba', tatAI.length], ['kalimat hsk-sentences-audio', kalimat.length - tat.length], ['rekaman Audio-cmn', manusia], ...(relawan ? [['rekaman Lingua Libre', relawan]] : [])];
 periksa('angka di halaman Sumber dan SUMBER.md sesuai data', hal.flatMap(([f, isi]) => angka.filter(([x, n]) => !isi.includes(x === 'pola' ? `${n} pola` : ribu(n))).map(([x, n]) => `${f}: ${x} seharusnya ${ribu(n)}`)));
 
 // ── data sudah dibangun ulang dari materi ──

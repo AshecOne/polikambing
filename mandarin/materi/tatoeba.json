@@ -13067,5 +13067,1301 @@
 "zh": "那是一座塔。",
 "id": "Itu menara.",
 "disunting": false
+},
+{
+"level": 2,
+"cmn_id": "400323",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "有的人是好的，有的人是坏的。",
+"id": "Ada orang yang baik, ada orang yang jahat."
+},
+{
+"level": 4,
+"cmn_id": "1662245",
+"cmn_user": "vicch",
+"kind": "ai",
+"zh": "给我留点冰激凌。",
+"id": "Sisakan sedikit es krim untukku."
+},
+{
+"level": 3,
+"cmn_id": "10062414",
+"cmn_user": "slo_oth",
+"kind": "ai",
+"zh": "我们没有冰激凌。",
+"id": "Kami tidak punya es krim."
+},
+{
+"level": 6,
+"cmn_id": "2444507",
+"cmn_user": "fenfang557",
+"kind": "ai",
+"zh": "你认为电子书会取代纸质书吗？",
+"id": "Menurutmu, apakah buku elektronik akan menggantikan buku cetak?"
+},
+{
+"level": 3,
+"cmn_id": "430661",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "把勺子给我。",
+"id": "Berikan sendoknya kepadaku."
+},
+{
+"level": 3,
+"cmn_id": "466234",
+"cmn_user": "fucongcong",
+"kind": "ai",
+"zh": "少了一把勺子。",
+"id": "Kurang satu sendok."
+},
+{
+"level": 4,
+"cmn_id": "10011700",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "在植物园里可以找到很多奇怪植物。",
+"id": "Di kebun raya bisa ditemukan banyak tumbuhan aneh."
+},
+{
+"level": 4,
+"cmn_id": "8686664",
+"cmn_user": "crescat",
+"kind": "ai",
+"zh": "他拿着一个装满了苹果的袋子。",
+"id": "Dia membawa kantong yang penuh berisi apel."
+},
+{
+"level": 4,
+"cmn_id": "1390698",
+"cmn_user": "sysko",
+"kind": "ai",
+"zh": "我在看南京到上海的动车，第一趟太早了，第三趟有点晚。",
+"id": "Aku sedang melihat jadwal kereta cepat dari Nanjing ke Shanghai; yang pertama terlalu pagi, yang ketiga agak terlambat."
+},
+{
+"level": 4,
+"cmn_id": "1423977",
+"cmn_user": "asosan",
+"kind": "ai",
+"zh": "我需要换乘吗?",
+"id": "Apakah aku perlu ganti kendaraan?"
+},
+{
+"level": 4,
+"cmn_id": "13938476",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "嗯，对，有时候会这样。",
+"id": "Hmm, betul, kadang-kadang memang begitu."
+},
+{
+"level": 4,
+"cmn_id": "13541223",
+"cmn_user": "LeviHighway",
+"kind": "ai",
+"zh": "嗯！好甜啊。",
+"id": "Hmm! Manis sekali."
+},
+{
+"level": 5,
+"cmn_id": "13967322",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "我把我的旧车挂到网购平台上卖掉了。",
+"id": "Mobil lamaku kupasang di situs belanja daring dan sudah terjual."
+},
+{
+"level": 5,
+"cmn_id": "8574653",
+"cmn_user": "slo_oth",
+"kind": "ai",
+"zh": "用纸巾把那口锅擦干。",
+"id": "Lap panci itu sampai kering dengan tisu."
+},
+{
+"level": 4,
+"cmn_id": "718390",
+"cmn_user": "egg0073",
+"kind": "ai",
+"zh": "啊，真棒！",
+"id": "Wah, hebat sekali!"
+},
+{
+"level": 2,
+"cmn_id": "13938590",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "啊，对！",
+"id": "Oh, benar!"
+},
+{
+"level": 5,
+"cmn_id": "7841398",
+"cmn_user": "basilhan",
+"kind": "ai",
+"zh": "他重考也没及格。",
+"id": "Dia mengulang ujian, tetapi tetap tidak lulus."
+},
+{
+"level": 4,
+"cmn_id": "464938",
+"cmn_user": "fucongcong",
+"kind": "ai",
+"zh": "他不吃生鱼。",
+"id": "Dia tidak makan ikan mentah."
+},
+{
+"level": 4,
+"cmn_id": "1084420",
+"cmn_user": "shanghainese",
+"kind": "ai",
+"zh": "我们吃生鱼。",
+"id": "Kami makan ikan mentah."
+},
+{
+"level": 4,
+"cmn_id": "1426571",
+"cmn_user": "sadhen",
+"kind": "ai",
+"zh": "他有幽默感。",
+"id": "Dia punya selera humor."
+},
+{
+"level": 4,
+"cmn_id": "1241264",
+"cmn_user": "tsayng",
+"kind": "ai",
+"zh": "你的方向感很好。",
+"id": "Kepekaan arahmu bagus."
+},
+{
+"level": 4,
+"cmn_id": "5829620",
+"cmn_user": "verdastelo9604",
+"kind": "ai",
+"zh": "你指的是哪个？",
+"id": "Yang kamu maksud yang mana?"
+},
+{
+"level": 5,
+"cmn_id": "1776587",
+"cmn_user": "sadhen",
+"kind": "ai",
+"zh": "他的长相与年龄不符。",
+"id": "Penampilannya tidak sesuai dengan umurnya."
+},
+{
+"level": 5,
+"cmn_id": "1408089",
+"cmn_user": "wangzi0921",
+"kind": "ai",
+"zh": "这个故事与事实不符。",
+"id": "Cerita ini tidak sesuai dengan kenyataan."
+},
+{
+"level": 5,
+"cmn_id": "1873022",
+"cmn_user": "sadhen",
+"kind": "ai",
+"zh": "海滩是一个供孩子们玩乐的理想场所。",
+"id": "Pantai adalah tempat yang ideal bagi anak-anak untuk bermain."
+},
+{
+"level": 5,
+"cmn_id": "1350314",
+"cmn_user": "vicch",
+"kind": "ai",
+"zh": "我花了两倍的价钱买下这本二手书。",
+"id": "Aku membeli buku bekas ini dengan harga dua kali lipat."
+},
+{
+"level": 5,
+"cmn_id": "7771903",
+"cmn_user": "jiangche",
+"kind": "ai",
+"zh": "妇女也是人。",
+"id": "Perempuan juga manusia."
+},
+{
+"level": 5,
+"cmn_id": "5094817",
+"cmn_user": "Jin_Dehong",
+"kind": "ai",
+"zh": "国际妇女节快乐！",
+"id": "Selamat Hari Perempuan Internasional!"
+},
+{
+"level": 5,
+"cmn_id": "1515376",
+"cmn_user": "sysko",
+"kind": "ai",
+"zh": "我下班了，改天聊。",
+"id": "Aku sudah selesai kerja, lain hari kita mengobrol lagi."
+},
+{
+"level": 5,
+"cmn_id": "13947170",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "哈哈哈。",
+"id": "Ha ha ha."
+},
+{
+"level": 5,
+"cmn_id": "1372495",
+"cmn_user": "sadhen",
+"kind": "ai",
+"zh": "猴子爬上了树。",
+"id": "Monyet itu memanjat pohon."
+},
+{
+"level": 5,
+"cmn_id": "5576806",
+"cmn_user": "verdastelo9604",
+"kind": "ai",
+"zh": "猴子喜欢香蕉。",
+"id": "Monyet suka pisang."
+},
+{
+"level": 5,
+"cmn_id": "9475761",
+"cmn_user": "jin1",
+"kind": "ai",
+"zh": "这些废墟年代久远。",
+"id": "Puing-puing ini sudah sangat tua."
+},
+{
+"level": 5,
+"cmn_id": "13527708",
+"cmn_user": "LeviHighway",
+"kind": "ai",
+"zh": "客服很出色。",
+"id": "Layanan pelanggannya bagus sekali."
+},
+{
+"level": 5,
+"cmn_id": "6822541",
+"cmn_user": "basilhan",
+"kind": "ai",
+"zh": "他总是挑别人的毛病。",
+"id": "Dia selalu mencari-cari kekurangan orang lain."
+},
+{
+"level": 5,
+"cmn_id": "13891940",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "方格纸每行之间的间隙可以拿来标拼音或者振假名。",
+"id": "Celah di antara baris kertas kotak-kotak bisa dipakai untuk menulis pinyin atau furigana."
+},
+{
+"level": 5,
+"cmn_id": "806397",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "我也有权讲话。",
+"id": "Aku juga berhak bicara."
+},
+{
+"level": 5,
+"cmn_id": "9970060",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "萨米上传了图片。",
+"id": "Sami mengunggah gambar."
+},
+{
+"level": 5,
+"cmn_id": "10062383",
+"cmn_user": "slo_oth",
+"kind": "ai",
+"zh": "应届毕业生的身份很重要。",
+"id": "Status sebagai lulusan baru itu sangat penting."
+},
+{
+"level": 6,
+"cmn_id": "333432",
+"cmn_user": "fucongcong",
+"kind": "ai",
+"zh": "学生不该忽略自己的身份。",
+"id": "Murid tidak seharusnya melupakan kedudukannya."
+},
+{
+"level": 6,
+"cmn_id": "11480352",
+"cmn_user": "Aphima",
+"kind": "ai",
+"zh": "2023年的生肖是兔！ 兔年吉祥。 新年快乐。",
+"id": "Shio tahun 2023 adalah kelinci! Semoga tahun kelinci membawa berkah. Selamat tahun baru."
+},
+{
+"level": 6,
+"cmn_id": "9803366",
+"cmn_user": "Ivanovb",
+"kind": "ai",
+"zh": "中国各个省份经济运行情况如何？",
+"id": "Bagaimana keadaan ekonomi di tiap provinsi di Tiongkok?"
+},
+{
+"level": 5,
+"cmn_id": "766469",
+"cmn_user": "Vortarulo",
+"kind": "ai",
+"zh": "我时差还没倒过来呢。",
+"id": "Jet lag-ku masih belum hilang."
+},
+{
+"level": 5,
+"cmn_id": "886474",
+"cmn_user": "U2FS",
+"kind": "ai",
+"zh": "洋桃很适合作为甜品装饰。",
+"id": "Belimbing cocok sekali untuk hiasan hidangan penutup."
+},
+{
+"level": 5,
+"cmn_id": "1966368",
+"cmn_user": "iMaple",
+"kind": "ai",
+"zh": "好好学习，天天向上。",
+"id": "Belajarlah yang rajin, tiap hari makin maju."
+},
+{
+"level": 5,
+"cmn_id": "4760165",
+"cmn_user": "ryanwoo",
+"kind": "ai",
+"zh": "他们在相册里面加了些图片。",
+"id": "Mereka menambahkan beberapa gambar ke dalam album foto."
+},
+{
+"level": 6,
+"cmn_id": "3709354",
+"cmn_user": "trieuho",
+"kind": "ai",
+"zh": "他穿衣服一向很随便，颜色、样式都无所谓。",
+"id": "Dia tidak pernah pilih-pilih soal baju, warna dan modelnya apa saja boleh."
+},
+{
+"level": 6,
+"cmn_id": "717276",
+"cmn_user": "serendipity42",
+"kind": "ai",
+"zh": "这件衣服样式倒是挺好，就是贵了点儿。",
+"id": "Model baju ini sebenarnya cukup bagus, cuma agak mahal."
+},
+{
+"level": 5,
+"cmn_id": "390828",
+"cmn_user": "fucongcong",
+"kind": "ai",
+"zh": "我会把这本书邮寄出去。",
+"id": "Aku akan mengirim buku ini lewat pos."
+},
+{
+"level": 5,
+"cmn_id": "437296",
+"cmn_user": "fucongcong",
+"kind": "ai",
+"zh": "我运气很好。",
+"id": "Aku sangat beruntung."
+},
+{
+"level": 5,
+"cmn_id": "10022994",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "很显然我今天运气不好。",
+"id": "Jelas sekali hari ini aku sedang sial."
+},
+{
+"level": 6,
+"cmn_id": "2690853",
+"cmn_user": "sadhen",
+"kind": "ai",
+"zh": "滑完雪后，我发现我食欲大增。",
+"id": "Selesai main ski, nafsu makanku jadi bertambah besar."
+},
+{
+"level": 5,
+"cmn_id": "2279122",
+"cmn_user": "aruhito",
+"kind": "ai",
+"zh": "可惜电话占线。",
+"id": "Sayangnya teleponnya sedang sibuk."
+},
+{
+"level": 5,
+"cmn_id": "334129",
+"cmn_user": "fucongcong",
+"kind": "ai",
+"zh": "他着凉了。",
+"id": "Dia masuk angin."
+},
+{
+"level": 5,
+"cmn_id": "782170",
+"cmn_user": "fucongcong",
+"kind": "ai",
+"zh": "小心不要着凉。",
+"id": "Hati-hati, jangan sampai masuk angin."
+},
+{
+"level": 5,
+"cmn_id": "9959297",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "这药可以止痛。",
+"id": "Obat ini bisa menghilangkan rasa sakit."
+},
+{
+"level": 5,
+"cmn_id": "13883721",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "泪水止不住地流。",
+"id": "Air matanya mengalir tak terbendung."
+},
+{
+"level": 5,
+"cmn_id": "13259085",
+"cmn_user": "mimosawang",
+"kind": "ai",
+"zh": "我每星期去健身中心二至三次。",
+"id": "Aku ke pusat kebugaran dua sampai tiga kali seminggu."
+},
+{
+"level": 5,
+"cmn_id": "5292714",
+"cmn_user": "xjjAstrus",
+"kind": "ai",
+"zh": "你的行李超重了。",
+"id": "Kopermu kelebihan berat."
+},
+{
+"level": 5,
+"cmn_id": "10538606",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "我们超时了。",
+"id": "Waktu kita sudah lewat."
+},
+{
+"level": 5,
+"cmn_id": "1735516",
+"cmn_user": "sadhen",
+"kind": "ai",
+"zh": "你可以使用旅馆的游泳池。",
+"id": "Kamu boleh memakai kolam renang hotel."
+},
+{
+"level": 5,
+"cmn_id": "689260",
+"cmn_user": "hsuan07",
+"kind": "ai",
+"zh": "请帮我递下盐。",
+"id": "Tolong ambilkan garam."
+},
+{
+"level": 5,
+"cmn_id": "10635227",
+"cmn_user": "gumblex",
+"kind": "ai",
+"zh": "这个问题的根本原因广为人知。",
+"id": "Penyebab utama masalah ini sudah diketahui banyak orang."
+},
+{
+"level": 5,
+"cmn_id": "528056",
+"cmn_user": "biglion",
+"kind": "ai",
+"zh": "据广播里讲，明天会下雪。",
+"id": "Menurut siaran radio, besok turun salju."
+},
+{
+"level": 5,
+"cmn_id": "876544",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "我的家与他的隔着一条江。",
+"id": "Rumahku dan rumahnya dipisahkan oleh sebuah sungai."
+},
+{
+"level": 5,
+"cmn_id": "9770201",
+"cmn_user": "Ivanovb",
+"kind": "ai",
+"zh": "你的申请批下来了吗?",
+"id": "Apakah permohonanmu sudah disetujui?"
+},
+{
+"level": 5,
+"cmn_id": "10021329",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "标准汉语又称普通话。",
+"id": "Bahasa Mandarin baku disebut juga Putonghua."
+},
+{
+"level": 5,
+"cmn_id": "8750754",
+"cmn_user": "cxpadonis",
+"kind": "ai",
+"zh": "她称自己为业余爱好者。",
+"id": "Dia menyebut dirinya penggemar amatir."
+},
+{
+"level": 3,
+"cmn_id": "3538041",
+"cmn_user": "trieuho",
+"kind": "ai",
+"zh": "我只写了两行。",
+"id": "Aku hanya menulis dua baris."
+},
+{
+"level": 3,
+"cmn_id": "12785087",
+"cmn_user": "DaoSeng",
+"kind": "ai",
+"zh": "我干这一行已经很久了。",
+"id": "Aku sudah lama bekerja di bidang ini."
+},
+{
+"level": 5,
+"cmn_id": "1694979",
+"cmn_user": "sadhen",
+"kind": "ai",
+"zh": "他老婆很有才。",
+"id": "Istrinya sangat berbakat."
+},
+{
+"level": 5,
+"cmn_id": "3709261",
+"cmn_user": "trieuho",
+"kind": "ai",
+"zh": "由此可见，她是很有前途的电影演员。",
+"id": "Dari sini terlihat bahwa dia aktris film yang punya masa depan cerah."
+},
+{
+"level": 6,
+"cmn_id": "1691796",
+"cmn_user": "sadhen",
+"kind": "ai",
+"zh": "有些事情，人们喜欢避而不谈。",
+"id": "Ada hal-hal yang orang lebih suka hindari dan tidak bicarakan."
+},
+{
+"level": 6,
+"cmn_id": "14062741",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "这本书有平装书版本的吗？",
+"id": "Apakah buku ini ada versi sampul tipisnya?"
+},
+{
+"level": 6,
+"cmn_id": "375323",
+"cmn_user": "fucongcong",
+"kind": "ai",
+"zh": "农民在春天播种。",
+"id": "Petani menabur benih di musim semi."
+},
+{
+"level": 6,
+"cmn_id": "8650113",
+"cmn_user": "crescat",
+"kind": "ai",
+"zh": "你的能力肯定不止这么点吧?",
+"id": "Kemampuanmu pasti lebih dari ini, kan?"
+},
+{
+"level": 6,
+"cmn_id": "9958310",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "伤口流血不止。",
+"id": "Lukanya terus mengeluarkan darah."
+},
+{
+"level": 6,
+"cmn_id": "407225",
+"cmn_user": "fucongcong",
+"kind": "ai",
+"zh": "请给我们两把刀和四把叉。",
+"id": "Tolong beri kami dua pisau dan empat garpu."
+},
+{
+"level": 6,
+"cmn_id": "9953320",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "今年黑森林产出的葡萄酒很少。",
+"id": "Tahun ini anggur yang dihasilkan di Hutan Hitam sangat sedikit."
+},
+{
+"level": 6,
+"cmn_id": "1395004",
+"cmn_user": "mtdot",
+"kind": "ai",
+"zh": "他在上个景气时期炒股攒下了一笔钱。",
+"id": "Pada masa ekonomi sedang bagus dulu, dia mengumpulkan banyak uang dari bermain saham."
+},
+{
+"level": 6,
+"cmn_id": "1778278",
+"cmn_user": "sadhen",
+"kind": "ai",
+"zh": "我想撤回我之前的陈述。",
+"id": "Aku ingin menarik kembali pernyataanku tadi."
+},
+{
+"level": 6,
+"cmn_id": "11833490",
+"cmn_user": "DaoSeng",
+"kind": "ai",
+"zh": "他也出力了。",
+"id": "Dia juga ikut berusaha."
+},
+{
+"level": 6,
+"cmn_id": "6321891",
+"cmn_user": "yuiyu",
+"kind": "ai",
+"zh": "习惯一代代传承下来。",
+"id": "Kebiasaan ini diwariskan dari generasi ke generasi."
+},
+{
+"level": 6,
+"cmn_id": "1328170",
+"cmn_user": "vicch",
+"kind": "ai",
+"zh": "我们应当把文化传承到下一代。",
+"id": "Kita harus mewariskan kebudayaan kepada generasi berikutnya."
+},
+{
+"level": 6,
+"cmn_id": "14116466",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "你看动漫吗？",
+"id": "Kamu menonton anime?"
+},
+{
+"level": 6,
+"cmn_id": "10245920",
+"cmn_user": "ryq1212",
+"kind": "ai",
+"zh": "日本动漫在全世界都很流行。",
+"id": "Anime dan komik Jepang populer di seluruh dunia."
+},
+{
+"level": 6,
+"cmn_id": "13942571",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "都市文化对年轻一代来说很有吸引力。",
+"id": "Budaya kota besar sangat menarik bagi generasi muda."
+},
+{
+"level": 6,
+"cmn_id": "13564328",
+"cmn_user": "LeviHighway",
+"kind": "ai",
+"zh": "那是世界上最大的都市之一。",
+"id": "Itu salah satu kota terbesar di dunia."
+},
+{
+"level": 6,
+"cmn_id": "2031423",
+"cmn_user": "ydcok",
+"kind": "ai",
+"zh": "这鱼没毒。",
+"id": "Ikan ini tidak beracun."
+},
+{
+"level": 6,
+"cmn_id": "1737985",
+"cmn_user": "sadhen",
+"kind": "ai",
+"zh": "放飞鸟儿。",
+"id": "Lepaskan burung itu terbang."
+},
+{
+"level": 6,
+"cmn_id": "334102",
+"cmn_user": "fucongcong",
+"kind": "ai",
+"zh": "水结冰后成为固体。",
+"id": "Setelah membeku, air menjadi benda padat."
+},
+{
+"level": 6,
+"cmn_id": "10207138",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "寒冬来临。",
+"id": "Musim dingin yang menggigit telah tiba."
+},
+{
+"level": 6,
+"cmn_id": "7774428",
+"cmn_user": "jiangche",
+"kind": "ai",
+"zh": "她48岁怀上了孩子，所有人都目瞪口呆。",
+"id": "Dia hamil pada umur 48, semua orang sampai melongo."
+},
+{
+"level": 6,
+"cmn_id": "8938624",
+"cmn_user": "crescat",
+"kind": "ai",
+"zh": "日本是个四面环海的国家。",
+"id": "Jepang adalah negara yang dikelilingi laut dari empat sisi."
+},
+{
+"level": 6,
+"cmn_id": "3667819",
+"cmn_user": "inkarl",
+"kind": "ai",
+"zh": "长野以46票对42票击败了盐湖城。",
+"id": "Nagano mengalahkan Salt Lake City dengan 46 suara lawan 42 suara."
+},
+{
+"level": 6,
+"cmn_id": "332919",
+"cmn_user": "fucongcong",
+"kind": "ai",
+"zh": "国际货币基金组织不考虑再借款给该国。",
+"id": "Dana Moneter Internasional tidak mempertimbangkan untuk meminjami negara itu lagi."
+},
+{
+"level": 6,
+"cmn_id": "10081664",
+"cmn_user": "ColawithIce",
+"kind": "ai",
+"zh": "做事千万别过于急切，把事情搞砸了。",
+"id": "Jangan terlalu terburu-buru, nanti malah berantakan."
+},
+{
+"level": 6,
+"cmn_id": "9577590",
+"cmn_user": "jin1",
+"kind": "ai",
+"zh": "与人分享的喜悦是加倍的。",
+"id": "Kebahagiaan yang dibagi dengan orang lain menjadi berlipat ganda."
+},
+{
+"level": 6,
+"cmn_id": "9432350",
+"cmn_user": "BobbyLee",
+"kind": "ai",
+"zh": "我的手表很精准。",
+"id": "Jam tanganku sangat tepat."
+},
+{
+"level": 6,
+"cmn_id": "334614",
+"cmn_user": "fucongcong",
+"kind": "ai",
+"zh": "“酒水免费吗？”“仅女士而已。”",
+"id": "“Minumannya gratis?” “Hanya untuk perempuan.”"
+},
+{
+"level": 6,
+"cmn_id": "10895470",
+"cmn_user": "xjjAstrus",
+"kind": "ai",
+"zh": "你空闲的时候一般做些什么？",
+"id": "Biasanya kamu melakukan apa waktu senggang?"
+},
+{
+"level": 6,
+"cmn_id": "11264803",
+"cmn_user": "asuliu",
+"kind": "ai",
+"zh": "我空闲时经常听音乐。",
+"id": "Waktu senggang aku sering mendengarkan musik."
+},
+{
+"level": 6,
+"cmn_id": "14038495",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "“你这个本子哪里买的？”“网上买的。”“链接发我。”",
+"id": "“Bukumu ini beli di mana?” “Beli di internet.” “Kirimi aku tautannya.”"
+},
+{
+"level": 6,
+"cmn_id": "10734052",
+"cmn_user": "megamanenm",
+"kind": "ai",
+"zh": "不要点击那个链接。",
+"id": "Jangan klik tautan itu."
+},
+{
+"level": 6,
+"cmn_id": "14116460",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "蛋糕上聚集了一大群蚂蚁。",
+"id": "Segerombolan besar semut mengerumuni kue itu."
+},
+{
+"level": 6,
+"cmn_id": "9810297",
+"cmn_user": "Ivanovb",
+"kind": "ai",
+"zh": "蚂蚁有几条腿？",
+"id": "Semut punya berapa kaki?"
+},
+{
+"level": 6,
+"cmn_id": "13976070",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "听得见吗？我的麦克风有问题吗？",
+"id": "Suaraku terdengar? Apakah mikrofonku bermasalah?"
+},
+{
+"level": 6,
+"cmn_id": "346828",
+"cmn_user": "fucongcong",
+"kind": "ai",
+"zh": "我买了两件棉质衬衫。",
+"id": "Aku membeli dua kemeja katun."
+},
+{
+"level": 6,
+"cmn_id": "13942530",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "我三周前买了辆摩托车。",
+"id": "Tiga minggu lalu aku membeli sepeda motor."
+},
+{
+"level": 6,
+"cmn_id": "1235599",
+"cmn_user": "sunnywqing",
+"kind": "ai",
+"zh": "她骑摩托车的技术不错！",
+"id": "Dia pandai naik sepeda motor!"
+},
+{
+"level": 6,
+"cmn_id": "5983686",
+"cmn_user": "verdastelo9604",
+"kind": "ai",
+"zh": "她在那地方待了片刻。",
+"id": "Dia tinggal sejenak di tempat itu."
+},
+{
+"level": 6,
+"cmn_id": "453758",
+"cmn_user": "peipei",
+"kind": "ai",
+"zh": "犹豫了片刻之后，他把书放在了桌子上。",
+"id": "Setelah ragu sejenak, dia meletakkan buku itu di meja."
+},
+{
+"level": 6,
+"cmn_id": "8914627",
+"cmn_user": "fresky",
+"kind": "ai",
+"zh": "二的平方等于四。",
+"id": "Dua kuadrat sama dengan empat."
+},
+{
+"level": 6,
+"cmn_id": "670014",
+"cmn_user": "U2FS",
+"kind": "ai",
+"zh": "消防队员把火扑灭了。",
+"id": "Petugas pemadam kebakaran memadamkan api itu."
+},
+{
+"level": 6,
+"cmn_id": "2029452",
+"cmn_user": "ydcok",
+"kind": "ai",
+"zh": "她声调突然变了。",
+"id": "Nada suaranya tiba-tiba berubah."
+},
+{
+"level": 6,
+"cmn_id": "846538",
+"cmn_user": "kooler",
+"kind": "ai",
+"zh": "1000美元是个大数目。",
+"id": "Seribu dolar AS itu jumlah yang besar."
+},
+{
+"level": 6,
+"cmn_id": "1516225",
+"cmn_user": "gonnastop",
+"kind": "ai",
+"zh": "水流不是很急。",
+"id": "Aliran airnya tidak terlalu deras."
+},
+{
+"level": 6,
+"cmn_id": "431605",
+"cmn_user": "aliene",
+"kind": "ai",
+"zh": "他虽年轻，但十分英明。",
+"id": "Meskipun masih muda, dia sangat bijaksana."
+},
+{
+"level": 6,
+"cmn_id": "12569608",
+"cmn_user": "lnvq",
+"kind": "ai",
+"zh": "大错特错。",
+"id": "Salah besar."
+},
+{
+"level": 6,
+"cmn_id": "10021235",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "她从姜黄里提取美丽色彩。",
+"id": "Dia mengekstrak warna yang indah dari kunyit."
+},
+{
+"level": 6,
+"cmn_id": "420758",
+"cmn_user": "sysko",
+"kind": "ai",
+"zh": "外甥今年考大学少了几分没有考进重点大学。",
+"id": "Keponakanku ikut ujian masuk universitas tahun ini, kurang beberapa poin sehingga tidak masuk universitas unggulan."
+},
+{
+"level": 6,
+"cmn_id": "1416192",
+"cmn_user": "sadhen",
+"kind": "ai",
+"zh": "春天，万物复苏。",
+"id": "Di musim semi, segalanya hidup kembali."
+},
+{
+"level": 6,
+"cmn_id": "1324904",
+"cmn_user": "vicch",
+"kind": "ai",
+"zh": "细菌微小到无法用肉眼看到。",
+"id": "Bakteri begitu kecil sampai tidak bisa dilihat dengan mata telanjang."
+},
+{
+"level": 6,
+"cmn_id": "10073021",
+"cmn_user": "slo_oth",
+"kind": "ai",
+"zh": "吸血鬼有味觉吗？",
+"id": "Apakah vampir punya indra pengecap?"
+},
+{
+"level": 6,
+"cmn_id": "6172557",
+"cmn_user": "yuiyu",
+"kind": "ai",
+"zh": "请把这份文档复印五遍。",
+"id": "Tolong fotokopi dokumen ini lima kali."
+},
+{
+"level": 6,
+"cmn_id": "2319014",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "你们两个误了我一生。",
+"id": "Kalian berdua merusak seluruh hidupku."
+},
+{
+"level": 6,
+"cmn_id": "4282937",
+"cmn_user": "notabene",
+"kind": "ai",
+"zh": "我觉得我是误删了这个文件。",
+"id": "Sepertinya aku salah menghapus berkas ini."
+},
+{
+"level": 6,
+"cmn_id": "1416201",
+"cmn_user": "sadhen",
+"kind": "ai",
+"zh": "我下线了。",
+"id": "Aku offline dulu, ya."
+},
+{
+"level": 6,
+"cmn_id": "8835114",
+"cmn_user": "crescat",
+"kind": "ai",
+"zh": "大象是如今现存的陆生动物里最大的。",
+"id": "Gajah adalah hewan darat terbesar yang masih ada sekarang."
+},
+{
+"level": 6,
+"cmn_id": "9012189",
+"cmn_user": "jacintoo",
+"kind": "ai",
+"zh": "你们有现货吗？",
+"id": "Kalian punya barang yang siap kirim?"
+},
+{
+"level": 6,
+"cmn_id": "346481",
+"cmn_user": "fucongcong",
+"kind": "ai",
+"zh": "仅限外用。",
+"id": "Hanya untuk pemakaian luar."
+},
+{
+"level": 6,
+"cmn_id": "4759994",
+"cmn_user": "ryanwoo",
+"kind": "ai",
+"zh": "我打心底里感激你。",
+"id": "Aku berterima kasih kepadamu dari lubuk hati."
+},
+{
+"level": 6,
+"cmn_id": "13911082",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "你有胸痛吗？",
+"id": "Apakah dadamu sakit?"
+},
+{
+"level": 6,
+"cmn_id": "374905",
+"cmn_user": "sysko",
+"kind": "ai",
+"zh": "你的血型是什么？",
+"id": "Golongan darahmu apa?"
+},
+{
+"level": 6,
+"cmn_id": "777614",
+"cmn_user": "eastasiastudent",
+"kind": "ai",
+"zh": "由于全球气候变暖，城市可能被完全地淹没。",
+"id": "Karena pemanasan global, kota-kota mungkin akan tenggelam seluruhnya."
+},
+{
+"level": 6,
+"cmn_id": "1785877",
+"cmn_user": "sadhen",
+"kind": "ai",
+"zh": "小心那野狗！",
+"id": "Hati-hati dengan anjing liar itu!"
+},
+{
+"level": 6,
+"cmn_id": "4267391",
+"cmn_user": "notabene",
+"kind": "ai",
+"zh": "他个不高，但很有劲。",
+"id": "Badannya tidak tinggi, tetapi dia kuat sekali."
+},
+{
+"level": 6,
+"cmn_id": "619799",
+"cmn_user": "sysko",
+"kind": "ai",
+"zh": "复制/粘贴是很有用的。",
+"id": "Salin dan tempel itu sangat berguna."
+},
+{
+"level": 6,
+"cmn_id": "2567436",
+"cmn_user": "fenfang557",
+"kind": "ai",
+"zh": "明天天气晴转阵雨。",
+"id": "Besok cuaca cerah, lalu berubah menjadi hujan sesaat."
+},
+{
+"level": 6,
+"cmn_id": "9987093",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "他教会了他的侄子唱意大利语歌。",
+"id": "Dia mengajari keponakannya menyanyikan lagu berbahasa Italia."
+},
+{
+"level": 6,
+"cmn_id": "2609505",
+"cmn_user": "fenfang557",
+"kind": "ai",
+"zh": "听说适时地补充水分可以预防中暑。",
+"id": "Katanya, minum air pada waktu yang tepat bisa mencegah sengatan panas."
+},
+{
+"level": 6,
+"cmn_id": "924603",
+"cmn_user": "jessie0422",
+"kind": "ai",
+"zh": "吉兰丹是马来西亚半岛的其中一个州。",
+"id": "Kelantan adalah salah satu negara bagian di Semenanjung Malaysia."
+},
+{
+"level": 6,
+"cmn_id": "13976078",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "王强喜欢观看虚拟主播的直播。",
+"id": "Wang Qiang suka menonton siaran langsung streamer virtual."
+},
+{
+"level": 6,
+"cmn_id": "1454445",
+"cmn_user": "sadhen",
+"kind": "ai",
+"zh": "那个流行歌手自杀了。",
+"id": "Penyanyi pop itu bunuh diri."
+},
+{
+"level": 5,
+"cmn_id": "5630411",
+"cmn_user": "verdastelo9604",
+"kind": "ai",
+"zh": "我觉得我的头要炸了。",
+"id": "Rasanya kepalaku mau meledak."
+},
+{
+"level": 6,
+"cmn_id": "8798294",
+"cmn_user": "crescat",
+"kind": "ai",
+"zh": "那本词典分为两卷。",
+"id": "Kamus itu terbagi menjadi dua jilid."
+},
+{
+"level": 6,
+"cmn_id": "2031444",
+"cmn_user": "ydcok",
+"kind": "ai",
+"zh": "这套全集的第五卷找不到了。",
+"id": "Jilid kelima dari kumpulan karya ini hilang."
+},
+{
+"level": 4,
+"cmn_id": "5670764",
+"cmn_user": "verdastelo9604",
+"kind": "ai",
+"zh": "他把眼镜落在我们这里了。",
+"id": "Kacamatanya tertinggal di tempat kami."
+},
+{
+"level": 4,
+"cmn_id": "4264922",
+"cmn_user": "notabene",
+"kind": "ai",
+"zh": "他把伞落在公交车上了。",
+"id": "Payungnya tertinggal di bus."
+},
+{
+"level": 6,
+"cmn_id": "5091292",
+"cmn_user": "mirrorvan",
+"kind": "ai",
+"zh": "我没料到会有问题。",
+"id": "Aku tidak menduga akan ada masalah."
+},
+{
+"level": 5,
+"cmn_id": "993772",
+"cmn_user": "leoyzy",
+"kind": "ai",
+"zh": "地球绕着太阳转。",
+"id": "Bumi berputar mengelilingi matahari."
+},
+{
+"level": 5,
+"cmn_id": "503197",
+"cmn_user": "fucongcong",
+"kind": "ai",
+"zh": "世界不是围着你转的。",
+"id": "Dunia tidak berputar mengelilingi kamu."
+},
+{
+"level": 5,
+"cmn_id": "14132505",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "3乘5等于15。",
+"id": "3 dikali 5 sama dengan 15."
+},
+{
+"level": 5,
+"cmn_id": "1738294",
+"cmn_user": "sadhen",
+"kind": "ai",
+"zh": "6乘以4是多少?",
+"id": "6 dikali 4 berapa?"
+},
+{
+"level": 6,
+"cmn_id": "2367562",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "这倒是事实。",
+"id": "Ini memang kenyataan."
+},
+{
+"level": 6,
+"cmn_id": "13944353",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "得了吧。",
+"id": "Sudahlah."
+},
+{
+"level": 6,
+"cmn_id": "1957391",
+"cmn_user": "fercheung",
+"kind": "ai",
+"zh": "美国有两大政党，一是较为保守的共和党，一是较为自由的民主党。",
+"id": "Amerika Serikat punya dua partai besar: Partai Republik yang relatif konservatif dan Partai Demokrat yang relatif liberal."
+},
+{
+"level": 6,
+"cmn_id": "3401273",
+"cmn_user": "GlossaMatik",
+"kind": "ai",
+"zh": "公元前七千年发生了很多重要的历史事件。",
+"id": "Pada tahun 7000 sebelum Masehi terjadi banyak peristiwa sejarah penting."
+},
+{
+"level": 6,
+"cmn_id": "4267305",
+"cmn_user": "notabene",
+"kind": "ai",
+"zh": "你妹妹看上去那么高贵，就像是个公主一样。",
+"id": "Adikmu terlihat anggun sekali, seperti seorang putri."
+},
+{
+"level": 6,
+"cmn_id": "1350313",
+"cmn_user": "vicch",
+"kind": "ai",
+"zh": "你是我的公主。",
+"id": "Kamu adalah putriku."
+},
+{
+"level": 6,
+"cmn_id": "2081730",
+"cmn_user": "sadhen",
+"kind": "ai",
+"zh": "他就是那种人，别理他。",
+"id": "Dia memang orang seperti itu, jangan digubris."
+},
+{
+"level": 5,
+"cmn_id": "13942561",
+"cmn_user": "jan_OkulaJu",
+"kind": "ai",
+"zh": "她流着泪唱着歌。",
+"id": "Sambil berlinang air mata dia bernyanyi."
 }
 ]
