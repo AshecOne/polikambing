@@ -31,7 +31,7 @@ Semua yang ada di bagian ini belum diperiksa penutur asli.
 - **Terjemahan Indonesia** untuk arti kata, kalimat berjenjang, pola, dan bacaan. Pada Desember 2026 ditambahkan 1.778 terjemahan kalimat hsk-sentences-audio (Claude), supaya lebih banyak kata punya kalimat contoh. Penerjemahnya melihat teks Mandarin; kalimat yang terasa janggal tidak dipakai dan ditandai `x` di `mandarin/materi/kalimat.tsv`.
 - **Glosarium** (`glosarium.tsv`): arti singkat untuk potongan kata di luar silabus.
 - **Penggalan kata dan pinyin** kalimat Tatoeba dan contoh pola: dihitung `bangun_data.py` dengan jieba dan pypinyin, dengan pembetulan untuk aksara berbunyi ganda. Belasan penggalan keliru bawaan hsk-sentences-audio dibetulkan (`RAPI`).
-- **Terjemahan Tatoeba**: 153 disunting (`"disunting": true`). Kalimat Mandarinnya tidak pernah diubah.
+- **Terjemahan Tatoeba**: 165 disunting (`"disunting": true`). Kalimat Mandarinnya tidak pernah diubah.
 - **Kalimat Tatoeba yang dibuang**: 56, dengan alasannya di `"buang"`. Sebabnya: tidak baku, kosakata Taiwan, terjemahan tidak setara, atau penuh nama Jepang. Penilaiannya oleh AI yang membaca keenam level, bukan oleh penutur asli.
 - **Soal pemahaman bacaan** dan **penjelasan pola**.
 - **Audio** dipotong, disamakan kerasnya, dan dipaketkan ulang.
