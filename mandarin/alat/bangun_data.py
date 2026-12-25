@@ -115,6 +115,8 @@ PENGGAL = {  # penggalan yang tidak bisa ditebak dari kekerapan kata saja
     '一只眼看不见': '一/只/眼/看不见', '往回收': '往/回/收', '什么大不了的': '什么/大不了/的', '我得了': '我/得/了',
     '植物园': '植物/园', '幽默感': '幽默/感', '方向感': '方向/感', '广为人知': '广/为人知', '很有才。': '很/有/才/。', '有的人': '有的/人', '用肉眼看到': '用/肉眼/看到',
 }
+# 儿 yang melebur dengan suku di depannya, dan 着 yang berarti berhasil
+LEBUR = {'玩儿': 'wánr', '点儿': 'diǎnr', '快点儿': 'kuàidiǎnr', '一下儿': 'yíxiàr', '好好儿': 'hǎohāor', '睡不着': 'shuìbuzháo'}
 BUNYI = {('鞋带', '散'): 'sǎn', ('刀', '还'): 'huán', ('眼镜', '落'): 'là', ('伞', '落'): 'là', ('两', '卷'): 'juàn', ('五', '卷'): 'juàn', ('擦', '干'): 'gān', ('自己', '为'): 'wéi', ('没', '倒'): 'dǎo', ('太阳', '转'): 'zhuàn', ('你', '转'): 'zhuàn',
     ('两', '行'): 'háng', ('一', '行'): 'háng', ('他', '重'): 'chóng', ('', '啊'): 'ā', ('', '长野'): 'Chángyě'}  # (kata sebelumnya, aksara): bacaan yang benar di sana
 NAMA = re.compile(r'\((nama|kota|ibu kota|negara|provinsi)|^(bahasa|orang|masakan) [A-Z]|^(Jepang|Kanada|Ukraina|Prancis|Jerman|Latvia|Amerika|Gunung|Samudra|Universitas|Sungai)')
@@ -160,7 +162,8 @@ class Pemenggal:
         GANTI = {'我', '你', '他', '她', '它', '我们', '你们', '他们', '她们', '咱们', '大家', '您', '，', '', '到', '就', '也', '都', '还', '又', '可'}
         for i, t in enumerate(T):  # aksara berbunyi ganda yang salah ditebak
             lalu, nanti = (T[i-1]['h'] if i else ''), (T[i+1]['h'] if i+1 < len(T) else '')
-            if (lalu, t['h']) in BUNYI: t['p'] = BUNYI[lalu, t['h']]
+            if t['h'] in LEBUR: t['p'] = LEBUR[t['h']]
+            elif (lalu, t['h']) in BUNYI: t['p'] = BUNYI[lalu, t['h']]
             elif t['h'] == '得': t['p'] = 'de' if lalu not in GANTI else 'dé' if nanti == '了' else 'děi'
             elif t['h'] == '了' and lalu in ('不', '得') and i > 1 and self.kerja(T[i-2]['h']): t['p'] = 'liǎo'   # 来不了
             elif t['h'] == '过': t['p'] = 'guò' if lalu in ('', '，', '。') else 'guo'
