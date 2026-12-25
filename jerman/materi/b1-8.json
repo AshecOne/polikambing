@@ -63,7 +63,7 @@
   {"de": "Alle Bürger müssen das Gesetz achten.", "id": "Semua warga harus menaati hukum.", "extra": ["Burger", "rechten"], "src": "tatoeba:2205819"},
   {"de": "Heute habe ich Heimweh!", "id": "Hari ini aku kangen rumah!", "extra": ["Heimweg", "euch"], "src": "tatoeba:3655147"},
   {"de": "Ich liebe meine Heimat.", "id": "Aku cinta kampung halamanku.", "extra": ["Heirat", "lebe"], "src": "tatoeba:642348"},
-  {"de": "Dafür bin ich nicht zuständig.", "id": "Itu bukan urusan yang jadi wewenangku.", "extra": ["davor", "ständig"], "src": "tatoeba:1223247"},
+  {"de": "Dafür bin ich nicht zuständig.", "id": "Itu bukan wewenangku.", "extra": ["davor", "ständig"], "src": "tatoeba:1223247"},
   {"de": "Mein Pass läuft im Oktober ab.", "id": "Pasporku habis masa berlakunya bulan Oktober.", "extra": ["in", "kauft"], "src": "tatoeba:7456885"},
   {"de": "Kann ich meinen Aufenthalt verlängern?", "id": "Bisakah saya memperpanjang masa tinggal saya?", "extra": ["mein", "verlangen"], "src": "tatoeba:1540557"},
   {"de": "Jeder Mensch hat das Recht auf Freiheit.", "id": "Setiap orang punya hak atas kebebasan.", "extra": ["Freizeit", "jeden"], "src": "tatoeba:12125519"}

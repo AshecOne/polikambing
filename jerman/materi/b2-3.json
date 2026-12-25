@@ -54,7 +54,7 @@
   {"text": "Ich habe sie nicht {0} Liebe geheiratet.", "slots": [{"opts": ["aus", "für", "von", "vor"], "a": 0, "why": "Menikah adalah tindakan yang dipilih secara sadar, dan alasannya sebuah perasaan: aus Liebe."}], "id": "Aku menikahinya bukan karena cinta.", "src": "tatoeba:9451616"},
   {"text": "Sie leidet {0} Osteoporose.", "slots": [{"opts": ["an", "auf", "von", "über"], "a": 0, "why": "Preposisi tetapnya untuk penyakit: leiden an + Dativ."}], "id": "Dia menderita osteoporosis.", "src": "tatoeba:10178093"},
   {"text": "Das Kleid besteht {0} einem dünnen Stoff.", "slots": [{"opts": ["an", "aus", "mit", "von"], "a": 1, "why": "Terbuat atau terdiri dari sesuatu = bestehen aus + Dativ."}], "id": "Gaun itu terbuat dari kain tipis.", "src": "tatoeba:734534"},
-  {"text": "Sie freute sich {0}, mit ihm Tischtennis zu spielen.", "slots": [{"opts": ["daran", "darauf", "darum", "davon"], "a": 1, "why": "Menantikan sesuatu = sich freuen auf. Karena yang menyusul kalimat dengan zu, bentuknya darauf."}], "id": "Dia tidak sabar ingin main tenis meja dengannya.", "src": "tatoeba:12406863"}
+  {"text": "Sie freute sich {0}, mit ihm Tischtennis zu spielen.", "slots": [{"opts": ["danach", "darauf", "darum", "davon"], "a": 1, "why": "Menantikan sesuatu = sich freuen auf. Karena yang menyusul kalimat dengan zu, bentuknya darauf."}], "id": "Dia tidak sabar ingin main tenis meja dengannya.", "src": "tatoeba:12406863"}
 ],
 "hoeren": [
   {"de": "Ich bin aus Neugier dahin gegangen.", "id": "Aku pergi ke sana karena penasaran.", "extra": ["auf", "daheim"], "src": "tatoeba:2056269"},
