@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import type { Soal } from '../inti/soal';
 import type { Jawab } from '../inti/tesjalan';
+import { alamatGambar, namaGambar } from '../inti/gambar';
 import { sfx } from '../inti/bunyi';
 import { acak } from '../inti/util';
 import { fokuskan } from '../ui/Dasar';
@@ -21,12 +22,12 @@ export function IsiSoal({ x, no, j, isi, sisa = 0, dengar }: { x: Soal; no: numb
     if (ke < 0) return;
     e.preventDefault(); pilih(ke); (e.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('[role=radio]')[ke]?.focus();
   };
-  return <section class="kuis"><h1 class="t2" tabIndex={-1} ref={fokuskan}>{no}. {x.perintah}</h1>
+  return <section class={`kuis ${x.j === 'pilih' && x.isi[0].g ? 'bgb' : ''}`}><h1 class="t2" tabIndex={-1} ref={fokuskan}>{no}. {x.perintah}</h1>
     {bunyi && <div class="bigspk"><button class="spk" disabled={!sisa} onClick={dengar} aria-label="Dengarkan lagi"><svg viewBox="0 0 26 26"><path d="M4 10v6h4l6 5V5L8 10z" /><path d="M18 9.5c1.6 2 1.6 5 0 7" /><path d="M21 6.5c3.2 3.8 3.2 9.2 0 13" /></svg></button><small class="kecil" role="status">{sisa ? 'Bisa diputar sekali lagi' : 'Rekamannya sudah habis diputar'}</small></div>}
     {x.j !== 'susun' && <TeksSoal s={x} isi={x.j === 'pilih' && x.kosong !== undefined && j?.i !== undefined ? x.isi[j.i].h : x.j === 'tulis' && j ? j.teks : undefined} />}
     {x.j !== 'tulis' && x.tanya && <p class="tanya">{x.tanya}</p>}
     {x.j === 'tulis' && <p class="tanya">{x.bahas.a}</p>}
-    {x.j === 'pilih' && <div class={`pil ${x.dua ? 'dua' : ''}`} role="radiogroup" aria-label="Pilihan jawaban" onKeyDown={tombol}>{x.isi.map((o, k) => <button key={k} role="radio" aria-checked={j?.i === k} tabIndex={k === (j?.i ?? 0) ? 0 : -1} class={j?.i === k ? 'kunci' : ''} onClick={() => pilih(k)}>{!x.dua && <span class="no" aria-hidden="true">{'甲乙丙丁'[k]}</span>}{o.h && <span class="h" lang="zh-CN">{o.h}</span>}{o.t && <span>{o.t}</span>}</button>)}</div>}
+    {x.j === 'pilih' && <div class={`pil ${x.dua ? 'dua' : x.isi[0].g ? 'gbr' : ''}`} role="radiogroup" aria-label="Pilihan jawaban" onKeyDown={tombol}>{x.isi.map((o, k) => <button key={k} role="radio" aria-checked={j?.i === k} tabIndex={k === (j?.i ?? 0) ? 0 : -1} class={j?.i === k ? 'kunci' : ''} onClick={() => pilih(k)}>{!x.dua && !o.g && <span class="no" aria-hidden="true">{'甲乙丙丁'[k]}</span>}{o.h && <span class="h" lang="zh-CN">{o.h}</span>}{o.t && <span>{o.t}</span>}{o.g && <i role="img" aria-label={namaGambar(o.g)} style={`-webkit-mask-image:url(${alamatGambar(o.g)});mask-image:url(${alamatGambar(o.g)})`} />}</button>)}</div>}
     {x.j === 'susun' && <Susun tes potong={x.potong} benar={x.benar} juga={x.juga} awal={j?.urut} saatJawab={(ok, teks, urut) => isi({ ok, teks, urut })} />}
     {x.j === 'tulis' && (j && !pilihan ? <p class="ket">Aksara ini sudah ditulis.</p>
       : pilihan ? <div class="pil dua" role="group" aria-label="Pilih aksaranya">{pilihan.map(c => <button key={c} aria-pressed={j?.teks === c} class={j?.teks === c ? 'kunci' : ''} onClick={() => { sfx.gores(); isi({ ok: c === x.aksara, teks: c }); }}><span class="h" lang="zh-CN">{c}</span></button>)}</div>

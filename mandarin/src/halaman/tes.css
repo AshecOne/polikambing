@@ -21,9 +21,11 @@
 .ljk .grp>*{height:calc(var(--u)*.8);display:grid;place-items:center;font-size:13px;background:var(--kertas);box-shadow:0 0 0 1px var(--jiplak);font-variant-numeric:tabular-nums}
 .ljk i{position:absolute;left:0;width:calc(var(--u)*.8);font-style:normal;font-size:20px!important;box-shadow:none!important;background:none!important}
 .ljk .isi{background:var(--teks);color:var(--kertas)}.ljk .kini{outline:3px solid var(--stabilo);outline-offset:-1px;z-index:1}
+.bln{display:flex;gap:10px;padding-left:calc(var(--u)*.8)}.bln button{height:44px;padding:0 12px 0 8px;display:flex;align-items:center;gap:8px;font-size:15px;background:var(--kertas);box-shadow:0 0 0 1px var(--jiplak);font-variant-numeric:tabular-nums}.bln b{font-size:20px;font-weight:500}
 .krt .kuis{padding-top:calc(var(--u)*.5);width:100%}
 .krt .bigspk{height:auto;padding:4px 0 12px;gap:6px}.krt .bigspk small{background:var(--kertas)}.krt .bigspk .spk:disabled{opacity:.4}
 .krt .kuis h1{background:var(--kertas);line-height:1.3;padding:6px 0}
+.krt .bgb .bigspk .spk{width:calc(var(--u)*1.8);height:calc(var(--u)*1.8)}
 .krt .soalkal{font-size:26px}
 /* hasil */
 .nil{padding-top:var(--u)}

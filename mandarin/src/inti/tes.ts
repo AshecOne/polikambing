@@ -1,6 +1,7 @@
 import type { Bahan } from './data';
 import type { Cerita, Kalimat, Kata, Level, SoalBaca } from './tipe';
 import { soalDialog, type Dialog } from './dialog';
+import { bisaDigambar, kataBergambar, soalGambarKalimat, soalGambarKata } from './gambar';
 import { buatPeta, soalArti, soalBacaArti, soalDengarArti, soalDengarKata, soalDengarTeks, soalHanzi, soalRumpang, soalSusun, soalTulis, type BagianTes, type Soal } from './soal';
 import { acak, ambil, satu } from './util';
 
@@ -20,6 +21,8 @@ export const UJIAN: Record<Level, { dengar: number; baca: number; tulis: number;
 export const PUTAR = (l: Level) => (l <= 3 ? 2 : 1);
 /** Soal menulis dalam ukuran ujian. Di HSK 4 sampai 6 sebagian aslinya karangan; di sini semuanya menyusun kalimat. */
 export const TULIS = (l: Level) => (l >= 5 ? 6 : UJIAN[l].tulis);
+/** Soal bergambar dalam ukuran ujian, menurut contoh ujian resmi HSK 3.0. Mendengar: kata atau frasa, lalu kalimat (aslinya sebagian dialog); Membaca: kalimat. Mulai HSK 4 tidak ada. */
+export const GAMBAR: Partial<Record<Level, { kata: number; kalimat: number; baca: number }>> = { 1: { kata: 5, kalimat: 5, baca: 5 }, 2: { kata: 5, kalimat: 10, baca: 5 }, 3: { kata: 0, kalimat: 10, baca: 0 } };
 export const NAMA_BAGIAN: Record<BagianTes, string> = { dengar: 'Mendengar', baca: 'Membaca', tulis: 'Menulis' };
 export const HANZI_BAGIAN: Record<BagianTes, string> = { dengar: '听', baca: '读', tulis: '写' };
 export interface Butir { s: Soal; l: Level }
@@ -40,17 +43,28 @@ export function soalPaham(c: Cerita, q: SoalBaca, denganTeks: boolean): Soal {
 }
 
 /** Bahan tambahan yang boleh kosong: dialog dua giliran dan soal pemahaman per bacaan. */
-export interface Tambahan { dialog?: Dialog[]; paham?: (c: Cerita) => SoalBaca[]; pilihan?: number }
+export interface Tambahan { dialog?: Dialog[]; paham?: (c: Cerita) => SoalBaca[]; pilihan?: number; gambar?: ReadonlyMap<string, Kata> }   // `gambar` = kata sampai level ini; tanpa itu tidak ada soal bergambar
 export function rakitTes(b: Bahan, l: Level, jumlah: { dengar: number; baca: number; tulis: number }, x: Tambahan = {}): Butir[] {
   const peta = buatPeta(b), n = x.pilihan ?? (l >= 4 ? 4 : 3), o: Soal[] = [];
   const panjang = (s: Kalimat) => s.t.filter(t => t.p).length;
   const suara = acak(b.kalimat.filter(s => s.au && panjang(s) >= 3)), teks = acak(b.kalimat.filter(s => panjang(s) >= 4 && panjang(s) <= 16));
   const kataAu: Kata[] = acak(b.kata.filter(k => k.au && k.h.length > 1)), kata = acak(b.kata);
-  const kDengar = l <= 3 ? Math.round(jumlah.dengar * 0.25) : 0, kArti = Math.round((jumlah.dengar - kDengar) * 0.6);
-  for (let i = 0; i < jumlah.dengar; i++) o.push(i < kDengar ? soalDengarKata(kataAu.pop()!, b.kata, n) : i < kDengar + kArti ? soalDengarArti(suara.pop()!, b.kalimat, peta, n) : soalDengarTeks(suara.pop()!, b.kalimat, peta, n));
-  const c = acak(b.cerita), kBaca = l <= 3 ? Math.round(jumlah.baca * 0.2) : Math.round(jumlah.baca * 0.1), kTeks = Math.min(c.length, Math.round(jumlah.baca * 0.25)), kRumpang = Math.round(jumlah.baca * 0.35);
+  // soal bergambar, porsinya sama dengan contoh ujian resmi; satu gambar hanya sekali menjadi jawaban
+  const g = x.gambar && GAMBAR[l], porsi = (k: number, b: 'dengar' | 'baca') => Math.round((k * jumlah[b]) / UJIAN[l][b]), jawab = new Set<string>(), bacaG: Soal[] = [];
+  const tambah = (ke: Soal[], h: string, s: Soal | null) => { if (s) { ke.push(s); jawab.add(kataBergambar.get(h)!.kode); } return !!s; };
+  const kalimatG = (ke: Soal[], kolam: Kalimat[], jenis: 'dengar' | 'baca', k: number) => {
+    for (let i = kolam.length - 1; i >= 0 && k > 0; i--) { const h = acak(bisaDigambar(kolam[i])).find(y => !jawab.has(kataBergambar.get(y)!.kode)); if (h && tambah(ke, h, soalGambarKalimat(kolam[i], h, jenis, n, x.gambar!))) { kolam.splice(i, 1); k--; } }
+  };
+  if (g) {
+    let k = porsi(g.kata, 'dengar');
+    for (const y of kata) if (k > 0 && y.au && kataBergambar.has(y.h) && !jawab.has(kataBergambar.get(y.h)!.kode) && tambah(o, y.h, soalGambarKata(y, n))) k--;
+    kalimatG(o, suara, 'dengar', porsi(g.kalimat, 'dengar')); kalimatG(bacaG, teks, 'baca', porsi(g.baca, 'baca'));
+  }
+  const mulai = o.length, kDengar = l <= 3 && !g ? Math.round(jumlah.dengar * 0.25) : 0, kArti = Math.round((jumlah.dengar - mulai - kDengar) * 0.6);
+  for (let i = 0; i < jumlah.dengar - mulai; i++) o.push(i < kDengar ? soalDengarKata(kataAu.pop()!, b.kata, n) : i < kDengar + kArti ? soalDengarArti(suara.pop()!, b.kalimat, peta, n) : soalDengarTeks(suara.pop()!, b.kalimat, peta, n));
+  const c = acak(b.cerita), kBaca = bacaG.length ? 0 : l <= 3 ? Math.round(jumlah.baca * 0.2) : Math.round(jumlah.baca * 0.1), kTeks = Math.min(c.length, Math.round(jumlah.baca * 0.25)), kRumpang = Math.round(jumlah.baca * 0.35);
   let r = 0;
-  const baca: Soal[] = [];
+  const baca: Soal[] = [...bacaG];
   for (let i = 0; i < kBaca; i++) baca.push(soalArti(kata.pop()!, b.kata, n));
   const dialog = acak(x.dialog ?? []);
   for (const d of dialog.slice(0, Math.round(jumlah.baca * 0.15))) { const s = soalDialog(d, dialog, n); if (s) baca.push(s); }

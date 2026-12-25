@@ -129,6 +129,34 @@ for (const d of data) for (const u of [{ ...UJIAN[d.l], tulis: TULIS(d.l) }, { d
   cek(`HSK ${d.l}: tes ${jumlah} soal selalu lengkap (25 kali rakit)`, ok);
 }
 
+/* ── soal bergambar ── */
+{
+  const { existsSync, readdirSync } = await import('node:fs'), { kataBergambar, bisaDigambar, soalGambarKata, soalGambarKalimat, bentrok, namaGambar } = await I('gambar'), { GAMBAR } = await I('tes');
+  const tiga = data.slice(0, 3), kenal = new Map(); for (const k of tiga.flatMap(d => d.kata)) if (!kenal.has(k.h)) kenal.set(k.h, k);
+  const berkas = readdirSync(new URL('public/mandarin/gambar/', akar)).sort(), dipakai = [...new Set([...kataBergambar.values()].map(g => g.kode + '.svg'))].sort();
+  cek('gambar: semua kata ada di HSK 1 sampai 3, dan berkasnya persis yang dipakai', [...kataBergambar.keys()].every(h => kenal.has(h)) && berkas.join() === dipakai.join(), `${kataBergambar.size} kata, ${berkas.length} gambar`);
+  const isi = berkas.map(f => [f, readFileSync(new URL('public/mandarin/gambar/' + f, akar), 'utf8')]);
+  cek('gambar: kecil, satu warna, tanpa skrip atau rujukan keluar', isi.every(([, x]) => x.length < 6000 && !/<script|<style|href|url\(|#[0-9a-f]{3}|<image|<text/i.test(x)), `${Math.round(isi.reduce((n, [, x]) => n + x.length, 0) / 1024)} kB`);
+  cek('gambar: uraiannya tidak membocorkan hanzi atau pinyin', [...kataBergambar].every(([h, g]) => !/[\u4e00-\u9fff]/.test(g.nama) && !new RegExp(`\\b${kenal.get(h).p.normalize('NFD').replace(/[\u0300-\u036f\s]/g, '')}\\b`, 'i').test(g.nama)));
+  const kode = new Map(); for (const [h, g] of kataBergambar) kode.set(g.kode, [...(kode.get(g.kode) ?? []), h]);
+  cek('gambar: kata yang berbagi gambar memang searti', [...kode.values()].every(w => w.length === 1 || w.every(x => w.every(y => bentrok(x, y)))), [...kode.values()].filter(w => w.length > 1).map(w => w.join('/')).join(' '));
+  let salah = [], jumlah = 0;
+  const periksa = (x, h, ada, nama) => { jumlah++; const g = x?.isi.map(o => o.g) ?? []; if (g.length !== 3 || new Set(g).size !== 3 || g[x.kunci] !== kataBergambar.get(h).kode || g.some((k, i) => i !== x.kunci && (!namaGambar(k) || ada.some(a => kode.get(k).every(w => bentrok(a, w)))))) salah.push(nama); };
+  for (const [h] of kataBergambar) for (let i = 0; i < 30; i++) periksa(soalGambarKata(kenal.get(h), 3), h, [h], h);
+  const kal = tiga.flatMap(d => d.kalimat).flatMap(s => bisaDigambar(s).map(h => [s, h]));
+  for (const [s, h] of kal) for (let i = 0; i < 10; i++) periksa(soalGambarKalimat(s, h, 'dengar', 3, kenal), h, s.t.map(t => t.h), `${h}: ${s.t.map(t => t.h).join('')}`);
+  cek('gambar: tiga pilihan berbeda, satu yang benar, pengecohnya tidak pernah bisa dianggap benar', !salah.length, salah.length ? salah.slice(0, 5).join(' | ') : `${jumlah} soal, ${kal.length} pasang kalimat dan gambar`);
+  cek('gambar: arti lain dan yang diingkari tidak ditanyakan', !kal.some(([s, h]) => /他信道教|这间房子很大/.test(s.t.map(t => t.h).join('')) && /信|房子/.test(h)) && !kal.some(([s, h]) => /不是(一只|我家的)?猫/.test(s.t.map(t => t.h).join('')) && h === '猫'));
+  for (const d of tiga) for (const [nama, u] of [['ukuran ujian', UJIAN[d.l]], ['kilat', d.l === 1 ? { dengar: 7, baca: 8, tulis: 0 } : { dengar: 6, baca: 6, tulis: 3 }]]) {
+    const gambar = new Map([...kenal].filter(([, k]) => k.l <= d.l)), G = GAMBAR[d.l], mau = [Math.round(G.kata * u.dengar / UJIAN[d.l].dengar) + Math.round(G.kalimat * u.dengar / UJIAN[d.l].dengar), Math.round(G.baca * u.baca / UJIAN[d.l].baca)]; let ok = true;
+    for (let i = 0; i < 25 && ok; i++) {
+      const t = rakitTes({ kata: d.kata, kalimat: d.kalimat, pola: d.pola, cerita: d.cerita }, d.l, u, { dialog, gambar }), g = b => t.filter(x => x.s.b === b && x.s.isi?.[0].g), kunci = [...g('dengar'), ...g('baca')].map(x => x.s.isi[x.s.kunci].g), kalimat = t.filter(x => x.s.suara?.kalimat || x.s.teks).map(x => x.s.suara?.kalimat?.i).filter(Boolean);
+      ok = t.length === u.dengar + u.baca + u.tulis && g('dengar').length === mau[0] && g('baca').length === mau[1] && new Set(kunci).size === kunci.length && new Set(kalimat).size === kalimat.length && t.slice(0, u.dengar).every(x => x.s.b === 'dengar' && (x.s.suara.kata ?? x.s.suara.kalimat).au);
+    }
+    cek(`HSK ${d.l} ${nama}: porsi gambar seperti ujian resmi, tidak ada jawaban atau kalimat berulang`, ok, `${mau[0]} dari ${u.dengar} mendengar, ${mau[1]} dari ${u.baca} membaca`);
+  }
+}
+
 /* ── tes penempatan pada orang tiruan ── */
 const { dugaAwal, jelas, levelBerikut, perbarui, saranLevel } = await I('penempatan');
 let tepat = 0, dekat = 0, soal = 0; const N = 4000;

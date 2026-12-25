@@ -7,8 +7,9 @@ import { muatBahan, muatLevel, muatSoalBaca, soalBacaDari } from '../inti/data';
 import { dialogDari } from '../inti/dialog';
 import { atur, bukaLevel, catat, LULUS, simpanTes, pernah, useSimpan, type HasilTes } from '../inti/simpan';
 import { HANZI_BAGIAN, NAMA_BAGIAN, PUTAR, rakitTes, TULIS, UJIAN, type Butir } from '../inti/tes';
+import { siapkanGambar } from '../inti/gambar';
 import { bacaJalan, hapusJalan, simpanJalan, type Jalan, type Jawab, type Mode } from '../inti/tesjalan';
-import type { BagianTes } from '../inti/soal';
+import { buatPeta, type BagianTes } from '../inti/soal';
 import { NAMA_LEVEL } from '../inti/util';
 import { sfx } from '../inti/bunyi';
 import { Gembok } from '../ui/Dasar';
@@ -41,9 +42,11 @@ export function Tes({ fokus, ke }: PropsHal) {
       const w = Date.now();
       if (m === 'penempatan') { hapusJalan(); masuk({ w, m, l: 0, menit: 0, b: [], j: [], i: 0, sisa: 1, putar: [] }); }
       else {
-        const x = l as Level, u = UJIAN[x], [bahan, soalBaca, dialog] = await Promise.all([muatBahan(x), muatSoalBaca(),
-          x <= 3 ? Promise.all(([1, 2, 3] as Level[]).filter(y => y <= Math.max(x, 2)).map(muatLevel)).then(d => dialogDari(d.flatMap(y => y.cerita))) : []]);
-        const b = rakitTes(bahan, x, m === 'penuh' ? { ...u, tulis: TULIS(x) } : x === 1 ? { dengar: 7, baca: 8, tulis: 0 } : { dengar: 6, baca: 6, tulis: 3 }, { dialog, paham: c => soalBacaDari(soalBaca, c) });
+        const x = l as Level, u = UJIAN[x], [bahan, soalBaca, bawah] = await Promise.all([muatBahan(x), muatSoalBaca(), x <= 3 ? Promise.all(([1, 2, 3] as Level[]).filter(y => y <= Math.max(x, 2)).map(muatLevel)) : []]);
+        const rakit = (bergambar: boolean) => rakitTes(bahan, x, m === 'penuh' ? { ...u, tulis: TULIS(x) } : x === 1 ? { dengar: 7, baca: 8, tulis: 0 } : { dengar: 6, baca: 6, tulis: 3 },
+          { dialog: dialogDari(bawah.flatMap(y => y.cerita)), paham: c => soalBacaDari(soalBaca, c), ...(bergambar && { gambar: buatPeta({ ...bahan, kata: bawah.flatMap(y => y.kata).filter(k => k.l <= x) }) }) });
+        let b = rakit(true);
+        if (!await siapkanGambar(b.flatMap(({ s: q }) => (q.j === 'pilih' ? q.isi.flatMap(o => o.g ?? []) : [])))) b = rakit(false);   // gambarnya belum tersimpan dan sedang luring: pakai pilihan arti
         const menit = m === 'penuh' ? u.menit : 10, jalan: Jalan = { w, m, l, menit, b, j: b.map(() => null), i: 0, sisa: menit * 60, putar: [] };
         simpanJalan(jalan); masuk(jalan);
       }

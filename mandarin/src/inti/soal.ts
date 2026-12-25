@@ -9,7 +9,7 @@ export interface SoalPilih {
   teks?: Token[];                               // teks Mandarin yang ditampilkan
   kosong?: number;                              // indeks token yang dikosongkan
   tanya?: string;                               // teks Indonesia / pertanyaan
-  isi: { h?: string; t?: string }[]; kunci: number; dua?: boolean;
+  isi: { h?: string; t?: string; g?: string }[]; kunci: number; dua?: boolean;   // h = hanzi, t = teks Indonesia, g = kode gambar
   ref: Kata[]; bahas?: { t: Token[]; a: string };
   bukti?: boolean;                              // `bahas` adalah kalimat bukti di bacaan: selalu ditunjukkan setelah menjawab
 }

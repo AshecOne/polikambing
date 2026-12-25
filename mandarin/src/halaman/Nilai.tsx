@@ -2,11 +2,13 @@ import { useMemo, useState } from 'preact/hooks';
 import type { Level } from '../inti/tipe';
 import { atur, LULUS, type HasilTes } from '../inti/simpan';
 import { HANZI_BAGIAN, NAMA_BAGIAN, UJIAN, type Butir } from '../inti/tes';
-import type { BagianTes } from '../inti/soal';
+import type { BagianTes, SoalPilih } from '../inti/soal';
+import { namaGambar } from '../inti/gambar';
 import type { Jawab } from '../inti/tesjalan';
 import { angka, NAMA_LEVEL } from '../inti/util';
 import { fokuskan, Tanda } from '../ui/Dasar';
 
+const sebut = (o: SoalPilih['isi'][number]) => o.h ?? o.t ?? `gambar ${namaGambar(o.g!)}`;
 const LATIH: Record<BagianTes, string> = { dengar: 'Latih dengan Dikte dan Garis Nada.', baca: 'Latih dengan Lima Sebaris dan bacaan di Belajar.', tulis: 'Latih dengan Tulis dan Jalur.' };
 export interface PropsNilai { j: (Jawab | null)[]; b: Butir[]; h: HasilTes; saran?: { level: Level; lain?: Level }; terbuka?: Level }   // `terbuka` = level yang baru saja dibuka oleh kelulusan ini
 /** Kertas yang sudah diperiksa pulpen merah. */
@@ -29,7 +31,7 @@ export function Nilai({ j, b, h, saran, terbuka, selesai, ke }: PropsNilai & { s
     <ol class="prs">{tampil.map(({ x: { s }, i, j: v }) => <li key={i}><span class="no">{i + 1}</span><div>
       {s.j === 'pilih' && s.bukti && <p><b>{s.tanya}</b> {s.isi[s.kunci].h ?? s.isi[s.kunci].t}</p>}
       {s.bahas ? <><p class="han hz1" lang="zh-CN">{s.bahas.t.map(t => t.h).join('')}</p><p>{s.bahas.a}</p></> : <><p class="han hz1" lang="zh-CN">{s.ref[0].h} <span class="py">{s.ref[0].p}</span></p><p>{s.ref[0].a}</p></>}
-      {!v?.ok && <p class="slh">{!v || (s.j === 'pilih' && v.i === undefined) ? (saran ? 'Dijawab “Tidak tahu”.' : 'Tidak dijawab.') : s.j === 'pilih' ? <>Jawabanmu: <s>{s.isi[v.i!].h ?? s.isi[v.i!].t}</s>{s.kosong !== undefined && <>, seharusnya {s.isi[s.kunci].h}</>}</> : s.j === 'susun' ? <>Susunanmu: <s>{v.teks}</s></> : v.teks !== s.aksara ? <>Pilihanmu: <s>{v.teks}</s>, seharusnya {s.aksara}</> : 'Terlalu banyak goresan meleset.'}</p>}
+      {!v?.ok && <p class="slh">{!v || (s.j === 'pilih' && v.i === undefined) ? (saran ? 'Dijawab “Tidak tahu”.' : 'Tidak dijawab.') : s.j === 'pilih' ? <>Jawabanmu: <s>{sebut(s.isi[v.i!])}</s>{(s.kosong !== undefined || s.isi[0].g) && <>, seharusnya {sebut(s.isi[s.kunci])}</>}</> : s.j === 'susun' ? <>Susunanmu: <s>{v.teks}</s></> : v.teks !== s.aksara ? <>Pilihanmu: <s>{v.teks}</s>, seharusnya {s.aksara}</> : 'Terlalu banyak goresan meleset.'}</p>}
     </div><Tanda jenis={v?.ok ? 'centang' : 'silang'} /><span class="sr">{v?.ok ? 'benar' : 'salah'}</span></li>)}</ol>
     <div class="kaki dua">{saran ? <button class="tbl" onClick={() => { atur({ lingkup: saran.level }); ke('belajar'); }}>Buka {NAMA_LEVEL[saran.level]}</button> : terbuka ? <button class="tbl" onClick={() => { atur({ lingkup: terbuka }); ke('belajar'); }}>Buka {NAMA_LEVEL[terbuka]}</button> : <button class="tbl" onClick={() => ke('main')}>Latih di Main</button>}<button class="tbl garis" onClick={selesai}>Selesai</button></div>
   </main>;
