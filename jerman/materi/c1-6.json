@@ -100,7 +100,7 @@
   {"parts": ["Wahl", "beteiligung"], "de": "Wahlbeteiligung", "k": "f", "lit": "pemilihan + keikutsertaan", "id": "tingkat partisipasi pemilih", "extra": ["kampf", "Wähl"], "src": "wikt:Wahlbeteiligung"},
   {"parts": ["Macht", "wort"], "de": "Machtwort", "k": "n", "lit": "kekuasaan + kata", "id": "kata pamungkas dari orang yang berwenang", "extra": ["satz", "Kraft"], "src": "wikt:Machtwort"},
   {"parts": ["Staats", "streich"], "de": "Staatsstreich", "k": "m", "lit": "negara + pukulan", "id": "kudeta", "extra": ["schlag", "König"], "src": "wikt:Staatsstreich"},
-  {"parts": ["Volks", "abstimmung"], "de": "Volksabstimmung", "k": "f", "lit": "rakyat + pemungutan suara", "id": "referendum", "extra": ["wahl", "Amts"], "src": "wikt:Volksabstimmung"},
+  {"parts": ["Volks", "abstimmung"], "de": "Volksabstimmung", "k": "f", "lit": "rakyat + pemungutan suara", "id": "referendum", "extra": ["abmachung", "Amts"], "src": "wikt:Volksabstimmung"},
   {"parts": ["Meilen", "stein"], "de": "Meilenstein", "k": "m", "lit": "mil + batu", "id": "tonggak penting dalam sejarah", "extra": ["pfosten", "Kilo"], "src": "wikt:Meilenstein"},
   {"parts": ["Zeit", "geist"], "de": "Zeitgeist", "k": "m", "lit": "zaman + roh", "id": "semangat zaman, cara pikir suatu masa", "extra": ["gespenst", "Amts"], "src": "wikt:Zeitgeist"},
   {"parts": ["Bürger", "krieg"], "de": "Bürgerkrieg", "k": "m", "lit": "warga + perang", "id": "perang saudara", "extra": ["streit", "Nachbar"], "src": "wikt:Bürgerkrieg"},

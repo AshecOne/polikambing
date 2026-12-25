@@ -98,9 +98,9 @@
   {"parts": ["viel", "versprechend"], "de": "vielversprechend", "k": "x", "lit": "banyak + menjanjikan", "id": "menjanjikan, prospektif", "extra": ["sprechend", "voll"], "src": "wikt:vielversprechend"},
   {"parts": ["energie", "sparend"], "de": "energiesparend", "k": "x", "lit": "energi + menghemat", "id": "hemat energi", "extra": ["spielend", "kosten"], "src": "wikt:energiesparend"},
   {"parts": ["zukunfts", "weisend"], "de": "zukunftsweisend", "k": "x", "lit": "masa depan + menunjuk", "id": "menunjukkan arah ke masa depan", "extra": ["wissend", "vor"], "src": "wikt:zukunftsweisend"},
-  {"parts": ["Energie", "wende"], "de": "Energiewende", "k": "f", "lit": "energi + belokan", "id": "peralihan ke energi terbarukan", "extra": ["halte", "Strom"], "src": "wikt:Energiewende"},
+  {"parts": ["Energie", "wende"], "de": "Energiewende", "k": "f", "lit": "energi + belokan", "id": "peralihan ke energi terbarukan", "extra": ["halte", "Motor"], "src": "wikt:Energiewende"},
   {"parts": ["klima", "neutral"], "de": "klimaneutral", "k": "x", "lit": "iklim + netral", "id": "tidak menambah gas rumah kaca", "extra": ["sauber", "luft"], "src": "wikt:klimaneutral"},
-  {"parts": ["Arten", "vielfalt"], "de": "Artenvielfalt", "k": "f", "lit": "spesies + keberagaman", "id": "keanekaragaman hayati", "extra": ["anzahl", "Tier"], "src": "wikt:Artenvielfalt"},
+  {"parts": ["Erd", "rutsch"], "de": "Erdrutsch", "k": "m", "lit": "tanah + gelinciran", "id": "tanah longsor", "extra": ["schritt", "Feld"], "src": "wikt:Erdrutsch"},
   {"parts": ["Raub", "bau"], "de": "Raubbau", "k": "m", "lit": "rampok + penambangan", "id": "pengurasan alam tanpa memikirkan akibatnya", "extra": ["haus", "Dieb"], "src": "wikt:Raubbau"},
   {"parts": ["Fuß", "abdruck"], "de": "Fußabdruck", "k": "m", "lit": "kaki + cetakan", "id": "jejak kaki; jejak karbon", "extra": ["eindruck", "Boden"], "src": "wikt:Fußabdruck"},
   {"parts": ["Kipp", "punkt"], "de": "Kipppunkt", "k": "m", "lit": "terguling + titik", "id": "titik kritis yang tidak bisa dibalik lagi", "extra": ["stelle", "Sturz"], "src": "wikt:Kipppunkt"}

@@ -101,9 +101,9 @@
   {"parts": ["ver", "blühen"], "de": "verblühen", "k": "v", "lit": "ver- (sampai habis) + berbunga", "id": "layu", "extra": ["be", "blättern"], "src": "wikt:verblühen"},
   {"parts": ["Lebens", "abend"], "de": "Lebensabend", "k": "m", "lit": "kehidupan + malam", "id": "masa senja, hari tua", "extra": ["Lebe", "nacht"], "src": "wikt:Lebensabend"},
   {"parts": ["Spät", "zünder"], "de": "Spätzünder", "k": "m", "lit": "terlambat + penyulut", "id": "orang yang baru berkembang belakangan", "extra": ["feuer", "Alt"], "src": "wikt:Spätzünder"},
-  {"parts": ["Karriere", "leiter"], "de": "Karriereleiter", "k": "f", "lit": "karier + tangga", "id": "jenjang karier", "extra": ["treppe", "Arbeits"], "src": "wikt:Karriereleiter"},
+  {"parts": ["Karriere", "leiter"], "de": "Karriereleiter", "k": "f", "lit": "karier + tangga", "id": "jenjang karier", "extra": ["brücke", "Berg"], "src": "wikt:Karriereleiter"},
   {"parts": ["Zukunfts", "musik"], "de": "Zukunftsmusik", "k": "f", "lit": "masa depan + musik", "id": "rencana yang masih jauh dari kenyataan", "extra": ["lied", "Vergangenheits"], "src": "wikt:Zukunftsmusik"},
-  {"parts": ["Lebens", "gefährte"], "de": "Lebensgefährte", "k": "m", "lit": "hidup + teman seperjalanan", "id": "pasangan hidup", "extra": ["genosse", "Liebes"], "src": "wikt:Lebensgefährte"},
+  {"parts": ["Lebens", "gefährte"], "de": "Lebensgefährte", "k": "m", "lit": "hidup + teman seperjalanan", "id": "pasangan hidup", "extra": ["wächter", "Todes"], "src": "wikt:Lebensgefährte"},
   {"parts": ["Sprung", "brett"], "de": "Sprungbrett", "k": "n", "lit": "lompatan + papan", "id": "batu loncatan", "extra": ["tisch", "Lauf"], "src": "wikt:Sprungbrett"},
   {"parts": ["Torschluss", "panik"], "de": "Torschlusspanik", "k": "f", "lit": "penutupan gerbang + panik", "id": "panik karena merasa waktu hampir habis", "extra": ["freude", "Fenster"], "src": "wikt:Torschlusspanik"}
 ],

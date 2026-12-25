@@ -103,7 +103,7 @@
   {"parts": ["Sünden", "bock"], "de": "Sündenbock", "k": "m", "lit": "dosa + kambing jantan", "id": "kambing hitam, orang yang disalahkan", "extra": ["ziege", "Schafs"], "src": "wikt:Sündenbock"},
   {"parts": ["Steh", "auf", "männchen"], "de": "Stehaufmännchen", "k": "n", "lit": "berdiri + bangun + orang kecil", "id": "orang yang selalu bangkit lagi", "extra": ["ab", "Sitz"], "src": "wikt:Stehaufmännchen"},
   {"parts": ["Eigen", "tor"], "de": "Eigentor", "k": "n", "lit": "sendiri + gawang", "id": "gol bunuh diri; tindakan yang merugikan diri sendiri", "extra": ["ziel", "Fremd"], "src": "wikt:Eigentor"},
-  {"parts": ["Sack", "gasse"], "de": "Sackgasse", "k": "f", "lit": "karung + gang", "id": "jalan buntu", "extra": ["weg", "Taschen"], "src": "wikt:Sackgasse"},
+  {"parts": ["Pleite", "geier"], "de": "Pleitegeier", "k": "m", "lit": "kebangkrutan + burung hering", "id": "ancaman bangkrut", "extra": ["adler", "Armuts"], "src": "wikt:Pleitegeier"},
   {"parts": ["Stolper", "stein"], "de": "Stolperstein", "k": "m", "lit": "tersandung + batu", "id": "batu sandungan", "extra": ["block", "Rutsch"], "src": "wikt:Stolperstein"},
   {"parts": ["Schluss", "licht"], "de": "Schlusslicht", "k": "n", "lit": "penutup + lampu", "id": "juru kunci, peringkat paling bawah", "extra": ["feuer", "Anfangs"], "src": "wikt:Schlusslicht"}
 ],
