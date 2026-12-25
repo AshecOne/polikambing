@@ -36,7 +36,7 @@ periksa('tiap kata ada di tepat satu bab levelnya', L.flatMap(d => {
 periksa('id kalimat tidak kembar', kal.size === kalimat.length ? [] : ganda(kalimat.map(s => s.i)));
 periksa('tiap kalimat punya terjemahan', kalimat.filter(s => !s.a?.trim()).map(s => s.i));
 periksa('tiap kalimat contoh ada dan memuat katanya', kata.flatMap(k => (k.c ?? []).flatMap(i => !kal.has(i) ? [`${k.h} -> ${i} tidak ada`] : kal.get(i).t.some(t => t.h === k.h) ? [] : [`${k.h} tidak ada di ${i}`])));
-const CONTOH = [300, 200, 499, 992, 1584, 1742];   // batas bawah, supaya cakupan tidak diam-diam turun
+const CONTOH = [300, 200, 499, 992, 1584, 1743];   // batas bawah, supaya cakupan tidak diam-diam turun
 periksa('cakupan kalimat contoh', L.map((d, i) => [d.kata.filter(k => k.c?.length).length, CONTOH[i], d.l]).filter(([a, b]) => a < b).map(([a, b, l]) => `HSK ${l}: ${a}, sedikitnya ${b}`));
 
 // ── potongan kata yang bisa diketuk ──
