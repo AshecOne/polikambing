@@ -1,8 +1,8 @@
 import type { Bahan } from './data';
-import type { Cerita, Kalimat, Kata, Level, SoalBaca } from './tipe';
+import type { Cakap, Cerita, Kalimat, Kata, Level, SoalBaca } from './tipe';
 import { soalDialog, type Dialog } from './dialog';
 import { bisaDigambar, kataBergambar, soalGambarKalimat, soalGambarKata } from './gambar';
-import { buatPeta, soalArti, soalBacaArti, soalDengarArti, soalDengarKata, soalDengarTeks, soalHanzi, soalRumpang, soalSusun, soalTulis, type BagianTes, type Soal } from './soal';
+import { buatPeta, soalArti, soalBacaArti, soalCakap, soalDengarArti, soalDengarKata, soalDengarTeks, soalHanzi, soalRumpang, soalSusun, soalTulis, type BagianTes, type Soal } from './soal';
 import { acak, ambil, satu } from './util';
 
 /** Ukuran ujian HSK 3.0 menurut halaman resmi chinesetest.cn (dibaca Desember 2026). */
@@ -23,6 +23,12 @@ export const PUTAR = (l: Level) => (l <= 3 ? 2 : 1);
 export const TULIS = (l: Level) => (l >= 5 ? 6 : UJIAN[l].tulis);
 /** Soal bergambar dalam ukuran ujian, menurut contoh ujian resmi HSK 3.0. Mendengar: kata atau frasa, lalu kalimat (aslinya sebagian dialog); Membaca: kalimat. Mulai HSK 4 tidak ada. */
 export const GAMBAR: Partial<Record<Level, { kata: number; kalimat: number; baca: number }>> = { 1: { kata: 5, kalimat: 5, baca: 5 }, 2: { kata: 5, kalimat: 10, baca: 5 }, 3: { kata: 0, kalimat: 10, baca: 0 } };
+/**
+ * Soal mendengar berbentuk percakapan atau monolog dalam ukuran ujian; sisanya kata, gambar, dan kalimat. Menurut contoh ujian resmi HSK 3.0, dialog dengan
+ * pilihan teks ada 10 di HSK 2 dan 3, 14 di HSK 4, dan 19 di HSK 5, sedangkan di HSK 6 soalnya paragraf pendek dan wawancara. HSK 1 aslinya hanya memakai dialog
+ * di soal bergambar. Di sini HSK 2 sampai 4 sama; HSK 5 dan 6 lebih sedikit, karena kolamnya harus sedikitnya dua kali jumlah ini.
+ */
+export const CAKAP: Record<Level, { dialog: number; monolog: number }> = { 1: { dialog: 5, monolog: 0 }, 2: { dialog: 10, monolog: 0 }, 3: { dialog: 10, monolog: 0 }, 4: { dialog: 14, monolog: 0 }, 5: { dialog: 14, monolog: 6 }, 6: { dialog: 12, monolog: 8 } };
 export const NAMA_BAGIAN: Record<BagianTes, string> = { dengar: 'Mendengar', baca: 'Membaca', tulis: 'Menulis' };
 export const HANZI_BAGIAN: Record<BagianTes, string> = { dengar: '听', baca: '读', tulis: '写' };
 export interface Butir { s: Soal; l: Level }
@@ -42,8 +48,8 @@ export function soalPaham(c: Cerita, q: SoalBaca, denganTeks: boolean): Soal {
     isi: o.map(({ x }) => (adaHan(x) ? { h: x } : { t: x })), kunci: o.findIndex(x => x.i === q.b), ref: [], bukti: true, bahas: { t: c.k[q.k].t, a: c.k[q.k].a } };
 }
 
-/** Bahan tambahan yang boleh kosong: dialog dua giliran dan soal pemahaman per bacaan. */
-export interface Tambahan { dialog?: Dialog[]; paham?: (c: Cerita) => SoalBaca[]; pilihan?: number; gambar?: ReadonlyMap<string, Kata> }   // `gambar` = kata sampai level ini; tanpa itu tidak ada soal bergambar
+/** Bahan tambahan yang boleh kosong: dialog dua giliran untuk Membaca, soal pemahaman per bacaan, dan percakapan untuk Mendengar (`cakap`). */
+export interface Tambahan { dialog?: Dialog[]; cakap?: readonly Cakap[]; paham?: (c: Cerita) => SoalBaca[]; pilihan?: number; gambar?: ReadonlyMap<string, Kata> }   // `gambar` = kata sampai level ini; tanpa itu tidak ada soal bergambar
 export function rakitTes(b: Bahan, l: Level, jumlah: { dengar: number; baca: number; tulis: number }, x: Tambahan = {}): Butir[] {
   const peta = buatPeta(b), n = x.pilihan ?? (l >= 4 ? 4 : 3), o: Soal[] = [];
   const panjang = (s: Kalimat) => s.t.filter(t => t.p).length;
@@ -60,8 +66,12 @@ export function rakitTes(b: Bahan, l: Level, jumlah: { dengar: number; baca: num
     for (const y of kata) if (k > 0 && y.au && kataBergambar.has(y.h) && !jawab.has(kataBergambar.get(y.h)!.kode) && tambah(o, y.h, soalGambarKata(y, n))) k--;
     kalimatG(o, suara, 'dengar', porsi(g.kalimat, 'dengar')); kalimatG(bacaG, teks, 'baca', porsi(g.baca, 'baca'));
   }
-  const mulai = o.length, kDengar = l <= 3 && !g ? Math.round(jumlah.dengar * 0.25) : 0, kArti = Math.round((jumlah.dengar - mulai - kDengar) * 0.6);
-  for (let i = 0; i < jumlah.dengar - mulai; i++) o.push(i < kDengar ? soalDengarKata(kataAu.pop()!, b.kata, n) : i < kDengar + kArti ? soalDengarArti(suara.pop()!, b.kalimat, peta, n) : soalDengarTeks(suara.pop()!, b.kalimat, peta, n));
+  // percakapan menggantikan sebagian soal kalimat. Yang salah satu barisnya belum bersuara dilewati: suara perangkat tidak membedakan laki-laki dan perempuan
+  const kolam = acak((x.cakap ?? []).filter(d => d.l === l && [...d.k, d.q].every(y => y.au))), jenis = (j: 'd' | 'm', k: number) => kolam.filter(d => d.i[0] === j).slice(0, porsi(k, 'dengar')).map(soalCakap);
+  const cakap = [...jenis('d', CAKAP[l].dialog), ...jenis('m', CAKAP[l].monolog)];
+  const mulai = o.length, sisa = jumlah.dengar - mulai - cakap.length, kDengar = l <= 3 && !g ? Math.round(jumlah.dengar * 0.25) : 0, kArti = Math.round((sisa - kDengar) * 0.6);
+  for (let i = 0; i < sisa; i++) o.push(i < kDengar ? soalDengarKata(kataAu.pop()!, b.kata, n) : i < kDengar + kArti ? soalDengarArti(suara.pop()!, b.kalimat, peta, n) : soalDengarTeks(suara.pop()!, b.kalimat, peta, n));
+  o.push(...cakap);
   const c = acak(b.cerita), kBaca = bacaG.length ? 0 : l <= 3 ? Math.round(jumlah.baca * 0.2) : Math.round(jumlah.baca * 0.1), kTeks = Math.min(c.length, Math.round(jumlah.baca * 0.25)), kRumpang = Math.round(jumlah.baca * 0.35);
   let r = 0;
   const baca: Soal[] = [...bacaG];

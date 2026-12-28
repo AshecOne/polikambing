@@ -1,11 +1,11 @@
 import type { Bahan } from './data';
-import type { Kalimat, Kata, Token } from './tipe';
+import type { Cakap, Kalimat, Kata, Token } from './tipe';
 import { acak, ambil, HAN, hanSaja, pecahPinyin, satu, tanpaNada } from './util';
 
 export type BagianTes = 'dengar' | 'baca' | 'tulis';
 export interface SoalPilih {
   j: 'pilih'; b: BagianTes; perintah: string;
-  suara?: { kata?: Kata; kalimat?: Kalimat };   // diputar otomatis
+  suara?: { kata?: Kata; kalimat?: Kalimat; cakap?: Cakap };   // diputar otomatis
   teks?: Token[];                               // teks Mandarin yang ditampilkan
   kosong?: number;                              // indeks token yang dikosongkan
   tanya?: string;                               // teks Indonesia / pertanyaan
@@ -75,6 +75,11 @@ export function soalDengarArti(s: Kalimat, k: readonly Kalimat[], peta: Map<stri
 export function soalDengarTeks(s: Kalimat, k: readonly Kalimat[], peta: Map<string, Kata>, n: number): SoalPilih {
   const { isi, kunci } = susunPilih(s, miripPanjang(s, k, n - 1));
   return { j: 'pilih', b: 'dengar', perintah: 'Dengar, lalu pilih kalimat yang diucapkan', suara: { kalimat: s }, isi: isi.map(x => ({ h: x.t.map(t => t.h).join('') })), kunci, ref: acuan(s, peta), bahas: { t: s.t, a: s.a } };
+}
+/** dengar dialog atau monolog, lalu pertanyaannya → pilih jawabannya. Pertanyaannya tidak ditulis di layar, seperti di ujian resminya. */
+export function soalCakap(d: Cakap): SoalPilih {
+  const { isi, kunci } = susunPilih(d.o[d.b], d.o.filter((_, i) => i !== d.b));
+  return { j: 'pilih', b: 'dengar', perintah: 'Dengar, lalu jawab', suara: { cakap: d }, isi: isi.map(x => ({ h: x.h })), kunci, ref: [] };
 }
 /** baca kalimat → pilih artinya */
 export function soalBacaArti(s: Kalimat, k: readonly Kalimat[], peta: Map<string, Kata>, n: number): SoalPilih {

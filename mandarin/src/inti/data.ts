@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import type { Cerita, DataLevel, Kalimat, Kata, Level, Lingkup, Pola, SoalBaca } from './tipe';
+import type { Cakap, Cerita, DataLevel, Kalimat, Kata, Level, Lingkup, Pola, SoalBaca } from './tipe';
 
 const dasar = './';   // relatif terhadap halaman: public/mandarin
 async function json<T>(nama: string): Promise<T> {
@@ -78,6 +78,10 @@ export const soalBacaDari = (m: Record<string, SoalBaca[]>, c: Cerita): SoalBaca
   const a = Array.isArray(m?.[c.id]) ? m[c.id] : [];
   return a.filter(x => x && typeof x.t === 'string' && Array.isArray(x.o) && x.o.length > 1 && x.o.every(o => typeof o === 'string') && Number.isInteger(x.b) && !!x.o[x.b] && Number.isInteger(x.k) && !!c.k[x.k]);
 };
+
+/** Dialog dan monolog untuk bagian Mendengar. Berkasnya boleh gagal dimuat: hasilnya kosong, tesnya memakai soal kalimat, dan lain kali dicoba lagi. */
+let cakap: Promise<Cakap[]> | null = null;
+export const muatCakap = () => (cakap ??= json<Cakap[]>('dialog').catch(() => { cakap = null; return []; }));
 
 /* Glosarium tambahan: kata di kalimat/bacaan yang tidak ada di silabus 1-6 */
 let glos: Promise<Record<string, string>> | null = null;

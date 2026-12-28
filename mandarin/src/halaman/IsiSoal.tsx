@@ -9,8 +9,10 @@ import { Hanzi } from '../ui/Hanzi';
 import { TeksSoal } from '../ui/Kuis';
 import { Susun } from '../ui/Susun';
 
+/** Bagian dialog yang sedang terdengar: isinya, atau pertanyaannya di akhir. */
+export type Berbunyi = '' | 'isi' | 'tanya';
 /** Satu soal di kertas ujian: tanpa umpan balik, jawabannya masih bisa diganti. `sisa` = berapa kali lagi rekamannya boleh diputar. */
-export function IsiSoal({ x, no, j, isi, sisa = 0, dengar }: { x: Soal; no: number; j?: Jawab | null; isi: (v: Jawab) => void; sisa?: number; dengar?: () => void }) {
+export function IsiSoal({ x, no, j, isi, sisa = 0, bagian = '', dengar }: { x: Soal; no: number; j?: Jawab | null; isi: (v: Jawab) => void; sisa?: number; bagian?: Berbunyi; dengar?: () => void }) {
   const [pilihan, setP] = useState<string[] | null>(null);   // menulis tanpa menggambar
   const bunyi = x.j === 'pilih' && !!x.suara;
   const pilih = (k: number) => { if (x.j !== 'pilih') return; sfx.gores(); isi({ i: k, ok: k === x.kunci }); };
@@ -23,7 +25,7 @@ export function IsiSoal({ x, no, j, isi, sisa = 0, dengar }: { x: Soal; no: numb
     e.preventDefault(); pilih(ke); r[ke]?.focus();
   };
   return <section class={`kuis ${x.j === 'pilih' && x.isi[0].g ? 'bgb' : ''}`}><h1 class="t2" tabIndex={-1} ref={fokuskan}>{no}. {x.perintah}</h1>
-    {bunyi && <div class="bigspk"><button class="spk" disabled={!sisa} onClick={dengar} aria-label="Dengarkan lagi"><GambarSuara /></button><small class="kecil" role="status">{sisa ? 'Bisa diputar sekali lagi' : 'Rekamannya sudah habis diputar'}</small></div>}
+    {bunyi && <div class="bigspk"><button class={`spk ${bagian ? 'bunyi' : ''}`} disabled={!sisa && !bagian} aria-disabled={!!bagian} onClick={dengar} aria-label="Dengarkan lagi"><GambarSuara /></button><small class="kecil" role="status" aria-live={bagian ? 'off' : 'polite'}>{bagian === 'isi' ? 'Sedang diputar' : bagian ? 'Sekarang pertanyaannya' : sisa > 1 ? 'Bisa diputar dua kali' : sisa ? 'Bisa diputar sekali lagi' : 'Rekamannya sudah habis diputar'}</small></div>}
     {x.j !== 'susun' && <TeksSoal s={x} isi={x.j === 'pilih' && x.kosong !== undefined && j?.i !== undefined ? x.isi[j.i].h : x.j === 'tulis' && j ? j.teks : undefined} />}
     {x.j !== 'tulis' && x.tanya && <p class="tanya">{x.tanya}</p>}
     {x.j === 'tulis' && <p class="tanya">{x.bahas.a}</p>}

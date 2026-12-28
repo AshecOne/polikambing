@@ -1,6 +1,7 @@
 import { diHP, hentikanUcap, ucapHP } from './android';
 import { baca } from './simpan';
-import type { Kalimat, Kata, Potong, Token } from './tipe';
+import type { Cakap, Kalimat, Kata, Potong, Token } from './tipe';
+import { tunggu } from './util';
 
 let ctx: AudioContext | null = null;
 export function konteks(): AudioContext {
@@ -26,8 +27,9 @@ function muatPaket(n: string): Promise<AudioBuffer> {
 /** Muat lebih awal supaya putar pertama tidak tersendat. */
 export const siapkan = (au?: Potong) => { if (au) void muatPaket(au[0]).catch(() => {}); };
 
-let kini: AudioBufferSourceNode | null = null;
-export function diam() {
+let kini: AudioBufferSourceNode | null = null, urutan = 0, minta = 0;   // `urutan` berganti tiap kali bunyinya dihentikan atau diganti; `minta` tiap kali ada permintaan putar yang baru
+export function diam() { urutan++; henti(); }
+function henti() {
   try { kini?.stop(); } catch { /* sudah berhenti */ }
   kini = null;
   hentikanUcap();
@@ -35,8 +37,12 @@ export function diam() {
 }
 /** Putar potongan rekaman; selesai saat bunyi habis. */
 export async function putar(au: Potong, laju = 1): Promise<void> {
-  const b = await muatPaket(au[0]);
+  const n = ++minta, b = await muatPaket(au[0]);
+  if (n !== minta) return;   // selagi dimuat sudah ada yang lain diputar: jangan memotongnya
   diam();
+  return bunyikan(b, au, laju);
+}
+function bunyikan(b: AudioBuffer, au: Potong, laju = 1): Promise<void> {
   const c = konteks(), s = c.createBufferSource();
   s.buffer = b; s.playbackRate.value = laju; s.connect(c.destination);
   kini = s;
@@ -57,11 +63,12 @@ function cariSuara() {
 }
 if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', () => { suaraZh = cariSuara(); });
 /** Suara sintetis perangkat, dipakai bila tidak ada rekaman. */
-export function ucap(teks: string, laju = 0.9): Promise<void> {
-  if (diHP) { diam(); return ucapHP(teks, laju); }
+export function ucap(teks: string, laju = 0.9): Promise<void> { urutan++; minta++; return bicara(teks, laju); }
+function bicara(teks: string, laju: number): Promise<void> {
+  henti();
+  if (diHP) return ucapHP(teks, laju);
   suaraZh ||= cariSuara();
   if (!('speechSynthesis' in window)) return Promise.resolve();
-  diam();
   return new Promise(r => {
     const u = new SpeechSynthesisUtterance(teks);
     u.lang = 'zh-CN'; u.rate = laju; if (suaraZh) u.voice = suaraZh;
@@ -79,6 +86,23 @@ export async function putarKalimat(k: Pick<Kalimat, 't' | 'au'>, laju = 1) {
   if (k.au) { try { return await putar(k.au, laju); } catch { /* jatuh ke suara perangkat */ } }
   return ucap(teksToken(k.t), 0.9 * laju);
 }
+type Bunyi = Pick<Kalimat, 't' | 'au'>;
+/** Putar beberapa baris berurutan, dengan jeda (milidetik) sebelum tiap baris. `true` = terdengar sampai habis; `false` = dihentikan, dan baris berikutnya tidak pernah berbunyi. */
+export async function putarUrut(baris: readonly (Bunyi & { jeda?: number })[], saat?: (i: number) => void): Promise<boolean> {
+  diam(); minta++; const n = urutan, lanjut = () => n === urutan;
+  baris.forEach(x => siapkan(x.au));
+  for (const [i, x] of baris.entries()) {
+    if (x.jeda) await tunggu(x.jeda);
+    const b = x.au && await muatPaket(x.au[0]).catch(() => null);
+    if (!lanjut()) return false;
+    saat?.(i);
+    if (b) { henti(); await bunyikan(b, x.au!); } else await bicara(teksToken(x.t), 0.9);
+    if (!lanjut()) return false;
+  }
+  return true;
+}
+/** Dialog atau monolog, lalu pertanyaannya. Pergantian pembicara diberi jeda sedikit lebih panjang daripada sambungan kalimat orang yang sama. */
+export const putarCakap = (d: Cakap, saat?: (tanya: boolean) => void) => putarUrut([...d.k.map((x, i) => ({ ...x, jeda: !i ? 0 : x.s === d.k[i - 1].s ? 250 : 450 })), { ...d.q, jeda: 1100 }], i => saat?.(i === d.k.length));
 
 /* ── Bunyi antarmuka: pulpen, bukan game arcade ── */
 function desis(lama: number, f: number, keras: number, q = 1) {

@@ -154,6 +154,54 @@ const uji = {
     cek('Karangan: tidak memengaruhi nilai atau progres', JSON.stringify([akhir.tes, akhir.kartu, akhir.bab]) === JSON.stringify([awal.tes, awal.kartu, awal.bab]) && !h.galat.length, h.galat.join()); await h.context().close();
     const r = await buka(kosong, 'tes'); await r.waitForSelector('.tsh h1'); cek('Karangan: hanya ditawarkan mulai HSK 4', await r.getByText('Latihan karangan').count() === 0); await r.context().close();
   },
+  async cakap() {
+    // suaranya tiruan (potongan kata HSK 1), supaya alurnya bisa diuji walaupun suara dialognya belum dibuat. `bunyi` mencatat tiap potongan yang mulai berbunyi
+    const au = l1.kata.filter(k => k.au && k.au[2] > .45 && k.au[2] < .8).map(k => k.au), kolam = JSON.parse(readFileSync(new URL('../../public/mandarin/data/dialog.json', import.meta.url))); let a = 0;
+    for (const d of kolam) for (const x of [...d.k, d.q]) { x.au = au[a++ % au.length]; x.sin = 1; }
+    const masuk = async (l, ke, o = {}) => {
+      const isi = structuredClone(kosong); isi.atur.lingkup = l; isi.atur.buka = l; const h = await buka(isi, 'rapor', o);
+      await h.context().addInitScript(() => { window.bunyi = []; const mulai = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (t, dari, lama) { if (lama) window.bunyi.push([performance.now(), dari, lama]); return mulai.call(this, t, dari, lama); }; });
+      await h.route('**/data/dialog.json', r => (o.rusak ? r.abort() : r.fulfill({ json: kolam }))); await h.goto(`${HAL}#tes`); await h.reload(); if (ke !== undefined) { await h.locator('.tsh > .pilihan .tbl').nth(ke).click(); await h.waitForSelector('.krt .ljk'); } return h;
+    };
+    const soal = h => h.evaluate(() => JSON.parse(localStorage.getItem('empatnada:tes'))), bunyi = h => h.evaluate(() => window.bunyi.splice(0)), status = h => h.locator('.bigspk small').innerText();
+    const nomor = async h => { const t = await soal(h); return t.b.flatMap((x, i) => (x.s.suara?.cakap ? [i] : [])); }, ke = (h, i) => h.locator(`.ljk button[aria-label^="Soal ${i + 1},"]`).click(), diputar = (h, i) => h.evaluate(i => JSON.parse(localStorage.getItem('empatnada:tes:jawab')).putar[i] ?? 0, i);
+    const habis = h => h.waitForFunction(() => !document.querySelector('.bigspk .bunyi'), null, { timeout: 20000 });
+    {
+      const h = await masuk(5, 1), n = await nomor(h), t = await soal(h), d = i => t.b[i].s.suara.cakap, utuh = i => [...d(i).k, d(i).q].map(x => x.au[1]).join();
+      cek('Percakapan: 14 dialog dan 6 monolog di tes HSK 5 ukuran ujian', n.length === 20 && n.filter(i => d(i).i[0] === 'm').length === 6 && t.b.length === 76, `${n.length} dari ${t.b.length} soal`);
+      await bunyi(h); await ke(h, n[0]); await h.waitForFunction(() => window.bunyi.length === 1); const awal = await status(h); await h.locator('.bigspk .spk').click({ force: true });
+      await h.waitForFunction(k => window.bunyi.length === k, d(n[0]).k.length + 1, { timeout: 20000 }); const tanya = await status(h); await habis(h); await h.waitForTimeout(900);
+      const x = await bunyi(h), layar = await h.locator('main').innerText();
+      cek('Percakapan: tiap baris berbunyi sekali, berurutan, tidak bertumpuk, lalu pertanyaannya', x.map(y => y[1]).join() === utuh(n[0]) && x.every((y, i) => !i || y[0] >= x[i - 1][0] + x[i - 1][2] * 1000 - 60), x.map((y, i) => (i ? Math.round(y[0] - x[i - 1][0] - x[i - 1][2] * 1000) : 0)).join(' ') + ' ms');
+      cek('Percakapan: layarnya menyebut apa yang sedang terdengar, dan ketukan di tengahnya tidak dihitung', awal === 'Sedang diputar' && tanya === 'Sekarang pertanyaannya' && await status(h) === 'Rekamannya sudah habis diputar' && await h.locator('.bigspk .spk').isDisabled() && await diputar(h, n[0]) === 1, `${awal} / ${tanya}`);
+      const rapat = s => s.map(t => t.h).join(''); cek('Percakapan: isi dan pertanyaannya tidak tertulis selama tes', ![...d(n[0]).k, d(n[0]).q].some(y => layar.includes(rapat(y.t)) || layar.includes(y.a)) && await h.locator('.pil button').count() === 4);
+      await ke(h, n[1]); await h.waitForFunction(() => window.bunyi.length === 1); await ke(h, n[0]); await h.waitForTimeout(2600); cek('Percakapan: pindah soal menghentikan sisanya', (await bunyi(h)).length === 1);
+      await ke(h, n[2]); await h.waitForFunction(() => window.bunyi.length === 1);
+      const sembunyi = v => h.evaluate(v => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => v }); document.dispatchEvent(new Event('visibilitychange')); }, v);
+      await sembunyi(true); await h.waitForTimeout(2600); const diam = (await bunyi(h)).length, putar = await diputar(h, n[2]); await sembunyi(false); await h.waitForTimeout(400); const lagi = await status(h), sendiri = (await bunyi(h)).length;
+      await h.locator('.bigspk .spk').click(); await habis(h); cek('Percakapan: aplikasi yang tersembunyi menghentikannya, dan putarannya tidak hangus', diam === 1 && putar === 0 && !sendiri && lagi === 'Bisa diputar sekali lagi' && (await bunyi(h)).map(y => y[1]).join() === utuh(n[2]) && await diputar(h, n[2]) === 1, lagi);
+      const gulir = []; for (const i of n) { await ke(h, i); await h.waitForTimeout(40); const r = await h.evaluate(() => [document.documentElement.scrollHeight - innerHeight, document.documentElement.scrollWidth - innerWidth]); if (r[0] > 0 || r[1] > 0) gulir.push(`${d(i).i} +${r}`); }
+      cek('Percakapan: 20 soalnya pas satu layar di 360x640', !gulir.length, gulir.join(' '));
+      // satu benar, satu salah, lalu keluar di tengah pemutaran
+      for (const [i, benar] of [[n[0], true], [n[1], false], [n[15], false]]) { await ke(h, i); const k = t.b[i].s.kunci; await h.locator('.pil [role=radio]').nth(benar ? k : (k + 1) % 4).click(); }
+      await ke(h, n[4]); await bunyi(h); await h.locator('.bigspk .spk:not(:disabled)').click({ timeout: 500 }).catch(() => {}); await ke(h, n[5]); await h.keyboard.press('Escape'); await h.getByText('Lanjutkan nanti').click(); await bunyi(h); await h.waitForTimeout(2600);
+      cek('Percakapan: keluar dari tes menghentikannya', (await bunyi(h)).length === 0 && await h.locator('.tnd').count() === 1);
+      await h.getByText('Lanjutkan', { exact: true }).click(); await h.waitForSelector('.krt .ljk'); for (const nama of ['Membaca', 'Menulis']) await h.locator(`.bln button[aria-label^="${nama}"]`).click(); await ke(h, 75); await h.locator('.kaki .tbl').last().click(); await h.locator('.tny').getByText('Kumpulkan', { exact: true }).click(); await h.waitForSelector('.nil'); await h.getByText('Lihat semua').click();
+      const li = i => h.locator('.prs > li').nth(i), isi = async i => (await li(i).innerText()).replace(/\s+/g, ' '), ada = async i => { const s = await isi(i), c = d(i), b = c.o[c.b]; return [...c.k, c.q].every(y => s.includes(rapat(y.t)) && s.includes(y.a)) && s.includes(`${b.h} ${b.a}`); }, salah = t.b[n[1]].s.isi[(t.b[n[1]].s.kunci + 1) % 4].h;
+      cek('Lembar hasil: percakapan per tokoh, terjemahan, pertanyaan, dan jawabannya', await ada(n[0]) && await ada(n[1]) && await ada(n[15]) && await li(n[0]).locator('.ckp b').count() === d(n[0]).k.length && await li(n[15]).locator('.ckp b').count() === 0 && !/Jawabanmu/.test(await isi(n[0])) && (await isi(n[1])).includes(`Jawabanmu: ${salah}`) && !h.galat.length, h.galat.join());
+      cek('Lembar hasil: tidak melebar di 360 px', await h.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await h.context().close();
+    }
+    {
+      const h = await masuk(2, 0), n = await nomor(h), main = () => h.locator('.bigspk .bunyi').waitFor(); await ke(h, n[0]); await main(); await habis(h); const satu = await status(h); await h.locator('.bigspk .spk').click(); await main(); await habis(h);
+      cek('Percakapan HSK 2: diputar utuh dua kali, lalu habis', n.length === 2 && satu === 'Bisa diputar sekali lagi' && await status(h) === 'Rekamannya sudah habis diputar' && await diputar(h, n[0]) === 2 && await h.locator('.pil button').count() === 3, satu); await h.context().close();
+    }
+    {
+      // berkasnya gagal dimuat, lalu tes itu (tanpa percakapan, sama seperti simpanan versi lama) dilanjutkan setelah berkasnya ada
+      const h = await masuk(3, 0, { rusak: true }), n = (await nomor(h)).length; cek('Percakapan gagal dimuat: tesnya tetap 15 soal dengan soal kalimat', !n && await h.locator('.ljk button').count() === 15 && !h.galat.length, h.galat.join());
+      await h.locator('.pil [role=radio]').first().click(); await h.waitForTimeout(300); await h.unroute('**/data/dialog.json'); await h.reload(); await h.getByText('Lanjutkan', { exact: true }).click(); await h.waitForSelector('.krt .ljk'); await ke(h, 14); await h.locator('.kaki .tbl').last().click(); await h.locator('.tny').getByText('Kumpulkan', { exact: true }).click(); await h.waitForSelector('.nil');
+      cek('Tes yang tersimpan sebelum ada percakapan tetap bisa dilanjutkan sampai dinilai', (await simpanan(h)).tes.length === 1 && !h.galat.length, h.galat.join()); await h.context().close();
+    }
+  },
   async tutupbuka() {
     const h = await buka(kosong, 'tes'); await h.locator('.pilihan .tbl').first().click(); await h.waitForSelector('.krt .ljk');
     for (let i = 0; i < 4; i++) { await h.locator('.pil [role=radio]').first().click(); await h.locator('.kaki .tbl').last().click(); }

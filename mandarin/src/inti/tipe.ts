@@ -48,6 +48,10 @@ export interface Cerita {
   j: string; jp: string; ja: string;  // judul: hanzi, pinyin, arti
   k: Baris[];
 }
+/** Satu giliran bicara: p = perempuan, l = laki-laki. */
+export interface Giliran extends Baris { s: 'p' | 'l' }
+/** Soal menyimak. `i` diawali d = dialog dua orang, atau m = monolog. `q` pertanyaan yang dibacakan di akhir, `o` pilihannya, `b` indeks yang benar. */
+export interface Cakap { i: string; l: Level; k: Giliran[]; q: Baris; o: { h: string; a: string }[]; b: number }
 /** Soal pemahaman: pertanyaan, empat pilihan, indeks yang benar, indeks kalimat buktinya di bacaan. */
 export interface SoalBaca { t: string; o: string[]; b: number; k: number }
 export interface Bab { id: string; l: Level; judul: string; tema: string; kata: number[] }

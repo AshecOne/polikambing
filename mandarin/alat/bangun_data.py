@@ -84,7 +84,8 @@ def nilai(s):
             if kini: return None
             kini = ANGKA[c] or None
         else: return None
-    return tot + (kini or 0)
+    # 五百八 = 580, 一万二 = 12.000: angka terakhir tanpa satuan dan tanpa 零 memakai satuan di bawahnya
+    return tot + (kini or 0) * (batas // 10 if s[-2:-1] in ('百', '千', '万') else 1)
 def sebut(n):
     """bilangan dalam bahasa Indonesia; tahun ditulis dengan angka"""
     S = ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas']
@@ -110,15 +111,15 @@ RAPI = {'老/虎': '老虎', '国有': '国/有', '把手/机': '把/手机', '�
     '个人/人/夸': '个/人人/夸', '换/乘': '换乘'}
 CAINENG = re.compile('/才能/(?=[\u4e00-\u9fff])(?![的和很]/)')   # "baru bisa", bukan kata benda 才能 "bakat", kalau masih ada kata sesudahnya
 TETAP = {'怎么了', '极了', '受够了', '太好了', '是的', '很多'}
-PENGGAL = {  # penggalan yang tidak bisa ditebak dari kekerapan kata saja
+PENGGAL = {'分之一': '分之/一',   # penggalan yang tidak bisa ditebak dari kekerapan kata saja
     '我学中文学了': '我/学/中文/学/了', '跟我一起来唱': '跟/我/一起/来/唱', '老师的话': '老师/的/话', '说的话': '说/的/话',
     '一只眼看不见': '一/只/眼/看不见', '往回收': '往/回/收', '什么大不了的': '什么/大不了/的', '我得了': '我/得/了',
-    '植物园': '植物/园', '幽默感': '幽默/感', '方向感': '方向/感', '广为人知': '广/为人知', '很有才。': '很/有/才/。', '有的人': '有的/人', '用肉眼看到': '用/肉眼/看到',
+    '这几天下': '这/几/天/下', '植物园': '植物/园', '幽默感': '幽默/感', '方向感': '方向/感', '广为人知': '广/为人知', '很有才。': '很/有/才/。', '有的人': '有的/人', '用肉眼看到': '用/肉眼/看到',
 }
 # 儿 yang melebur dengan suku di depannya, dan 着 yang berarti berhasil
-LEBUR = {'玩儿': 'wánr', '点儿': 'diǎnr', '快点儿': 'kuàidiǎnr', '一下儿': 'yíxiàr', '好好儿': 'hǎohāor', '睡不着': 'shuìbuzháo'}
+LEBUR = {'玩儿': 'wánr', '点儿': 'diǎnr', '快点儿': 'kuàidiǎnr', '早点儿': 'zǎodiǎnr', '老师傅': 'lǎoshīfu', '一下儿': 'yíxiàr', '好好儿': 'hǎohāor', '睡不着': 'shuìbuzháo'}
 BUNYI = {('鞋带', '散'): 'sǎn', ('刀', '还'): 'huán', ('眼镜', '落'): 'là', ('伞', '落'): 'là', ('两', '卷'): 'juàn', ('五', '卷'): 'juàn', ('擦', '干'): 'gān', ('自己', '为'): 'wéi', ('没', '倒'): 'dǎo', ('太阳', '转'): 'zhuàn', ('你', '转'): 'zhuàn',
-    ('两', '行'): 'háng', ('一', '行'): 'háng', ('他', '重'): 'chóng', ('', '啊'): 'ā', ('', '长野'): 'Chángyě'}  # (kata sebelumnya, aksara): bacaan yang benar di sana
+    ('两', '行'): 'háng', ('一', '行'): 'háng', ('他', '重'): 'chóng', ('半天', '假'): 'jià', ('心里', '数'): 'shǔ', ('怎么', '种'): 'zhòng', ('', '啊'): 'ā', ('', '长野'): 'Chángyě'}  # (kata sebelumnya, aksara): bacaan yang benar di sana
 NAMA = re.compile(r'\((nama|kota|ibu kota|negara|provinsi)|^(bahasa|orang|masakan) [A-Z]|^(Jepang|Kanada|Ukraina|Prancis|Jerman|Latvia|Amerika|Gunung|Samudra|Universitas|Sungai)')
 class Pemenggal:
     """Memenggal hanya menjadi kata yang punya arti: kata silabus atau glosarium."""
@@ -143,11 +144,14 @@ class Pemenggal:
             if len(lari) > 1 and nilai(g) is not None: W.append(g); self.glos.setdefault(g, f'(tahun) {nilai(g)}' if len(g) == 4 and all(c in ANGKA for c in g) else sebut(nilai(g)))
             else: W.extend(lari)
             lari.clear()
-        for w in self.j.cut(teks, HMM=False):
+        potong = list(self.j.cut(teks, HMM=False))
+        for i in range(len(potong) - 1):
+            if potong[i:i+2] == ['十分', '钟']: potong[i:i+2] = ['十', '分钟']   # 二十分钟, bukan 十分 "sangat"
+        for w in potong:
             if all(c in ANGKA or c in SATUAN for c in w) and w not in ('万一', '一一'): lari.append(w)
             else:
                 tutup()
-                if w == '个人' and W and (W[-1] in ('几', '多少') or nilai(W[-1]) is not None): W += ['个', '人']
+                if w == '个人' and W and (W[-1] in ('几', '多少') or W[-1] in ANGKA or nilai(W[-1]) is not None): W += ['个', '人']
                 elif w == '得了' and W and self.kerja(W[-1]): W += ['得', '了']   # 来得了
                 else: W.append(w)
         tutup(); return CAINENG.sub('/才/能/', '/' + '/'.join(W) + '/')[1:-1].split('/') if '才能' in W else W
@@ -166,7 +170,7 @@ class Pemenggal:
             elif (lalu, t['h']) in BUNYI: t['p'] = BUNYI[lalu, t['h']]
             elif t['h'] == '得': t['p'] = 'de' if lalu not in GANTI else 'dé' if nanti == '了' else 'děi'
             elif t['h'] == '了' and lalu in ('不', '得') and i > 1 and self.kerja(T[i-2]['h']): t['p'] = 'liǎo'   # 来不了
-            elif t['h'] == '过': t['p'] = 'guò' if lalu in ('', '，', '。') else 'guo'
+            elif t['h'] == '过': t['p'] = 'guò' if lalu in ('', '，', '。') or nanti in ('生日', '安静') else 'guo'
             elif t['h'] == '地': t['p'] = 'dì' if lalu in {'把', '块', '的', '在', '种', '土', '', '，'} or lalu.endswith(('块', '片')) else 'de'
             elif t['h'] == '觉' and '睡' in teks: t['p'] = 'jiào'
             elif t['h'] == '长': t['p'] = 'zhǎng' if nanti in {'在', '大', '出', '出来', '得', '成', '满', '高'} else 'cháng'
@@ -180,6 +184,37 @@ class Kamus(dict):
     def __init__(self, K):
         super().__init__(); self.semua = K
         for k in K: self.setdefault(k['h'], k)
+
+def periksa_dialog(D, perH, glos, anotasi):
+    """soal dialog dan monolog di Tes: berhenti kalau bentuknya rusak, jawabannya tidak tunggal, atau katanya di atas level"""
+    def salah(d, pesan): raise SystemExit(f"dialog {d.get('id', '?')}: {pesan}")
+    level = {}
+    for k in perH.semua: level[k['h']] = min(k['l'], level.get(k['h'], 9))
+    def terurai(w, l):   # 地铁站 = 地铁 + 站
+        ok = [True] + [False] * len(w)
+        for i in range(1, len(w) + 1): ok[i] = any(ok[j] and level.get(w[j:i], 9) <= l for j in range(i))
+        return ok[-1]
+    lihat = set()
+    for d in D:
+        m = re.fullmatch(r'([dm])([1-6])-(\d\d)', d.get('id', ''))
+        if not m or int(m[2]) != d.get('level'): salah(d, 'id harus d/m + level + nomor dua angka, misalnya d3-07')
+        if d['id'] in lihat: salah(d, 'id ganda')
+        lihat.add(d['id']); l = d['level']; tokoh = [x['s'] for x in d['baris']]
+        if set(tokoh) - {'p', 'l'}: salah(d, 'tokoh harus p atau l')
+        if m[1] == 'd' and not (2 <= len(tokoh) <= 4 and all(a != b for a, b in zip(tokoh, tokoh[1:]))): salah(d, 'dialog harus 2 sampai 4 giliran, bergantian antara p dan l')
+        if m[1] == 'm' and not (l >= 5 and len(tokoh) >= 2 and len(set(tokoh)) == 1): salah(d, 'monolog hanya untuk HSK 5 dan 6, satu tokoh, minimal dua baris')
+        if len(d['o']) != (3 if l <= 3 else 4): salah(d, f"pilihannya {len(d['o'])}, seharusnya {3 if l <= 3 else 4}")
+        if any(len({datar(o[x]) for o in d['o']}) != len(d['o']) for x in ('zh', 'id')): salah(d, 'ada pilihan yang sama')
+        if type(d['b']) is not int or not 0 <= d['b'] < len(d['o']): salah(d, 'b tidak menunjuk salah satu pilihan')
+        for x in [*d['baris'], d['tanya'], *d['o']]:
+            if not x['zh'].strip() or not x['id'].strip(): salah(d, 'ada teks atau terjemahan kosong')
+            for w in anotasi.penggal(x['zh']):
+                if not HAN.search(w) or level.get(w, 9) <= l or nilai(w) is not None or all(c in ANGKA for c in w): continue
+                if w in level: salah(d, f'{w} kata HSK {level[w]}')
+                if w not in glos: salah(d, f'{w} tidak punya arti; ganti katanya atau tambahkan ke materi/glosarium.tsv')
+                if w not in DIALOG_BOLEH and not NAMA.search(glos[w]) and '(marga)' not in glos[w] and not terurai(w, l): salah(d, f'{w} di luar silabus')
+# di luar daftar silabus, tetapi bentuk lain dari kata HSK 1: 没(有), 一点儿, 玩, 说话
+DIALOG_BOLEH = {'没', '点儿', '早点儿', '快点儿', '玩儿', '话', '没用', '没想到', '一眼'}
 
 def bangun_data():
     K = kosakata(); perH = Kamus(K); glos = {r[0]: r[1] for r in tsv('glosarium.tsv') if r[0] not in perH}
@@ -257,6 +292,12 @@ def bangun_data():
     if asing: raise SystemExit(f'soal untuk bacaan yang tidak ada: {asing}')
     jtulis('data/soal-bacaan.json', soal)
 
+    dialog = []; p = os.path.join(AKAR, 'materi', 'dialog.json')
+    if os.path.exists(p):
+        D = jbaca(p); periksa_dialog(D, perH, glos, anotasi)
+        dialog = [dict(i=d['id'], l=d['level'], k=[dict(s=x['s'], t=anotasi(x['zh']), a=x['id'].strip()) for x in d['baris']], q=dict(t=anotasi(d['tanya']['zh']), a=d['tanya']['id'].strip()), o=[dict(h=x['zh'], a=x['id'].strip()) for x in d['o']], b=d['b']) for d in D]
+    else: print('  belum ada dialog.json')
+
     pau = audio_peta()
     for k in K:
         if k['i'] in pau['kata']: k['au'] = pau['kata'][k['i']]
@@ -267,12 +308,13 @@ def bangun_data():
     for c in (c for p in pola for c in p['contoh']):   # contoh pola yang juga kalimat hsk-sentences-audio memakai audionya
         if teks(c) in rekaman: c['au'] = rekaman[teks(c)]
     # suara sintetis (paket x*) hanya mengisi yang belum punya rekaman; tandanya `sin`
-    isi = {f"kata:{k['i']}": k for k in K} | {f"kal:{s['i']}": s for s in kal} | {f"cerita:{c['id']}:{n}": k for c in cerita for n, k in enumerate(c['k'])} | {f"pola:{p['id']}:{n}": c for p in pola for n, c in enumerate(p['contoh'])}
+    isi = {f"kata:{k['i']}": k for k in K} | {f"kal:{s['i']}": s for s in kal} | {f"cerita:{c['id']}:{n}": k for c in cerita for n, k in enumerate(c['k'])} | {f"pola:{p['id']}:{n}": c for p in pola for n, c in enumerate(p['contoh'])} \
+        | {f"dialog:{d['i']}:{n}": k for d in dialog for n, k in enumerate(d['k'])} | {f"dialog:{d['i']}:t": d['q'] for d in dialog}
     sin = sintetis(); usang = [k for k in sin if k not in isi]
     if usang: print(f'  {len(usang)} suara sintetis tanpa isi, dilewati:', *usang[:5])
     for k, v in sin.items():
         if k in isi and 'au' not in isi[k]: isi[k].update(au=v[:3], sin=1)   # angka keempat (lulus nada ketat) hanya catatan pembuatnya; Garis Nada dan Dikte tidak memakai suara sintetis sama sekali
-    tanpa = collections.Counter(t['h'] for t in (t for b in [s['t'] for s in kal] + [c['t'] for p in pola for c in p['contoh']] + [k['t'] for c in cerita for k in c['k']] for t in b) if HAN.search(t['h']) and t['h'] not in perH and t['h'] not in glos)
+    tanpa = collections.Counter(t['h'] for t in (t for b in [s['t'] for s in kal] + [c['t'] for p in pola for c in p['contoh']] + [k['t'] for c in cerita for k in c['k']] + [x['t'] for d in dialog for x in [*d['k'], d['q']]] for t in b) if HAN.search(t['h']) and t['h'] not in perH and t['h'] not in glos)
     if tanpa: raise SystemExit(f'{len(tanpa)} potongan kata tanpa arti; tambahkan ke materi/glosarium.tsv: ' + ' '.join(tanpa))
     for l in range(1, 7):
         kl = [k for k in K if k['l'] == l]; per = collections.defaultdict(list)
@@ -291,6 +333,8 @@ def bangun_data():
         bab.sort(key=lambda b: b.pop('_u'))
         z = jtulis(f'data/l{l}.json', dict(l=l, kata=kl, bab=bab, kalimat=[s for s in kal if s['l'] == l], pola=[p for p in pola if p['l'] == l], cerita=[c for c in cerita if c['l'] == l]))
         print(f"  HSK {l}: {len(kl)} kata, {len(bab)} bab ({min(len(b['kata']) for b in bab)}-{max(len(b['kata']) for b in bab)}), {sum(s['l']==l for s in kal)} kalimat, {sum(p['l']==l for p in pola)} pola, {sum(c['l']==l for c in cerita)} cerita, contoh {sum('c' in k for k in kl)}, audio {sum('au' in k for k in kl)}, {z//1024} KB")
+    z = jtulis('data/dialog.json', dialog); bersuara = sum(all('au' in x for x in [*d['k'], d['q']]) for d in dialog)
+    print(f"  dialog: {sum(d['i'][0] == 'd' for d in dialog)} percakapan, {sum(d['i'][0] == 'm' for d in dialog)} monolog, {bersuara} bersuara lengkap, {z//1024} KB")
     jtulis('data/glosarium.json', glos)
     # kontributor Tatoeba untuk halaman Sumber: [nama, id kalimat Mandarin...] dan [nama, id kalimat Indonesia...]
     orang = dict(zh=collections.defaultdict(list), id=collections.defaultdict(list)); sunting = 0

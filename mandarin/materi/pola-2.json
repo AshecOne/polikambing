@@ -363,6 +363,58 @@
   ]
  },
  {
+  "id": "25-38",
+  "ids": [
+   "4-09"
+  ],
+  "level": 4,
+  "judul": "却: tetapi, letaknya sesudah subjek",
+  "pola": [
+   "Klausa",
+   "，Subjek",
+   "却",
+   "Predikat"
+  ],
+  "inti": "却 berarti \"tetapi\" atau \"malah\", untuk hal yang tidak diduga dari kalimat sebelumnya. Lebih sering di tulisan daripada percakapan.",
+  "awas": "却 diletakkan sesudah subjek: 他却没来, bukan 却他没来. Kalau dipakai bersama 但是, urutannya 但是 + subjek + 却.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 却",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-4/correlative-adverb-que"
+  },
+  "contoh": [
+   {
+    "zh": "我来了，他却没来。",
+    "id": "Aku datang, dia malah tidak datang."
+   },
+   {
+    "zh": "同学们都出去活动了，他却坐在教室里面不动。",
+    "id": "Teman-teman sekelas semua keluar beraktivitas, dia malah duduk diam di kelas."
+   },
+   {
+    "zh": "我爱她，但是她却爱别人。",
+    "id": "Aku mencintainya, tetapi dia malah mencintai orang lain."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【四09】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 却",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-4/correlative-adverb-que"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 2390162, anndiana",
+    "url": "https://tatoeba.org/en/sentences/show/2390162"
+   }
+  ]
+ },
+ {
   "id": "25-20",
   "ids": [
    "3-67"
@@ -416,6 +468,51 @@
   ]
  },
  {
+  "id": "25-36",
+  "ids": [
+   "6-58"
+  ],
+  "level": 4,
+  "judul": "X是X，就是……: memang ..., cuma ...",
+  "pola": [
+   "X",
+   "是",
+   "X",
+   "，就是/不过",
+   "Kekurangannya"
+  ],
+  "inti": "Mengakui satu hal, lalu menyebut kekurangannya. Kata yang sama diulang di kiri dan kanan 是. Untuk yang sudah terjadi sering ditambah 了: 去是去了.",
+  "awas": "Kedua X harus kata yang sama: 好看是好看, bukan 好看是漂亮. Bagian kedua berlawanan arah, jadi pakai 就是 atau 不过, bukan 而且.",
+  "awasDari": {
+   "nama": "Mandarin Temple: X是X，就是/不过……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-4/x-shi-x-jiushi"
+  },
+  "contoh": [
+   {
+    "zh": "去是去了，就是不知道结果怎么样。",
+    "id": "Memang sudah pergi, cuma belum tahu hasilnya bagaimana."
+   },
+   {
+    "zh": "好是好，但不知道老师会不会同意我们这样做。",
+    "id": "Bagus sih bagus, tapi entah guru akan setuju atau tidak kalau kita begini."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【六58】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: X是X，就是/不过……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-4/x-shi-x-jiushi"
+   }
+  ]
+ },
+ {
   "id": "4-45",
   "ids": [
    "4-45"
@@ -460,6 +557,59 @@
   ]
  },
  {
+  "id": "25-35",
+  "ids": [
+   "3-62"
+  ],
+  "level": 4,
+  "judul": "一方面……另一方面……: di satu sisi ... di sisi lain",
+  "pola": [
+   "Subjek",
+   "一方面",
+   "Sisi pertama",
+   "，另一方面",
+   "Sisi kedua"
+  ],
+  "inti": "Dua sisi dari satu hal. Kedua sisinya bisa saling menguatkan, sering dengan 也, atau bertentangan, sering dengan 又.",
+  "awas": "Tidak ada 在 di depan 一方面, meskipun artinya \"di satu sisi\". Subjek yang sama cukup disebut sekali, sebelum 一方面.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 一方面……另一方面……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-4/yifangmian-lingyifangmian"
+  },
+  "contoh": [
+   {
+    "zh": "一方面要工作，另一方面要休息。",
+    "id": "Di satu sisi harus bekerja, di sisi lain harus beristirahat."
+   },
+   {
+    "zh": "我们一方面要看到他们的优点，另一方面也要指出他们的缺点。",
+    "id": "Di satu sisi kita harus melihat kelebihan mereka, di sisi lain kita juga harus menunjukkan kekurangannya."
+   },
+   {
+    "zh": "他们在实习中一方面可以增加工作经验，另一方面可以学习新的知识。",
+    "id": "Selama magang, mereka bisa menambah pengalaman kerja sekaligus mempelajari hal baru."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【三62】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 一方面……另一方面……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-4/yifangmian-lingyifangmian"
+   },
+   {
+    "nama": "Contoh tambahan: hsk-sentences-audio",
+    "url": "https://github.com/no7z/hsk-sentences-audio"
+   }
+  ]
+ },
+ {
   "id": "4-46",
   "ids": [
    "4-46"
@@ -496,6 +646,58 @@
    {
     "nama": "Chinese Grammar Wiki: Expressing \"and then\" with \"yushi\"",
     "url": "https://resources.allsetlearning.com/chinese/grammar/ASG4FB55"
+   }
+  ]
+ },
+ {
+  "id": "25-34",
+  "ids": [
+   "3-71"
+  ],
+  "level": 4,
+  "judul": "由于……因此……: karena ... maka",
+  "pola": [
+   "由于",
+   "Sebab",
+   "，因此",
+   "Akibat"
+  ],
+  "inti": "Lebih resmi daripada 因为……所以……: cocok untuk tulisan, berita, dan ucapan yang rapi. 由于 boleh dihilangkan, dan 因此 boleh diganti 所以.",
+  "awas": "因此 menandai akibat, bukan sebab. Kalau sebabnya disebut belakangan, pakai 是由于: 比赛推迟了，是由于下大雨.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 由于……因此……",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-4/youyu-suoyi-yinci"
+  },
+  "contoh": [
+   {
+    "zh": "由于这几天下了很多雪，因此学校停课了。",
+    "id": "Karena beberapa hari ini turun banyak salju, sekolah diliburkan."
+   },
+   {
+    "zh": "他工作很努力，因此取得了很大的成功。",
+    "id": "Dia bekerja sangat keras, karena itu ia meraih sukses besar."
+   },
+   {
+    "zh": "由于身体不好，所以爸爸打算提前退休。",
+    "id": "Karena kesehatannya kurang baik, ayah berencana pensiun dini."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【三71】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 由于……因此……",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-4/youyu-suoyi-yinci"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 382381, sysko",
+    "url": "https://tatoeba.org/en/sentences/show/382381"
    }
   ]
  },
@@ -867,6 +1069,54 @@
   ]
  },
  {
+  "id": "25-37",
+  "ids": [
+   "3-76"
+  ],
+  "level": 4,
+  "judul": "难道……吗？: masa ...?",
+  "pola": [
+   "Subjek",
+   "难道",
+   "Hal yang mustahil",
+   "吗？"
+  ],
+  "inti": "Pertanyaan yang tidak menunggu jawaban, karena pembicara yakin kebalikannya: 难道你不知道吗？ berarti \"kamu pasti tahu\". Lebih keras daripada 不是……吗.",
+  "awas": "难道 boleh di depan atau di belakang subjek, tetapi selalu sebelum 不: 你难道不知道吗, bukan 你不难道知道吗. Untuk sungguh bertanya cukup 吗.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 难道……吗？",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-4/nandao-rhetorical-questions"
+  },
+  "contoh": [
+   {
+    "zh": "难道你不知道吗？",
+    "id": "Masa kamu tidak tahu?"
+   },
+   {
+    "zh": "你们难道都不用睡觉吗？",
+    "id": "Memangnya kalian semua tidak perlu tidur?"
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 难道……吗？",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-4/nandao-rhetorical-questions"
+   },
+   {
+    "nama": "Contoh tambahan: Tatoeba 2029475, ydcok",
+    "url": "https://tatoeba.org/en/sentences/show/2029475"
+   },
+   {
+    "nama": "Contoh tambahan: hsk-sentences-audio",
+    "url": "https://github.com/no7z/hsk-sentences-audio"
+   }
+  ]
+ },
+ {
   "id": "4-42",
   "ids": [
    "4-42"
@@ -1204,6 +1454,58 @@
    {
     "nama": "Chinese Grammar Wiki: Expressing \"along with…\" with \"suizhe\"",
     "url": "https://resources.allsetlearning.com/chinese/grammar/ASGHVFRA"
+   }
+  ]
+ },
+ {
+  "id": "25-39",
+  "ids": [
+   "4-30"
+  ],
+  "level": 5,
+  "judul": "……以来: sejak ... sampai sekarang",
+  "pola": [
+   "自",
+   "Waktu/Peristiwa",
+   "以来",
+   "，Kalimat"
+  ],
+  "inti": "Sejak suatu titik di masa lalu sampai sekarang. 自 di depannya boleh dihilangkan. Dengan lama waktu, artinya \"selama ... ini\": 三年以来.",
+  "awas": "以来 di belakang waktunya: 去年以来, bukan 以来去年. Untuk yang baru akan mulai, pakai 从……开始: 从明天开始.",
+  "awasDari": {
+   "nama": "Mandarin Temple: （自）……以来",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-5/zi-yilai-since"
+  },
+  "contoh": [
+   {
+    "zh": "自去年以来，我一直生活在北京。",
+    "id": "Sejak tahun lalu, aku terus tinggal di Beijing."
+   },
+   {
+    "zh": "上大学以来，他一直坚持学习中文。",
+    "id": "Sejak masuk universitas, dia terus tekun belajar bahasa Mandarin."
+   },
+   {
+    "zh": "开学以来，我进步很大。",
+    "id": "Sejak semester dimulai, saya sudah banyak maju."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【四30】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: （自）……以来",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-5/zi-yilai-since"
+   },
+   {
+    "nama": "Contoh tambahan: hsk-sentences-audio",
+    "url": "https://github.com/no7z/hsk-sentences-audio"
    }
   ]
  },
@@ -1927,6 +2229,57 @@
   ]
  },
  {
+  "id": "25-40",
+  "ids": [
+   "5-27"
+  ],
+  "level": 6,
+  "judul": "到……为止: sampai batas ...",
+  "pola": [
+   "到",
+   "Batas",
+   "为止"
+  ],
+  "inti": "Menandai batas akhir sesuatu yang berlangsung atau terkumpul: 到目前为止 \"sampai saat ini\". 到此为止 menutup pembicaraan atau urusan.",
+  "awas": "Keduanya harus ada: 到 di depan batasnya, 为止 di belakangnya. Untuk awal suatu kegiatan pakai 从……起.",
+  "awasDari": {
+   "nama": "Mandarin Temple: 到……为止",
+   "url": "https://mandarintemple.com/chinese-grammar/hsk-6/dao-weizhi"
+  },
+  "contoh": [
+   {
+    "zh": "到目前为止，他还没有出过什么错。",
+    "id": "Sampai saat ini, dia belum pernah berbuat salah."
+   },
+   {
+    "zh": "我的报告到此为止，谢谢！",
+    "id": "Laporan saya sampai di sini, terima kasih!"
+   },
+   {
+    "zh": "到目前为止一切顺利。",
+    "id": "Sampai saat ini semuanya lancar."
+   }
+  ],
+  "sumber": [
+   {
+    "nama": "Silabus HSK 2025, daftar tata bahasa",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf"
+   },
+   {
+    "nama": "GF0025-2021 【五27】",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf"
+   },
+   {
+    "nama": "Mandarin Temple: 到……为止",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-6/dao-weizhi"
+   },
+   {
+    "nama": "Contoh tambahan: hsk-sentences-audio",
+    "url": "https://github.com/no7z/hsk-sentences-audio"
+   }
+  ]
+ },
+ {
   "id": "6-52",
   "ids": [
    "6-52"
@@ -2243,6 +2596,10 @@
    {
     "nama": "Mandarin Temple: X了就X了",
     "url": "https://mandarintemple.com/chinese-grammar/hsk-6/x-le-jiu-x-le"
+   },
+   {
+    "nama": "Mandarin Temple: X就X吧",
+    "url": "https://mandarintemple.com/chinese-grammar/hsk-4/x-jiu-x-ba-acceptance"
    }
   ]
  },

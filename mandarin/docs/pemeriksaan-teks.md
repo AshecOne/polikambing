@@ -20,7 +20,7 @@ Dasar pemeriksaan:
 
 - [Silabus HSK 2025](https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf), berlaku Juli 2026: kelas kata dan daftar tata bahasa per level.
 - [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict): arti kata.
-- GF0025-2021, standar tingkat bahasa Mandarin: 216 dari 216 contoh pola yang lama ditemukan di salinan digitalnya. PDF resminya hanya berupa gambar, jadi yang dicocokkan salinan digital itu.
+- GF0025-2021, standar tingkat bahasa Mandarin: 215 contoh di 96 pola pertama berasal dari sini. Semuanya sudah dicocokkan dengan gambar PDF resminya lewat OCR pada 28 Desember 2026, dan tidak ada yang berbeda. Rinciannya di [pola-berikutnya.md](pola-berikutnya.md).
 
 ## Sebelas kata yang tadinya meragukan
 
@@ -235,6 +235,8 @@ Hanya terjemahannya yang diubah; teks Mandarinnya tetap. Baris dihitung dari 0. 
 ## Rujukan catatan "awas" di pola
 
 95 dari 96 catatan punya rujukan yang sudah dibuka dan isinya cocok. Satu catatan (6-48) tidak punya, jadi ditandai "catatan penyusun". 22 catatan ditulis ulang karena kabur, keliru, atau tidak didukung rujukannya.
+
+Tabel di bawah hanya memuat 96 pola pertama. Rujukan 40 pola `25-xx` ada di [pola-berikutnya.md](pola-berikutnya.md).
 
 Dua hal yang perlu diketahui:
 
@@ -472,6 +474,28 @@ Pertanyaan lama tentang urutan 称 (entri 2132 dan 2133) dihapus dari daftar di 
 ## Kalimat yang ditulis AI
 
 82 kata tidak punya kalimat di sumber terbuka mana pun, jadi pada 28 Desember 2026 kalimatnya ditulis AI: `mandarin/materi/kalimat-susun.tsv`. Kosakatanya tidak lebih tinggi dari level katanya, kecuali kata umum dan nama tempat di glosarium. Pinyin dan pemenggalannya dibaca ulang AI, suaranya diperiksa komputer. Ini satu-satunya kalimat Mandarin di aplikasi yang tidak berasal dari sumber lain, jadi paling perlu dibaca penutur asli lebih dulu.
+
+## Percakapan di Tes
+
+143 percakapan dan 32 monolog di `mandarin/materi/dialog.json` ditulis AI pada 28 Desember 2026, bersama pertanyaan, pilihan jawaban, dan terjemahannya. Belum diperiksa penutur asli.
+
+Cara memeriksanya: AI lain menjawab ke-175 soal dari naskah yang kuncinya dihapus dan pilihannya diacak. Semua jawabannya sama dengan kuncinya. Ia juga menandai 22 soal yang ambigu, mudah ditebak tanpa mendengar, atau Mandarinnya janggal. 21 di antaranya sudah diubah, ditambah dua soal yang hanya diberi catatan (`d2-09`, `d5-20`). Yang dibiarkan hanya `d5-01`: 付钱 di pembicaraan tentang kontrak lebih lazim 付款, tetapi 付款 tidak ada di silabus. Soal yang diubah dibaca ulang, tetapi tidak dijawab ulang tanpa kunci.
+
+Kosakatanya dijaga dua kali, oleh `bangun_data.py` dan `mandarin/tes/data.mjs`: hanya kata dari level itu atau di bawahnya, nama, dan bilangan. Yang tidak bisa dijaga komputer: apakah percakapannya terdengar wajar bagi penutur asli.
+
+## Suara sintetis yang perlu didengarkan
+
+Pada 28 Desember 2026, 71 dari 91 kata yang tadinya gagal lulus dengan suara atau laju lain. Batas pemeriksaannya tidak berubah, tetapi tiap kata dicoba sampai sekitar 300 kali, jadi yang lulusnya tipis lebih patut dicurigai. 23 kata ini nilai nada terendahnya di bawah 0,3 (batasnya 0,1): 景区, 女生, 民歌, 学分, 怎么办, 开机, 提出, 此前, 耳环, 毫升, 羽绒服, 远离, 西装, 发音, 欧洲, 鼠标, 减压, 得分, 图书, 奶茶, 分开, 台灯, 主播.
+
+20 kata tetap gagal dan memakai suara perangkat:
+
+- HSK 4: 期中, 全身, 晚安, 之间, 纸巾
+- HSK 5: 读音, 拼音, 全新, 唯一, 雪糕
+- HSK 6: 儿科, 基因, 家居, 颈椎, 理科, 求婚, 引发, 隐私, 灾区, 指责
+
+19 di antaranya berakhir dengan suku bernada 1; 指责 gagal di suku 指 yang bernada 3. Belum diketahui apakah suaranya yang salah atau pengenal nadanya yang terlalu ketat di situ; itu perlu telinga orang.
+
+Di percakapan, satu tokoh selalu satu suara. Diukur dari MP3 akhirnya, tinggi suara perempuan dan laki-laki berselisih paling sedikit 8,7 semiton di semua 143 dialog.
 
 ## Yang paling perlu ditanyakan ke guru atau penutur asli
 

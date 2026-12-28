@@ -4,10 +4,10 @@ Ruang Mandarin di [Polikambing](../README.md): belajar Mandarin HSK 1–6 untuk 
 
 | Tinta | Bagian | Isi |
 |---|---|---|
-| Biru | **Belajar** | Per level atau seluruh buku: 5.400 kata dalam bab bertema, 116 pola kalimat, 47 bacaan |
+| Biru | **Belajar** | Per level atau seluruh buku: 5.400 kata dalam bab bertema, 136 pola kalimat, 47 bacaan |
 | Hijau | **Main** | Tujuh permainan, satu keterampilan masing-masing |
 | Hitam | **Ulang** | Kata yang hampir terlupa, dengan jadwal terpisah (FSRS) untuk arti, bunyi, dan tulisannya |
-| Merah | **Tes** | Tes kilat, tes seukuran HSK 3.0, dan tes penempatan |
+| Merah | **Tes** | Tes kilat, tes seukuran HSK 3.0 dengan soal percakapan, dan tes penempatan |
 
 Permainannya: Garis Nada (mendengar nada), Embus (membedakan b dan p, z dan zh), Jalur (susunan kalimat), Lima Sebaris (arti kata), Sisip (kata kecil), Tulis (menulis dari ingatan), Rakit (bagian hanzi), Dikte (bunyi ke hanzi).
 
@@ -50,6 +50,15 @@ node mandarin/tes/data.mjs                                       # periksa hasil
 ```
 
 Sunting berkas di `mandarin/materi/`, jangan di `public/mandarin/`, karena isinya ditimpa perakit data. Kalau hanzi baru ditambahkan, jalankan juga `font` dan `goresan`.
+
+Pola, percakapan di Tes (`dialog.json`), dan kalimat baru perlu suara. Kumpulkan dulu semua teksnya, lalu buat suaranya sekali jalan (perlu GPU):
+
+```bash
+sumber/m-suara/venv/bin/python mandarin/alat/suara_sintetis.py pola dialog kalimat
+sumber/.venv/bin/python mandarin/alat/bangun_data.py data        # sekali lagi, supaya suaranya terpasang
+```
+
+Yang gagal dicoba lagi dengan semua suara lain memakai `--ulang-gagal`. Batas pemeriksaannya tetap sama. Kata yang tetap gagal memakai suara perangkat; saat ini ada 20, daftarnya di [docs/pemeriksaan-teks.md](docs/pemeriksaan-teks.md).
 
 ## Sumber dan lisensi materi
 

@@ -20,6 +20,7 @@ const ganda = a => a.filter((x, i) => a.indexOf(x) !== i);
 
 const L = [1, 2, 3, 4, 5, 6].map(l => json(`${D}l${l}.json`));
 const kata = L.flatMap(d => d.kata), kalimat = L.flatMap(d => d.kalimat), pola = L.flatMap(d => d.pola), cerita = L.flatMap(d => d.cerita);
+const dialog = json(D + 'dialog.json');
 const glos = json(D + 'glosarium.json'), kal = new Map(kalimat.map(s => [s.i, s])), hanzi = new Set(kata.map(k => k.h));
 const teks = t => t.map(x => x.h).join('');
 
@@ -40,9 +41,31 @@ const CONTOH = [300, 200, 499, 992, 1584, 1743];   // batas bawah, supaya cakupa
 periksa('cakupan kalimat contoh', L.map((d, i) => [d.kata.filter(k => k.c?.length).length, CONTOH[i], d.l]).filter(([a, b]) => a < b).map(([a, b, l]) => `HSK ${l}: ${a}, sedikitnya ${b}`));
 
 // ── potongan kata yang bisa diketuk ──
-const semuaT = [...kalimat.map(s => [s.i, s.t]), ...pola.flatMap(p => p.contoh.map(c => [p.id, c.t])), ...cerita.flatMap(c => c.k.map(k => [c.id, k.t]))];
+const semuaT = [...kalimat.map(s => [s.i, s.t]), ...pola.flatMap(p => p.contoh.map(c => [p.id, c.t])), ...cerita.flatMap(c => c.k.map(k => [c.id, k.t])), ...dialog.flatMap(d => [...d.k, d.q].map(x => [d.i, x.t]))];
 periksa('tiap potongan kata punya arti sendiri', semuaT.flatMap(([i, T]) => T.filter(t => HAN.test(t.h) && !hanzi.has(t.h) && !glos[t.h]?.trim()).map(t => `${t.h} di ${i}`)));
 periksa('tiap potongan kata punya pinyin', semuaT.flatMap(([i, T]) => T.filter(t => HAN.test(t.h) && !t.p?.trim()).map(t => `${t.h} di ${i}`)));
+
+// ── percakapan dan monolog di Tes ──
+{
+  const lv = new Map(); for (const k of kata) lv.set(k.h, Math.min(k.l, lv.get(k.h) ?? 9));
+  // di luar daftar silabus tetapi bentuk lain dari kata HSK 1: 没(有), 一点儿, 玩, 说话. Selain itu hanya bilangan, nama orang dan kota, dan rangkaian kata yang semuanya di level itu
+  const boleh = new Set(['没', '点儿', '早点儿', '快点儿', '玩儿', '话', '没用', '没想到', '一眼']), nama = /\((marga|nama|kota|ibu kota)/;
+  const wajar = (h, l) => lv.get(h) <= l || boleh.has(h) || /^[零一二两三四五六七八九十百千万]+$/.test(h) || (!lv.has(h) && nama.test(glos[h] ?? ''));
+  const terurai = (s, l) => { const ok = [true]; for (let i = 1; i <= s.length; i++) ok[i] = ok.some((x, j) => x && j < i && wajar(s.slice(j, i), l)); return ok[s.length]; };
+  const potongan = s => s.split(/[^\p{Script=Han}]+/u).filter(Boolean), id = d => d.i[0] === 'd';
+  periksa(`dialog: tepat satu jawaban yang benar, pilihannya lengkap dan berbeda (${dialog.length})`, dialog.filter(d => d.o.length !== (d.l <= 3 ? 3 : 4) || !Number.isInteger(d.b) || !d.o[d.b] || new Set(d.o.map(o => o.h)).size !== d.o.length || new Set(d.o.map(o => o.a.toLowerCase())).size !== d.o.length || d.o.some(o => !HAN.test(o.h) || !o.a.trim())).map(d => d.i));
+  periksa('dialog: 2 sampai 4 giliran bergantian antara perempuan dan laki-laki; monolog hanya di HSK 5 dan 6, satu tokoh', dialog.filter(d => !/^[dm][1-6]-\d\d$/.test(d.i) || +d.i[1] !== d.l || d.k.some(x => x.s !== 'p' && x.s !== 'l') || (id(d) ? d.k.length < 2 || d.k.length > 4 || d.k.some((x, n) => n && x.s === d.k[n - 1].s) : d.l < 5 || d.k.length < 2 || new Set(d.k.map(x => x.s)).size !== 1)).map(d => d.i));
+  periksa('dialog: nomornya tidak kembar, dan tidak ada percakapan yang sama', [...ganda(dialog.map(d => d.i)), ...ganda(dialog.map(d => d.k.map(x => teks(x.t)).join('')))]);
+  periksa('dialog: semua baris, pertanyaan, dan pilihan punya terjemahan', dialog.filter(d => [...d.k, d.q].some(x => !x.a?.trim() || !x.t.length)).map(d => d.i));
+  periksa('dialog: kosakatanya dari level itu atau di bawahnya', dialog.flatMap(d => [...[...d.k, d.q].flatMap(x => x.t.filter(t => HAN.test(t.h) && !(lv.has(t.h) ? wajar(t.h, d.l) : terurai(t.h, d.l))).map(t => t.h)), ...d.o.flatMap(o => potongan(o.h).filter(h => !terurai(h, d.l)))].map(h => `${d.i}: ${h}${lv.has(h) ? ` kata HSK ${lv.get(h)}` : ''}`)));
+  // jawabannya tidak boleh bisa ditebak dari letaknya, dan tidak selalu yang terakhir terdengar
+  periksa('dialog: letak kuncinya tersebar rata', [1, 2, 3, 4, 5, 6].flatMap(l => ['d', 'm'].flatMap(j => { const g = dialog.filter(d => d.l === l && d.i[0] === j), n = l <= 3 ? 3 : 4, isi = Array.from({ length: n }, (_, k) => g.filter(d => d.b === k).length); return g.length && Math.max(...isi) - Math.min(...isi) > Math.max(2, g.length * .2) ? [`HSK ${l} ${j}: ${isi.join('/')}`] : []; })));
+  const akhir = dialog.filter(d => { const s = d.k.map(x => teks(x.t)).join(''), letak = d.o.map(o => s.lastIndexOf(o.h)); return letak.filter(x => x >= 0).length > 1 && letak[d.b] === Math.max(...letak); });
+  periksa(`dialog: jawabannya jarang pilihan yang terakhir disebut (${akhir.length} dari ${dialog.length})`, akhir.length <= dialog.length * .2 ? [] : akhir.map(d => d.i));
+  periksa(`dialog: semua baris dan pertanyaan bersuara (${dialog.filter(d => [...d.k, d.q].every(x => x.au)).length} dari ${dialog.length})`, dialog.flatMap(d => [...d.k.map((x, n) => [x, n]), [d.q, 't']].filter(([x]) => !x.au || !x.sin).map(([, n]) => `dialog:${d.i}:${n}`)));
+  const naskah = new Map(json(M + 'dialog.json').map(d => [d.id, d])), rapat = s => s.replace(/\P{Script=Han}/gu, '');
+  periksa('dialog di data sama dengan dialog.json', [...dialog.filter(d => { const n = naskah.get(d.i); return !n || n.b !== d.b || n.level !== d.l || [...n.baris, n.tanya].map(x => rapat(x.zh) + x.id.trim()).join('|') !== [...d.k, d.q].map(x => rapat(teks(x.t)) + x.a).join('|') || n.baris.map(x => x.s).join() !== d.k.map(x => x.s).join() || n.o.map(o => o.zh + o.id.trim()).join('|') !== d.o.map(o => o.h + o.a).join('|'); }).map(d => d.i), ...(naskah.size === dialog.length ? [] : [`${dialog.length} dari ${naskah.size}`])]);
+}
 
 // ── audio ──
 const lamaMp3 = f => {   // jumlah bingkai x lama bingkai (MPEG-1/2/2.5 Layer III)
@@ -60,7 +83,7 @@ const lamaMp3 = f => {   // jumlah bingkai x lama bingkai (MPEG-1/2/2.5 Layer II
 };
 const berkas = readdirSync(A).filter(f => f.endsWith('.mp3')), lama = new Map(berkas.map(f => [f.slice(0, -4), lamaMp3(A + f)]));
 /* Suara sintetis (paket x*) diperiksa dari petanya, karena yang kalah oleh rekaman tidak ikut ke data. Petanya boleh belum ada. */
-const bersuara = new Map([...kata.map(k => ['kata:' + k.i, k]), ...kalimat.map(s => ['kal:' + s.i, s]), ...cerita.flatMap(c => c.k.map((k, n) => [`cerita:${c.id}:${n}`, k])), ...pola.flatMap(p => p.contoh.map((c, n) => [`pola:${p.id}:${n}`, c]))]);
+const bersuara = new Map([...kata.map(k => ['kata:' + k.i, k]), ...kalimat.map(s => ['kal:' + s.i, s]), ...cerita.flatMap(c => c.k.map((k, n) => [`cerita:${c.id}:${n}`, k])), ...pola.flatMap(p => p.contoh.map((c, n) => [`pola:${p.id}:${n}`, c])), ...dialog.flatMap(d => [...d.k.map((x, n) => [`dialog:${d.i}:${n}`, x]), [`dialog:${d.i}:t`, d.q]])]);
 const sin = Object.entries(existsSync(M + 'suara-sintetis.json') ? json(M + 'suara-sintetis.json') : {}).map(([k, v]) => [k.replace(/^pola:p?/, "pola:p"), v.slice(0, 3)]), petaSin = new Map(sin);
 const potong = [...[...bersuara].filter(([k, x]) => x.au && !x.sin && !k.startsWith('pola:')), ...sin, ...Object.entries(json(D + 'suku.json')).map(([n, p]) => ['suku ' + n, p])].map(([n, x]) => [n, x.au ?? x]);
 periksa('tiap potongan audio menunjuk berkas yang ada', potong.filter(([, p]) => !lama.has(p[0])).map(([n, p]) => `${n} -> ${p[0]}`));
@@ -133,8 +156,8 @@ const ribu = n => n.toLocaleString('id-ID'), hal = [['Sumber.tsx', readFileSync(
 const tatAI = json(M + 'tatoeba.json').filter(r => !r.buang && !r.ind_id);
 periksa('terjemahan Tatoeba tanpa pasangan Indonesia ditandai buatan AI', tatAI.filter(r => r.kind !== 'ai' || r.ind_user).map(r => r.cmn_id));
 const manusia = kata.filter(k => k.au && !k.sin && !k.au[0].startsWith('ll-')).length, relawan = kata.filter(k => k.au?.[0].startsWith('ll-')).length;
-const angka = [['pola', pola.length], ['kalimat Tatoeba', tat.length], ['terjemahan AI untuk kalimat Tatoeba', tatAI.length], ['kalimat hsk-sentences-audio', kalimat.filter(s => s.s === 'hsa').length], ['kalimat yang disusun untuk aplikasi ini', susun.length], ['rekaman Audio-cmn', manusia], ...(relawan ? [['rekaman Lingua Libre', relawan]] : [])];
-periksa('angka di halaman Sumber dan SUMBER.md sesuai data', hal.flatMap(([f, isi]) => angka.filter(([x, n]) => !isi.includes(x === 'pola' ? `${n} pola` : ribu(n))).map(([x, n]) => `${f}: ${x} seharusnya ${ribu(n)}`)));
+const angka = [['pola', pola.length], ['kalimat Tatoeba', tat.length], ['terjemahan AI untuk kalimat Tatoeba', tatAI.length], ['kalimat hsk-sentences-audio', kalimat.filter(s => s.s === 'hsa').length], ['kalimat yang disusun untuk aplikasi ini', susun.length], ['rekaman Audio-cmn', manusia], ['percakapan', dialog.filter(d => d.i[0] === 'd').length], ['monolog', dialog.filter(d => d.i[0] === 'm').length], ...(relawan ? [['rekaman Lingua Libre', relawan]] : [])];
+periksa('angka di halaman Sumber dan SUMBER.md sesuai data', hal.flatMap(([f, isi]) => angka.filter(([x, n]) => !isi.includes(/^(pola|percakapan|monolog)$/.test(x) ? `${n} ${x}` : ribu(n))).map(([x, n]) => `${f}: ${x} seharusnya ${ribu(n)}`)));
 
 // ── data sudah dibangun ulang dari materi ──
 const arti = new Map(tsv('arti.tsv').map(r => [+r[0], r[1].trim()])), pilihan = new Map(json(M + 'kalimat-pilihan.json').map(([l, i]) => [i, l]));

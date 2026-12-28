@@ -130,6 +130,27 @@ for (const d of data) for (const u of [{ ...UJIAN[d.l], tulis: TULIS(d.l) }, { d
   cek(`HSK ${d.l}: tes ${jumlah} soal selalu lengkap (25 kali rakit)`, ok);
 }
 
+/* ── percakapan di bagian Mendengar. Suaranya di sini tiruan: ada tidaknya suara sungguhan diperiksa data.mjs ── */
+{
+  const { CAKAP, GAMBAR } = await I('tes'), { kataBergambar } = await I('gambar'), { soalCakap } = await I('soal'), kolam = JSON.parse(readFileSync(new URL('public/mandarin/data/dialog.json', akar))).map(d => ({ ...d, k: d.k.map(x => ({ ...x, au: ['x0', 0, 1] })), q: { ...d.q, au: ['x0', 0, 1] } }));
+  const jenis = (l, j) => kolam.filter(d => d.l === l && d.i[0] === j).length, kurang = data.filter(d => jenis(d.l, 'd') < 2 * CAKAP[d.l].dialog || jenis(d.l, 'm') < 2 * CAKAP[d.l].monolog);
+  cek('percakapan: kolamnya sedikitnya dua kali yang keluar di satu tes', !kurang.length, data.map(d => `HSK ${d.l}: ${jenis(d.l, 'd')}/${CAKAP[d.l].dialog}${CAKAP[d.l].monolog ? ` + ${jenis(d.l, 'm')}/${CAKAP[d.l].monolog}` : ''}`).join(', '));
+  cek('percakapan: kuncinya menunjuk jawaban yang benar, dan pertanyaannya tidak ikut tertulis di soalnya', kolam.every(d => { const x = soalCakap(d); return x.isi.length === d.o.length && x.isi[x.kunci].h === d.o[d.b].h && !x.tanya && !x.teks && !x.ref.length && !/[\u4e00-\u9fff]/.test(x.perintah); }));
+  const kenal = new Map(); for (const k of data.slice(0, 3).flatMap(d => d.kata)) if (!kenal.has(k.h)) kenal.set(k.h, k);
+  for (const d of data) for (const [nama, u] of [['ukuran ujian', { ...UJIAN[d.l], tulis: TULIS(d.l) }], ['kilat', d.l === 1 ? { dengar: 7, baca: 8, tulis: 0 } : { dengar: 6, baca: 6, tulis: 3 }]]) {
+    const gambar = d.l <= 3 ? new Map([...kenal].filter(([, k]) => k.l <= d.l)) : undefined, b = { kata: d.kata, kalimat: d.kalimat, pola: d.pola, cerita: d.cerita }, p = k => Math.round(k * u.dengar / UJIAN[d.l].dengar), G = gambar ? p(GAMBAR[d.l].kata) + p(GAMBAR[d.l].kalimat) : 0, mau = [p(CAKAP[d.l].dialog), p(CAKAP[d.l].monolog)]; let ok = true, luput = new Set(kolam.filter(x => x.l === d.l).map(x => x.i));
+    for (let i = 0; i < 40 && ok; i++) {
+      const t = rakitTes(b, d.l, u, { dialog, cakap: kolam, gambar }), c = t.flatMap(x => x.s.suara?.cakap ?? []), id = c.map(x => x.i), dengar = t.slice(0, u.dengar), g = dengar.filter(x => x.s.isi[0].g).length; id.forEach(x => luput.delete(x));
+      ok = t.length === u.dengar + u.baca + u.tulis && dengar.every(x => x.s.b === 'dengar') && !t.slice(u.dengar).some(x => x.s.b === 'dengar') && id.filter(x => x[0] === 'd').length === mau[0] && id.filter(x => x[0] === 'm').length === mau[1] && new Set(id).size === id.length && c.every(x => x.l === d.l) && g === G && dengar.slice(-c.length).every(x => x.s.suara.cakap);
+    }
+    cek(`HSK ${d.l} ${nama}: porsi percakapan pas, tidak berulang, dan soal bergambar tidak berkurang`, ok && (nama === 'kilat' || luput.size < 3), `${mau[0]} percakapan${mau[1] ? ` + ${mau[1]} monolog` : ''} dan ${G} gambar dari ${u.dengar} soal`);
+  }
+  const d = data[3], b = { kata: d.kata, kalimat: d.kalimat, pola: d.pola, cerita: d.cerita }, cacat = kolam.map((x, i) => (x.l !== 4 || i % 2 ? x : { ...x, q: { ...x.q, au: undefined } })), sah = new Set(cacat.filter(x => x.q.au).map(x => x.i)); let ok = true;
+  for (let i = 0; i < 30; i++) { const t = rakitTes(b, 4, { ...UJIAN[4] }, { cakap: cacat }); ok &&= t.length === 70 && t.every(x => !x.s.suara?.cakap || sah.has(x.s.suara.cakap.i)); }
+  const tanpa = rakitTes(b, 4, { ...UJIAN[4] }, { cakap: kolam.map(x => ({ ...x, k: x.k.map(({ au, ...y }) => y) })) });
+  cek('percakapan yang salah satu barisnya belum bersuara diganti soal kalimat', ok && tanpa.length === 70 && !tanpa.some(x => x.s.suara?.cakap));
+}
+
 /* ── suara sintetis: boleh untuk menyimak, tidak untuk menilai nada dan dikte ── */
 {
   const P = n => import(new URL(`mandarin/src/permainan/${n}.ts`, akar)), nada = await P('nada/nada'), dikte = await P('dikte/soal'), suku = JSON.parse(readFileSync(new URL('public/mandarin/data/suku.json', akar)));

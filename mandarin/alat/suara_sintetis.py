@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Suara sintetis untuk kata, bacaan, contoh pola, dan kalimat yang tidak punya rekaman.
+"""Suara sintetis untuk kata, bacaan, contoh pola, dialog Tes, dan kalimat yang tidak punya rekaman.
 
 Mesin: Kokoro-82M v1.1-zh, bobot dan suara bawaannya berlisensi Apache 2.0 (huggingface.co/hexgrad/Kokoro-82M-v1.1-zh).
 Yang diberikan ke mesin bukan hanzi, melainkan bunyi tiap suku beserta nadanya, dihitung dari pinyin di data. Jadi aksara
 berbunyi ganda tidak ditebak mesin. Hasilnya diperiksa komputer (lihat periksa()), belum didengar orang.
 
 Jalankan ulang (hanya yang belum ada atau teksnya berubah; boleh dihentikan dan dilanjutkan kapan saja):
-  sumber/m-suara/venv/bin/python mandarin/alat/suara_sintetis.py [hsk12|bacaan|hsk3456|pola|kalimat]...
+  sumber/m-suara/venv/bin/python mandarin/alat/suara_sintetis.py [hsk12|bacaan|hsk3456|pola|dialog|kalimat]...
 Sebelumnya bangun_data.py data (supaya l*.json memuat teks terbaru), sesudahnya sekali lagi (supaya petanya terpasang).
-Hanya memaketkan ulang: tambahkan --kemas. Mencoba lagi yang gagal: --ulang-gagal. Semua paket dari awal: ULANG=1.
+Hanya memaketkan ulang: tambahkan --kemas. Semua paket dari awal: ULANG=1.
+Mencoba lagi yang gagal: --ulang-gagal. Suara dan laju yang sudah gagal tidak diulang; yang dicoba semua suara lain (LANJUT), dengan batas
+pemeriksaan yang sama. Boleh dibagi ke beberapa proses: --bagian 0/3, --bagian 1/3, dst. Hasilnya digabung saat dijalankan tanpa --bagian.
 
 Menyiapkan mesin (sekali, sekitar 12 GB, di luar git, perlu GPU):
   uv venv --python 3.10 sumber/m-suara/venv
@@ -31,6 +33,9 @@ os.environ.setdefault('TORCH_HOME', os.path.join(SB, 'torch'))
 LJ = 24000; LAJU = os.environ.get('LAJU', '24k')
 # (suara, laju bicara) yang dicoba berurutan sampai lulus
 VARIAN = [(f'zf_{n}', 1) for n in '001 038 076 032 047 042 028 024 036 078 079 090 051 074 072 018 083'.split()] + [('zm_033', 1), ('zm_091', 1), ('zm_034', 1), ('zf_001', .85), ('zf_038', 1.15)]
+# dialog di Tes: satu suara tetap per tokoh, tingginya berjauhan (semiton dari 100 Hz): perempuan 16 ke atas, narator 12, laki-laki 5 ke bawah
+TOKOH = {'p': 'zf_077 zf_038 zf_073 zf_067 zf_085'.split(), 'l': 'zm_011 zm_034 zm_068 zm_025 zm_054 zm_100'.split(), 't': ['zf_036']}
+LAJU_TOKOH = (1, .93, 1.07, .86)
 
 # ── pinyin -> bunyi mesin ────────────────────────────────────────────────
 HAN=re.compile('[\u4e00-\u9fff]')
@@ -180,7 +185,11 @@ def isi():
         *(('bacaan', c['id'], f"cerita:{c['id']}:{n}", k['t']) for d in L.values() for c in d['cerita'] for n, k in enumerate(c['k']) if perlu(k)),
         *kata('hsk3456', (3, 4, 5, 6)),
         *(('pola', f'pola{l}', f"pola:{p['id']}:{n}", c['t']) for l, d in L.items() for p in d['pola'] for n, c in enumerate(p['contoh']) if perlu(c)),
+        *((('dialog', f"dialog{d['l']}", f"dialog:{d['i']}:{n}", k['t']) for d in dialog() for n, k in [*enumerate(d['k']), ('t', d['q'])])),
         *(('kalimat', f'kal{l}', f"kal:{s['i']}", s['t']) for l, d in L.items() for s in d['kalimat'] if perlu(s))]
+def dialog():
+    p = os.path.join(os.path.dirname(AKAR), 'public/mandarin/data/dialog.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else []
 
 # ── mesin ────────────────────────────────────────────────────────────────
 @functools.lru_cache(None)
@@ -260,7 +269,7 @@ def ke16(x):
 def dengar(x, S):
     """whisper menulis yang didengarnya; kembalikan (tulisan, bagian suku yang bunyi dan nadanya cocok)"""
     r, _ = alat()['whisper'].transcribe(x, language='zh', beam_size=5, condition_on_previous_text=False, initial_prompt='以下是普通话的句子。')
-    teks = ''.join(q.text for q in r); H = HAN.findall(re.sub(r'\d+', lambda m: bilangan(m[0], teks[m.end():]) if len(m[0]) < 9 else '', teks).replace('幺', '一'))
+    teks = re.sub(r'(\d+)[%％]', r'百分之\1', ''.join(q.text for q in r)); H = HAN.findall(re.sub(r'\d+', lambda m: bilangan(m[0], teks[m.end():]) if len(m[0]) < 9 else '', teks).replace('幺', '一'))
     baca = [{(lepas(p)[0], lepas(p)[1]) for p in pinyin(h, style=Style.TONE, heteronym=True)[0]} | ({('yao', 1)} if h == '一' else set()) for h in H]
     mau = [(s['h'][0], s['s'], {s['t'], s['t0'], 3 if s['lentur'] else s['t']}) for s in S]
     H2 = [(h, b) for h, b in zip(H, baca) if h != '儿' or any(m[0] == '儿' for m in mau)]
@@ -279,6 +288,7 @@ def periksa(x, S, v, kata):
     p = peluang_nada(y, S, jangkauan(v)); jelas = [q for q, s in zip(p, S) if s['t'] < 5] or [1.]; return c == 1 and min(jelas) >= .1, c == 1 and min(p) >= .8, c+min(p), f"{teks} {' '.join(f'{q:.2f}' for q in p)}"
 
 # ── kerja ────────────────────────────────────────────────────────────────
+CATAT = f'{SB}/sidik.json'
 def simpan(p, o):
     with open(p+'.baru', 'w', encoding='utf-8') as f: json.dump(o, f, ensure_ascii=False, separators=(',', ':'))
     os.replace(p+'.baru', p)
@@ -290,8 +300,11 @@ def rekam(gol, Q, silabus, catatan, ulang):
         if not r: print('  tidak bisa dibunyikan:', kunci, teks, flush=True); hit['tanpa bunyi'] += 1; continue
         f, S = r; f += '' if f[-1] in '.,?!;:' else '.'; sidik = hashlib.sha1(f.encode()).hexdigest()[:16]; c = catatan.get(kunci)
         if c and c['sidik'] == sidik and (c['lulus'] and os.path.exists(f'{SB}/wav/{sidik}.npy') or not c['lulus'] and not ulang): hit['sudah ada'] += 1; continue
-        baik = None; kata = kunci.startswith('kata:')
-        for v, laju in VARIAN if kata else VARIAN[:5]:
+        baik = None; kata = kunci.startswith('kata:'); coba = VARIAN if kata else VARIAN[:5]
+        if c and c['sidik'] == sidik and not c['lulus']:   # pernah gagal: suara yang sama hasilnya sama, jadi langsung ke yang lain
+            coba = [] if kata else VARIAN[5:]; baik = lanjut(f, S) if kata else None
+            if kata and not baik: hit['tetap gagal'] += 1; print('  tetap gagal:', kunci, teks, '|', c['dengar'], flush=True); continue
+        for v, laju in coba:
             x = rapi(ucap(f, v, laju)); lulus, ketat, nilai, dgr = periksa(x, S, v, kata)
             if baik is None or (lulus, ketat, nilai) > baik[0]: baik = ((lulus, ketat, nilai), x, v, laju, dgr)
             if ketat or lulus and (not kata or nilai >= 1.6) and nilai >= 1: break
@@ -299,8 +312,50 @@ def rekam(gol, Q, silabus, catatan, ulang):
         if lulus: np.save(f'{SB}/wav/{sidik}.npy', (x*32767).astype('<i2'))
         catatan[kunci] = dict(sidik=sidik, teks=teks, lulus=lulus, ketat=ketat, nilai=round(float(nilai), 3), suara=f'{v} x{laju}', dengar=dgr); hit['lulus' if lulus else 'gagal'] += 1; hit['ketat'] += ketat; n += 1
         if not lulus: print('  gagal:', kunci, teks, '|', dgr, flush=True)
-        if n % 20 == 0: simpan(f'{SB}/sidik.json', catatan); print(f'  {gol}: {sum(hit[k] for k in ("lulus", "gagal", "sudah ada"))}/{len(Q)} {dict(hit)}', flush=True)
-    simpan(f'{SB}/sidik.json', catatan); print(f'{gol}: selesai, {dict(hit)}', flush=True)
+        if n % 20 == 0: simpan(CATAT, catatan); print(f'  {gol}: {sum(hit[k] for k in ("lulus", "gagal", "sudah ada"))}/{len(Q)} {dict(hit)}', flush=True)
+    simpan(CATAT, catatan); print(f'{gol}: selesai, {dict(hit)}', flush=True)
+def lanjut(f, S):
+    """semua suara lain pada tiga laju. Nadanya diperiksa dulu karena paling sering gagal di sana; pengenal kata hanya untuk yang nadanya lulus.
+    Syaratnya sama dengan periksa(). Yang dipakai nada terbaiknya, bukan yang pertama lulus."""
+    lolos = []
+    for v in sorted(x[:-3] for x in os.listdir(f'{SB}/kokoro/voices') if x[0] == 'z'):
+        for laju in (1, .85, 1.15):
+            if (v, laju) in VARIAN: continue
+            p = peluang_nada(ke16(rapi(ucap(f, v, laju))), S, jangkauan(v)); m = min([q for q, s in zip(p, S) if s['t'] < 5] or [1.])
+            if m >= .1: lolos.append((m, v, laju))
+    for m, v, laju in sorted(lolos, reverse=True):
+        x = rapi(ucap(f, v, laju)); lulus, ketat, nilai, dgr = periksa(x, S, v, True)
+        if lulus: return (lulus, ketat, nilai), x, v, laju, dgr
+def rekam_dialog(Q, silabus, catatan, ulang):
+    """tiap tokoh satu suara dari baris pertama sampai terakhir; kalau ada baris yang gagal, seluruh barisnya diulang dengan suara lain"""
+    isi_ = {k: t for _, _, k, t in Q}; hit = collections.Counter()
+    for no, d in enumerate(dialog()):
+        peran = collections.defaultdict(list)
+        for n, k in [*enumerate(d['k']), ('t', dict(d['q'], s='t'))]: peran[k['s']].append(f"dialog:{d['i']}:{n}")
+        for s, kunci in peran.items():
+            r = {k: bunyikan(isi_[k], silabus) for k in kunci}
+            if not all(r.values()): print('  tidak bisa dibunyikan:', [k for k in kunci if not r[k]], flush=True); hit['tanpa bunyi'] += 1; continue
+            f = {k: x[0]+('' if x[0][-1] in '.,?!;:' else '.') for k, x in r.items()}; sidik = lambda k, v: hashlib.sha1(f'{f[k]}|{v}'.encode()).hexdigest()[:16]
+            lama = [catatan.get(k) for k in kunci]; v0 = lama[0] and lama[0]['suara'].split(' ')[0]
+            if v0 and all(c and c['suara'].split(' ')[0] == v0 and c['sidik'] == sidik(k, v0) and (os.path.exists(f"{SB}/wav/{c['sidik']}.npy") if c['lulus'] else not ulang) for k, c in zip(kunci, lama)): hit['sudah ada'] += len(kunci); continue
+            baik = None; q = no % len(TOKOH[s])
+            for v in TOKOH[s][q:]+TOKOH[s][:q]:
+                hasil = {}
+                for k in kunci:
+                    for laju in LAJU_TOKOH:
+                        x = rapi(ucap(f[k], v, laju)); lulus, _, nilai, dgr = periksa(x, r[k][1], v, False)
+                        if k not in hasil or (lulus, nilai) > hasil[k][0]: hasil[k] = ((bool(lulus), nilai), x, laju, dgr)
+                        if lulus: break
+                skor = (sum(h[0][0] for h in hasil.values()), sum(h[0][1] for h in hasil.values()))
+                if baik is None or skor > baik[0]: baik = (skor, v, hasil)
+                if skor[0] == len(kunci): break
+            _, v, hasil = baik
+            for k, ((lulus, nilai), x, laju, dgr) in hasil.items():
+                if lulus: np.save(f'{SB}/wav/{sidik(k, v)}.npy', (x*32767).astype('<i2'))
+                else: print('  gagal:', k, ''.join(t['h'] for t in isi_[k]), '|', dgr, flush=True)
+                catatan[k] = dict(sidik=sidik(k, v), teks=''.join(t['h'] for t in isi_[k]), lulus=lulus, ketat=False, nilai=round(float(nilai), 3), suara=f'{v} x{laju}', dengar=dgr); hit['lulus' if lulus else 'gagal'] += 1
+        if no % 10 == 9: simpan(CATAT, catatan); print(f'  dialog {no+1}: {dict(hit)}', flush=True)
+    simpan(CATAT, catatan); print(f'dialog: selesai, {dict(hit)}', flush=True)
 def kemas(Q, catatan):
     """paket yang isinya masih sama dipertahankan; sisanya dirakit ke nomor yang kosong, dikelompokkan menurut level atau bacaan"""
     peta = json.load(open(PETA_JSON, encoding='utf-8')) if os.path.exists(PETA_JSON) and not os.environ.get('ULANG') else {}
@@ -326,9 +381,20 @@ def kemas(Q, catatan):
     print(f"paket: {len(pakai)}, {len(peta)} potongan, {sum(len(v) > 3 for v in peta.values())} kata bernada ketat, {sum(os.path.getsize(f'{AUDIO}/{p}.mp3') for p in pakai)/1e6:.1f} MB", flush=True)
 
 if __name__ == '__main__':
-    os.makedirs(f'{SB}/wav', exist_ok=True); silabus, Q = isi(); arg = sys.argv[1:]; p = f'{SB}/sidik.json'
-    catatan = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+    import torch
+    if not torch.cuda.is_available(): raise SystemExit('GPU tidak terpakai; suara tidak dibuat di CPU')
+    os.makedirs(f'{SB}/wav', exist_ok=True); silabus, Q = isi(); arg = sys.argv[1:]
+    bagian = arg.pop(arg.index('--bagian')+1) if '--bagian' in arg else ''
+    catatan = json.load(open(CATAT, encoding='utf-8')) if os.path.exists(CATAT) else {}
+    kerja = [a for a in arg if a[0] != '-'] or ['hsk12', 'bacaan', 'hsk3456', 'pola', 'dialog', 'kalimat']
+    if bagian:   # sebagian isi di proses tersendiri: hasilnya ke berkas sendiri, tanpa memaketkan
+        if 'dialog' in kerja: raise SystemExit('dialog tidak bisa dibagi: suara tokohnya dipilih per dialog')
+        a, b = map(int, bagian.split('/')); CATAT = f'{SB}/sidik-bagian-{a}.json'
+        Q = [q for gol in kerja for q in [x for x in Q if x[0] == gol][a::b]]; catatan = {q[2]: catatan[q[2]] for q in Q if q[2] in catatan}
+        for gol in kerja: rekam(gol, [q for q in Q if q[0] == gol], silabus, catatan, '--ulang-gagal' in arg)
+        raise SystemExit
+    for f in sorted(x for x in os.listdir(SB) if x.startswith('sidik-bagian-')): catatan.update(json.load(open(f'{SB}/{f}', encoding='utf-8'))); simpan(CATAT, catatan); os.remove(f'{SB}/{f}')
     if '--kemas' not in arg:
-        for gol in [a for a in arg if a[0] != '-'] or ['hsk12', 'bacaan', 'hsk3456', 'pola', 'kalimat']:
-            rekam(gol, [q for q in Q if q[0] == gol], silabus, catatan, '--ulang-gagal' in arg); kemas(Q, catatan)
+        for gol in kerja:
+            (rekam_dialog if gol == 'dialog' else functools.partial(rekam, gol))([q for q in Q if q[0] == gol], silabus, catatan, '--ulang-gagal' in arg); kemas(Q, catatan)
     else: kemas(Q, catatan)

@@ -3,7 +3,7 @@ import { useState } from 'preact/hooks';
 import type { PropsHal } from '../app';
 import type { DataLevel, Kata, Level } from '../inti/tipe';
 import { useKembali } from '../inti/kembali';
-import { muatBahan, muatLevel, muatSoalBaca, soalBacaDari } from '../inti/data';
+import { muatBahan, muatCakap, muatLevel, muatSoalBaca, soalBacaDari } from '../inti/data';
 import { dialogDari } from '../inti/dialog';
 import { atur, bukaLevel, catat, LULUS, simpanTes, pernah, useSimpan, type HasilTes } from '../inti/simpan';
 import { HANZI_BAGIAN, NAMA_BAGIAN, PUTAR, rakitTes, TULIS, UJIAN, type Butir } from '../inti/tes';
@@ -23,12 +23,12 @@ import { Penempatan } from './Penempatan';
 /** Yang berbeda dari ujian aslinya, per level. Bentuk aslinya dibaca dari contoh ujian resmi HSK 3.0 (chinesetest.cn, Juli 2026). */
 const TERPISAH = ' Karangannya bisa dilatih terpisah, tanpa nilai.';
 const BEDA: Record<Level, string> = {
-  1: 'soal bergambarnya memakai kata dan kalimat pendek, sedangkan aslinya sebagian dialog.',
-  2: 'soal bergambarnya memakai kata dan kalimat pendek, sedangkan aslinya sebagian dialog. Memilih aksara di bagian Menulis memakai arti, bukan gambar.',
-  3: 'soal bergambarnya memakai kalimat pendek, sedangkan aslinya dialog. Membuat kalimat dari gambar diganti menyusun potongan kalimat.',
-  4: `membuat kalimat dari gambar dan karangan 80 aksara diganti menyusun potongan kalimat.${TERPISAH}`,
-  5: `dua karangan diganti enam soal menyusun kalimat.${TERPISAH}`,
-  6: `dua karangan diganti enam soal menyusun kalimat.${TERPISAH}`,
+  1: 'soal bergambarnya memakai kata dan kalimat pendek, sedangkan aslinya sebagian percakapan.',
+  2: 'soal bergambarnya memakai kata dan kalimat pendek, sedangkan aslinya sebagian percakapan. Memilih aksara di bagian Menulis memakai arti, bukan gambar.',
+  3: 'soal bergambarnya memakai kalimat pendek, sedangkan aslinya percakapan. Sepuluh soal dengar lainnya memakai satu kalimat, bukan satu paragraf. Membuat kalimat dari gambar diganti menyusun potongan kalimat.',
+  4: `lebih dari separuh soal dengarnya memakai satu kalimat, sedangkan aslinya paragraf. Membuat kalimat dari gambar dan karangan 80 aksara diganti menyusun potongan kalimat.${TERPISAH}`,
+  5: `hampir separuh soal dengarnya memakai satu kalimat, sedangkan aslinya percakapan dan paragraf, sebagian untuk beberapa soal sekaligus. Dua karangan diganti enam soal menyusun kalimat.${TERPISAH}`,
+  6: `separuh soal dengarnya memakai satu kalimat, sedangkan aslinya paragraf dan wawancara, sebagian besar untuk beberapa soal sekaligus. Dua karangan diganti enam soal menyusun kalimat.${TERPISAH}`,
 };
 
 export function Tes({ fokus, ke }: PropsHal) {
@@ -50,9 +50,9 @@ export function Tes({ fokus, ke }: PropsHal) {
       const w = Date.now();
       if (m === 'penempatan') { hapusJalan(); masuk({ w, m, l: 0, menit: 0, b: [], j: [], i: 0, sisa: 1, putar: [] }); }
       else {
-        const x = l as Level, u = UJIAN[x], [bahan, soalBaca, bawah] = await Promise.all([muatBahan(x), muatSoalBaca(), x <= 3 ? Promise.all(([1, 2, 3] as Level[]).filter(y => y <= Math.max(x, 2)).map(muatLevel)) : []]);
+        const x = l as Level, u = UJIAN[x], [bahan, soalBaca, cakap, bawah] = await Promise.all([muatBahan(x), muatSoalBaca(), muatCakap(), x <= 3 ? Promise.all(([1, 2, 3] as Level[]).filter(y => y <= Math.max(x, 2)).map(muatLevel)) : []]);
         const rakit = (bergambar: boolean) => rakitTes(bahan, x, m === 'penuh' ? { ...u, tulis: TULIS(x) } : x === 1 ? { dengar: 7, baca: 8, tulis: 0 } : { dengar: 6, baca: 6, tulis: 3 },
-          { dialog: dialogDari(bawah.flatMap(y => y.cerita)), paham: c => soalBacaDari(soalBaca, c), ...(bergambar && { gambar: buatPeta({ ...bahan, kata: bawah.flatMap(y => y.kata).filter(k => k.l <= x) }) }) });
+          { cakap, dialog: dialogDari(bawah.flatMap(y => y.cerita)), paham: c => soalBacaDari(soalBaca, c), ...(bergambar && { gambar: buatPeta({ ...bahan, kata: bawah.flatMap(y => y.kata).filter(k => k.l <= x) }) }) });
         let b = rakit(true);
         if (!await siapkanGambar(b.flatMap(({ s: q }) => (q.j === 'pilih' ? q.isi.flatMap(o => o.g ?? []) : [])))) b = rakit(false);   // gambarnya belum tersimpan dan sedang luring: pakai pilihan arti
         const menit = m === 'penuh' ? u.menit : 10, jalan: Jalan = { w, m, l, menit, b, j: b.map(() => null), i: 0, sisa: menit * 60, putar: [] };
@@ -96,7 +96,7 @@ export function Tes({ fokus, ke }: PropsHal) {
       <div class="pilihan"><button class="tbl" disabled={muat} onClick={() => void mulai('kilat')}>Kilat, 15 soal</button><button class="tbl garis" disabled={muat} onClick={() => void mulai('penuh')}>Ukuran ujian, {u.dengar + u.baca + TULIS(l)} soal</button></div>
       {l >= 4 && <button class="taut" disabled={muat} onClick={() => void mengarang(l)}>Latihan karangan, tidak dinilai</button>}
       <div class="ct bdg"><p><b>Sesuai HSK 3.0 resmi:</b> jumlah soal, waktu{u.lulus ? ', dan batas lulus' : ''} (chinesetest.cn). Rekaman diputar {PUTAR(l) === 2 ? 'dua kali' : 'sekali'}, mengikuti rekaman contoh ujian resminya; aturan tertulisnya tidak kami temukan.</p>
-        <p><b>Berbeda:</b> soalnya disusun dari materi buku ini, bukan soal resmi. {BEDA[l][0].toUpperCase() + BEDA[l].slice(1)}</p>
+        <p><b>Berbeda:</b> soalnya bukan soal resmi, tetapi disusun dari materi buku ini. Percakapan di bagian Mendengar ditulis AI dan belum diperiksa penutur asli. {BEDA[l][0].toUpperCase() + BEDA[l].slice(1)}</p>
         <p><b>Perkiraan:</b> bobot tiap soal{u.lulus ? '' : ', dan garis lulus 60%, karena HSK tidak mencantumkannya untuk level ini'}.</p></div></>
       : <><p class="ket">Sekitar 15 soal, paling banyak 32. Level soalnya mengikuti jawabanmu, dan tes berhenti begitu hasilnya jelas. Kalau tidak kenal, jangan menebak: tekan “Tidak tahu”.</p><div class="pilihan"><button class="tbl" disabled={muat} onClick={() => void mulai('penempatan')}>Mulai tes penempatan</button></div>
         <p class="kecil ct">Sarannya perkiraan dari soal pilihan, belum dibandingkan dengan hasil ujian HSK sungguhan.</p></>}
