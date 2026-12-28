@@ -1,0 +1,50 @@
+/* Tanya kambing: kertas ujian. Pertanyaannya distabilo, perbaikannya memakai pena merah. */
+.tka{inset:var(--geser,0px) 0 auto;width:100vw;max-width:none;height:var(--tinggi,100dvh);max-height:none;margin:0;border:0;padding:0;overflow:hidden;color:var(--teks);background:var(--kertas);--tepi:max(16px,var(--kiri),calc((100vw - 640px)/2))}
+.tka[open]{display:flex;flex-direction:column}
+html:has(.tka[open]){overflow:hidden}
+.tka svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.tka .tka-kmb svg{stroke:none;stroke-width:0}.tka-kmb{line-height:0;flex:none}
+.tka-atas{flex:none;display:flex;align-items:center;gap:4px;min-height:calc(60px + var(--atas));padding:var(--atas) max(12px,calc(var(--tepi) - 4px)) 0 max(4px,calc(var(--tepi) - 12px));box-shadow:0 1px 0 var(--jiplak)}
+.tka-atas>div{flex:1}.tka-atas h2{font:500 24px/1.2 var(--kai);color:var(--tin)}.tka-atas p{font-size:14px;line-height:18px;color:var(--redup);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tka-ikon{width:44px;height:44px;display:grid;place-items:center;flex:none}.tka-ikon svg{width:24px}
+.tka-baru{min-height:44px;padding:0 4px;color:var(--tin);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;flex:none}
+.tka-isi{flex:1 1 0;overflow-y:auto;overscroll-behavior:contain;padding:18px var(--tepi) 20px;display:flex;flex-direction:column;gap:14px;
+  background-image:linear-gradient(var(--garis) 1px,transparent 1px),linear-gradient(90deg,var(--garis) 1px,transparent 1px);background-size:var(--u) var(--u);background-position:calc(50% + var(--u)/2) 0;background-attachment:local}
+
+.tka-t{align-self:flex-end;max-width:86%;padding:8px 14px;background:var(--stabilo);font-size:17px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+.tka-j{display:grid;gap:10px;padding:14px 16px 4px;background:var(--kertas);box-shadow:0 0 0 1px var(--jiplak);font-size:17px;line-height:1.6;overflow-wrap:anywhere}
+.tka-j:not(.jadi){padding-bottom:14px}
+.tka-ucap,.tka-j b[lang=zh-CN]{font:500 1.22em/1.3 var(--kai)}
+.tka-ucap{cursor:pointer;padding:5px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-decoration:underline dotted var(--tin) 2px;text-underline-offset:5px}
+.tka-ucap:active{background:var(--stabilo)}
+@media(hover:hover){.tka-ucap:hover{background:var(--stabilo)}}
+.tka-li{display:flex;gap:10px}.tka-li i{flex:none;min-width:14px;font-style:normal;color:var(--tin);font-weight:600}.tka-li i:empty::before{content:'–'}
+.tka-arti{color:var(--redup);margin-top:-6px}
+.tka-betul{color:var(--merah)}.tka-betul b{display:block;font-weight:600;font-size:15px;line-height:20px}.tka-betul .tka-ucap{text-decoration-color:var(--merah)}
+.tka-kunyah{display:flex;align-items:center;gap:10px;color:var(--redup)}.tka-kunyah .tka-kmb{animation:tka-kunyah .5s ease-in-out infinite alternate}
+@keyframes tka-kunyah{to{translate:0 3px;rotate:3deg}}
+.tka-kecil{font-size:14px;line-height:20px;color:var(--redup)}button.tka-kecil{min-height:44px;justify-self:start;text-decoration:underline;text-underline-offset:4px}p.tka-kecil{padding-bottom:10px}
+.tka-lapor{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:10px}
+
+.tka-tbl{min-height:46px;padding:6px 14px;background:var(--kertas);color:var(--teks);box-shadow:inset 0 0 0 1.5px var(--jiplak);font-size:16px;line-height:1.3}
+.tka-tbl:active{background:var(--stabilo)}.tka-tbl:disabled{color:var(--redup);background:var(--kertas);cursor:default}
+a.tka-tbl{display:inline-flex;align-items:center;text-decoration:none}
+.tka-kaki.habis{grid-template-columns:1fr auto;align-items:center;font-size:16px;line-height:22px}.tka-kaki.habis .tka-tbl{color:var(--tin);font-weight:600;box-shadow:inset 0 0 0 2px var(--tin)}
+@media(hover:hover){.tka-tbl:hover{background:color-mix(in srgb,var(--stabilo) 35%,var(--kertas))}}
+.tka-isi>.tka-tbl{align-self:flex-start;color:var(--tin);font-weight:600;box-shadow:inset 0 0 0 2px var(--tin)}
+.tka-awal{flex:1;display:flex;flex-direction:column;gap:12px}
+.tka-sapa{flex:1;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center}.tka-sapa b{font:500 25px/1.25 var(--kai);color:var(--tin);background:var(--kertas);padding:0 8px}.tka-sapa .tka-kmb svg{height:auto;width:clamp(48px,11dvh,104px)}
+.tka-saran{display:grid;background:var(--kertas);box-shadow:0 0 0 1.5px var(--jiplak)}.tka-saran .tka-tbl{min-height:50px;box-shadow:none}.tka-saran .tka-tbl+.tka-tbl{box-shadow:0 -1px 0 var(--jiplak)}
+.tka-awal h3{font:500 20px/28px var(--kai);color:var(--tin);margin-top:4px;background:var(--kertas);justify-self:start;align-self:flex-start;padding-right:8px}
+.tka-adegan{display:grid;grid-template-columns:repeat(3,1fr);box-shadow:0 0 0 1.5px var(--jiplak);background:var(--jiplak);gap:1px}.tka-adegan .tka-tbl{min-height:52px;padding:4px 6px;text-align:center;box-shadow:none}
+.tka-ket{font-size:14px;line-height:20px;color:var(--redup);background:var(--kertas)}
+
+.tka-kaki{flex:none;display:grid;grid-template-columns:1fr 50px;align-items:end;gap:6px 8px;padding:10px var(--tepi) max(12px,var(--bawah));background:var(--kertas);box-shadow:0 -1px 0 var(--jiplak)}
+.tka-kaki textarea{display:block;width:100%;box-sizing:border-box;min-height:50px;max-height:120px;margin:0;padding:12px 14px;border:0;border-radius:0;resize:none;font-size:17px;line-height:25px;background:var(--kertas);box-shadow:inset 0 0 0 2px var(--tin);outline-offset:2px}
+.tka-kaki textarea::placeholder{color:var(--redup);opacity:1}
+.tka-kirim{width:50px;height:50px;display:grid;place-items:center;background:var(--tin);color:var(--kertas)}.tka-kirim svg{width:24px}.tka-kirim:disabled{background:color-mix(in srgb,var(--teks) 10%,var(--kertas));color:var(--redup)}
+.tka-sisa{grid-column:1/-1;font-size:14px;line-height:18px;color:var(--redup)}
+@media(max-height:700px){.tka-isi{padding-block:12px}.tka-awal{gap:9px}.tka-saran .tka-tbl{min-height:46px}.tka-adegan .tka-tbl{min-height:46px}.tka-sapa b{font-size:22px}.tka-atas{min-height:calc(54px + var(--atas))}}
+@media(min-width:760px){.tka{--tepi:28px;inset:0;margin:auto;width:min(640px,calc(100vw - 80px));height:min(760px,calc(100dvh - 60px));box-shadow:0 0 0 3px var(--tin)}.tka::backdrop{background:rgb(20 24 40/.45)}}
+@media(prefers-reduced-motion:reduce){.tka-kunyah .tka-kmb{animation:none}}
+/* Di kaki lembar kata dan pola: di samping tombol utamanya */
+.tny2{display:flex;gap:12px}.tny2 .tbl{flex:1}.tny2 .tbl.garis{flex:none}

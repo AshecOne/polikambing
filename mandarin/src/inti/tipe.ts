@@ -26,7 +26,7 @@ export interface Kalimat {
   a: string;        // terjemahan Indonesia
   au?: Potong;
   sin?: 1;
-  s: 'hsa' | 'tat'; // sumber: hsk-sentences-audio | Tatoeba
+  s: 'hsa' | 'tat' | 'sus'; // sumber: hsk-sentences-audio | Tatoeba | disusun untuk aplikasi ini
 }
 export interface Sumber { nama: string; url: string }
 export interface Pola {
@@ -60,7 +60,7 @@ export interface DataLevel {
   cerita: Cerita[];
 }
 
-export type Jurus = 'nada' | 'tulis' | 'rakit' | 'lima' | 'sisip' | 'jalur' | 'dikte' | 'arti' | 'dengar' | 'baca';
+export type Jurus = 'nada' | 'embus' | 'tulis' | 'rakit' | 'lima' | 'sisip' | 'jalur' | 'dikte' | 'arti' | 'dengar' | 'baca';
 
 /** Hasil satu putaran permainan / latihan. */
 export interface HasilMain {

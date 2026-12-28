@@ -26,7 +26,7 @@ const buka = async (p, a) => {
 };
 const depan = async p => { await p.goto(s.alamat + 'belajar.html'); await p.waitForSelector('.kartu'); };
 const isiSimpanan = async (p, o) => { await depan(p); await p.evaluate(o => { localStorage.clear(); for (const [k, v] of Object.entries(o)) localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); }, o); await p.reload(); await p.waitForSelector('.kartu'); };
-const simpanan = (p, k) => p.evaluate(k => localStorage.getItem(k), k), prog = (p, id) => p.locator(`.kartu.${id} .prog`).innerText();
+const simpanan = (p, k) => p.evaluate(k => localStorage.getItem(k), k);
 
 /* Simpanan tiruan dalam bentuk asli tiap aplikasi */
 const menit = h => Math.round(Date.now() / 60000) + h * 1440;
@@ -51,16 +51,15 @@ const bagian = {
   },
 
   async progres() {
-    const p = await layar(); await depan(p); cek('tanpa simpanan: ajakan mulai', /Mulai dari kata pertama/.test(await prog(p, 'mandarin')) && /Mulai dari kata pertama/.test(await prog(p, 'jerman')));
-    await isiSimpanan(p, { [KM]: mandarin(1234, 56), [KJ]: jerman(40, 7) });
-    cek('angka Mandarin', /1\.234 kata dipelajari, 56 perlu diulang/.test(await prog(p, 'mandarin')), await prog(p, 'mandarin'));
-    cek('angka Jerman', /40 kata dipelajari, 7 perlu diulang/.test(await prog(p, 'jerman')), await prog(p, 'jerman'));
-    await isiSimpanan(p, { [KM]: '{rusak', [KJ]: jerman(3, 0) });
-    cek('simpanan rusak tidak merusak halaman depan', /Mulai/.test(await prog(p, 'mandarin')) && /^3 kata dipelajari$/.test((await prog(p, 'jerman')).trim()), await prog(p, 'jerman'));
+    const p = await layar(); await depan(p); const kartu = id => p.locator(`.kartu.${id}`).innerText().then(x => x.replace(/\u00a0/g, ' ').split('\n').filter(Boolean).join(' | '));
+    const polos = async () => await kartu('mandarin') === 'Empat Nada | Mandarin, HSK 1–6' && await kartu('jerman') === 'Baukasten | Jerman, A1–C2', isi = async () => await kartu('mandarin') + ' ; ' + await kartu('jerman');
+    cek('kartu bahasa: hanya nama dan levelnya', await polos(), await isi());
+    await isiSimpanan(p, { [KM]: mandarin(1234, 56), [KJ]: jerman(40, 7) }); cek('kartu bahasa tetap sama setelah pernah belajar', await polos(), await isi());
+    await isiSimpanan(p, { [KM]: '{rusak', [KJ]: jerman(3, 0) }); cek('simpanan rusak tidak merusak halaman depan', await polos(), await isi());
     // ruangnya sendiri menerima simpanan yang sama tanpa mengubah jumlahnya
     await isiSimpanan(p, { [KM]: mandarin(30, 4), [KJ]: jerman(12, 5) });
     for (const x of ['mandarin', 'jerman']) { await p.goto(`${s.alamat}${x}/index.html`); await p.waitForSelector('.pulang'); await p.waitForLoadState('networkidle'); }
-    await depan(p); cek('angka tetap setelah kedua ruang dibuka', /^30 kata.* 4 perlu/.test(await prog(p, 'mandarin')) && /^12 kata.* 5 perlu/.test(await prog(p, 'jerman')), await prog(p, 'mandarin') + ' | ' + await prog(p, 'jerman'));
+    const n = [Object.keys(JSON.parse(await simpanan(p, KM)).kartu).length, Object.keys(JSON.parse(await simpanan(p, KJ)).bricks).length]; cek('jumlah kata tetap setelah kedua ruang dibuka', J(n) === '[30,12]', J(n));
     await p.context().close();
   },
 
@@ -96,10 +95,10 @@ const bagian = {
     const temuan = await p.locator('.temuan').innerText(); cek('perbandingan sebelum mengganti', /Mandarin: 30 kata di cadangan, 5 kata di perangkat ini/.test(temuan) && /Jerman: 12 kata di cadangan, 2 kata/.test(temuan), temuan);
     await p.getByRole('button', { name: 'Tidak jadi' }).click(); cek('tidak jadi: progres tetap', await simpanan(p, KM) === M2 && await p.locator('.temuan').count() === 0);
     await p.getByRole('button', { name: 'Periksa cadangan' }).click(); await ganti().click();
-    cek('pulihkan mengganti kedua bahasa', await simpanan(p, KM) === M && await simpanan(p, KJ) === G); await tutup(); cek('angka di kartu ikut berubah', /^30 kata/.test(await prog(p, 'mandarin')) && /^12 kata/.test(await prog(p, 'jerman')));
+    cek('pulihkan mengganti kedua bahasa', await simpanan(p, KM) === M && await simpanan(p, KJ) === G); await tutup();
     await p.goto(s.alamat + 'mandarin/index.html'); await p.waitForSelector('.pulang'); await depan(p); await bentang();
     await p.getByRole('button', { name: 'Batalkan pemulihan terakhir' }).click();
-    cek('batalkan mengembalikan keduanya', JSON.parse(await simpanan(p, KM)).kartu[5] !== undefined && Object.keys(JSON.parse(await simpanan(p, KM)).kartu).length === 5 && await simpanan(p, KJ) === G2, await prog(p, 'mandarin'));
+    cek('batalkan mengembalikan keduanya', JSON.parse(await simpanan(p, KM)).kartu[5] !== undefined && Object.keys(JSON.parse(await simpanan(p, KM)).kartu).length === 5 && await simpanan(p, KJ) === G2);
     cek('batalkan hanya sekali', await p.getByRole('button', { name: 'Batalkan pemulihan terakhir' }).count() === 0);
 
     for (const [nama, t, k, lain] of [['Empat Nada', J(mandarin(77, 0)), KM, KJ], ['Baukasten', J(jerman(66, 0)), KJ, KM]]) {
@@ -121,6 +120,31 @@ const bagian = {
     // papan klip diblokir
     const q = await layar(); await q.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('x')) } }); }); await isiSimpanan(q, { [KM]: M });
     await q.click('.buka'); await q.getByRole('button', { name: 'Salin cadangan' }).click(); cek('papan klip diblokir: teksnya ditampilkan', J(JSON.parse(await q.getByLabel('Teks cadangan').inputValue()).isi.mandarin) === M); await q.context().close();
+  },
+
+  /* Obrolan Tanya kambing bertahan di perangkat. Servernya tiruan; server aslinya diuji di tes/kambing.mjs. */
+  async kambing() {
+    const p = await layar(), minta = []; let putus = 0;
+    await p.route('**/api/kambing/', async r => { if (putus-- > 0) return r.abort(); const b = r.request().postDataJSON(); minta.push(b); const teks = `Jawaban ${minta.length}.`; await r.fulfill({ contentType: 'application/x-ndjson', body: b.tanya === 'resep' ? J({ ganti: 'Di sini aku cuma bisa bantu soal bahasa.', sisa: 9 }) + '\n' : `${J({ t: teks })}\n${J({ teks, s: 'x'.repeat(27), sisa: 9 })}\n` }); });
+    const tombol = { mandarin: () => p.getByRole('button', { name: 'Tanya', exact: true }), jerman: () => p.getByRole('button', { name: 'Tanya kambing', exact: true }) };
+    const buka = async x => { await p.goto('about:blank'); await p.goto(`${s.alamat}${x}/index.html`); await tombol[x]().first().click(); await p.waitForSelector('dialog.tka'); };
+    const tanya = async t => { const n = await p.locator('.tka-j:not(.tulis)').count(); await p.fill('.tka-kaki textarea', t); await p.click('.tka-kirim'); await p.waitForFunction(n => document.querySelectorAll('.tka-j:not(.tulis)').length > n, n); }, isi = () => p.locator('.tka-t').allInnerTexts().then(x => x.map(y => y.replace(/^Kamu:\s*/, '').trim()).join());
+    await isiSimpanan(p, { [KM]: mandarin(30, 0), [KJ]: jerman(12, 0) });
+    await buka('mandarin'); await tanya('satu'); await tanya('dua'); cek('kambing: pertanyaan kedua membawa yang pertama', minta[1].riwayat.map(x => x.t).join() === 'satu', J(minta[1].riwayat));
+    await tanya('resep'); await buka('mandarin'); cek('kambing: obrolan masih ada setelah aplikasinya ditutup, tanpa yang ditolak', await isi() === 'satu,dua', await isi());
+    await tanya('tiga'); cek('kambing: tetap nyambung dengan obrolan kemarin', minta.at(-1).riwayat.map(x => x.t).join() === 'satu,dua', J(minta.at(-1).riwayat));
+    await buka('jerman'); cek('kambing: obrolan Mandarin tidak muncul di Jerman', await isi() === '' && await p.locator('.tka-awal').count() === 1); putus = 1; await tanya('eins'); cek('kambing: sinyal putus sebentar dicoba lagi sendiri', minta.at(-1).ruang === 'jerman' && minta.at(-1).riwayat.length === 0 && await p.locator('.tka-j.jadi').count() === 1);
+    await p.getByRole('button', { name: 'Mulai baru' }).click(); await p.getByRole('button', { name: 'Kenalan', exact: true }).click(); await p.waitForSelector('.tka-j.jadi'); const n = minta.length;
+    await buka('jerman'); cek('kambing: Mulai baru menghapus obrolannya', await isi() === ''); await p.getByRole('button', { name: 'Kenalan', exact: true }).click(); await p.waitForSelector('.tka-j.jadi'); await p.waitForTimeout(200); cek('kambing: latihan ngobrol dilanjutkan, bukan dimulai lagi', minta.length === n, minta.length - n);
+    await buka('mandarin'); cek('kambing: obrolan ruang lain tidak ikut terhapus', await isi() === 'satu,dua,tiga', await isi()); await p.evaluate(() => localStorage.setItem('polikambing:obrolan:mandarin', '{rusak')); await buka('mandarin'); cek('kambing: simpanan obrolan yang rusak tidak mengganggu', await isi() === '');
+    // Jatah harian: dihitung di perangkat, sama untuk kedua ruang, dan kembali keesokan harinya
+    const jatah = (n, geser = 0) => p.evaluate(([n, g]) => localStorage.setItem('polikambing:jatah', JSON.stringify({ t: new Date(Date.now() + 7 * 3600e3 - g * 864e5).toISOString().slice(0, 10), n })), [n, geser]), sudah = minta.length;
+    await jatah(19); await buka('mandarin'); cek('kambing: sisa jatah diberitahukan', /Sisa 1 pertanyaan/.test(await p.locator('.tka-sisa').innerText())); await tanya('terakhir'); await p.waitForSelector('.tka-kaki.habis');
+    cek('kambing: jatah habis, diarahkan ke Discord', minta.length === sudah + 1 && await p.locator('.tka-kaki textarea').count() === 0 && /^https:\/\/discord\.gg\//.test(await p.locator('.tka-kaki.habis a').getAttribute('href')) && await isi() === 'terakhir', await isi());
+    for (const x of ['jerman', 'mandarin']) { await buka(x); const k = await p.locator('.tka-kaki').evaluate(e => ({ geser: e.scrollWidth > e.clientWidth, a: e.querySelector('a')?.getBoundingClientRect().height ?? 0 })); cek(`kambing: jatah tetap habis di ${x} setelah dibuka lagi`, !k.geser && k.a >= 44, J(k)); }
+    await buka('jerman'); cek('kambing: tombol yang butuh jatah dimatikan', await p.locator('.tka-saran button:not([disabled]),.tka-adegan button:not([disabled])').count() === 0);
+    await jatah(20, 1); await buka('jerman'); await tanya('zwei'); cek('kambing: besoknya bisa bertanya lagi', minta.at(-1).tanya === 'zwei');
+    await p.context().close();
   },
 
   async ukuran() {

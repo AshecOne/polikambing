@@ -31,6 +31,8 @@ Ada dua lapis pemeriksaan otomatis dan AI, dan keduanya punya batas:
 | 23 soal gudang rakit lain | potongan pengecoh ikut membentuk kata yang sungguh ada dengan arti berdekatan | pengecoh diganti | sama |
 | A2 unit 6, contoh tulisan | *Sag mir Bescheid, wenn du kommst!* | *Sag mir bitte, ob du kommst!* | yang ditanyakan "apakah", bukan "kalau" |
 | B2 unit 3, contoh tulisan | *Am Anfang hatte ich ... gesprochen* | *habe ich ... gesprochen* | tidak ada alasan memakai Plusquamperfekt |
+| B1 semua unit, B2 unit 2, 3, 4, 5, 8, C2 unit 4 dan 7: kata dan gudang rakit | 144 rujukan DWDS | Wiktionary, lemma yang sama | DWDS tidak dipakai lagi sebagai rujukan. Keberadaan lemma, artikel, jamak, dan arti dicocokkan AI dengan Wiktionary; tidak ada yang perlu diganti |
+| C2 unit 5 *Versuchsreihe*, *fehleranfällig*, unit 6 *Alleskönner* | tautan rujukannya tidak ada halamannya | *Versuch* di Wiktionary Jerman (menyebut *Versuchsreihe*), dan Wiktionary Inggris untuk dua lainnya | tautan harus bisa dibuka |
 | C1 tes, mendengar 1 | wawancara penyanyi sungguhan | wawancara penyanyi rekaan, ditandai disusun untuk aplikasi | tidak menaruh kata-kata di mulut orang sungguhan |
 
 ### Bentuk yang diperdebatkan, diganti dengan yang aman
@@ -54,6 +56,7 @@ Ada dua lapis pemeriksaan otomatis dan AI, dan keduanya punya batas:
 ### Ditambahkan
 - Urutan kata lain yang juga benar untuk 94 dari 139 jawaban yang dirakit di dialog (173 kalimat), dan satu urutan di rel kalimat B2 unit 3. Sisanya, 45 jawaban, dinilai hanya punya satu urutan yang wajar.
 - Soal baru di A1 dan A2: tiap unit mendapat 7 rel kalimat, 7 gulungan, 5 radio, 6 cari yang salah, dan 6 gudang rakit. Kalimatnya dari Tatoeba dan Wiktionary; kesalahan, pengecoh, terjemahan, dan penjelasannya disusun AI.
+- Soal baru di B1 sampai C2: tiap unit mendapat 7 rel kalimat, 7 gulungan, 5 radio, 6 cari yang salah, dan 6 gudang rakit, jadi tiap jenis sekarang cukup untuk dua ronde. Kalimatnya disalin utuh dari Tatoeba (penutur asli) dan kata gudang rakitnya dari Wiktionary; kesalahan, pengecoh, terjemahan, dan penjelasannya disusun AI, lalu dibaca ulang AI. Soal lama tidak berubah.
 - Keterangan asal teks di tiap bagian tes: disalin utuh, dipersingkat, atau dirangkai. Bagian yang utuh dicocokkan otomatis.
 
 ### Suara
@@ -76,6 +79,10 @@ Ada dua lapis pemeriksaan otomatis dan AI, dan keduanya punya batas:
 
 ### Diperiksa dan tidak perlu diubah
 - C2 unit 8 memakai kalimat Grundgesetz dari naskah 1949. Ke-20 kalimatnya dicocokkan dengan gesetze-im-internet.de pada 24 Desember 2026 dan bunyinya masih sama.
+
+- 256 kata dan 96 kata gudang rakit lama di C1 dan C2 dicocokkan AI dengan data Wiktionary (lemma, artikel, jamak, arti). Tidak ada yang bertentangan.
+- Dua arti di B1 dan B2 yang terpotong atau bukan arti pertama di Wiktionary olahan dicek di de.wiktionary.org dan cocok: *Rolle* (tokoh, fungsi, peran sosial) dan *Abschluss* (lulus dari jenjang pendidikan).
+- Kata yang ditulis tanpa jamak, padahal Wiktionary mencatat jamak yang jarang atau untuk arti lain, dibiarkan: *Alltag, Frieden, Vergangenheit, Streit, Strom, Hitze, Umweltverschmutzung, Herkunft, Abitur, Publikum, Klima, Verhalten*.
 
 ## Yang paling perlu ditanyakan kepada penutur asli
 1. **Dialog.** Apakah orang Jerman benar-benar bicara begini? Mulai dari yang banyak disusun sendiri: A2 semua unit, C2 semua unit.

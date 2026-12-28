@@ -16,5 +16,7 @@ export const Buku = I('M4 5C7 4 10 4 12 6C14 4 17 4 20 5V19C17 18 14 18 12 20C10
 /** Terkunci. Selalu dibacakan, jadi teks di sampingnya tidak perlu mengulangnya. */
 export const Gembok = () => <svg class="gmb" viewBox="0 0 24 24" role="img" aria-label="terkunci"><path d="M7 11V8A5 5 0 0 1 17 8V11" /><rect x="4.5" y="11" width="15" height="10" rx="2" /></svg>
 export const Mik = I('M12 3A3 3 0 0 0 9 6V11A3 3 0 0 0 15 11V6A3 3 0 0 0 12 3ZM5.5 11A6.5 6.5 0 0 0 18.5 11M12 17.5V21')
+/** Tanya kambing. */
+export const Obrol = I('M4 5H20V16H12L7 20V16H4ZM8.5 10.5H15.5')
 /** Menu Main: tiga balok. */
 export const Mainan = I('M4 13H11V20H4ZM13 13H20V20H13ZM8.5 4H15.5V11H8.5Z')

@@ -1,4 +1,4 @@
-/* Robot yang memainkan ketujuh permainan Mandarin sampai lembar hasil, lalu melaporkan yang rusak.
+/* Robot yang memainkan semua permainan Mandarin sampai lembar hasil, lalu melaporkan yang rusak.
 
    node mandarin/tes/permainan.mjs [permainan,…|semua] [--level 1,3,6,0] [--cara benar,salah,keyboard] [--alamat http://localhost:5190/]
                                    [--ukuran 360x640] [--gelap] [--potret folder] [--tampak]
@@ -11,7 +11,7 @@ import { chromium } from 'playwright';
 import { mkdirSync, readFileSync } from 'node:fs';
 
 const arg = process.argv.slice(2), opsi = (n, d) => { const i = arg.indexOf(`--${n}`); return i < 0 ? d : arg[i + 1] ?? d; };
-const SEMUA = ['nada', 'jalur', 'lima', 'sisip', 'tulis', 'rakit', 'dikte'];
+const SEMUA = ['nada', 'embus', 'jalur', 'lima', 'sisip', 'tulis', 'rakit', 'dikte'];
 const pilih = arg[0] && !arg[0].startsWith('--') && arg[0] !== 'semua' ? arg[0].split(',') : SEMUA;
 const level = opsi('level', '1,3,6,0').split(',').map(Number), cara = opsi('cara', 'benar,salah,keyboard').split(',');
 const alamat = opsi('alamat', 'http://localhost:5190/').replace(/\/?$/, '/'), [W, T] = opsi('ukuran', '360x640').split('x').map(Number), folder = opsi('potret', '');
@@ -139,6 +139,9 @@ Object.assign(MAIN, {
     if (salah) { await taruh(k.keping.findIndex(x => !k.b.includes(x)), 0); await h.waitForTimeout(30); }
     for (const i of [0, 1]) { await taruh(i && k.b[0] === k.b[1] ? k.keping.lastIndexOf(k.b[1]) : k.keping.indexOf(k.b[i]), i); await h.waitForTimeout(30); }
   },
+  async embus({ h, k, salah, papanKetik, jari }) {
+    await tekan(h, h.locator('.embus-dua button').nth(salah ? 1 - k.jawab : k.jawab), papanKetik, jari);
+  },
   async dikte({ h, k, salah, papanKetik, jari, masalah }) {
     const kisi = h.locator('.dikte-kisi button'), usai = async () => await h.locator('.dikte-kisi').count() === 0;
     if (k.petak.length !== 16 && k.petak.length !== 20) masalah.add(`kisi berisi ${k.petak.length} hanzi`);
@@ -228,7 +231,7 @@ async function satu(b, nama, lv, crMain) {
       const y0 = await h.evaluate(() => scrollY);
       const ulang = nama === 'jalur' && await h.locator('.jl-papan.ulang').count();
       await MAIN[nama]({ h, k: u.kunci, salah: crMain === 'salah' && !ulang, papanKetik, jari, langkah, no, lv, masalah });
-      if (nama !== 'sisip' && nama !== 'rakit' && nama !== 'dikte' && nama !== 'lima' && !papanKetik) { const y1 = await h.evaluate(() => scrollY); if (Math.abs(y1 - y0) > 4 && langkah) masalah.add(`halaman ikut bergulir ${Math.round(y1 - y0)} px saat digambari`); }
+      if (nama !== 'sisip' && nama !== 'rakit' && nama !== 'dikte' && nama !== 'embus' && nama !== 'lima' && !papanKetik) { const y1 = await h.evaluate(() => scrollY); if (Math.abs(y1 - y0) > 4 && langkah) masalah.add(`halaman ikut bergulir ${Math.round(y1 - y0)} px saat digambari`); }
       await tunggu(h, no);
     }
   } catch (e) {

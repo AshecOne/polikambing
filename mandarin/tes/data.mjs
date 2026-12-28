@@ -126,11 +126,14 @@ periksa('tiap bacaan punya soal yang utuh', [...cerita.filter(c => !soal[c.id]?.
 const orang = json(D + 'kontributor.json'), tat = kalimat.filter(s => s.s === 'tat').map(s => +s.i.slice(1)), disebut = new Set(orang.zh.flatMap(o => o.slice(1)));
 periksa('penulis tiap kalimat Tatoeba tercatat', [...tat.filter(i => !disebut.has(i)).map(String), ...(orang.kalimat === tat.length ? [] : [`jumlah ${orang.kalimat}, seharusnya ${tat.length}`]), ...(orang.zh.concat(orang.id).every(o => o[0]) ? [] : ['ada nama kosong'])]);
 
+const susun = kalimat.filter(s => s.s === 'sus'), naskah = new Map(tsv('kalimat-susun.tsv').filter(r => r[0] !== '#').map(r => [`s${r[0]}`, r]));
+periksa('tiap kata punya kalimat contoh', kata.filter(k => !k.c?.length).map(k => `${k.i} ${k.h}`));
+periksa('kalimat susunan sama dengan kalimat-susun.tsv, dan hanya menjadi contoh untuk katanya sendiri', [...susun.filter(s => naskah.get(s.i)?.[2].trim() !== s.a || naskah.get(s.i)[1].split('/').map(x => x.split(':')[0]).join('') !== teks(s.t)).map(s => s.i), ...kata.filter(k => k.c?.some(i => naskah.has(i)) && k.c.join() !== `s${k.i}`).map(k => k.h), ...(susun.length === naskah.size ? [] : [`${susun.length} dari ${naskah.size}`])]);
 const ribu = n => n.toLocaleString('id-ID'), hal = [['Sumber.tsx', readFileSync(S + 'halaman/Sumber.tsx', 'utf8')], ['SUMBER.md', readFileSync(akar + 'mandarin/SUMBER.md', 'utf8')]];
 const tatAI = json(M + 'tatoeba.json').filter(r => !r.buang && !r.ind_id);
 periksa('terjemahan Tatoeba tanpa pasangan Indonesia ditandai buatan AI', tatAI.filter(r => r.kind !== 'ai' || r.ind_user).map(r => r.cmn_id));
 const manusia = kata.filter(k => k.au && !k.sin && !k.au[0].startsWith('ll-')).length, relawan = kata.filter(k => k.au?.[0].startsWith('ll-')).length;
-const angka = [['pola', pola.length], ['kalimat Tatoeba', tat.length], ['terjemahan AI untuk kalimat Tatoeba', tatAI.length], ['kalimat hsk-sentences-audio', kalimat.length - tat.length], ['rekaman Audio-cmn', manusia], ...(relawan ? [['rekaman Lingua Libre', relawan]] : [])];
+const angka = [['pola', pola.length], ['kalimat Tatoeba', tat.length], ['terjemahan AI untuk kalimat Tatoeba', tatAI.length], ['kalimat hsk-sentences-audio', kalimat.filter(s => s.s === 'hsa').length], ['kalimat yang disusun untuk aplikasi ini', susun.length], ['rekaman Audio-cmn', manusia], ...(relawan ? [['rekaman Lingua Libre', relawan]] : [])];
 periksa('angka di halaman Sumber dan SUMBER.md sesuai data', hal.flatMap(([f, isi]) => angka.filter(([x, n]) => !isi.includes(x === 'pola' ? `${n} pola` : ribu(n))).map(([x, n]) => `${f}: ${x} seharusnya ${ribu(n)}`)));
 
 // ── data sudah dibangun ulang dari materi ──

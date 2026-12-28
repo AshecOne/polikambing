@@ -1,5 +1,6 @@
 // Bungkus dist/ menjadi aplikasi Android.
 //   npm run apk             APK untuk dicoba sendiri (tambah "-- pasang" untuk langsung memasangnya di HP yang tersambung USB)
+//   npm run emulator        APK untuk emulator: Tanya kambing memanggil server di komputer ini. Jalankan dulu: node alat/kambing.mjs
 //   npm run aab             AAB bertanda tangan kunci rilis, untuk diunggah ke Play Console. Naikkan "version" di package.json tiap kali mengunggah.
 import { spawnSync } from 'node:child_process'
 import { copyFileSync, existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
@@ -13,7 +14,7 @@ if (!jdk) { console.error('JDK 21 tidak ditemukan. Pasang Android Studio, atau a
 const sdk = process.env.ANDROID_HOME ?? homedir() + '/Android/Sdk'
 if (!existsSync(sdk)) { console.error(`Android SDK tidak ada di ${sdk}. Pasang lewat Android Studio, atau atur ANDROID_HOME.`); process.exit(1) }
 if (!existsSync(R + 'android')) { console.error('Folder android/ tidak ada. Folder ini tidak ikut di git; salin dari cadangan, atau buat baru dengan: npx cap add android'); process.exit(1) }
-const aab = process.argv.includes('aab'), kunci = homedir() + '/.config/polikambing/rilis.properties'
+const emulator = process.argv.includes('emulator'), aab = process.argv.includes('aab'), kunci = homedir() + '/.config/polikambing/rilis.properties'
 if (aab && !existsSync(kunci)) { console.error(`Kunci rilis belum ada di ${kunci}. Tanpa itu AAB tidak bertanda tangan dan ditolak Play Console.`); process.exit(1) }
 // Plugin pengenal suara menerima kabar "mikrofon siap" dan kerasnya suara dari Android, tapi tidak meneruskannya. Diteruskan di sini, supaya layar bisa bilang kapan boleh bicara.
 const MIK = R + 'node_modules/@capacitor-community/speech-recognition/android/src/main/java/com/getcapacitor/community/speechrecognition/SpeechRecognition.java'
@@ -25,7 +26,11 @@ for (const [kosong, isi] of [
 writeFileSync(MIK, java)
 run('npx', ['cap', 'sync', 'android'])
 run('./gradlew', [aab ? 'bundleRelease' : 'assembleDebug', '--console=plain', '-q'], R + 'android', { ...process.env, JAVA_HOME: jdk, ANDROID_HOME: sdk })
-const v = JSON.parse(readFileSync(R + 'package.json', 'utf8')).version, hasil = `${R}polikambing-${v}.${aab ? 'aab' : 'apk'}`
+const v = JSON.parse(readFileSync(R + 'package.json', 'utf8')).version, hasil = `${R}polikambing-${emulator ? 'emulator' : v}.${aab ? 'aab' : 'apk'}`
 copyFileSync(R + 'android/app/build/outputs/' + (aab ? 'bundle/release/app-release.aab' : 'apk/debug/app-debug.apk'), hasil)
 console.log(`\nJadi: ${hasil} (${(statSync(hasil).size / 1e6).toFixed(1)} MB)`)
+if (emulator) {
+  const adb = (...a) => run(sdk + '/platform-tools/adb', ['-e', ...a])
+  adb('install', '-r', hasil); adb('reverse', 'tcp:5320', 'tcp:5320'); adb('shell', 'am', 'start', '-n', 'com.ashecone.polikambing/.MainActivity')
+}
 if (!aab && process.argv.includes('pasang')) run(sdk + '/platform-tools/adb', ['install', '-r', hasil])

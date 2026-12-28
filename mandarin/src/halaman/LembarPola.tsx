@@ -10,6 +10,7 @@ import { Bilah, Dengar, fokuskan, Kaki, KalimatKetuk, Tanda } from '../ui/Dasar'
 import { KakiSambung } from '../ui/Hasil';
 import { Kambing } from '../ui/Kambing';
 import { KuisSoal } from '../ui/Kuis';
+import { bahasPola, TombolTanya } from '../ui/Tanya';
 
 /** Satu pola kalimat: rumus dalam slot, penjelasan, dan contoh resmi di satu halaman; lalu tiap contoh disusun sendiri di halamannya masing-masing. `lanjut` = bagian sesudah pola ini. */
 interface PropsPola { pola: Pola; keluar: () => void; lanjut?: Sambung }
@@ -41,8 +42,8 @@ function Lembar({ pola, keluar, lanjut }: PropsPola) {
     <h2 class="t2">Contoh</h2>
     {pola.contoh.map((c, i) => <div class="contoh" key={i} style={{ marginTop: 0 }}><Dengar kalimat={c} /><div><KalimatKetuk t={c.t} pinyin={pola.l <= 3} saatKetuk={(t, a) => setArti(`${i}|${t.h} ${t.p}: ${a}`)} /><p>{c.a}</p><p class="gl" role="status">{arti.startsWith(`${i}|`) ? arti.split('|')[1] : ''}</p></div></div>)}
     <p class="sbr">Sumber: {pola.sumber.map((s, i) => <span key={i}>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener">{s.nama}</a></span>)}. Contohnya dari {asalContoh(pola)}; penjelasan ditulis ulang dalam bahasa Indonesia.</p>
-    <Kaki>{n > 0 ? <button class="tbl penuh" onClick={() => buka(0)}>Mulai latihan, {n} kalimat</button>
-      : <button class="tbl penuh" onClick={() => { tuntas(pola.id); sfx.tuntas(); buka(0); }}>Selesai</button>}</Kaki>
+    <Kaki><div class="tny2"><TombolTanya kelas="tbl garis" level={pola.l} bahas={bahasPola(pola)} />{n > 0 ? <button class="tbl" onClick={() => buka(0)}>Mulai latihan, {n} kalimat</button>
+      : <button class="tbl" onClick={() => { tuntas(pola.id); sfx.tuntas(); buka(0); }}>Selesai</button>}</div></Kaki>
   </article></main></>;
 }
 

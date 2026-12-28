@@ -14,6 +14,7 @@ import { TutorCtx } from '../ui/Kambing';
 import { KuisSoal } from '../ui/Kuis';
 import { Hasil, KakiSambung } from '../ui/Hasil';
 import { Tutor } from '../ui/Peraga';
+import { bahasKata, TombolTanya } from '../ui/Tanya';
 
 type Langkah = { j: 'kenal'; k: Kata } | { j: 'soal'; s: Soal; k: Kata; ulang?: number };
 const BARIS = 5;
@@ -87,7 +88,7 @@ export function LembarKata({ bab, keluar, lanjut }: { bab: Bab; keluar: () => vo
   };
   return <TutorCtx.Provider value={() => { diam(); setTutor('lagi'); }}><div inert={tutor === 'lagi'}><Bilah keluar={keluar} maju={ke / total} hitung={`${ke + 1}/${antre.length}`} />
     <main class="kertas lmb">
-      {x.j === 'kenal' ? <Kenal key={x.k.i} k={x.k} maju={() => { sfx.gores(); maju(); }} />
+      {x.j === 'kenal' ? <Kenal key={x.k.i} k={x.k} level={bab.l} maju={() => { sfx.gores(); maju(); }} />
         : <KuisSoal key={ke} s={x.s} catatan={false} jawab={ok => { if (!x.ulang) { catatPelajaran(x.k.i, ok, x.s.b === 'dengar' ? 'dengar' : 'arti'); (ok ? benar : salah).current.push(x.k); if (!uji.current && habis()) tuntas(bab.id); } }} saat={ok => {
           let b = antre;
           // salah: kata yang sama kembali di akhir dengan bentuk soal lain, paling banyak dua kali
@@ -99,7 +100,7 @@ export function LembarKata({ bab, keluar, lanjut }: { bab: Bab; keluar: () => vo
     {tutor === 'lagi' && <Tutor {...PERAGAAN} label="Lanjut belajar" keluar={() => setTutor('')} mulai={() => setTutor('')} />}</TutorCtx.Provider>;
 }
 
-function Kenal({ k, maju }: { k: Kata; maju: () => void }) {
+function Kenal({ k, level, maju }: { k: Kata; level: Bab['l']; maju: () => void }) {
   const h = [...k.h], suku = pecahPinyin(k.p, h.length), s = Math.min(3.5, 8 / h.length);
   const [aksi, setAksi] = useState(0);          // aksara ke berapa yang sedang ditulis; yang sudah selesai tetap di modenya, supaya tintanya tidak hilang
   const [tulis, setTulis] = useState(false);
@@ -115,6 +116,6 @@ function Kenal({ k, maju }: { k: Kata; maju: () => void }) {
     <div class="arti"><div class="mkn"><Dengar kata={k} otomatis /><div><p class="a">{k.a.replaceAll('/', '/\u200b')}</p><p class="kecil">{k.k}</p></div></div>
       <button class="taut" onClick={() => { setTulis(!tulis); setAksi(0); }}>{tulis ? 'Lihat contoh' : 'Coba tulis'}</button></div>
     {c && <div class="contoh"><Dengar kalimat={c} label="Dengarkan kalimat contoh" /><div><KalimatKetuk t={c.t} sorot={k.h} saatKetuk={(t, a) => setArti(`${t.h} ${t.p}: ${a}`)} /><p>{c.a}</p><p class="kecil gl" role="status">{arti}</p></div></div>}
-    <Kaki><button class="tbl penuh" onClick={maju}>Lanjut</button></Kaki>
+    <Kaki><div class="tny2"><TombolTanya kelas="tbl garis" level={level} bahas={bahasKata(k)} /><button class="tbl" onClick={maju}>Lanjut</button></div></Kaki>
   </div>;
 }

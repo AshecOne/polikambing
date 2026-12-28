@@ -7,7 +7,54 @@
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "polikambing-api.ashecone.page"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "regions": [
+    "sin1"
+  ],
+  "functions": {
+    "api/*.mjs": {
+      "maxDuration": 60
+    }
+  },
+  "redirects": [
+    {
+      "source": "/((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "polikambing-api.ashecone.page"
+        }
+      ],
+      "destination": "https://polikambing.ashecone.page/$1",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:nama(kambing|lapor)/",
+      "destination": "/api/:nama"
     }
   ]
 }

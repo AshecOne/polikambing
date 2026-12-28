@@ -31,6 +31,7 @@ Rujukan pola mendukung aturan bahasa Mandarinnya. Perbandingan dengan bahasa Ind
 Semua yang ada di bagian ini belum diperiksa penutur asli.
 
 - **Terjemahan Indonesia** untuk arti kata, kalimat berjenjang, pola, dan bacaan. Pada Desember 2026 ditambahkan 2.216 terjemahan kalimat hsk-sentences-audio dan 163 terjemahan kalimat Tatoeba yang belum punya pasangan Indonesia (`"kind": "ai"`, tanpa `ind_id`) (Claude), supaya lebih banyak kata punya kalimat contoh. Penerjemahnya melihat teks Mandarin; kalimat yang terasa janggal tidak dipakai dan ditandai `x` di `mandarin/materi/kalimat.tsv`.
+- **82 kalimat contoh** (`kalimat-susun.tsv`): ditulis AI (Claude), hanya untuk kata yang tidak punya kalimat di hsk-sentences-audio maupun Tatoeba. Tiap kalimat hanya menjadi contoh untuk katanya sendiri (`"s": "sus"` di data).
 - **Glosarium** (`glosarium.tsv`): arti singkat untuk potongan kata di luar silabus.
 - **Penggalan kata dan pinyin** kalimat Tatoeba dan contoh pola: dihitung `bangun_data.py` dengan jieba dan pypinyin, dengan pembetulan untuk aksara berbunyi ganda. Puluhan penggalan bawaan hsk-sentences-audio dibetulkan atau dipecah menjadi kata silabus (`RAPI`).
 - **Terjemahan Tatoeba**: 165 disunting (`"disunting": true`). Kalimat Mandarinnya tidak pernah diubah.
@@ -50,6 +51,7 @@ node mandarin/tes/data.mjs                                 # periksa hasilnya, t
 
 - Setelah menyunting `mandarin/materi/`: cukup `bangun_data.py data`. Kalau ada aksara baru: `bangun_data.py font`.
 - Menambah kalimat contoh: `sumber/.venv/bin/python mandarin/alat/pilih_kalimat.py 6 14 > calon.tsv` memilih kalimat pendek untuk kata yang belum punya contoh. Terjemahkan, tambahkan ke `kalimat.tsv` dan `kalimat-pilihan.json`, jalankan `ambil_sumber.sh` lagi untuk audionya, lalu `bangun_data.py audio data font`.
+- Kalimat yang disusun sendiri ditulis di `kalimat-susun.tsv`, lalu `bangun_data.py data font goresan`, `suara_sintetis.py kalimat`, dan `bangun_data.py data` sekali lagi.
 - Rekaman Lingua Libre ada di paket `ll-*`. Commons hanya melayani beberapa belas berkas per sepuluh menit, jadi berkas mentahnya hanya diunduh dengan `REKAMAN=1 mandarin/alat/ambil_sumber.sh`. Tanpa itu paket yang ada dipertahankan. Commons masih punya rekaman untuk sekitar 125 kata HSK 3 sampai 6 lain yang belum bersuara (cari `LL-Q9192 (cmn)`).
 - Rekaman relawan dipilih dari kontur nadanya yang dihitung komputer, belum didengarkan penutur asli. Satu dilewati (打电话) karena nadanya tidak jelas.
 - Paket audio yang tidak berubah dipakai lagi apa adanya. `ULANG=1` merakit semuanya dari awal.

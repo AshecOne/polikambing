@@ -57,9 +57,10 @@ export function soalDengarMakna(k: Kata, kolam: readonly Kata[], n = 4): SoalPil
 
 const acuan = (s: Pick<Kalimat, 't'>, peta: Map<string, Kata>) => s.t.map(t => peta.get(t.h)).filter((k): k is Kata => !!k);
 const miripPanjang = (s: Kalimat, k: readonly Kalimat[], n: number) => {
-  const p = s.t.length;
-  return ambil(k.filter(x => x.i !== s.i && x.a !== s.a && Math.abs(x.t.length - p) <= 4), n * 6)
-    .sort((a, b) => sama(b, s) - sama(a, s)).slice(0, n);
+  const beda = (x: Kalimat) => Math.abs(x.t.length - s.t.length), lain = k.filter(x => x.i !== s.i && x.a !== s.a), dekat = lain.filter(x => beda(x) <= 4);
+  // Kalimat yang jauh lebih panjang dari yang lain tidak punya kawan sepanjang itu: ambil yang paling mendekati, supaya pilihannya tetap lengkap
+  return ambil(dekat.length >= n ? dekat : lain.sort((a, b) => beda(a) - beda(b)).slice(0, n * 2), n * 6)
+    .filter((x, i, o) => o.findIndex(y => y.a === x.a) === i).sort((a, b) => sama(b, s) - sama(a, s)).slice(0, n);   // dua kalimat bisa berterjemahan sama
 };
 const sama = (a: Kalimat, b: Kalimat) => a.t.filter(t => t.p && b.t.some(u => u.h === t.h)).length;
 

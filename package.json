@@ -1,6 +1,6 @@
 {
   "name": "polikambing",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "description": "Polikambing: belajar banyak bahasa untuk penutur bahasa Indonesia. Satu aplikasi, tiap bahasa punya caranya sendiri.",
@@ -9,6 +9,7 @@
     "dev": "npm run kemas && vite",
     "build": "npm run kemas && tsc --noEmit && vite build",
     "apk": "npm run build && node alat/apk.mjs",
+    "emulator": "VITE_KAMBING=http://127.0.0.1:5320 npm run build && node alat/apk.mjs emulator",
     "aab": "npm run build && node alat/apk.mjs aab",
     "preview": "vite preview",
     "cek": "tsc --noEmit",

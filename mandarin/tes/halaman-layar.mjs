@@ -21,7 +21,7 @@ let gagal = 0; const cek = (nama, ok, ket = '') => { if (!ok) gagal++; console.l
 const l1 = JSON.parse(readFileSync(new URL('../../public/mandarin/data/l1.json', import.meta.url))), menit = Math.round(Date.now() / 60000);
 const kartu = (tempo, kuat, state = 2) => [menit + tempo, kuat, 5, 3, 0, state, menit - 9000, Math.round(kuat), 0];
 /** Semua peragaan dianggap sudah dilihat, supaya uji lain langsung sampai ke isinya. Peragaannya sendiri diuji di `peragaan` dan `pemula`. */
-const PERMAINAN = ['nada', 'jalur', 'lima', 'sisip', 'tulis', 'rakit', 'dikte'];
+const PERMAINAN = ['nada', 'embus', 'jalur', 'lima', 'sisip', 'tulis', 'rakit', 'dikte'];
 const tutor = Object.fromEntries([...PERMAINAN.map(x => `main:${x}`), 'ulang', ...['jodoh', 'ingat', 'dengar', 'tulis'].map(x => `ulang:${x}`), 'belajar', 'belajar:awal', 'belajar:kata'].map(x => [x, 1]));
 const kosong = { kartu: {}, bab: {}, tutor, jurus: {}, rekor: {}, tes: [], atur: { suara: false, lingkup: 1, pinyin: true, laju: 1 } };
 /** Semua bab dan pola sudah tuntas, jadi bacaan pertama yang sedang dikerjakan dan tidak terkunci. */
@@ -42,7 +42,7 @@ const uji = {
     const h = await buka(kosong, 'belajar'); await h.locator('.it.ini .kpit').click(); await h.waitForSelector('.kenal');
     const n = +(await h.locator('.hit').innerText()).split('/')[1]; let langkah = 0;
     while (!(await h.locator('.hsl').count()) && langkah++ < 120) {
-      if (await h.locator('.kenal').count()) { await h.locator('.kaki .tbl').click(); continue; }
+      if (await h.locator('.kenal').count()) { await h.locator('.kaki .tbl').last().click(); continue; }
       const p = h.locator('.pil button:not(:disabled)'); if (await p.count()) { await p.nth(langkah % await p.count()).click(); await h.waitForTimeout(40); }
       if (!(await klikJika(h.locator('.kuis .kaki .tbl')))) await h.waitForTimeout(260);
     }
@@ -189,7 +189,7 @@ const uji = {
     const pulih = async t => { if (!(await h.locator('#pulih').count())) await h.getByRole('button', { name: 'Pulihkan dari cadangan' }).click(); await h.locator('#pulih').fill(t); await h.getByText('Periksa cadangan').click(); };
     // progres berubah setelah cadangan dibuat
     await h.locator('#atur-kontras').check(); await h.evaluate(() => { location.hash = 'belajar'; }); await h.locator('.it.ini .kpit').click(); await h.waitForSelector('.kenal');
-    for (let i = 0; i < 10 && await h.locator('.kenal').count(); i++) await h.locator('.kaki .tbl').click();
+    for (let i = 0; i < 10 && await h.locator('.kenal').count(); i++) await h.locator('.kaki .tbl').last().click();
     await h.locator('.pil button').first().click(); await h.waitForTimeout(100); await h.locator('.bilah .x').click(); await h.waitForSelector('.jalur'); await h.waitForTimeout(150); await h.evaluate(() => { location.hash = 'rapor'; }); await h.waitForSelector('.cdg');
     const sebelum = await simpanan(h); cek('Jawaban langsung tersimpan walau pembahasannya belum ditutup; progres sesudah cadangan bertambah', Object.keys(sebelum.kartu).length === 6 && sebelum.atur.kontras);
     await pulih(teks.slice(0, 180)); cek('Cadangan terpotong ditolak, progres tetap', /terpotong/.test(await h.locator('.cdg').innerText()) && Object.keys((await simpanan(h)).kartu).length === 6);
@@ -260,7 +260,7 @@ const uji = {
       // ditunggu sampai terjadi, bukan sekian milidetik: di komputer yang sibuk satu bingkai gambar bisa lebih dari 200 ms. Sesudah itu fokusnya harus menetap.
       const pulang = await h.waitForFunction(x => document.activeElement?.id === x, id, { timeout: 5000 }).then(() => true, () => false); await h.waitForTimeout(150);
       if (!pulang || await h.evaluate(() => document.activeElement?.id) !== id) tetap.push(id); if (h.galat.length) break; }
-    cek('Main: semua permainan terbuka, Escape kembali dan fokus pulang ke tombolnya', nama.length === 7 && !tetap.length && PERMAINAN.every(x => nama.includes(`mn-${x}`)) && !h.galat.length, `${nama.length} permainan ${[...tetap, ...h.galat].join()}`); await h.context().close();
+    cek('Main: semua permainan terbuka, Escape kembali dan fokus pulang ke tombolnya', nama.length === PERMAINAN.length && !tetap.length && PERMAINAN.every(x => nama.includes(`mn-${x}`)) && !h.galat.length, `${nama.length} permainan ${[...tetap, ...h.galat].join()}`); await h.context().close();
   },
   async kembali() {
     const jeda = h => h.waitForTimeout(200), balik = async h => { await h.goBack(); await jeda(h); }, bagian = (h, n) => h.locator('.pulpen').getByRole('button', { name: n }).click(), rute = h => h.evaluate(() => location.hash);

@@ -48,7 +48,7 @@ export function Adegan(p: PropsAdegan) {
   useEffect(() => {
     let hidup = true, ro: ResizeObserver | undefined; const e = el.current!
     void ambilDunia().then(w => {
-      if (!hidup) return
+      if (!hidup || !langit.current) return   // layarnya sudah diganti selagi kotanya dimuat
       if (!w) { setSiap('datar'); return }
       d.current = w; e.prepend(w.kanvas); w.atur(kini.current, warna()); w.ukuran(e.clientWidth, e.clientHeight)
       let tampil = false   // baru diperlihatkan setelah bingkai pertamanya digambar dan penandanya sudah di tempatnya
@@ -63,7 +63,7 @@ export function Adegan(p: PropsAdegan) {
   // Balok yang disusun selama menunggu. Kota yang sudah pernah dimuat muncul lebih cepat dari ini, jadi baloknya tidak sempat berkedip
   useEffect(() => { const t = setTimeout(() => setTunggu(!siap), siap ? 350 : 160); return () => clearTimeout(t) }, [siap])
   const r = p.ruang
-  useLayoutEffect(() => { d.current?.atur(kini.current, warna()) }, [p.sky, p.gedung, p.pilih, p.jarak, p.balok, p.senang, r?.kiri, r?.atas, r?.kanan, r?.bawah])
+  useLayoutEffect(() => { if (langit.current) d.current?.atur(kini.current, warna()) }, [p.sky, p.gedung, p.pilih, p.jarak, p.balok, p.senang, r?.kiri, r?.atas, r?.kanan, r?.bawah])
 
   // Panah keyboard berlaku di seluruh halaman, kecuali sedang mengetik
   useEffect(() => {

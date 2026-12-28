@@ -469,6 +469,10 @@ Pencarian pola di seluruh isi kedua berkas menemukan 6 lagi yang perlu diubah: 1
 
 Pertanyaan lama tentang urutan 称 (entri 2132 dan 2133) dihapus dari daftar di bawah. Di silabus keduanya sama-sama HSK 5, kata kerja, dan berbunyi chēng, tanpa keterangan arti. Kalau urutannya tertukar, yang berubah hanya nomornya.
 
+## Kalimat yang ditulis AI
+
+82 kata tidak punya kalimat di sumber terbuka mana pun, jadi pada 28 Desember 2026 kalimatnya ditulis AI: `mandarin/materi/kalimat-susun.tsv`. Kosakatanya tidak lebih tinggi dari level katanya, kecuali kata umum dan nama tempat di glosarium. Pinyin dan pemenggalannya dibaca ulang AI, suaranya diperiksa komputer. Ini satu-satunya kalimat Mandarin di aplikasi yang tidak berasal dari sumber lain, jadi paling perlu dibaca penutur asli lebih dulu.
+
 ## Yang paling perlu ditanyakan ke guru atau penutur asli
 
 1. Bacaan "周末计划" (cb20): tujuh baris pertama berupa rencana, lalu dua baris terakhir memakai 了 dan 过得 seolah sudah terjadi. Apakah teksnya wajar, atau perlu diganti?

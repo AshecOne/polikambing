@@ -24,7 +24,7 @@ semua.push({ grup: 'tipe', nama: 'tipe', cmd: () => [join(akar, 'node_modules/.b
   const data = isi('mandarin/tes').filter(f => /^data/.test(f)); for (const f of data) tambah('data', 'mandarin-' + f.replace(/\.\w+$/, ''), 'mandarin/tes/' + f);
   if (!data.length) dilewati.push(['data', 'mandarin/tes/data*']);
 }
-for (const m of ['nada', 'jalur', 'lima', 'sisip', 'tulis', 'rakit', 'dikte']) tambah('mandarin', 'mandarin-' + m, 'mandarin/tes/permainan.mjs', m, '--alamat', s => s.alamat);
+for (const m of ['nada', 'embus', 'jalur', 'lima', 'sisip', 'tulis', 'rakit', 'dikte']) tambah('mandarin', 'mandarin-' + m, 'mandarin/tes/permainan.mjs', m, '--alamat', s => s.alamat);
 for (const l of ['a1', 'a2', 'b1', 'b2', 'c1', 'c2']) tambah('jerman', 'jerman-' + l, 'jerman/tes/main.mjs', s => s.alamat + 'jerman/index.html', l);
 if (existsSync(join(akar, 'jerman/tes/jalur.mjs'))) for (const [, j] of readFileSync(join(akar, 'jerman/tes/jalur.mjs'), 'utf8').matchAll(/^export const (\w+) = R =>/gm)) tambah('jalur', 'jerman-' + j, 'jerman/tes/main.mjs', s => s.alamat + 'jerman/index.html', j);
 tambah('gabungan', 'gabungan', 'tes/gabungan.mjs', s => s.akar); tambah('gabungan', 'luring', 'tes/luring.mjs', s => s.akar);

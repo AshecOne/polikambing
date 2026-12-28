@@ -2,7 +2,7 @@
 import * as mandarin from '../mandarin/src/ringkas';
 import * as jerman from '../jerman/src/ringkas';
 
-export interface Ringkas { kata: number; tempo: number }
+export interface Ringkas { kata: number }
 export interface Bahasa {
   id: string;
   nama: string;      // nama bahasanya

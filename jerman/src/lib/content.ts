@@ -33,6 +33,7 @@ export function useLoad<T>(fn: () => Promise<T>, dep: unknown): [T | null, strin
 const LINK: [string, (k: string) => Source][] = [
   ['tatoeba:', k => ({ title: `Tatoeba #${k}`, url: `https://tatoeba.org/de/sentences/show/${k}`, lic: 'CC BY 2.0 FR' })],
   ['wikt:', k => ({ title: `Wiktionary: ${k}`, url: `https://de.wiktionary.org/wiki/${encodeURIComponent(k)}`, lic: 'CC BY-SA 4.0' })],
+  ['enwikt:', k => ({ title: `Wiktionary (Inggris): ${k}`, url: `https://en.wiktionary.org/wiki/${encodeURIComponent(k)}#German`, lic: 'CC BY-SA 4.0' })],   // kata yang tidak punya halaman di Wiktionary Jerman
 ]
 export function srcOf(s: string, table: Record<string, Source> | null): Source | null {
   for (const [p, fn] of LINK) if (s.startsWith(p)) return fn(s.slice(p.length))

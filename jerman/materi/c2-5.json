@@ -6,7 +6,7 @@
 "idn": "Penelitian dan teknologi",
 "goal": "Kamu bisa mengganti pasif dengan bentuk yang lebih pas: sich lassen, sein + zu, -bar, atau man.",
 "words": [
-  {"de": "Versuchsreihe", "k": "f", "id": "rangkaian percobaan", "pl": "Versuchsreihen", "src": "wikt:Versuchsreihe"},
+  {"de": "Versuchsreihe", "k": "f", "id": "rangkaian percobaan", "pl": "Versuchsreihen", "src": "wikt:Versuch"},
   {"de": "Tragweite", "k": "f", "id": "jangkauan dampak, bobot", "pl": "—", "src": "wikt:Tragweite"},
   {"de": "Wechselwirkung", "k": "f", "id": "interaksi, pengaruh timbal balik", "pl": "Wechselwirkungen", "src": "wikt:Wechselwirkung"},
   {"de": "Durchbruch", "k": "m", "id": "terobosan", "pl": "Durchbrüche", "src": "wikt:Durchbruch"},
@@ -21,7 +21,7 @@
   {"de": "auswerten", "k": "v", "id": "menganalisis (data)", "src": "wikt:auswerten"},
   {"de": "vortäuschen", "k": "v", "id": "berpura-pura, memalsukan kesan", "src": "wikt:vortäuschen"},
   {"de": "bahnbrechend", "k": "x", "id": "merintis, terobosan besar", "src": "wikt:bahnbrechend"},
-  {"de": "fehleranfällig", "k": "x", "id": "rawan salah", "src": "wikt:fehleranfällig"}
+  {"de": "fehleranfällig", "k": "x", "id": "rawan salah", "src": "enwikt:fehleranfällig"}
 ],
 "rule": {"title": "Passiv ohne werden", "say": ["Pasif dengan werden bukan satu-satunya cara menyembunyikan pelaku. \"Sich lassen + infinitif\" berarti \"bisa di-\": Das lässt sich erklären = Das kann erklärt werden.", "\"Sein + zu + infinitif\" punya dua arti: \"bisa di-\" (Der Roman ist schwer zu verstehen) atau \"harus di-\" (Der Kamin ist regelmäßig zu reinigen). Konteksnya yang menentukan. Dalam aturan resmi hampir selalu \"harus\".", "Partisip di awal kalimat menghemat satu anak kalimat penuh: \"Gebraten sind diese Pilze essbar\" = \"Wenn man sie brät, sind sie essbar\".", "Pilih menurut situasi: \"man\" untuk obrolan, \"sich lassen\" luwes dan netral, \"sein + zu\" untuk instruksi dan laporan, akhiran -bar kalau kamu mau sesingkat mungkin. Penulis yang baik menggilirnya."], "show": [{"de": "Die Fibonacci-Sequenz lässt sich überall in der Natur wiederfinden.", "id": "Deret Fibonacci bisa ditemukan di mana-mana di alam.", "hi": ["lässt sich", "wiederfinden"], "src": "tatoeba:7961514"}, {"de": "Der Kamin ist, sofern vorhanden, regelmäßig zu reinigen.", "id": "Perapian, jika ada, wajib dibersihkan secara berkala.", "hi": ["ist", "zu reinigen"], "src": "tatoeba:10759686"}, {"de": "Gebraten sind diese Pilze essbar und sogar ein Leckerbissen.", "id": "Kalau digoreng, jamur ini bisa dimakan dan malah lezat.", "hi": ["Gebraten", "essbar"], "src": "tatoeba:2716968"}], "table": {"head": ["Bentuk", "Nada"], "rows": [["Man kann das Problem lösen.", "lisan, langsung"], ["Das Problem kann gelöst werden.", "netral"], ["Das Problem lässt sich lösen.", "netral, luwes"], ["Das Problem ist zu lösen.", "resmi; bisa atau harus"], ["Das Problem ist lösbar.", "singkat, padat"]]}, "trap": "\"Sulit dipahami\" sering menjadi \"schwer verstanden\". Dalam bahasa Jerman bentuknya sein + zu + infinitif: salah \"Die Theorie ist schwer verstanden\", benar \"Die Theorie ist schwer zu verstehen\".", "refs": ["ref:grammis-genus"]},
 "satz": [

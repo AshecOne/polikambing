@@ -13,6 +13,7 @@ import { Meja } from '../games/Round'
 import { Gagal, Piece, Say } from '../ui/bits'
 import { Kambing, TutorCtx } from '../ui/Kambing'
 import { Centang, Kiri, Maju } from '../ui/icons'
+import { bahasKata, TombolTanya } from '../ui/Tanya'
 import { Feierabend } from './Feierabend'
 
 /* Pelajaran pertama tiap gedung, bukan ujian: 16 kata dikenalkan empat-empat, lalu dicek sebentar. Baloknya belum dicat di sini; catnya didapat di langkah "der, die, das". */
@@ -67,7 +68,7 @@ function Isi({ u }: { u: Unit }) {
   return <TutorCtx.Provider value={() => setWarna('lagi')}><Meja {...meja} sub={cek ? 'Cek sebentar' : undefined} left={W.length - sudah + +cek} total={W.length} ulang={awal && !gerak ? () => { buang(id); setP(AWAL); setGerak(true); setNo(no + 1) } : undefined}>
     <div class="kn" ref={isi} tabIndex={-1} role="group" aria-label={cek ? 'Cek sebentar' : `Kata ${sudah + 1}`}>
       {cek ? <Cek key={no} w={kata} kelompok={kelompok} unit={u.id} beres={beres} /> : <><Kartu key={kata.de} w={kata} unit={u.id} />
-        <footer class="kn-kaki">{bisaMundur && <button class="btn alt kn-balik" aria-label="Kata sebelumnya" onClick={mundur}><Kiri /></button>}<button class="btn" onClick={maju}>{p.i === kelompok.length - 1 && p.kel >= p.lulus ? `Cek ${kelompok.length} kata ini` : 'Lanjut'}<Maju /></button></footer></>}
+        <footer class="kn-kaki">{bisaMundur && <button class="btn alt kn-balik" aria-label="Kata sebelumnya" onClick={mundur}><Kiri /></button>}<TombolTanya kelas="btn alt kn-balik" level={u.level} bahas={bahasKata(kata)} /><button class="btn" onClick={maju}>{p.i === kelompok.length - 1 && p.kel >= p.lulus ? `Cek ${kelompok.length} kata ini` : 'Lanjut'}<Maju /></button></footer></>}
     </div>
   </Meja></TutorCtx.Provider>
 }

@@ -1,0 +1,50 @@
+/* Tanya kambing: jawaban di kartu kertas di atas langit levelnya, pertanyaan di balok gelap. Emas hanya untuk tombol kirim. */
+.tka{inset:var(--geser,0px) 0 auto;width:100vw;max-width:none;height:var(--tinggi,100dvh);max-height:none;margin:0;border:0;padding:0;overflow:hidden;background:var(--sky);color:var(--onsky);--tepi:max(16px,calc((100vw - 640px)/2))}
+.tka[open]{display:flex;flex-direction:column;animation:hlm-masuk .24s var(--luncur)}
+html:has(.tka[open]){overflow:hidden}
+.tka svg{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.tka .tka-kmb svg{stroke:none;stroke-width:0}.tka-kmb{line-height:0;flex:none}
+.tka-atas{flex:none;display:flex;align-items:center;gap:4px;min-height:calc(62px + var(--atas));padding:var(--atas) max(12px,calc(var(--tepi) - 4px)) 0 max(6px,calc(var(--tepi) - 12px))}
+.tka-atas>div{flex:1}.tka-atas h2{font:800 21px/1.2 var(--disp);font-stretch:104%;outline:0}.tka-atas p{font-size:15px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tka-ikon{width:44px;height:44px;display:grid;place-items:center;flex:none}.tka-ikon svg{width:24px}
+.tka-baru{flex:none;min-height:44px;padding:0 12px;border-radius:var(--r);font-weight:600;box-shadow:inset 0 0 0 2px currentColor}
+.tka-isi{flex:1 1 0;overflow-y:auto;overscroll-behavior:contain;padding:12px var(--tepi) 22px;display:flex;flex-direction:column;gap:16px}
+
+.tka-t{align-self:flex-end;max-width:86%;padding:10px 16px;border-radius:var(--r);background:#1b1c20;color:#fff;font-size:17px;line-height:1.4;box-shadow:0 4px 0 #0006;overflow-wrap:anywhere;white-space:pre-wrap}
+.tka-j{display:grid;gap:10px;padding:16px 18px 6px;border-radius:calc(var(--r) + 6px);background:var(--kertas);color:var(--ink);box-shadow:0 6px 0 var(--kertas-tepi);font-size:17px;line-height:1.55;overflow-wrap:anywhere}
+.tka-j:not(.jadi){padding-bottom:16px}
+.tka-ucap{cursor:pointer;padding:4px 0;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:700;text-decoration:underline dotted 2px color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:5px}
+.tka-ucap:active{background:var(--fill)}
+@media(hover:hover){.tka-ucap:hover{background:var(--fill)}}
+.tka-li{display:flex;gap:10px}.tka-li i{flex:none;min-width:12px;font-style:normal;font-weight:700}.tka-li i:empty::before{content:"";display:block;width:9px;height:9px;margin-top:9px;border-radius:2px;background:currentColor}
+.tka-arti{color:var(--soft);margin-top:-6px}
+.tka-betul{padding:10px 14px;border-radius:var(--r);background:color-mix(in srgb,var(--sky) 30%,var(--kertas))}.tka-betul b:first-child{display:block;font:750 15px/1.3 var(--disp)}
+.tka-kunyah{display:flex;align-items:center;gap:12px;color:var(--soft)}.tka-kunyah .tka-kmb{animation:tka-kunyah .5s ease-in-out infinite alternate}
+@keyframes tka-kunyah{to{translate:0 3px;rotate:3deg}}
+.tka-kecil{font-size:14px;line-height:20px;color:var(--soft)}button.tka-kecil{min-height:44px;justify-self:start;text-decoration:underline;text-underline-offset:4px}p.tka-kecil{padding-bottom:12px}
+.tka-lapor{display:flex;flex-wrap:wrap;gap:10px;padding:2px 0 14px}.tka-lapor .tka-tbl{background:var(--fill);box-shadow:none}
+
+.tka-tbl{min-height:48px;padding:8px 16px;border-radius:var(--r);background:var(--kertas);color:var(--ink);font-size:17px;font-weight:600;line-height:1.25;text-align:left;box-shadow:0 4px 0 var(--kertas-tepi);transition:translate .08s,box-shadow .08s}
+.tka-tbl:active{translate:0 3px;box-shadow:0 1px 0 var(--kertas-tepi)}.tka-tbl:disabled{color:var(--soft);translate:none;box-shadow:0 4px 0 var(--kertas-tepi);cursor:default}
+a.tka-tbl{display:inline-flex;align-items:center;text-decoration:none}
+.tka-kaki.habis{grid-template-columns:1fr auto;align-items:center;font-size:16px;line-height:22px}.tka-kaki.habis .tka-tbl{background:var(--fill)}
+.tka-isi>.tka-tbl{align-self:flex-start}
+.tka-awal{flex:1;display:flex;flex-direction:column;gap:14px}
+.tka-sapa{flex:1;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center}.tka-sapa b{font:800 23px/1.2 var(--disp);font-stretch:104%}.tka-sapa .tka-kmb svg{height:auto;width:clamp(48px,11dvh,104px)}
+.tka-saran{display:grid;gap:11px}
+.tka-awal h3{margin-top:4px}
+.tka-adegan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 9px}.tka-adegan .tka-tbl{padding:8px 4px;text-align:center;font-size:16px}
+.tka-ket{font-size:14px;line-height:1.4}
+
+.tka-kaki{flex:none;display:grid;grid-template-columns:1fr 52px;align-items:end;gap:6px 10px;padding:12px var(--tepi) max(14px,var(--bawah));background:var(--kertas);color:var(--ink);box-shadow:0 -3px 0 var(--kertas-tepi)}
+.tka-kaki textarea{display:block;width:100%;min-height:52px;max-height:120px;margin:0;padding:13px 16px;border:0;border-radius:var(--r);resize:none;font-size:17px;line-height:26px;background:var(--fill)}
+.tka-kaki textarea::placeholder{color:var(--soft);opacity:1}
+.tka-kirim{width:52px;height:48px;margin-bottom:4px;display:grid;place-items:center;border-radius:var(--r);background:var(--emas);color:#1b1c20;box-shadow:0 4px 0 var(--emas-tepi)}.tka-kirim svg{width:24px}.tka-kirim:active{translate:0 3px;box-shadow:0 1px 0 var(--emas-tepi)}
+.tka-kirim:disabled{background:light-dark(#e6e1d8,#33353e);color:light-dark(#77736b,#9799a3);box-shadow:0 4px 0 #0003;translate:none}
+.tka-sisa,.tka-bisu{font-size:14px;line-height:18px;color:var(--soft)}.tka-sisa{grid-column:1/-1}
+.tka-bisu{order:9;padding:0 var(--tepi) 10px;background:var(--kertas)}
+@media(max-height:700px){.tka-isi{padding-block:6px 14px}.tka-awal{gap:10px}.tka-saran{gap:9px}.tka-adegan{gap:9px 8px}.tka-tbl{min-height:44px;padding-block:6px;font-size:16px}.tka-adegan .tka-tbl{font-size:15px}.tka-sapa b{font-size:20px}.tka-atas{min-height:calc(54px + var(--atas))}}
+@media(min-width:860px){.tka{--tepi:28px;inset:0;margin:auto;width:min(680px,calc(100vw - 80px));height:min(780px,calc(100dvh - 60px));border-radius:22px;box-shadow:0 8px 0 #0004}.tka::backdrop{background:rgb(16 18 32/.5)}}
+@media(prefers-reduced-motion:reduce){.tka-kunyah .tka-kmb{animation:none}}
+/* Di kaki halaman aturan: di samping tombol utamanya */
+.tka-dua{display:flex;gap:12px}.tka-dua .btn{flex:1}.tka-dua .btn.tka-buka{flex:none;width:58px;min-width:0;padding:0}
+@media(min-width:700px){.tka-dua .btn:not(.tka-buka){min-width:280px}}

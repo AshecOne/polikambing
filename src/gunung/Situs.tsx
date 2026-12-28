@@ -1,8 +1,8 @@
+import { KOMUNITAS } from '../bersama/komunitas';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Capacitor } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { BAHASA, TERAKHIR, baca, type Bahasa } from '../bahasa';
-import { angka } from '../bersama/angka';
 import { perluCadangan } from '../bersama/cadangan';
 import { warnaJam } from '../bersama/layar';
 import { Cadangan } from './Cadangan';
@@ -184,14 +184,13 @@ export function Situs({ awal }: { awal: Tempat }) {
       <section {...kelas('tentang', 0)}><h1>Poliglot, tapi kambing</h1><p class="antar">Poliglot adalah sebutan untuk orang yang menguasai banyak bahasa. Sisanya kambing.</p>
         <p>Arti kata, tata bahasa, dan petunjuknya ditulis langsung dalam bahasa Indonesia, termasuk kesalahan yang sering dibuat orang Indonesia. Dibuat oleh <a href="https://ashecone.page" target="_blank" rel="noopener">AshecOne</a>.</p></section>
       <section {...kelas('tentang', 1)}><h1>Empat pijakan</h1><ol class="langkah">{CARA.map(([j, k]) => <li key={j}><h2>{j}</h2><p>{k}</p></li>)}</ol></section>
-      <section {...kelas('tentang', 2)}><h1>Berdiri di atas sumber terbuka</h1><p>Semua sumbernya dicantumkan di tiap ruang bahasa. Terjemahan dan penjelasannya dibantu AI dan belum diperiksa penutur asli, jadi <a href={`${REPO}/issues`} target="_blank" rel="noopener">laporkan yang janggal</a>. Tesnya bukan soal resmi HSK atau Goethe.</p>
-        <ul class="tautan"><li><a href="./privasi.html">Kebijakan privasi</a></li><li><a href="./lisensi/index.html">Lisensi dan sumber</a></li><li><a href={REPO} target="_blank" rel="noopener">Kode sumber</a></li></ul></section>
+      <section {...kelas('tentang', 2)}><h1>Berdiri di atas sumber terbuka</h1><p>Semua sumbernya dicantumkan di tiap ruang bahasa. Terjemahan dan penjelasannya dibantu AI dan belum diperiksa penutur asli, jadi <a href={KOMUNITAS} target="_blank" rel="noopener">laporkan yang janggal di Discord</a>. Tesnya bukan soal resmi HSK atau Goethe.</p>
+        <ul class="tautan"><li><a href={KOMUNITAS} target="_blank" rel="noopener">Komunitas Discord</a></li><li><a href="./privasi.html">Kebijakan privasi</a></li><li><a href="./lisensi/index.html">Lisensi dan sumber</a></li><li><a href={REPO} target="_blank" rel="noopener">Kode sumber</a></li></ul></section>
 
       <section {...kelas('belajar', 0)}><h1>Mau mendaki yang mana?</h1>
-        <ul class="daftar">{BAHASA.map((b, i) => { const { kata, tempo } = b.ringkas(baca(b.kunci)); return <li key={b.id} class={`kartu ${b.id}${t.i === i ? ' dipijak' : ''}`}>
+        <ul class="daftar">{BAHASA.map((b, i) => <li key={b.id} class={`kartu ${b.id}${t.i === i ? ' dipijak' : ''}`}>
           <a class={`k-${b.id}`} href={b.href} onClick={masuk(b)} onPointerEnter={e => { if (e.pointerType === 'mouse' && !sibuk.current && kini.current.hal === 'belajar') pindah({ hal: 'belajar', i }, 'tidak'); }}>
-            <Lambang b={b} /><b class="nama">{b.buku}</b><span class="level">{b.nama}, {level(b)}</span>
-            <span class="prog">{kata ? <>{angka(kata)} kata dipelajari{tempo > 0 && <>, <b>{angka(tempo)} perlu diulang</b></>}</> : 'Mulai dari kata pertama'}</span><Panah /></a></li>; })}</ul></section>
+            <Lambang b={b} /><b class="nama">{b.buku}</b><span class="level">{b.nama}, {level(b)}</span></a></li>)}</ul></section>
     </main>
 
     {t.hal !== 'belajar' && <nav class="rute" aria-label="Pendakian">

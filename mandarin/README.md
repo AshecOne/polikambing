@@ -9,7 +9,7 @@ Ruang Mandarin di [Polikambing](../README.md): belajar Mandarin HSK 1–6 untuk 
 | Hitam | **Ulang** | Kata yang hampir terlupa, dengan jadwal terpisah (FSRS) untuk arti, bunyi, dan tulisannya |
 | Merah | **Tes** | Tes kilat, tes seukuran HSK 3.0, dan tes penempatan |
 
-Permainannya: Garis Nada (mendengar nada), Jalur (susunan kalimat), Lima Sebaris (arti kata), Sisip (kata kecil), Tulis (menulis dari ingatan), Rakit (bagian hanzi), Dikte (bunyi ke hanzi).
+Permainannya: Garis Nada (mendengar nada), Embus (membedakan b dan p, z dan zh), Jalur (susunan kalimat), Lima Sebaris (arti kata), Sisip (kata kecil), Tulis (menulis dari ingatan), Rakit (bagian hanzi), Dikte (bunyi ke hanzi).
 
 Tiap permainan diperagakan tanpa kata-kata saat pertama kali dibuka; sesudah itu tombol kambing membukanya lagi. Di Belajar, bagian berikutnya terkunci sampai yang sekarang selesai, atau sampai lulus tes singkat untuk lompat ke sana.
 

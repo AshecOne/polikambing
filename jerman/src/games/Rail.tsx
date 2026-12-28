@@ -23,8 +23,11 @@ export function RailBoard({ pieces, placed, set, paint, bad, clamp, joined, lock
     else if (p && document.activeElement === document.body) (ref.current?.querySelector<HTMLElement>('.tray button') ?? document.querySelector<HTMLElement>('.foot .btn'))?.focus({ preventScroll: true })
   }, [placed])
   // Relnya ikut meninggi. Kalau layarnya tidak cukup lagi, tempat kosong bekas balok disingkirkan supaya balok yang belum dipasang tidak terdorong ke bawah tombol
-  const [sesak, setSesak] = useState(false)
-  useLayoutEffect(() => { if (!locked && document.documentElement.scrollHeight > innerHeight + 1) setSesak(true) }, [placed])
+  const [sesak, setSesak] = useState(false), kunci = useRef(locked); kunci.current = locked
+  const ukur = () => { if (!kunci.current && document.documentElement.scrollHeight > innerHeight + 1) setSesak(true) }
+  useLayoutEffect(ukur, [placed])
+  // Panel "Belum pas" dan perintah "awal lain" juga menambah tinggi, tanpa ada balok yang berpindah
+  useEffect(() => { const o = new ResizeObserver(ukur); o.observe(document.body); for (const e of document.querySelectorAll('.foot,.papan')) o.observe(e); return () => o.disconnect() }, [])
   const ganti = (p: number[]) => { sfx('tap'); pindah.current = true; set(p) }
   const tap = (i: number) => { if (locked || i === tetap || performance.now() - usai.current < 150) return; ganti(placed.includes(i) ? placed.filter(x => x !== i) : [...placed, i]) }
 

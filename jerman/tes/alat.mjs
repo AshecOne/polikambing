@@ -61,7 +61,7 @@ export async function siapkan(base) {
   // Service worker (public/sw.js) dimatikan: ia melayani pack dari simpanannya sendiri, jadi pack tiruan dan gangguan buatan tes tidak akan sampai
   async function buka(nama, { simpanan: s = simpanan(), kini, cepat = 1, webgl, jam, ...opsi } = {}) {
     const c = await (webgl ? await (b3 ??= luncur('--use-angle=swiftshader', '--enable-unsafe-swiftshader')) : b).newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block', ...opsi }), p = await c.newPage(); p.setDefaultTimeout(8000); p.setDefaultNavigationTimeout(30000)
-    const o = { p, c, at: '', nama }; p.on('pageerror', e => lapor(`${nama} ${o.at}: ${e.message}`))
+    const o = { p, c, at: '', nama }; p.on('pageerror', e => lapor(`${nama} ${o.at}: ${e.message}${(e.stack ?? '').split('\n').slice(1, 5).map(b => ' <' + b.trim().replace(/^at /, '')).join('')}`))
     if (kini) await c.clock.setSystemTime(kini)
     await p.addInitScript(pasang, { s: s && JSON.stringify(s), cepat })
     o.ke = async h => { o.at = h; await p.goto(base + '#' + h); await o.tenang() }
@@ -90,7 +90,7 @@ export async function siapkan(base) {
     o.foot = async () => { await o.ketuk('.foot .btn', -1); await o.tenang() }
     o.kaki = ph => p.waitForSelector('.foot.' + ph, { state: 'attached' })
     /** Layar yang seharusnya pas: semua yang bisa ditekan terlihat, tidak bisa digulir, tidak melebar. */
-    o.pas = async (apa, gulir = 0) => { hitung.periksa++; const x = await p.evaluate(() => robot.periksa()); if (x.sembunyi.length) lapor(`${nama} ${apa}: tidak terlihat: ${x.sembunyi.slice(0, 4).join(', ')}`); if (x.gulir > gulir + 1) lapor(`${nama} ${apa}: bisa digulir ${x.gulir}px`); if (x.lebar > 1) lapor(`${nama} ${apa}: melebar ${x.lebar}px`) }
+    o.pas = async (apa, gulir = 0) => { hitung.periksa++; const x = await p.evaluate(() => robot.periksa()); if (x.sembunyi.length) lapor(`${nama} ${apa}: tidak terlihat: ${x.sembunyi.slice(0, 4).join(', ')}`); if (x.gulir > gulir + 1) { lapor(`${nama} ${apa}: bisa digulir ${x.gulir}px`); await p.screenshot({ path: `tes/hasil/gulir-${(nama + ' ' + apa).replace(/[^\w-]+/g, '-').slice(0, 80)}.png` }).catch(() => {}) }; if (x.lebar > 1) lapor(`${nama} ${apa}: melebar ${x.lebar}px`) }
     o.lebar = async () => { const x = await p.evaluate(() => robot.periksa().lebar); if (x > 1) lapor(`${nama} ${o.at}: melebar ${x}px`) }
     /** Pasang balok satu per satu. Huruf besar dan tanda baca di baki boleh berbeda dari kalimatnya. */
     o.lay = async t => { for (const w of t) await o.ketuk('.tray button', { kata: w }); await o.pas(`${o.at} "${t.join(' ').slice(0, 40)}" terpasang`) }

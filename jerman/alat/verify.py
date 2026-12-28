@@ -39,7 +39,7 @@ def main(lv,only):
                 t=page(S[k]['url'])
                 if not t:W(w,'halaman sumber tidak terbaca: '+S[k]['url'])
                 elif n(de) not in t:F(w,f'tidak ditemukan di {S[k]["url"]}: {de[:90]}')
-        elif s.startswith('wikt:'):pass
+        elif s.startswith(('wikt:','enwikt:')):pass
         else:F(w,'src tidak dikenal: '+s)
     def dup(w,de):
         k=n(de)

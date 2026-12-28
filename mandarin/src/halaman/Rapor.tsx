@@ -13,7 +13,7 @@ import { daftarLapor } from '../permainan/lapor';
 import { SalinLaporan } from '../permainan/Laporan';
 import { Cadangan } from './Cadangan';
 
-const JURUS: [Jurus[], string][] = [[['nada'], 'Mendengar nada'], [['dengar', 'dikte'], 'Menangkap kata'], [['arti', 'lima'], 'Tahu artinya'], [['tulis'], 'Menulis hanzi'], [['rakit'], 'Bagian hanzi'], [['jalur'], 'Susunan kalimat'], [['sisip'], 'Kata kecil'], [['baca'], 'Membaca']];
+const JURUS: [Jurus[], string][] = [[['nada'], 'Mendengar nada'], [['dengar', 'dikte', 'embus'], 'Menangkap bunyi'], [['arti', 'lima'], 'Tahu artinya'], [['tulis'], 'Menulis hanzi'], [['rakit'], 'Bagian hanzi'], [['jalur'], 'Susunan kalimat'], [['sisip'], 'Kata kecil'], [['baca'], 'Membaca']];
 const Batang = ({ kuat, sedang, dari }: { kuat: number; sedang: number; dari: number }) => <span class="btg" role="img" aria-label={`${angka(kuat)} kuat, ${angka(sedang)} sedang dihafal, dari ${angka(dari)}`}><i class="b" style={{ width: `${(kuat / (dari || 1)) * 100}%` }} /><i class="a" style={{ width: `${(sedang / (dari || 1)) * 100}%` }} /></span>;
 
 export function Rapor({ ke }: PropsHal) {

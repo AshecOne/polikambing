@@ -17,10 +17,10 @@ export function IsiSoal({ x, no, j, isi, sisa = 0, dengar }: { x: Soal; no: numb
   // seperti radio biasa: Tab masuk sekali, panah berpindah pilihan, angka langsung memilih
   const tombol = (e: KeyboardEvent) => {
     if (x.j !== 'pilih') return;
-    const n = x.isi.length, kini = j?.i ?? -1, arah = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+    const r = [...(e.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('[role=radio]')], n = x.isi.length, kini = j?.i ?? r.indexOf(document.activeElement as HTMLElement), arah = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
     const ke = arah ? (kini < 0 ? (arah > 0 ? 0 : n - 1) : (kini + arah + n) % n) : /^[1-4]$/.test(e.key) && +e.key <= n ? +e.key - 1 : -1;
     if (ke < 0) return;
-    e.preventDefault(); pilih(ke); (e.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('[role=radio]')[ke]?.focus();
+    e.preventDefault(); pilih(ke); r[ke]?.focus();
   };
   return <section class={`kuis ${x.j === 'pilih' && x.isi[0].g ? 'bgb' : ''}`}><h1 class="t2" tabIndex={-1} ref={fokuskan}>{no}. {x.perintah}</h1>
     {bunyi && <div class="bigspk"><button class="spk" disabled={!sisa} onClick={dengar} aria-label="Dengarkan lagi"><GambarSuara /></button><small class="kecil" role="status">{sisa ? 'Bisa diputar sekali lagi' : 'Rekamannya sudah habis diputar'}</small></div>}

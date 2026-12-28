@@ -23,7 +23,7 @@ cek('simpanan lama: kata yang pernah dilatih artinya dianggap sudah dikenalkan, 
   cek('simpanan lama: level yang sudah dipelajari tetap terbuka, yang belum terkunci', level({}) === 1 && level({ kartu: kata(501, 5) }) === 3 && level({ kartu: kata(501, 4) }) === 1 && level({ kartu: kata(3601, 9) }) === 6, [level({}), level({ kartu: kata(501, 5) }), level({ kartu: kata(3601, 9) })].join());
   cek('simpanan lama: hasil tes ikut membuka level', level({ tes: [{ ...lama.tes[0], s: 4 }] }) === 4 && level({ tes: [{ ...lama.tes[0], l: 2, n: 180, maks: 300 }] }) === 3 && level({ tes: [{ ...lama.tes[0], l: 2, n: 179, maks: 300 }] }) === 1);
 }
-cek('ringkas dan sah menerima bentuk lama', sah(lama) && ringkas(lama).kata === 3 && ringkas(lama).tempo === 2);
+cek('ringkas dan sah menerima bentuk lama', sah(lama) && ringkas(lama).kata === 3);
 
 /* ── keterampilan ── */
 s.catat(1, true, 'nada'); s.catat(1, false, 'tulis'); s.catat(50, true, 'lima');
@@ -112,11 +112,12 @@ cek('sesi: ada menjodohkan, mengingat, mendengar, dan menulis', n('jodoh') > 0 &
 cek('sesi: paling banyak 5 kata mulai dikenalkan bunyinya', sesi.filter(x => x.titip).length <= 5);
 
 /* ── mutu soal ── */
-const { soalRumpang, buatPeta, semakna, susunanSah, pengecoh } = await I('soal'), { rakitTes, UJIAN, TULIS } = await I('tes'), { dialogDari } = await I('dialog');
+const { soalRumpang, buatPeta, semakna, susunanSah, pengecoh, soalDengarArti } = await I('soal'), { rakitTes, UJIAN, TULIS } = await I('tes'), { dialogDari } = await I('dialog');
 let r = 0, r0 = 0, buruk = 0, kembar = 0;
 for (const d of data) {
   const b = { kata: d.kata, kalimat: d.kalimat, pola: d.pola, cerita: d.cerita }, peta = buatPeta(b), h = new Map(d.kata.map(k => [k.h, k]));
   for (const k of d.kalimat) { r0++; const x = soalRumpang(k, b, peta, d.l >= 4 ? 4 : 3); if (!x) continue; r++; const kunci = x.ref[0]; if (x.isi.some((o, i) => i !== x.kunci && semakna(h.get(o.h), kunci))) buruk++; if (new Set(x.isi.map(o => o.h)).size !== x.isi.length) kembar++; }
+  cek(`HSK ${d.l}: tiap kalimat punya pilihan lengkap dan berbeda`, d.kalimat.every(k => { const x = soalDengarArti(k, d.kalimat, peta, 4).isi; return x.length === 4 && new Set(x.map(o => o.t)).size === 4; }));
   cek(`HSK ${d.l}: pengecoh tidak pernah semakna dengan kuncinya`, d.kata.every(k => { const o = pengecoh(k, d.kata, 3); return o.length === 3 && !o.some(x => semakna(x, k)); }));
 }
 cek('soal rumpang: tidak ada pengecoh semakna atau kembar', !buruk && !kembar, `${r} soal dari ${r0} kalimat`);

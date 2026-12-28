@@ -21,7 +21,7 @@ export const TERAMPIL: readonly Terampil[] = ['arti', 'bunyi', 'tulisan'];
 export const NAMA_TERAMPIL: Record<Terampil, string> = { arti: 'Arti', bunyi: 'Bunyi', tulisan: 'Tulisan' };
 export const DARI_JURUS: Record<Jurus, Terampil> = {
   arti: 'arti', baca: 'arti', lima: 'arti', sisip: 'arti', jalur: 'arti',
-  dengar: 'bunyi', nada: 'bunyi', dikte: 'bunyi',
+  dengar: 'bunyi', nada: 'bunyi', embus: 'bunyi', dikte: 'bunyi',
   tulis: 'tulisan', rakit: 'tulisan',
 };
 type Laci = Record<number, Kartu>;

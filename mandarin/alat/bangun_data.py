@@ -219,6 +219,16 @@ def bangun_data():
             c = sorted((s for s in pas if s['l'] <= max(k['l'], 2)), key=lambda s: (s['s'] != 'hsa', abs(s['l']-k['l']), len(s['t'])))[:3] \
                 or sorted(pas, key=lambda s: (s['l'], s['s'] != 'hsa', len(s['t'])))[:3]
         if c: k['c'] = [s['i'] for s in c]
+    # kalimat yang disusun untuk aplikasi ini: hanya untuk kata yang tetap kosong, dan tidak menjadi contoh kata lain (满足 artinya bukan 足 yang ini)
+    nomor = {k['i']: k for k in K}
+    for r in tsv('kalimat-susun.tsv'):
+        if r[0] == '#': continue
+        k = nomor[int(r[0])]; T = []
+        if k.get('c'): print(f"  {k['h']} sudah punya contoh dari sumber; baris {r[0]} di kalimat-susun.tsv dilewati"); continue
+        for x in r[1].split('/'):
+            h, _, p = x.partition(':'); T.append(dict(h=h, p=p or (anotasi.bunyi(h) if HAN.search(h) else '')))
+        if not any(t['h'] == k['h'] and datar(t['p']) == datar(k['p']) for t in T): raise SystemExit(f"kalimat susunan {r[0]} tidak memuat {k['h']} {k['p']}")
+        kal.append(dict(i=f"s{k['i']}", l=k['l'], t=T, a=r[2].strip(), s='sus')); k['c'] = [f"s{k['i']}"]
 
     pola = []
     for f in ('pola-1.json', 'pola-2.json'):

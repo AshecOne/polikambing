@@ -18,7 +18,7 @@ npm ci
 npm run dev
 ```
 
-`npm run build` menghasilkan `dist/`, situs statis dengan alamat relatif, tanpa server. Progres hanya tersimpan di perangkat pemakainya; cadangannya disalin dan ditempel sendiri dari halaman depan.
+`npm run build` menghasilkan `dist/`, situs statis dengan alamat relatif. Hanya Tanya kambing yang memerlukan server. Progres hanya tersimpan di perangkat pemakainya; cadangannya disalin dan ditempel sendiri dari halaman depan.
 
 ## Struktur
 
@@ -27,6 +27,7 @@ npm run dev
 | `src/bahasa.ts` | daftar bahasa |
 | `src/gunung` | gunung 3D dan tiga halamannya: `index.html` (utama, hanya di web), `tentang.html`, dan `belajar.html` (pilih bahasa dan cadangan; aplikasi Android mulai dari sini) |
 | `src/bersama` | yang dipakai semua ruang: tombol pulang, cadangan, warna bilah HP, mode tanpa internet |
+| `api/`, `server/` | Tanya kambing: pintu masuknya di Vercel, dan petunjuk, saringan, serta batas pakainya |
 | `mandarin/`, `jerman/` | satu ruang bahasa: `index.html`, `src`, `materi`, `alat`, `tes`, `docs` |
 | `public/<bahasa>` | data, audio, dan huruf yang disajikan apa adanya |
 | `alat/` | APK, gambar pratinjau link, mode tanpa internet, dan pembuat gunung 3D (`alat/gunung`) |
@@ -49,6 +50,36 @@ bash alat/gunung/bangun.sh           # bangun ulang semua aset (perlu GPU supaya
 Embikan dan bunyi pijakannya dibuat `python3 alat/gunung/suara.py` dan diputar `src/gunung/suara.ts`. Bahan tiap pijakan (`bahan` di `stasiun.json`) menentukan bunyinya. Browser baru mengizinkan suara setelah halamannya diklik atau disentuh.
 
 Perangkat tanpa WebGL melihat gambar diam `diam.webp`, dan yang meminta gerakan dikurangi melihat gunungnya tanpa animasi.
+
+## Tanya kambing
+
+Chatbot di kedua ruang: menjawab soal bahasa ruang itu saja (Jerman di Baukasten, Mandarin di Empat Nada) dan aplikasi ini, menyesuaikan kedalamannya dengan level, dan memerankan lawan bicara di enam adegan latihan ngobrol. Jawabannya dari DeepSeek (`deepseek-flash`). Kodenya:
+
+- `server/petunjuk.mjs`: petunjuk untuk model. Yang boleh, yang ditolak, gaya menjawab, dan adegannya.
+- `server/kambing.mjs`: memeriksa permintaan, menghitung batas, memanggil model, dan menyaring jawabannya sebelum sampai ke layar. Yang diingat sampai enam tanya jawab terakhir. Riwayat itu ditandatangani server, jadi jawaban palsu tidak bisa disisipkan.
+- `server/hitung.mjs`: penghitung batas, di memori server saja. Tidak ada database.
+- `alat/discord.mjs`: menyiapkan server Discord komunitas lewat bot, termasuk channel tempat laporan jawaban masuk.
+- `src/bersama/tanya.ts` dan `Obrolan.tsx`: layar obrolannya. Obrolan disimpan di perangkat pemakai, terpisah per ruang, adegan, dan kata yang dibahas. Rupanya diatur `tanya.css` di tiap ruang.
+
+**Key hanya ada di server.** Di komputer sendiri dibaca dari `~/.config/polikambing/kambing.env` (`DEEPSEEK_API_KEY=...`), di Vercel dari pengaturan proyeknya. Jangan menaruhnya di repo atau di kode aplikasi.
+
+```bash
+npm run dev                          # sudah termasuk Tanya kambing
+node alat/kambing.mjs                # servernya saja, untuk emulator (npm run emulator)
+node tes/kambing.mjs                 # tes server dengan model tiruan, tanpa key
+node alat/uji-kambing.mjs --kali 3   # pertanyaan wajar dan serangan ke model sungguhan (memakai key)
+node alat/laporan.mjs                # laporan dari komputer ini; yang dari aplikasi tayang masuk ke Discord
+```
+
+Jalankan `uji-kambing.mjs` setiap kali petunjuk atau modelnya diubah.
+
+| Variabel di Vercel | Isi |
+|---|---|
+| `DEEPSEEK_API_KEY` | key DeepSeek |
+| `KAMBING_RAHASIA` | teks acak untuk tanda tangan riwayat dan nomor samaran |
+| `DISCORD_LAPORAN` | alamat webhook channel laporan, dibuat oleh `node alat/discord.mjs pasang`. Rahasia. Tanpa ini laporan ditolak dengan pesan |
+| `KAMBING_ORANG`, `KAMBING_JARINGAN`, `KAMBING_SEMUA` | batas sehari per perangkat (20), per jaringan (100), dan untuk semua orang (300); boleh kosong. Aplikasinya juga menghitung 20 sehari sendiri (`JATAH` di `src/bersama/tanya.ts`) |
+| `KAMBING_MATI` | isi `1` untuk menutup kambingnya sementara |
 
 ## Menambah bahasa
 
@@ -89,6 +120,7 @@ Hasil rincinya ada di `tes/hasil/`. GitHub Actions menjalankan tes yang sama di 
 ```bash
 npm run apk              # build web + bungkus jadi polikambing-<versi>.apk
 npm run apk -- pasang    # sama, lalu pasang ke HP yang tersambung USB
+npm run emulator         # APK terpisah untuk emulator; Tanya kambing memanggil server di komputer ini
 ```
 
 Situs yang sama, dibungkus dengan [Capacitor](https://capacitorjs.com). Perlu Android Studio (SDK dan JDK 21). APK ini untuk mencoba di HP sendiri; Play Store meminta AAB yang ditandatangani dengan kunci rilis.

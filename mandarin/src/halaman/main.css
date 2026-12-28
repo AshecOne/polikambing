@@ -13,4 +13,4 @@
 .mn .gb text{font:500 29px var(--kai);fill:var(--teks);text-anchor:middle}
 .mn .gb text.b{fill:var(--tin)}.mn .gb text.c{fill:var(--pucat)}
 @media(hover:hover){.mn li button:hover .g.a{animation:gambar 1s ease-out;stroke-dasharray:1}.mn li button:hover b{background:linear-gradient(var(--stabilo),var(--stabilo)) 0 70%/100% 50% no-repeat}}
-@media(min-width:760px){.mn ol{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*2)}.mn li:first-child{grid-column:1/-1}.mn li:first-child button{grid-template-columns:calc(var(--u)*3) 1fr}}
+@media(min-width:760px){.mn ol{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*2)}}

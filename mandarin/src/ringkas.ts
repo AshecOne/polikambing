@@ -3,12 +3,9 @@ export const KUNCI = 'empatnada:1';
 /** Tempat kartu tiap keterampilan: arti, bunyi, tulisan. Simpanan lama hanya punya `kartu`. */
 export const LACI = ['kartu', 'bunyi', 'tulisan'] as const;
 
-/** `kata` = yang artinya sudah dipelajari, dihitung sama seperti `tinta` di aplikasinya: tebakan di permainan tidak ikut. `tempo` = yang perlu diulang; satu kata dihitung sekali, berapa pun keterampilannya. */
-export function ringkas(o: any, kini = Date.now()) {
-  const t = new Map<string, number>();
-  for (const l of LACI) for (const [i, k] of Object.entries((o?.[l] ?? {}) as Record<string, number[]>)) t.set(i, Math.min(t.get(i) ?? Infinity, k[0] * 60000));
-  const kata = Object.entries((o?.kartu ?? {}) as Record<string, number[]>).filter(([i, k]) => !o.kenal || o.kenal[i] || k[5] >= 2).length;
-  return { kata, tempo: [...t.values()].filter(x => x <= kini).length };
+/** `kata` = yang artinya sudah dipelajari, dihitung sama seperti `tinta` di aplikasinya: tebakan di permainan tidak ikut. */
+export function ringkas(o: any) {
+  return { kata: Object.entries((o?.kartu ?? {}) as Record<string, number[]>).filter(([i, k]) => !o.kenal || o.kenal[i] || k[5] >= 2).length };
 }
 
 const objek = (o: any) => !!o && typeof o === 'object' && !Array.isArray(o);
