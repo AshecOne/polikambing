@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { pasangHP } from './inti/android';
 import { diam } from './inti/bunyi';
 import { nomorPunya, nomorTempo, sudahTutor, useSimpan } from './inti/simpan';
@@ -25,14 +25,14 @@ export function App() {
   /* Pindah halaman lewat tombol selalu mulai dari atas; kembali lewat riwayat browser pulang ke letak gulir semula. */
   const kini = useRef<Rute>(r), gulir = useRef(new Map<Rute, number>()), maju = useRef(false);
   const ke = (x: Rute) => { setFokus(false); if (dariHash() === x) setR(x); else { gulir.current.set(kini.current, scrollY); maju.current = true; location.hash = x; } scrollTo(0, 0); };
-  useEffect(() => {
+  useLayoutEffect(() => {   // sebelum layarnya digambar: alamat yang berganti tepat saat aplikasinya dibuka tidak terlewat
     history.scrollRestoration = 'manual';
     const f = () => {
       const x = dariHash(), y = maju.current ? 0 : gulir.current.get(x) ?? 0;
       if (!maju.current) gulir.current.set(kini.current, scrollY);
       maju.current = false; kini.current = x; setFokus(location.hash.includes('-')); setR(x); requestAnimationFrame(() => scrollTo(0, y));
     };
-    addEventListener('hashchange', f); return () => removeEventListener('hashchange', f);
+    addEventListener('hashchange', f); if (dariHash() !== kini.current) f(); return () => removeEventListener('hashchange', f);
   }, []);
   useEffect(() => pasangHP({ jeda: diam, naik: () => { const x = dariHash(); if (x !== 'belajar') ke(x === 'sumber' ? 'rapor' : 'belajar'); return x !== 'belajar'; } }), []);
   const tinta = r === 'rapor' || r === 'sumber' ? 'hitam' : TINTA[r];

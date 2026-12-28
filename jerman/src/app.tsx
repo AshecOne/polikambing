@@ -1,5 +1,5 @@
 import { Component, type ComponentChildren } from 'preact'
-import { useEffect, useState } from 'preact/hooks'
+import { useEffect, useLayoutEffect, useState } from 'preact/hooks'
 import { LEVELS, type GameId, type Level } from './lib/types'
 import { hush } from './lib/audio'
 import { get } from './lib/store'
@@ -83,10 +83,11 @@ class Jaring extends Component<{ children: ComponentChildren }, { e: string }> {
 }
 export function App() {
   const [h, set] = useState(location.hash)
-  useEffect(() => {
+  useLayoutEffect(() => {   // sebelum layarnya digambar: alamat yang berganti tepat saat aplikasinya dibuka tidak terlewat
     const f = () => { hush(); set(location.hash); scrollTo(0, 0) }
-    addEventListener('hashchange', f); onBack(up, tutupAtas); onJeda(hush); return () => removeEventListener('hashchange', f)
+    addEventListener('hashchange', f); if (location.hash !== h) f(); return () => removeEventListener('hashchange', f)
   }, [])
+  useEffect(() => { onBack(up, tutupAtas); onJeda(hush) }, [])
   useEffect(() => paintBars(dark(h)), [h])
   return <Jaring key={h}>{route(h)}</Jaring>
 }
