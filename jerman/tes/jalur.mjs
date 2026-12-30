@@ -160,7 +160,7 @@ export const tutor = R => [
     await o.ketuk('.tkb'); await o.ada('.ttr'); await p.waitForTimeout(150); await p.goBack(); await p.waitForFunction(() => !document.querySelector('.ttr')); R.harus(await o.jumlah('.meja') === 1, `${o.nama}: tombol kembali meninggalkan permainannya`)
     await o.lagi(id); await o.ada('.meja'); R.harus(!await o.jumlah('.ttr'), `${o.nama}: diputar lagi padahal sudah dilihat`)
   })),
-  tugas(R, 'arti warna', { ...HP, simpanan: simpanan({ tutor: {} }) }, async o => { await o.ke('b2-3-kenal'); await o.ada('.kn-tiga'); await o.pas('arti warna'); await o.ketuk('.kn-kaki .btn', -1); await o.ada('.kn-kartu'); R.harus((await o.simpan()).tutor.warna === 1, 'arti warna: tidak dicatat'); await o.ketuk('.kn-kaki .btn', -1); await o.ketuk('.tkb'); await o.ada('.kn-tiga'); await o.p.keyboard.press('Escape'); await o.ada('.kn-kartu'); R.harus(await o.jumlah('[aria-label="Kata sebelumnya"]') === 1, 'arti warna: kembali ke kata pertama') }),
+  tugas(R, 'arti warna', { ...HP, simpanan: simpanan({ tutor: {} }) }, async o => { await o.ke('b2-3-kenal'); await o.ada('.kn-tiga'); await o.pas('arti warna'); await o.ketuk('.kn-kaki .btn', -1); await o.ada('.kn-kartu'); R.harus((await o.simpan()).tutor.warna === 1, 'arti warna: tidak dicatat'); await o.ketuk('.kn-kaki .btn', -1); await o.ketuk('.tkb'); await o.ada('.kn-tiga'); await o.p.keyboard.press('Escape'); await o.ada('.kn-kartu'); R.harus(await o.jumlah('.mtop .balik') === 1, 'arti warna: kembali ke kata pertama') }),
 ]
 
 /* ================= ulangan, kolam, campuran ================= */
