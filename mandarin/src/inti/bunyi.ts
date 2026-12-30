@@ -5,12 +5,17 @@ import { tunggu } from './util';
 
 let ctx: AudioContext | null = null;
 export function konteks(): AudioContext {
-  ctx ??= new AudioContext();
-  if (ctx.state === 'suspended') void ctx.resume();
+  if (!ctx) { tetapBunyi(); ctx = new AudioContext(); }
+  if (ctx.state !== 'running') void ctx.resume().catch(() => { /* belum diizinkan: dicoba lagi di sentuhan berikutnya */ });   // bukan hanya 'suspended': Safari iOS memakai 'interrupted' setelah pindah aplikasi atau ada telepon
   return ctx;
 }
-/* iOS & Chrome: audio baru boleh bunyi setelah sentuhan pertama */
-addEventListener('pointerdown', () => { try { konteks(); } catch { /* tanpa audio */ } }, { once: true });
+/** Mode senyap iPhone membisukan Web Audio, tetapi tidak membisukan <audio>. Dengan 'playback' ucapannya tetap terdengar. Safari iOS lama dan kebanyakan browser lain tidak punya audioSession. */
+function tetapBunyi() {
+  const a = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+  if (a) try { a.type = 'playback'; } catch { /* ikut mode senyap */ }
+}
+/* iOS & Chrome: audio baru boleh bunyi setelah disentuh. Tidak cukup sekali, karena iOS bisa mematikannya lagi di tengah jalan; menurut standar HTML, `pointerdown` dari jari belum dihitung sebagai izin, sedangkan `click` dihitung. */
+for (const e of ['pointerdown', 'click']) addEventListener(e, () => { try { konteks(); } catch { /* tanpa audio */ } }, { capture: true, passive: true });
 
 const paket = new Map<string, Promise<AudioBuffer>>();
 function muatPaket(n: string): Promise<AudioBuffer> {
