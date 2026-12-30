@@ -19,6 +19,8 @@ export interface Rule {
   table?: { head: string[]; rows: string[][] }
   trap: string             // jebakan khas penutur Indonesia
   refs: Src[]              // rujukan tata bahasa (min. 1)
+  pasang?: (number | 'tabel')[][] // dari materi/aturan: untuk tiap langkah `say`, contoh `show` atau tabel yang ditunjukkan bersamanya
+  kasus?: { salah: string; benar: string; id: string; kenapa: string; tanda: [salah: string, benar: string] } // `trap` sebagai pasangan salah dan benar
 }
 
 /** Rakit kalimat di rel. orders = semua urutan yang benar (indeks chunks); yang pertama = urutan sumber.

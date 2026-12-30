@@ -39,7 +39,7 @@ const unit = (id, bagian) => R.bagian(id, async o => {
     for (let r = 0; r < Math.ceil(kolam.length / n); r++) await main(g, async () => { const d = await R.ronde(o, { unit: id }); harus(d.length === n, `${id} ${g}: ${d.length} soal, harusnya ${n}`); d.forEach(x => muncul.add(x.x)) })
     if (!gagal) harus(muncul.size === kolam.length, `${id} ${g}: baru ${muncul.size} dari ${kolam.length} soal yang keluar`)
   }
-  await main('regel', async () => { await o.foot(); await o.ada('.works') })
+  await main('regel', async () => { const n = await R.regel(o, u); harus(n > u.rule.say.length, `${id} aturan: hanya ${n} halaman`); await o.ada('.works') })
   await main('gespraech', async () => { await R.ngobrol(o, u); await o.foot() })
   await main('lesen', async () => { await o.foot(); for (const q of u.lesen.qs) { hitung.soal++; await o.ketuk(...(q.ev < 0 ? ['.q .none'] : ['.sent', q.ev])); await o.foot(); await o.kaki('fit'); await o.foot() } await o.foot() })
   await main('schreiben', async () => { await p.fill('#tulis', 'Das ist ein kleiner Test von mir.'); await o.foot(); for (const x of await p.locator('.diary .tugas input').all()) await x.check(); await o.foot() })

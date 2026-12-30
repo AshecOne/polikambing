@@ -1,0 +1,82 @@
+{
+ "b2-1": {
+  "pasang": [[], [0, "tabel"], [1], [2]],
+  "kasus": {
+   "salah": "Früher muss ich nachts arbeiten.",
+   "benar": "Früher musste ich nachts arbeiten.",
+   "id": "Dulu aku harus bekerja malam.",
+   "tanda": ["muss", "musste"],
+   "kenapa": "Dalam bahasa Indonesia cukup menambah kata \"dulu\", kata kerjanya tetap. Dalam bahasa Jerman kata kerjanya ikut berubah: \"muss\" menjadi \"musste\"."
+  }
+ },
+ "b2-2": {
+  "pasang": [[0], [], ["tabel"], [1, 2]],
+  "kasus": {
+   "salah": "Das ist die Stadt, die ich wohne.",
+   "benar": "Das ist die Stadt, in der ich wohne.",
+   "id": "Itu kota tempat aku tinggal.",
+   "tanda": ["die ich", "in der ich"],
+   "kenapa": "Kata \"yang\" dan \"tempat\" tidak pernah berubah. Kata ganti Jerman berubah, dan preposisinya wajib ada. Di sini \"in\" + Dativ: in der."
+  }
+ },
+ "b2-3": {
+  "pasang": [[0], ["tabel"], [1, 2], []],
+  "kasus": {
+   "salah": "Weil der Regen bleibe ich zu Hause.",
+   "benar": "Wegen des Regens bleibe ich zu Hause.",
+   "id": "Karena hujan, aku di rumah saja.",
+   "tanda": ["Weil der Regen", "Wegen des Regens"],
+   "kenapa": "\"Karena\" bisa diikuti kata benda maupun kalimat, \"weil\" hanya kalimat. Kalau yang mengikuti kata benda, pakai \"wegen\" + Genitiv."
+  }
+ },
+ "b2-4": {
+  "pasang": [[0], ["tabel"], [1], [2]],
+  "kasus": {
+   "salah": "Wenn ich reich bin, ich kaufe ein Haus.",
+   "benar": "Wenn ich reich wäre, würde ich ein Haus kaufen.",
+   "id": "Kalau aku kaya, aku akan membeli rumah.",
+   "tanda": ["bin, ich kaufe ein Haus", "wäre, würde ich ein Haus kaufen"],
+   "kenapa": "\"Kalau\" bisa dipakai untuk hal nyata maupun khayalan. Dalam bahasa Jerman bentuk kata kerjanya yang membedakan. Selain itu, setelah koma kata kerja datang duluan."
+  }
+ },
+ "b2-5": {
+  "pasang": [[0, 1], [2], ["tabel"], []],
+  "kasus": {
+   "salah": "Ich lerne Deutsch, für in Wien zu arbeiten.",
+   "benar": "Ich lerne Deutsch, um in Wien zu arbeiten.",
+   "id": "Aku belajar bahasa Jerman untuk bekerja di Wina.",
+   "tanda": ["für", "um"],
+   "kenapa": "\"Untuk\" sering diterjemahkan mentah menjadi \"für\", padahal \"für\" tidak bisa diikuti kata kerja dengan zu. Untuk tujuan, pakai \"um … zu\"."
+  }
+ },
+ "b2-6": {
+  "pasang": [[0], ["tabel"], [1], [2]],
+  "kasus": {
+   "salah": "Er sagt, ich bin müde.",
+   "benar": "Er sagt, er sei müde.",
+   "id": "Dia bilang dia capek.",
+   "tanda": ["ich bin", "er sei"],
+   "kenapa": "Kalau dia sendiri yang capek, kata gantinya ikut pindah sudut pandang: \"ich\" menjadi \"er\". Dengan \"ich\", yang capek jadi aku. \"Sei\" untuk laporan resmi, dalam obrolan \"er ist müde\" juga boleh."
+  }
+ },
+ "b2-7": {
+  "pasang": [[0], [1], [2, "tabel"], []],
+  "kasus": {
+   "salah": "Das Handy kann repariert.",
+   "benar": "Das Handy kann repariert werden.",
+   "id": "Ponsel itu bisa diperbaiki.",
+   "tanda": ["", "werden"],
+   "kenapa": "\"Bisa diperbaiki\" hanya dua kata, jadi \"werden\" sering tertinggal. Bahasa Jerman butuh tiga bagian: kann + Partizip II + werden."
+  }
+ },
+ "b2-8": {
+  "pasang": [[0, 1], [], ["tabel"], [2]],
+  "kasus": {
+   "salah": "Obwohl es regnet, aber wir gehen spazieren.",
+   "benar": "Obwohl es regnet, gehen wir spazieren.",
+   "id": "Meskipun hujan, kami tetap jalan-jalan.",
+   "tanda": ["aber wir gehen", "gehen wir"],
+   "kenapa": "\"Meskipun …, tetapi …\" jangan diterjemahkan dua-duanya. \"Obwohl\" saja sudah cukup, lalu kata kerjanya langsung menyusul setelah koma."
+  }
+ }
+}

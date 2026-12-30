@@ -37,6 +37,7 @@ Layar yang bisa ditutup memanggil `useKembali` dari `src/inti/kembali.ts`, supay
 - **Belum**: belum dikenalkan di Belajar. Menebak di permainan tidak menghitungnya, kecuali artinya sudah lulus langkah hafalan pertama.
 - **Dihafal**: sudah dikenalkan, atau dijawab tepat di tes lompat.
 - **Kuat** (warna pekat): kemungkinan besar (90%) masih ingat artinya 14 hari setelah ulangan terakhir. Kalau selalu tepat dan tepat waktu, perlu sekitar dua minggu dan empat jawaban. Warnanya turun lagi saat peluang ingatnya di bawah 80%, sekitar 46 hari tanpa ulangan untuk kata yang baru saja kuat.
+- **Sesi Ulang**: paling banyak 20 kata sekali jalan. Yang meleset ditanya sekali lagi di akhir sesi, paling banyak 8 kata; ulangan ini tidak dihitung di nilai. Jadwal per hari ada di halamannya sendiri (`src/halaman/Jadwal.tsx`).
 
 Aturannya ada di `tinta` dan `kuatKah` (`src/inti/simpan.ts`). Di simpanan, `bab` bernilai 1 untuk bagian yang selesai dan 2 untuk yang dilewati lewat tes lompat.
 
@@ -44,7 +45,8 @@ Aturannya ada di `tinta` dan `kuatKah` (`src/inti/simpan.ts`). Di simpanan, `bab
 
 ```bash
 mandarin/alat/ambil_sumber.sh                                    # sekali: unduh sumber mentah ke sumber/, sekitar 250 MB
-sumber/.venv/bin/python mandarin/alat/bangun_data.py data        # setelah menyunting arti atau terjemahan
+sumber/.venv/bin/python mandarin/alat/bangun_data.py urai        # periksa isi halaman pola (materi/urai-pola), tanpa menulis
+sumber/.venv/bin/python mandarin/alat/bangun_data.py data        # setelah menyunting arti, terjemahan, atau halaman pola
 sumber/.venv/bin/python mandarin/alat/bangun_data.py             # semuanya: audio, data, goresan, huruf
 node mandarin/tes/data.mjs                                       # periksa hasilnya
 ```

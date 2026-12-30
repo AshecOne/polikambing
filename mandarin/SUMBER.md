@@ -38,6 +38,7 @@ Semua yang ada di bagian ini belum diperiksa penutur asli.
 - **Terjemahan Tatoeba**: 165 disunting (`"disunting": true`). Kalimat Mandarinnya tidak pernah diubah.
 - **Kalimat Tatoeba yang dibuang**: 56, dengan alasannya di `"buang"`. Sebabnya: tidak baku, kosakata Taiwan, terjemahan tidak setara, atau penuh nama Jepang. Penilaiannya oleh AI yang membaca keenam level, bukan oleh penutur asli.
 - **Soal pemahaman bacaan** dan **penjelasan pola**.
+- **Halaman-halaman pola** (`materi/urai-pola/`): penguraian satu contoh per bagian, catatan tiap contoh, dan pasangan kalimat salah dan benar ditulis AI (Claude) dari `inti`, `awas`, dan contoh yang sudah ada, lalu diperiksa AI lain. Belum diperiksa penutur asli. Bentuknya diperiksa `bangun_data.py urai`.
 - **Audio** dipotong, disamakan kerasnya, dan dipaketkan ulang.
 
 Materi turunan dari sumber CC BY-SA di `public/mandarin/data`, `public/mandarin/audio`, dan `mandarin/materi` dibagikan dengan lisensi yang sama.

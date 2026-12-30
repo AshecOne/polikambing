@@ -1,0 +1,462 @@
+{
+ "4-38": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "同学们", "nama": "Subjek", "guna": "yang diminta melakukan: \"teman-teman\""},
+   {"zh": "再", "nama": "Keterangan", "guna": "\"lagi\", letaknya sebelum 把"},
+   {"zh": "把", "nama": "把", "guna": "memindahkan objek ke depan kata kerja"},
+   {"zh": "试卷", "nama": "Objek", "guna": "yang diperlakukan: \"lembar ujian\""},
+   {"zh": "检查", "nama": "Kata kerja", "guna": "yang dilakukan pada objeknya: \"periksa\""},
+   {"zh": "检查", "nama": "Unsur tambahan", "guna": "kata kerjanya diulang, supaya tidak berdiri sendiri"}
+  ],
+  "catat": ["", "Dua kalimat 把 berjajar. Tambahannya juga pengulangan: 扫扫, lalu 擦一擦 dengan 一 di tengahnya."],
+  "sorot": [["把"], ["把"]],
+  "kasus": {
+   "salah": "你把地扫。",
+   "benar": "你把地扫扫。",
+   "arti": "Kamu sapu lantainya.",
+   "tanda": ["扫", "扫扫"],
+   "kenapa": "Dalam kalimat 把, kata kerjanya tidak boleh berdiri sendiri. Beri tambahan, misalnya diulang seperti 扫扫 atau memakai 了 seperti 扫了."
+  }
+ },
+ "4-39": {
+  "contoh": 1,
+  "bagian": [
+   {"zh": "教室的灯", "nama": "Penerima", "guna": "yang dikenai tindakan: \"lampu ruang kelas\""},
+   {"zh": "早就", "nama": "Keterangan", "guna": "\"sudah lama\", letaknya sebelum 被"},
+   {"zh": "被", "nama": "被", "guna": "tanda pasif, seperti \"di-\"; pelakunya tidak disebut"},
+   {"zh": "关", "nama": "Kata kerja", "guna": "tindakannya: \"mematikan\""},
+   {"zh": "上了", "nama": "Unsur tambahan", "guna": "hasilnya: lampunya sudah mati"}
+  ],
+  "catat": ["Penerimanya orang, dan tambahannya lebih panjang: 去开会了 \"pergi rapat\". Pelakunya juga tidak disebut.", ""],
+  "sorot": [["被"], ["被"]],
+  "kasus": {
+   "salah": "教室的灯被没关上。",
+   "benar": "教室的灯没被关上。",
+   "arti": "Lampu ruang kelas tidak dimatikan.",
+   "tanda": ["", ""],
+   "kenapa": "Kata \"tidak\", yaitu 没 atau 不, diletakkan sebelum 被. Jangan diselipkan di antara 被 dan kata kerjanya."
+  }
+ },
+ "25-09": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "这个消息", "nama": "Penyebab", "guna": "yang menimbulkan perasaan itu: \"kabar ini\""},
+   {"zh": "让", "nama": "让", "guna": "\"membuat\", dipakai sehari-hari"},
+   {"zh": "她", "nama": "Orang", "guna": "yang merasakannya: \"dia\""},
+   {"zh": "很伤心", "nama": "Perasaan", "guna": "yang dirasakan: \"sangat sedih\""}
+  ],
+  "catat": ["", "使 menggantikan 让. Artinya sama, tetapi terdengar lebih resmi.", "Penyebabnya orang. 太……了 mengapit 让我失望 untuk \"benar-benar\"; 了 ini milik 太, bukan milik 让."],
+  "sorot": [["让"], ["使"], ["让"]],
+  "kasus": {
+   "salah": "这件事让了我很高兴。",
+   "benar": "这件事让我很高兴。",
+   "arti": "Hal ini membuatku senang.",
+   "tanda": ["让了", "让"],
+   "kenapa": "Sesudah 让 atau 使 tidak ada 了, walaupun kejadiannya sudah lewat. \"Membuat\" di sini juga bukan 做, yang dipakai untuk membuat benda atau mengerjakan sesuatu."
+  }
+ },
+ "4-66": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "他", "nama": "Subjek", "guna": "yang dibicarakan: \"dia\""},
+   {"zh": "连", "nama": "连", "guna": "\"bahkan\", menandai hal yang tak terduga"},
+   {"zh": "这个作家的名字", "nama": "Hal yang ditonjolkan", "guna": "yang paling tak terduga: \"nama penulis ini\""},
+   {"zh": "也", "nama": "也", "guna": "pasangan 连, seperti \"pun\""},
+   {"zh": "没听说过", "nama": "Predikat", "guna": "keterangannya: \"belum pernah dengar\""}
+  ],
+  "catat": ["", "都 menggantikan 也, artinya sama. Predikatnya juga negatif: 写不出来 \"tidak bisa menuliskannya\"."],
+  "sorot": [["连", "也"], ["连", "都"]],
+  "kasus": {
+   "salah": "他连名字没写。",
+   "benar": "他连名字也没写。",
+   "arti": "Bahkan namanya pun tidak dia tulis.",
+   "tanda": ["", "也"],
+   "kenapa": "Dalam bahasa Indonesia cukup \"bahkan\", tetapi 连 harus berpasangan dengan 也 atau 都. Letakkan pasangannya tepat sebelum predikat."
+  }
+ },
+ "4-65": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "我", "nama": "Subjek", "guna": "yang dibicarakan: \"saya\""},
+   {"zh": "一", "nama": "一", "guna": "jumlah terkecil: \"satu\""},
+   {"zh": "本", "nama": "Kata bantu", "guna": "kata bantu bilangan untuk buku"},
+   {"zh": "中文书", "nama": "Benda", "guna": "yang dihitung: \"buku berbahasa Mandarin\""},
+   {"zh": "也", "nama": "也", "guna": "menekankan jumlah itu: \"pun\""},
+   {"zh": "没", "nama": "没", "guna": "menyangkalnya: \"belum\""},
+   {"zh": "看过", "nama": "Kata kerja", "guna": "tindakannya: \"pernah baca\""}
+  ],
+  "catat": ["", "我累得 \"saya capek sampai\" menjadi pembuka. 都 menggantikan 也, dan 不 ada di tengah 走不动 \"tidak sanggup jalan\"."],
+  "sorot": [["一", "也", "没"], ["一", "都", "不"]],
+  "kasus": {
+   "salah": "我没买一件衣服也。",
+   "benar": "我一件衣服也没买。",
+   "arti": "Saya tidak membeli satu baju pun.",
+   "tanda": ["", ""],
+   "kenapa": "Urutannya tidak seperti bahasa Indonesia. \"Satu baju pun\" ada di depan kata kerja, lalu disusul 也 atau 都. Dalam percakapan 也 dan 都 kadang hilang, tetapi biasakan memakainya."
+  }
+ },
+ "25-19": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "坐车", "nama": "A", "guna": "yang kalah: \"naik bus\""},
+   {"zh": "不如", "nama": "不如", "guna": "\"kalah dari\", \"tidak se-\""},
+   {"zh": "骑车", "nama": "B", "guna": "yang lebih unggul: \"naik sepeda\""},
+   {"zh": "快", "nama": "Kata sifat", "guna": "keunggulan B: \"cepat\""}
+  ],
+  "catat": ["", "Tanpa kata sifat, artinya cukup \"kalah dari\". Dalam hal apa, disebut dulu: 在这方面 \"dalam hal ini\".", "Yang dibandingkan benda, bukan kegiatan. Sifatnya 好看 \"bagus\", dan yang lebih bagus adalah bukunya."],
+  "sorot": [["不如"], ["不如"], ["不如"]],
+  "kasus": {
+   "salah": "我不如他很高。",
+   "benar": "我不如他高。",
+   "arti": "Aku tidak setinggi dia.",
+   "tanda": ["很高", "高"],
+   "kenapa": "Kata sifat di pola 不如 tidak memakai 很. 不如 juga menggantikan 比, jadi keduanya tidak dipakai bersama."
+  }
+ },
+ "4-44": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "这件新衣服", "nama": "Subjek", "guna": "yang dibicarakan: \"baju baru ini\""},
+   {"zh": "既", "nama": "既", "guna": "membuka sifat pertama"},
+   {"zh": "好看", "nama": "Sifat 1", "guna": "\"bagus\""},
+   {"zh": "又", "nama": "又", "guna": "menambah sifat kedua: \"dan juga\""},
+   {"zh": "暖和", "nama": "Sifat 2", "guna": "\"hangat\""}
+  ],
+  "catat": ["", "Yang digabung kemampuan, bukan sifat. 会 \"pandai\" disebut dua kali supaya kedua bagiannya seimbang."],
+  "sorot": [["既", "又"], ["既", "又"]],
+  "kasus": {
+   "salah": "他既是老师，又学生。",
+   "benar": "他既是老师，又是学生。",
+   "arti": "Dia guru sekaligus murid.",
+   "tanda": ["又学生", "又是学生"],
+   "kenapa": "Sesudah 又 tidak bisa langsung kata benda seperti 学生, jadi 是 disebut lagi. Kedua bagiannya sebaiknya sejenis dan seimbang, misalnya sama-sama kata sifat atau sama-sama kata kerja."
+  }
+ },
+ "4-43": {
+  "contoh": 1,
+  "bagian": [
+   {"zh": "这", "nama": "Subjek", "guna": "yang dibicarakan: \"ini\""},
+   {"zh": "不是", "nama": "不是", "guna": "menyangkal: \"bukan\""},
+   {"zh": "我的书", "nama": "Hal yang disangkal", "guna": "yang keliru: \"buku saya\""},
+   {"zh": "而是", "nama": "而是", "guna": "membuka yang benar: \"melainkan\""},
+   {"zh": "他的", "nama": "Hal yang benar", "guna": "\"punya dia\", 书 tidak perlu diulang"}
+  ],
+  "catat": ["Yang disangkal sebuah alasan: 不想去 \"tidak mau pergi\". Alasan yang benar 没时间 \"tidak punya waktu\".", ""],
+  "sorot": [["不是", "而是"], ["不是", "而是"]],
+  "kasus": {
+   "salah": "他不是老师，就是学生。",
+   "benar": "他不是老师，而是学生。",
+   "arti": "Dia bukan guru, melainkan murid.",
+   "tanda": ["就是", "而是"],
+   "kenapa": "Untuk \"bukan ... melainkan\", pasangan 不是 adalah 而是. Dengan 就是, artinya berubah menjadi \"kalau bukan guru, ya murid\"."
+  }
+ },
+ "25-38": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "我来了", "nama": "Klausa", "guna": "keadaan pertama: \"aku datang\""},
+   {"zh": "他", "nama": "Subjek", "guna": "subjek bagian kedua: \"dia\""},
+   {"zh": "却", "nama": "却", "guna": "\"malah\", untuk hal yang tidak diduga"},
+   {"zh": "没来", "nama": "Predikat", "guna": "yang tidak diduga itu: \"tidak datang\""}
+  ],
+  "catat": ["", "Kedua bagiannya lebih panjang, tetapi letak 却 tetap: tepat sesudah subjek 他.", "但是 boleh dipakai bersama 却. 但是 di depan subjek 她, 却 di belakangnya."],
+  "sorot": [["却"], ["却"], ["但是", "却"]],
+  "kasus": {
+   "salah": "我来了，却他没来。",
+   "benar": "我来了，他却没来。",
+   "arti": "Aku datang, dia malah tidak datang.",
+   "tanda": ["", ""],
+   "kenapa": "却 diletakkan sesudah subjek, tidak seperti \"tetapi\" yang ada di depannya. Kalau dipakai bersama 但是, urutannya 但是, subjek, lalu 却."
+  }
+ },
+ "25-20": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "他", "nama": "Subjek", "guna": "yang ditebak: \"dia\""},
+   {"zh": "不是", "nama": "不是", "guna": "\"kalau bukan\", \"kalau tidak\""},
+   {"zh": "在办公室", "nama": "Kemungkinan 1", "guna": "tebakan pertama: \"di kantor\""},
+   {"zh": "就是", "nama": "就是", "guna": "\"pasti\", membuka kemungkinan yang tersisa"},
+   {"zh": "在实验室", "nama": "Kemungkinan 2", "guna": "tebakan kedua: \"di laboratorium\""}
+  ],
+  "catat": ["", "Kemungkinannya berupa sifat: 太大 \"kebesaran\" atau 太小 \"kekecilan\". Subjeknya sudah disebut di kalimat depan.", "Kemungkinannya berupa kejadian dengan 被: dimakan kamu atau dimakan adikmu. 被……吃了 disebut dua kali."],
+  "sorot": [["不是", "就是"], ["不是", "就是"], ["不是", "就是"]],
+  "kasus": {
+   "salah": "周末他不是看书，而是看电影。",
+   "benar": "周末他不是看书，就是看电影。",
+   "arti": "Akhir pekan, kalau tidak baca buku, dia pasti nonton film.",
+   "tanda": ["而是", "就是"],
+   "kenapa": "Beda satu kata, beda arti. Dengan 而是, artinya \"dia bukan baca buku, melainkan nonton film\". Untuk salah satu dari dua kemungkinan, pakai 就是."
+  }
+ },
+ "25-36": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "去", "nama": "X", "guna": "hal yang diakui: \"pergi\""},
+   {"zh": "是", "nama": "是", "guna": "mengakui bahwa itu benar: \"memang\""},
+   {"zh": "去了", "nama": "X", "guna": "kata yang sama diulang; 了 karena sudah terjadi"},
+   {"zh": "就是", "nama": "就是", "guna": "\"cuma\", membuka kekurangannya"},
+   {"zh": "不知道结果怎么样", "nama": "Kekurangannya", "guna": "\"belum tahu hasilnya bagaimana\""}
+  ],
+  "catat": ["", "X-nya kata sifat dan tanpa 了: 好是好 \"bagus sih bagus\". Penyambungnya di sini 但 \"tapi\"."],
+  "sorot": [["是", "就是"], ["是", "但"]],
+  "kasus": {
+   "salah": "好看是漂亮，就是太贵了。",
+   "benar": "好看是好看，就是太贵了。",
+   "arti": "Memang bagus, cuma terlalu mahal.",
+   "tanda": ["是漂亮", "是好看"],
+   "kenapa": "Kedua X harus kata yang sama, tidak boleh diganti kata lain yang artinya mirip. Bagian keduanya berlawanan arah, jadi pakai 就是, 不过, atau 但, bukan 而且."
+  }
+ },
+ "4-45": {
+  "contoh": 1,
+  "bagian": [
+   {"zh": "我们球队问题很多", "nama": "Pembuka", "guna": "yang akan dirinci: \"tim kami banyak masalahnya\""},
+   {"zh": "首先", "nama": "首先", "guna": "membuka yang pertama: \"pertama\""},
+   {"zh": "是队员不够团结", "nama": "Hal pertama", "guna": "masalah pertama: \"anggotanya kurang kompak\""},
+   {"zh": "其次", "nama": "其次", "guna": "membuka yang berikutnya: \"kedua\""},
+   {"zh": "是训练时间很短", "nama": "Hal kedua", "guna": "masalah kedua: \"waktu latihannya sangat singkat\""}
+  ],
+  "catat": ["Yang diurutkan tugas, bukan alasan. Tanpa 是: sesudah 首先 dan 其次 langsung 我们要 \"kita harus\".", ""],
+  "sorot": [["首先", "其次"], ["首先", "其次"]],
+  "kasus": null
+ },
+ "25-35": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "一方面", "nama": "一方面", "guna": "\"di satu sisi\"; di sini subjeknya tidak disebut"},
+   {"zh": "要工作", "nama": "Sisi pertama", "guna": "\"harus bekerja\""},
+   {"zh": "另一方面", "nama": "另一方面", "guna": "\"di sisi lain\""},
+   {"zh": "要休息", "nama": "Sisi kedua", "guna": "\"harus beristirahat\""}
+  ],
+  "catat": ["", "Subjeknya 我们, cukup sekali di depan. 也 \"juga\" di sisi kedua membuat kedua sisinya saling menguatkan.", "在实习中 \"selama magang\" ada di antara subjek 他们 dan 一方面. Kedua sisinya sama-sama manfaat."],
+  "sorot": [["一方面", "另一方面"], ["一方面", "另一方面"], ["一方面", "另一方面"]],
+  "kasus": {
+   "salah": "我在一方面要工作，另一方面要休息。",
+   "benar": "我一方面要工作，另一方面要休息。",
+   "arti": "Di satu sisi aku harus bekerja, di sisi lain harus beristirahat.",
+   "tanda": ["在一方面", "一方面"],
+   "kenapa": "Jangan menambah 在 di depan 一方面, meskipun artinya \"di satu sisi\". Subjek yang sama cukup disebut sekali, sebelum 一方面."
+  }
+ },
+ "4-46": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "风停了，下起雨来", "nama": "Kejadian 1", "guna": "yang terjadi dulu: \"angin berhenti, hujan turun\""},
+   {"zh": "于是", "nama": "于是", "guna": "membuka akibat langsungnya: \"maka\", \"lalu\""},
+   {"zh": "人们", "nama": "Subjek", "guna": "yang bertindak: \"orang-orang\""},
+   {"zh": "纷纷打起了雨伞", "nama": "Kejadian 2", "guna": "akibatnya: \"beramai-ramai membuka payung\""}
+  ],
+  "catat": ["", "Subjeknya sama, yaitu 他, jadi tidak diulang. Sesudah 于是 langsung kata kerja 离开 \"meninggalkan\"."],
+  "sorot": [["于是"], ["于是"]],
+  "kasus": {
+   "salah": "如果下雨，于是我不去。",
+   "benar": "如果下雨，我就不去。",
+   "arti": "Kalau hujan, maka saya tidak pergi.",
+   "tanda": ["于是我", "我就"],
+   "kenapa": "于是 menceritakan akibat dari kejadian nyata. Jangan dipakai untuk rencana masa depan. \"Maka\" dalam nasihat atau syarat juga bukan 于是; di sini pakai 就, sesudah subjek."
+  }
+ },
+ "25-34": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "由于", "nama": "由于", "guna": "membuka sebab: \"karena\", nadanya resmi"},
+   {"zh": "这几天下了很多雪", "nama": "Sebab", "guna": "\"beberapa hari ini turun banyak salju\""},
+   {"zh": "因此", "nama": "因此", "guna": "membuka akibat: \"maka\", \"karena itu\""},
+   {"zh": "学校停课了", "nama": "Akibat", "guna": "\"sekolah diliburkan\""}
+  ],
+  "catat": ["", "由于 dihilangkan. Sebabnya langsung disebut, dan 因此 saja sudah cukup untuk menandai akibatnya.", "所以 menggantikan 因此. Subjek 爸爸 \"ayah\" baru disebut di bagian akibat."],
+  "sorot": [["由于", "因此"], ["因此"], ["由于", "所以"]],
+  "kasus": {
+   "salah": "比赛推迟了，因此下大雨。",
+   "benar": "比赛推迟了，是由于下大雨。",
+   "arti": "Pertandingannya ditunda karena hujan deras.",
+   "tanda": ["因此", "是由于"],
+   "kenapa": "因此 menandai akibat, bukan sebab. Dengan 因此, artinya malah \"ditunda, karena itu turun hujan deras\". Kalau sebabnya disebut belakangan, pakai 是由于."
+  }
+ },
+ "4-53": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "不管", "nama": "不管", "guna": "\"tidak peduli\""},
+   {"zh": "明天是否下雨", "nama": "Keadaan apa pun", "guna": "dua kemungkinan: \"besok hujan atau tidak\""},
+   {"zh": "我", "nama": "Subjek", "guna": "yang bertindak: \"saya\""},
+   {"zh": "都", "nama": "都", "guna": "\"tetap\", apa pun keadaannya"},
+   {"zh": "要去看他", "nama": "Hasil", "guna": "yang tidak berubah: \"akan menjenguknya\""}
+  ],
+  "catat": ["", "Keadaannya memakai 多: 有多难 \"sesulit apa pun\". 也 menggantikan 都 tanpa mengubah arti.", "无论 menggantikan 不管 dan lebih formal. Keadaannya memakai 多么: 多么紧张 \"sesibuk apa pun\".", "Keadaannya memakai kata tanya: 怎么说 \"apa pun yang dikatakan\". 也 langsung di depan 没有人 \"tidak ada yang\"."],
+  "sorot": [["不管", "都"], ["不管", "也"], ["无论", "都"], ["无论", "也"]],
+  "kasus": {
+   "salah": "不管很难，我也会坚持。",
+   "benar": "不管多难，我也会坚持。",
+   "arti": "Sesulit apa pun, saya akan terus bertahan.",
+   "tanda": ["很难", "多难"],
+   "kenapa": "Sesudah 不管 atau 无论 jangan menyebut satu keadaan yang sudah pasti, seperti 很难 \"sulit\". Keadaannya harus terbuka, misalnya dengan 多, 是否, atau 怎么."
+  }
+ },
+ "4-55": {
+  "contoh": 1,
+  "bagian": [
+   {"zh": "既然", "nama": "既然", "guna": "\"karena sudah\", bertolak dari fakta"},
+   {"zh": "外面下雨了", "nama": "Fakta", "guna": "yang sudah diketahui: \"di luar hujan\""},
+   {"zh": "我们", "nama": "Subjek", "guna": "yang diajak: \"kita\""},
+   {"zh": "就", "nama": "就", "guna": "\"maka\", membuka sarannya"},
+   {"zh": "明天再去吧", "nama": "Saran", "guna": "\"pergi besok saja\", 吧 membuatnya halus"}
+  ],
+  "catat": ["Sesudah 就 bukan saran, melainkan keputusan pembicara sendiri: 不说什么了 \"tidak akan berkomentar lagi\".", ""],
+  "sorot": [["既然", "就"], ["既然", "就"]],
+  "kasus": {
+   "salah": "既然昨天下雨，所以我没去。",
+   "benar": "因为昨天下雨，所以我没去。",
+   "arti": "Karena kemarin hujan, saya tidak pergi.",
+   "tanda": ["既然", "因为"],
+   "kenapa": "因为 menjelaskan sebab, dan itu yang dimaksud di sini. 既然 memakai fakta yang sudah diterima untuk menarik saran atau keputusan, biasanya bersama 就, bukan 所以."
+  }
+ },
+ "4-50": {
+  "contoh": 1,
+  "bagian": [
+   {"zh": "记得带卡", "nama": "Hal yang perlu dilakukan", "guna": "\"ingat bawa kartu\""},
+   {"zh": "否则", "nama": "否则", "guna": "\"kalau tidak\", kalau itu tidak dilakukan"},
+   {"zh": "进不了办公室", "nama": "Akibat buruk", "guna": "\"tidak bisa masuk kantor\""}
+  ],
+  "catat": ["Yang perlu dilakukan memakai 要 \"harus\". Akibatnya memakai 会……的, sehingga terdengar pasti.", ""],
+  "sorot": [["否则"], ["否则"]],
+  "kasus": {
+   "salah": "如果不带卡，否则进不了办公室。",
+   "benar": "你要带卡，否则进不了办公室。",
+   "arti": "Kamu harus bawa kartu, kalau tidak, kamu tidak bisa masuk kantor.",
+   "tanda": ["如果不带卡", "你要带卡"],
+   "kenapa": "否则 sendiri sudah berarti \"kalau tidak\", jadi tidak perlu lagi 如果不, baik sebelum maupun sesudahnya. Bagian depannya cukup menyebut yang harus dilakukan."
+  }
+ },
+ "4-51": {
+  "contoh": 2,
+  "bagian": [
+   {"zh": "万一", "nama": "万一", "guna": "\"kalau-kalau\", untuk kemungkinan kecil"},
+   {"zh": "我没来", "nama": "Pengandaian", "guna": "yang tidak diharapkan: \"saya tidak datang\""},
+   {"zh": "你", "nama": "Subjek", "guna": "yang bertindak: \"kamu\""},
+   {"zh": "就", "nama": "就", "guna": "\"maka\", membuka hasilnya"},
+   {"zh": "自己先去吧", "nama": "Hasil", "guna": "sarannya: \"pergi sendiri saja dulu\""}
+  ],
+  "catat": ["假如 \"seandainya\" menggantikan 万一, nadanya agak formal. Di sini tanpa 就; yang ada 一定要 \"harus\".", "假如 dipakai karena lulus ujian itu hal yang diharapkan. Hasilnya memakai 就可以 \"jadi bisa\".", ""],
+  "sorot": [["假如"], ["假如", "就"], ["万一", "就"]],
+  "kasus": {
+   "salah": "万一明天天气好，我们就去爬山。",
+   "benar": "假如明天天气好，我们就去爬山。",
+   "arti": "Seandainya besok cuacanya bagus, kita pergi mendaki gunung.",
+   "tanda": ["万一", "假如"],
+   "kenapa": "万一 untuk kemungkinan kecil yang biasanya tidak diinginkan, jadi cuaca bagus terdengar seperti hal yang dikhawatirkan. Kalau kemungkinannya besar atau diharapkan, pakai 假如 atau 如果."
+  }
+ },
+ "4-57": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "哪怕", "nama": "哪怕", "guna": "\"sekalipun\", nadanya kuat"},
+   {"zh": "明天下雨", "nama": "Pengandaian", "guna": "keadaan beratnya: \"besok hujan\""},
+   {"zh": "足球比赛", "nama": "Subjek", "guna": "yang dibicarakan: \"pertandingan sepak bola\""},
+   {"zh": "也", "nama": "也", "guna": "pasangan 哪怕: \"tetap\""},
+   {"zh": "要继续进行", "nama": "Tindakan tetap", "guna": "yang tidak berubah: \"harus terus berlangsung\""}
+  ],
+  "catat": ["", "Pengandaiannya cukup 再 dan kata sifat: 再难 \"sesulit apa pun\". Yang tidak berubah tekad pembicaranya."],
+  "sorot": [["哪怕", "也"], ["哪怕", "也"]],
+  "kasus": {
+   "salah": "哪怕下雨，但是我要去。",
+   "benar": "哪怕下雨，我也要去。",
+   "arti": "Sekalipun hujan, saya tetap mau pergi.",
+   "tanda": ["但是我", "我也"],
+   "kenapa": "哪怕 berpasangan dengan 也 atau 还, bukan dengan 但是. Letak 也 atau 还 sesudah subjek, sebelum tindakannya."
+  }
+ },
+ "4-26": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "你别着急", "nama": "Pembuka", "guna": "menenangkan dulu: \"kamu jangan khawatir\""},
+   {"zh": "时间", "nama": "Waktu", "guna": "yang dinilai cukup atau tidak: \"waktunya\""},
+   {"zh": "来得及", "nama": "来得及", "guna": "\"masih sempat\", \"masih cukup\""}
+  ],
+  "catat": ["", "Tindakannya disebut dulu: 你马上去 \"kamu pergi sekarang juga\". Sesudah itu 还来得及 \"masih sempat\"."],
+  "sorot": [["来得及"], ["来得及"]],
+  "kasus": {
+   "salah": "现在去不来得及了。",
+   "benar": "现在去来不及了。",
+   "arti": "Kalau pergi sekarang sudah tidak sempat.",
+   "tanda": ["不来得及", "来不及"],
+   "kenapa": "Bentuk negatifnya 来不及: 不 masuk ke tengah dan menggantikan 得. Jangan menaruh 不 di depan 来得及."
+  }
+ },
+ "25-13": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "明天", "nama": "Waktu", "guna": "\"besok\""},
+   {"zh": "我", "nama": "Subjek", "guna": "yang dibicarakan: \"aku\""},
+   {"zh": "来", "nama": "Kata kerja", "guna": "tindakannya: \"datang\""},
+   {"zh": "不", "nama": "不", "guna": "menyangkal: \"tidak\"; untuk arti \"bisa\", diganti 得"},
+   {"zh": "了", "nama": "了", "guna": "\"sanggup\", di sini dibaca liǎo"}
+  ],
+  "catat": ["", "得 menggantikan 不, jadi artinya berbalik: 来得了 \"bisa datang\". 吗 menjadikannya pertanyaan.", "Kata kerjanya 写: 写不了 \"tidak bisa menulis\". Di depannya ada 连……也 \"bahkan ... pun\"."],
+  "sorot": [["不了"], ["得了"], ["不了"]],
+  "kasus": {
+   "salah": "明天我不了去。",
+   "benar": "明天我去不了。",
+   "arti": "Besok aku tidak bisa pergi.",
+   "tanda": ["", ""],
+   "kenapa": "不了 selalu di belakang kata kerja, tidak seperti \"tidak bisa\" yang ada di depannya. 了 di sini dibaca liǎo, bukan le."
+  }
+ },
+ "4-64": {
+  "contoh": 1,
+  "bagian": [
+   {"zh": "这么重要的活动", "nama": "Yang dibicarakan", "guna": "disebut paling dulu: \"kegiatan sepenting ini\""},
+   {"zh": "我", "nama": "Subjek", "guna": "\"saya\""},
+   {"zh": "不可能", "nama": "不可能", "guna": "penyangkalan pertama: \"tidak mungkin\""},
+   {"zh": "不", "nama": "Kata penyangkal", "guna": "penyangkalan kedua: \"tidak\""},
+   {"zh": "参加", "nama": "Predikat", "guna": "\"ikut\"; jadi maksudnya pasti ikut"}
+  ],
+  "catat": ["Penyangkalan pertamanya 没有 \"tidak ada\", dan letaknya paling depan, sebelum subjek 孩子 \"anak\".", ""],
+  "sorot": [["没有", "不"], ["不可能不"]],
+  "kasus": {
+   "salah": "没有孩子喜欢玩儿。",
+   "benar": "没有孩子不喜欢玩儿。",
+   "arti": "Semua anak suka bermain.",
+   "tanda": ["", "不"],
+   "kenapa": "Dengan satu penyangkalan, artinya terbalik: \"tidak ada anak yang suka bermain\". Dua penyangkalan menghasilkan penegasan: tidak ada yang tidak suka, berarti semua suka."
+  }
+ },
+ "25-37": {
+  "contoh": 1,
+  "bagian": [
+   {"zh": "你们", "nama": "Subjek", "guna": "yang ditanya: \"kalian\""},
+   {"zh": "难道", "nama": "难道", "guna": "\"masa\", \"memangnya\"; pembicara yakin kebalikannya"},
+   {"zh": "都不用睡觉", "nama": "Hal yang mustahil", "guna": "yang tidak masuk akal: \"semua tidak perlu tidur\""},
+   {"zh": "吗", "nama": "吗", "guna": "penutup tanya, tetapi jawabannya tidak ditunggu"}
+  ],
+  "catat": ["难道 pindah ke depan subjek 你, artinya tetap sama. Pembicara yakin kamu sebenarnya tahu.", ""],
+  "sorot": [["难道", "吗"], ["难道", "吗"]],
+  "kasus": {
+   "salah": "你不难道知道吗？",
+   "benar": "你难道不知道吗？",
+   "arti": "Masa kamu tidak tahu?",
+   "tanda": ["", ""],
+   "kenapa": "难道 boleh di depan atau di belakang subjek, tetapi selalu sebelum 不. Kalau kamu sungguh ingin bertanya, cukup pakai 吗 tanpa 难道."
+  }
+ },
+ "4-42": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "这个问题", "nama": "Subjek", "guna": "yang dinilai: \"masalah ini\""},
+   {"zh": "是", "nama": "是", "guna": "membuka pendapat, tidak diartikan \"adalah\""},
+   {"zh": "可以解决", "nama": "Pendapat", "guna": "pendapat pembicara: \"bisa diselesaikan\""},
+   {"zh": "的", "nama": "的", "guna": "menutup pendapat, nadanya jadi yakin: \"pasti\""}
+  ],
+  "catat": ["", "Isinya penilaian dengan kata sifat: 很简单 \"sangat mudah\". Tanpa 是……的 tetap benar, hanya kurang tegas."],
+  "sorot": [["是", "的"], ["是", "的"]],
+  "kasus": {
+   "salah": "他不是会同意的。",
+   "benar": "他是不会同意的。",
+   "arti": "Dia pasti tidak akan setuju.",
+   "tanda": ["", ""],
+   "kenapa": "Di pola ini 不 masuk ke dalam pendapatnya, bukan di depan 是. 是……的 di sini menegaskan pendapat, bukan waktu atau tempat kejadian lampau, dan tidak diterjemahkan \"adalah\"."
+  }
+ }
+}

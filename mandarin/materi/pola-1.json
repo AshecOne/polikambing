@@ -421,7 +421,7 @@
    "Kata kerja",
    "Objek"
   ],
-  "inti": "Kata waktu berdiri sesudah subjek atau di awal kalimat, dan selalu sebelum kata kerja. Kalau ada beberapa, yang lebih besar dulu: 早上七点 \"pukul tujuh pagi\".",
+  "inti": "Kata waktu yang menjawab \"kapan\" berdiri sesudah subjek atau di awal kalimat, dan selalu sebelum kata kerja. Kalau ada beberapa, yang lebih besar dulu: 早上七点 \"pukul tujuh pagi\".",
   "awas": "\"Aku pergi besok\" bukan 我去明天, melainkan 我明天去 atau 明天我去.",
   "awasDari": {
    "nama": "Mandarin Temple: waktu dan tempat sebelum kata kerja",
@@ -820,7 +820,7 @@
    "Pilihan B"
   ],
   "inti": "还是 dipakai dalam pertanyaan yang menawarkan pilihan. Penanya mengharapkan salah satu pilihan sebagai jawaban.",
-  "awas": "还是 hanya untuk bertanya. \"Atau\" dalam kalimat berita adalah 或者.",
+  "awas": "还是 yang berarti \"atau\" hanya untuk bertanya. \"Atau\" dalam kalimat berita adalah 或者.",
   "awasDari": {
    "nama": "Chinese Grammar Wiki: Comparing \"haishi\" and \"huozhe\"",
    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGQJ5IC"
@@ -1600,11 +1600,11 @@
    },
    {
     "zh": "房间外边比里边凉快一些。",
-    "id": "Di luar kamar agak lebih sejuk daripada di dalam."
+    "id": "Di luar kamar sedikit lebih sejuk daripada di dalam."
    },
    {
     "zh": "昨天很热，今天凉快一点儿。",
-    "id": "Kemarin panas sekali, hari ini agak sejuk."
+    "id": "Kemarin panas sekali, hari ini sedikit lebih sejuk."
    }
   ],
   "sumber": [
@@ -1874,7 +1874,7 @@
    "Kata kerja"
   ],
   "inti": "就 menunjukkan sesuatu terjadi lebih cepat dari perkiraan; 才 lebih lambat atau \"baru\". Keduanya di depan kata kerja.",
-  "awas": "Sesudah 才 jangan pakai 了: 八点才起床, bukan 八点才起床了.",
+  "awas": "Kalimat dengan 才 \"baru\" tidak ditutup 了: 八点才起床, bukan 八点才起床了.",
   "awasDari": {
    "nama": "Chinese Grammar Wiki: Expressing lateness with \"cai\"",
    "url": "https://resources.allsetlearning.com/chinese/grammar/ASG3WTCJ"
@@ -2463,7 +2463,7 @@
    "Kegiatan 2"
   ],
   "inti": "先 menandai yang dikerjakan lebih dulu, 再 atau 然后 menandai yang berikutnya. 然后 dan 再 boleh juga dipakai bersama: 然后再.",
-  "awas": "再 hanya untuk yang belum terjadi, seperti rencana atau suruhan. Untuk menceritakan yang sudah lewat, pakai 然后.",
+  "awas": "再 untuk rencana, suruhan, atau urutan yang biasa dilakukan. Untuk menceritakan yang sudah lewat, pakai 然后.",
   "awasDari": {
    "nama": "Mandarin Temple: 先……再/然后……",
    "url": "https://mandarintemple.com/chinese-grammar/hsk-3/sequential-sentences"
@@ -2708,7 +2708,7 @@
    "Kata sifat"
   ],
   "inti": "Menyebut kesan, biasanya dari yang terlihat: \"kelihatannya\". Bisa juga membuka kalimat: 看起来要下雨了.",
-  "awas": "Di depan kata sifat tanpa 是: 她看起来很年轻, bukan 她看起来是很年轻. Di depan kata benda tambahkan 像: 她看起来像老师.",
+  "awas": "Di depan kata sifat biasanya tanpa 是: 她看起来很年轻. Di depan kata benda tambahkan 像: 她看起来像老师.",
   "awasDari": {
    "nama": "Mandarin Temple: 看起来",
    "url": "https://mandarintemple.com/chinese-grammar/hsk-3/kanqilai-looks-like"
@@ -2993,7 +2993,7 @@
   "judul": "Menyuruh orang: 叫, 让, 派",
   "pola": [
    "Subjek",
-   "叫/让",
+   "叫/让/派",
    "Orang",
    "Kata kerja",
    "Objek"
@@ -3171,6 +3171,7 @@
    "Subjek",
    "一",
    "Kata bantu bilangan",
+   "Objek",
    "也/都",
    "不/没",
    "Kata kerja"
@@ -3219,7 +3220,7 @@
    "都/也",
    "Kata kerja/Kata sifat"
   ],
-  "inti": "Kata tanya seperti 谁, 什么, 哪儿 bersama 都 atau 也 berarti \"siapa pun\", \"apa pun\", \"di mana pun\", bukan bertanya.",
+  "inti": "Kata tanya seperti 谁, 什么, 哪儿 bersama 都 berarti \"siapa pun\", \"apa pun\", \"di mana pun\", bukan bertanya. 也 juga bisa, biasanya dalam kalimat sangkalan: 谁也不知道.",
   "awas": "Ada 谁 atau 什么 belum tentu kalimat tanya; perhatikan 都 atau 也 sesudahnya.",
   "awasDari": {
    "nama": "Chinese Grammar Wiki: Expressing \"every\" with question words",
@@ -3477,7 +3478,7 @@
   "catatanLevel": "Silabus HSK 2025 menempatkan pola ini di HSK 4.",
   "judul": "不仅/不光……还/而且: tidak hanya ... tetapi juga",
   "pola": [
-   "不仅",
+   "不仅/不光",
    "Klausa",
    "而且/还",
    "Klausa"
@@ -3567,7 +3568,7 @@
    "Hasil"
   ],
   "inti": "Syaratnya satu itu saja sudah cukup. Kalau terpenuhi, hasilnya pasti menyusul. Sering ditambah 一定 atau 能.",
-  "awas": "Pasangan 只要 adalah 就. 才 hanya berpasangan dengan 只有.",
+  "awas": "Pasangan 只要 adalah 就. 才 adalah pasangan 只有.",
   "awasDari": {
    "nama": "Mandarin Temple: 只要……就……",
    "url": "https://mandarintemple.com/chinese-grammar/hsk-3/zhiyao-jiu"

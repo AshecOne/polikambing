@@ -1,6 +1,6 @@
 import { loadVoice } from './content'
 import { get } from './store'
-import { diamHP, native, ucapHP } from './native'
+import { adaSuaraHP, diamHP, native, ucapHP } from './native'
 /** Bunyi balok dibuat dengan WebAudio; ucapan Jerman dari berkas MP3 per unit, cadangan: suara perangkat. */
 let ctx: AudioContext | null = null
 const ac = () => (ctx ??= new AudioContext())
@@ -38,6 +38,8 @@ const suaraDe = async (): Promise<SpeechSynthesisVoice[]> => {
   if (!S.getVoices().length) await new Promise<void>(r => { S.addEventListener?.('voiceschanged', () => r(), { once: true }); setTimeout(r, 700) })
   return de()
 }
+/** Bisa terdengar di perangkat ini: ada rekamannya, atau perangkatnya punya suara Jerman. */
+export const bisaUcap = async (de: string, unit: string) => (await adaRekaman(de, unit)) || (native ? adaSuaraHP() : !!(await suaraDe()).length)
 export type Said = 'mp3' | 'device' | 'none'
 /** Ucapkan teks Jerman. unit = berkas suara tempat kalimat itu direkam. Tanpa rekaman dipakai suara perangkat.
  * onEnd dipanggil tepat sekali: saat habis, dihentikan, atau tidak bisa berbunyi. jeda = milidetik sebelum mulai; suara lain atau hush() membatalkannya. */

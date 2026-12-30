@@ -180,11 +180,13 @@ def isi():
     L = {l: json.load(open(os.path.join(os.path.dirname(AKAR), f'public/mandarin/data/l{l}.json'), encoding='utf-8')) for l in range(1, 7)}
     silabus = {k['h'] for d in L.values() for k in d['kata']}
     perlu = lambda x: 'au' not in x or x['au'][0][0] == 'x'
+    teks = lambda t: ''.join(x['h'] for x in t)
     kata = lambda gol, ls: [(gol, f'kata{l}', f"kata:{k['i']}", [k]) for l in ls for k in L[l]['kata'] if perlu(k)]
     return silabus, [*kata('hsk12', (1, 2)),
         *(('bacaan', c['id'], f"cerita:{c['id']}:{n}", k['t']) for d in L.values() for c in d['cerita'] for n, k in enumerate(c['k']) if perlu(k)),
         *kata('hsk3456', (3, 4, 5, 6)),
         *(('pola', f'pola{l}', f"pola:{p['id']}:{n}", c['t']) for l, d in L.items() for p in d['pola'] for n, c in enumerate(p['contoh']) if perlu(c)),
+        *(('pola', f'kasus{l}', f"pola:{p['id']}:kasus", p['kasus']['b']) for l, d in L.items() for p in d['pola'] if 'kasus' in p and perlu(p['kasus']) and teks(p['kasus']['b']) not in {teks(c['t']) for c in p['contoh']}),
         *((('dialog', f"dialog{d['l']}", f"dialog:{d['i']}:{n}", k['t']) for d in dialog() for n, k in [*enumerate(d['k']), ('t', d['q'])])),
         *(('kalimat', f'kal{l}', f"kal:{s['i']}", s['t']) for l, d in L.items() for s in d['kalimat'] if perlu(s))]
 def dialog():

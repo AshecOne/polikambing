@@ -43,6 +43,9 @@ export async function ucapHP(teks: string, laju: number): Promise<boolean> {
   return true
 }
 
+/** HP ini punya suara Jerman. Kalau mesin suaranya belum bisa ditanya, dianggap punya: ucapannya sendiri nanti yang memberi tahu. */
+export const adaSuaraHP = () => TextToSpeech.isLanguageSupported({ lang: 'de-DE' }).then(r => r.supported, () => true)
+
 // Sebelum WebView 140, halaman tidak digambar di belakang status bar, jadi warna ikonnya biar ikut tema HP.
 const edge = native && +(/Chrome\/(\d+)/.exec(navigator.userAgent)?.[1] ?? 0) >= 140
 /** Jam dan baterai di status bar: putih di atas layar gelap, hitam di atas layar terang. */

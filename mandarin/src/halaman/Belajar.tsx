@@ -116,7 +116,7 @@ export function Belajar({ fokus, ke }: PropsHal) {
 
 function Halaman({ l, d, isi, buka, terkunci, tuju, naik, ke, tertutup, senang, tunjuk, versi }: { naik: (l: Level) => void; ke: PropsHal['ke']; tertutup: boolean; l: Level; d: DataLevel; isi: Isi[]; buka: (x: Buka) => void; terkunci: (x: Isi) => void; tuju: () => void; senang: boolean; tunjuk: boolean; versi: number }) {
   const peta = useMemo(() => new Map(d.kata.map(k => [k.i, k])), [d]);
-  const tunggu = new Set(ditunggu(isi)), kini = tertutup ? -1 : letakKini(isi), idKini = kini < 0 ? '' : idIsi(isi[kini]), n = d.kata.filter(k => tinta(k.i)).length, tempo = d.kata.some(k => tinta(k.i) && jatuhTempo(k.i));
+  const tunggu = new Set(ditunggu(isi)), kini = tertutup ? -1 : letakKini(isi), idKini = kini < 0 ? '' : idIsi(isi[kini]), n = d.kata.filter(k => tinta(k.i)).length, nTempo = d.kata.filter(k => jatuhTempo(k.i)).length, tempo = nTempo > 0;
   /** Bagian sekarang sedang di luar layar: di atas atau di bawahnya. */
   const [jauh, setJ] = useState<'' | 'atas' | 'bawah'>('');
   useEffect(() => {
@@ -128,7 +128,7 @@ function Halaman({ l, d, isi, buka, terkunci, tuju, naik, ke, tertutup, senang, 
   return <>
     <div class="jdl" key={`${versi}${tempo}${kini < 0}${tertutup}${l}`} ref={pas}><h1 class="t1">{NAMA_LEVEL[l]}</h1>
       <p>{n ? `${angka(n)} dari ${angka(d.kata.length)} kata sudah dipelajari` : `${angka(d.kata.length)} kata`}</p>
-      <ul class="lgd" aria-label="Arti warna hanzi">{(['belum', 'dihafal', 'kuat'] as const).map((x, i) => <li key={x}><span class="ktk" aria-hidden="true"><span class={`w s${i}`}><i lang="zh-CN">字</i></span></span>{x}</li>)}{tempo && <li><span class="ktk" aria-hidden="true"><span class="w s1 jt"><i lang="zh-CN">字</i></span></span>ulangi</li>}</ul>
+      <ul class="lgd" aria-label="Arti warna hanzi">{(['belum', 'dihafal', 'kuat'] as const).map((x, i) => <li key={x}><span class="ktk" aria-hidden="true"><span class={`w s${i}`}><i lang="zh-CN">字</i></span></span>{x}</li>)}{tempo && <li><span class="ktk" aria-hidden="true"><span class="w s1 jt"><i lang="zh-CN">字</i></span></span><button class="taut" onClick={() => ke('ulang')}>ulangi {angka(nTempo)} kata</button></li>}</ul>
       {tertutup && <Gerbang l={l} ke={ke} senang={senang} />}
       {kini < 0 && !tertutup && <div class="tmt"><Kambing senang={senang} />{l < 6 ? <button class="tbl" onClick={() => naik((l + 1) as Level)}>Lanjut ke {NAMA_LEVEL[l + 1]}</button> : <p>Semua bagian selesai.</p>}</div>}</div>
     <ol class="jalur">{isi.map((x, i) => {
@@ -156,8 +156,8 @@ function Terkunci({ x, d, isi, tutup, tuju, tes, buka }: { x: Isi; d: DataLevel;
   return <dialog class="knc" ref={e => { if (e && !e.open) e.showModal(); }} aria-labelledby="knc-j" onCancel={e => { e.preventDefault(); tutup(); }} onKeyDown={e => { if (e.key === 'Escape') { e.preventDefault(); tutup(); } }} onClick={e => { if (e.target === e.currentTarget) tutup(); }}>
     <div><Kambing lebar={64} /><div><h2 class="t2" id="knc-j" tabIndex={-1} ref={fokuskan}>{judulIsi(x)}</h2>
       <p>{n ? `Sudah bisa ${r.bab.length > 1 ? `${r.bab.length} bab` : 'bab'} sebelum ini? Buktikan dengan ${n} soal.` : `Terbuka setelah “${judulIsi(kini)}” selesai.`}</p></div></div>
-    {n ? <button class="tbl penuh" onClick={tes}>Tes singkat untuk lompat ke sini</button> : <button class="tbl penuh" onClick={() => buka(kini)}>Buka {judulIsi(kini)}</button>}
-    {n ? <button class="tbl garis penuh" onClick={tuju}>Kembali ke {judulIsi(kini)}</button> : <button class="tbl garis penuh" onClick={() => { lewati(isi.slice(0, i).filter(y => !tuntasIsi(y)).map(idIsi)); tuju(); }}>Lewati</button>}
+    {n ? <button class="tbl penuh" onClick={tes}>Tes singkat untuk lompat ke sini</button> : <button class="tbl penuh" onClick={() => buka(kini)}>Buka bagian itu</button>}
+    {n ? <button class="tbl garis penuh" onClick={tuju}>Kembali ke bagianmu</button> : <button class="tbl garis penuh" onClick={() => { lewati(isi.slice(0, i).filter(y => !tuntasIsi(y)).map(idIsi)); tuju(); }}>Lewati</button>}
   </dialog>;
 }
 

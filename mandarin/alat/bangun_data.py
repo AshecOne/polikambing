@@ -117,7 +117,8 @@ PENGGAL = {'分之一': '分之/一',   # penggalan yang tidak bisa ditebak dari
     '这几天下': '这/几/天/下', '植物园': '植物/园', '幽默感': '幽默/感', '方向感': '方向/感', '广为人知': '广/为人知', '很有才。': '很/有/才/。', '有的人': '有的/人', '用肉眼看到': '用/肉眼/看到',
 }
 # 儿 yang melebur dengan suku di depannya, dan 着 yang berarti berhasil
-LEBUR = {'玩儿': 'wánr', '点儿': 'diǎnr', '快点儿': 'kuàidiǎnr', '早点儿': 'zǎodiǎnr', '老师傅': 'lǎoshīfu', '一下儿': 'yíxiàr', '好好儿': 'hǎohāor', '睡不着': 'shuìbuzháo'}
+LEBUR = {'玩儿': 'wánr', '点儿': 'diǎnr', '快点儿': 'kuàidiǎnr', '早点儿': 'zǎodiǎnr', '老师傅': 'lǎoshīfu', '一下儿': 'yíxiàr', '好好儿': 'hǎohāor', '睡不着': 'shuìbuzháo',
+         '的时候': 'de shíhou', '添麻烦': 'tiān máfan', '长城': 'Chángchéng'}
 BUNYI = {('鞋带', '散'): 'sǎn', ('刀', '还'): 'huán', ('眼镜', '落'): 'là', ('伞', '落'): 'là', ('两', '卷'): 'juàn', ('五', '卷'): 'juàn', ('擦', '干'): 'gān', ('自己', '为'): 'wéi', ('没', '倒'): 'dǎo', ('太阳', '转'): 'zhuàn', ('你', '转'): 'zhuàn',
     ('两', '行'): 'háng', ('一', '行'): 'háng', ('他', '重'): 'chóng', ('半天', '假'): 'jià', ('心里', '数'): 'shǔ', ('怎么', '种'): 'zhòng', ('', '啊'): 'ā', ('', '长野'): 'Chángyě'}  # (kata sebelumnya, aksara): bacaan yang benar di sana
 NAMA = re.compile(r'\((nama|kota|ibu kota|negara|provinsi)|^(bahasa|orang|masakan) [A-Z]|^(Jepang|Kanada|Ukraina|Prancis|Jerman|Latvia|Amerika|Gunung|Samudra|Universitas|Sungai)')
@@ -216,6 +217,76 @@ def periksa_dialog(D, perH, glos, anotasi):
 # di luar daftar silabus, tetapi bentuk lain dari kata HSK 1: 没(有), 一点儿, 玩, 说话
 DIALOG_BOLEH = {'没', '点儿', '早点儿', '快点儿', '玩儿', '话', '没用', '没想到', '一眼'}
 
+# ── halaman-halaman pola: materi/urai-pola/<level>.json ──
+POLOS = re.compile(r'[^\w]|_')
+def urai_pola(g, u, T, perH, anotasi):
+    """Satu entri urai-pola diperiksa terhadap contoh polanya, lalu dijadikan isi halaman. Hasil: (urai, catat, sorot, kasus, daftar masalah). T = potongan kata tiap contoh."""
+    x = []; polos = lambda t: POLOS.sub('', t); C = g['contoh']; nol = (None, [], [], None)
+    lebih = set(u) - {'contoh', 'bagian', 'catat', 'sorot', 'kasus'}; kurang = {'contoh', 'bagian', 'catat', 'sorot', 'kasus'} - set(u)
+    if lebih or kurang: return *nol, [f'kunci asing {sorted(lebih)} atau kurang {sorted(kurang)}']
+    def teks(nama, t, maks):
+        if not isinstance(t, str) or not t.strip(): x.append(f'{nama} kosong')
+        elif len(t) > maks: x.append(f'{nama} {len(t)} huruf, paling banyak {maks}: {t}')
+        elif re.search('[—–]', t): x.append(f'{nama} memakai tanda pisah panjang: {t}')
+    ke = u['contoh']
+    if type(ke) is not int or not 0 <= ke < len(C): return *nol, [f'contoh {ke} tidak ada']
+    B = u['bagian']
+    if not 2 <= len(B) <= 7: x.append(f'{len(B)} bagian, seharusnya 2 sampai 7')
+    if ''.join(polos(b['zh']) for b in B) != polos(C[ke]['zh']): x.append(f"bagian {'|'.join(b['zh'] for b in B)} tidak sama dengan {C[ke]['zh']}")
+    for b in B: teks(f"nama {b['zh']}", b.get('nama'), 26); teks(f"guna {b['zh']}", b.get('guna'), 60)
+    slot = {h for q in g['pola'] for h in re.findall('[\u4e00-\u9fff]+', q)}; punya = ''.join(b['zh'] for b in B)
+    if slot and not any(h in punya or any(c in punya for c in h) for h in slot): x.append(f'tidak ada kata polanya ({slot}) di contoh yang diurai')
+    # potongan kata tiap bagian: ikut pemenggalan contohnya kalau batasnya cocok
+    urai = []; sisa = [t for t in T[ke] if t['p']]
+    for b in B:
+        a = []; perlu = polos(b['zh'])
+        while sisa and perlu.startswith(sisa[0]['h']): a.append(sisa.pop(0)); perlu = perlu[len(a[-1]['h']):]
+        if perlu:   # batasnya di tengah sebuah kata: bunyi tiap aksara diambil sendiri
+            a = [dict(h=polos(b['zh']), p=anotasi.bunyi(polos(b['zh'])))]
+            if sisa:
+                lepas = ''.join(t['h'] for t in sisa); n = len(perlu)
+                sisa = [t for t in anotasi(lepas[n:]) if t['p']] if len(lepas) > n else []
+        urai.append(dict(t=a, n=b['nama'], g=b['guna']))
+    for nama in ('catat', 'sorot'):
+        if len(u[nama]) != len(C): x.append(f"{nama} {len(u[nama])} isi, contohnya {len(C)}"); return *nol, x
+    for i, c in enumerate(u['catat']):
+        if i != ke or c: teks(f'catat {i}', c, 110)
+    for i, a in enumerate(u['sorot']):
+        if not a or any(h not in C[i]['zh'] for h in a): x.append(f"sorot {i} {a} tidak ada di {C[i]['zh']}")
+    k = u['kasus']; kasus = None
+    if k is None:
+        if g.get('awas') and re.search('bukan|jangan|tidak pernah', g['awas'], re.I): x.append('kasus kosong padahal catatan `awas` menyebut bentuk yang salah')
+    else:
+        if set(k) - {'salah', 'benar', 'arti', 'kenapa', 'tanda'}: x.append(f'kunci kasus asing: {sorted(k)}')
+        for n, m in (('salah', 40), ('benar', 40), ('arti', 90), ('kenapa', 190)): teks('kasus.' + n, k.get(n), m)
+        if polos(k['salah']) == polos(k['benar']): x.append('kasus: salah sama dengan benar')
+        tanda = k.get('tanda') or ['', '']
+        if len(tanda) != 2 or tanda[0] not in k['salah'] or tanda[1] not in k['benar']: x.append(f'kasus.tanda {tanda} tidak ada di kalimatnya')
+        boleh = ''.join([*g['pola'], g.get('awas', ''), g['inti'], *(c['zh'] for c in C)])
+        for n in ('salah', 'benar'):
+            for t in anotasi(k[n]):
+                w = t['h']
+                if not HAN.search(w) or w in boleh or nilai(w) is not None: continue
+                if w not in perH and w not in anotasi.glos: x.append(f'kasus.{n}: {w} tidak punya arti di silabus maupun glosarium')
+                elif w in perH and perH[w]['l'] > g['level']: x.append(f"kasus.{n}: {w} kata HSK {perH[w]['l']}, polanya HSK {g['level']}")
+        kasus = dict(s=anotasi(k['salah']), b=anotasi(k['benar']), a=k['arti'], k=k['kenapa'], **({'t': tanda} if any(tanda) else {}))
+    return dict(ke=ke, b=urai), u['catat'], u['sorot'], kasus, x
+def muat_urai():
+    d = os.path.join(AKAR, 'materi/urai-pola'); return {i: u for f in sorted(os.listdir(d)) if f.endswith('.json') for i, u in jbaca(d, f).items()}
+def bangun_urai():
+    """hanya memeriksa materi/urai-pola, tidak menulis apa pun"""
+    K = kosakata(); perH = Kamus(K); glos = {r[0]: r[1] for r in tsv('glosarium.tsv') if r[0] not in perH}; anotasi = Pemenggal(perH, glos)
+    G = {g['id']: g for f in ('pola-1.json', 'pola-2.json') for g in jbaca(AKAR, 'materi', f)}; d = os.path.join(AKAR, 'materi/urai-pola'); rusak = 0
+    for l in range(1, 7):
+        p = os.path.join(d, f'{l}.json'); U = jbaca(p) if os.path.exists(p) else {}; perlu = [i for i, g in G.items() if g['level'] == l]
+        for i in [i for i in U if i not in perlu]: rusak += 1; print(f'  HSK {l} {i}: bukan pola level ini')
+        for i in perlu:
+            if i not in U: continue
+            *_, x = urai_pola(G[i], U[i], [anotasi(c['zh']) for c in G[i]['contoh']], perH, anotasi)
+            for m in x: rusak += 1; print(f'  HSK {l} {i}: {m}')
+        kurang = [i for i in perlu if i not in U]; print(f"  HSK {l}: {len(perlu) - len(kurang)} dari {len(perlu)} pola" + (f", belum: {' '.join(kurang)}" if kurang else ''))
+    if rusak: raise SystemExit(f'{rusak} masalah')
+
 def bangun_data():
     K = kosakata(); perH = Kamus(K); glos = {r[0]: r[1] for r in tsv('glosarium.tsv') if r[0] not in perH}
     anotasi = Pemenggal(perH, glos)
@@ -265,11 +336,17 @@ def bangun_data():
         if not any(t['h'] == k['h'] and datar(t['p']) == datar(k['p']) for t in T): raise SystemExit(f"kalimat susunan {r[0]} tidak memuat {k['h']} {k['p']}")
         kal.append(dict(i=f"s{k['i']}", l=k['l'], t=T, a=r[2].strip(), s='sus')); k['c'] = [f"s{k['i']}"]
 
-    pola = []
+    pola = []; uraian = muat_urai()
     for f in ('pola-1.json', 'pola-2.json'):
         if not os.path.exists(os.path.join(AKAR, 'materi', f)): print('  belum ada', f); continue
         for g in jbaca(AKAR, 'materi', f):
             pola.append(dict(id='p'+g['id'], l=g['level'], judul=g['judul'], pola=g['pola'], inti=g['inti'], **{x: g[x] for x in ('awas', 'awasDari', 'level2025', 'catatanLevel') if g.get(x)}, contoh=[dict(t=anotasi(c['zh']), a=c['id']) for c in g['contoh']], sumber=g['sumber']))
+            if g['id'] in uraian:
+                q = pola[-1]; urai, catat, sorot, kasus, x = urai_pola(g, uraian[g['id']], [c['t'] for c in q['contoh']], perH, anotasi)
+                if x: raise SystemExit(f"urai-pola {g['id']}: {x[0]}")
+                q['urai'] = urai
+                if kasus: q['kasus'] = kasus
+                for c, n, h in zip(q['contoh'], catat, sorot): c.update(**({'c': n} if n else {}), s=h)
 
     baca = {}
     for n in ('hsk30_graded_readers', 'hsk30_heldout'):
@@ -307,14 +384,17 @@ def bangun_data():
     rekaman = {teks(s): s['au'] for s in kal if 'au' in s}
     for c in (c for p in pola for c in p['contoh']):   # contoh pola yang juga kalimat hsk-sentences-audio memakai audionya
         if teks(c) in rekaman: c['au'] = rekaman[teks(c)]
+    kasus = {f"pola:{p['id']}:kasus": p['kasus'] for p in pola if 'kasus' in p}   # kalimat benarnya; yang sama dengan contohnya meminjam suara contoh itu di aplikasi
+    for k in kasus.values():
+        if teks(dict(t=k['b'])) in rekaman: k['au'] = rekaman[teks(dict(t=k['b']))]
     # suara sintetis (paket x*) hanya mengisi yang belum punya rekaman; tandanya `sin`
-    isi = {f"kata:{k['i']}": k for k in K} | {f"kal:{s['i']}": s for s in kal} | {f"cerita:{c['id']}:{n}": k for c in cerita for n, k in enumerate(c['k'])} | {f"pola:{p['id']}:{n}": c for p in pola for n, c in enumerate(p['contoh'])} \
+    isi = kasus | {f"kata:{k['i']}": k for k in K} | {f"kal:{s['i']}": s for s in kal} | {f"cerita:{c['id']}:{n}": k for c in cerita for n, k in enumerate(c['k'])} | {f"pola:{p['id']}:{n}": c for p in pola for n, c in enumerate(p['contoh'])} \
         | {f"dialog:{d['i']}:{n}": k for d in dialog for n, k in enumerate(d['k'])} | {f"dialog:{d['i']}:t": d['q'] for d in dialog}
     sin = sintetis(); usang = [k for k in sin if k not in isi]
     if usang: print(f'  {len(usang)} suara sintetis tanpa isi, dilewati:', *usang[:5])
     for k, v in sin.items():
         if k in isi and 'au' not in isi[k]: isi[k].update(au=v[:3], sin=1)   # angka keempat (lulus nada ketat) hanya catatan pembuatnya; Garis Nada dan Dikte tidak memakai suara sintetis sama sekali
-    tanpa = collections.Counter(t['h'] for t in (t for b in [s['t'] for s in kal] + [c['t'] for p in pola for c in p['contoh']] + [k['t'] for c in cerita for k in c['k']] + [x['t'] for d in dialog for x in [*d['k'], d['q']]] for t in b) if HAN.search(t['h']) and t['h'] not in perH and t['h'] not in glos)
+    tanpa = collections.Counter(t['h'] for t in (t for b in [s['t'] for s in kal] + [c['t'] for p in pola for c in p['contoh']] + [t for p in pola for t in ([p['kasus']['s'], p['kasus']['b']] if 'kasus' in p else [])] + [k['t'] for c in cerita for k in c['k']] + [x['t'] for d in dialog for x in [*d['k'], d['q']]] for t in b) if HAN.search(t['h']) and t['h'] not in perH and t['h'] not in glos)
     if tanpa: raise SystemExit(f'{len(tanpa)} potongan kata tanpa arti; tambahkan ke materi/glosarium.tsv: ' + ' '.join(tanpa))
     for l in range(1, 7):
         kl = [k for k in K if k['l'] == l]; per = collections.defaultdict(list)

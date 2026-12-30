@@ -10,9 +10,9 @@ import { shuffle } from '../lib/util'
 import { WORK } from '../games/meta'
 import { full } from '../games/Artikel'
 import { Meja } from '../games/Round'
-import { Gagal, Piece, Say } from '../ui/bits'
+import { Gagal, Piece, Say, usePanah } from '../ui/bits'
 import { Kambing, TutorCtx } from '../ui/Kambing'
-import { Centang, Kiri, Maju } from '../ui/icons'
+import { Centang, Maju } from '../ui/icons'
 import { bahasKata, TombolTanya } from '../ui/Tanya'
 import { Feierabend } from './Feierabend'
 
@@ -52,23 +52,17 @@ function Isi({ u }: { u: Unit }) {
     if ((p.kel + 1) * PER < W.length) return ke({ kel: p.kel + 1, i: 0, lulus: Math.max(p.lulus, p.kel + 1), antre: [] })
     buang(id); finish(u.id, 'kenal', 1); sfx('win'); setSelesai(true)
   }
-  // Panah kiri dan kanan di papan ketik; Enter sudah dipegang tombol emasnya
-  const tombol = useRef({ maju, mundur }); tombol.current = { maju, mundur }
-  useEffect(() => {
-    if (cek || warna || selesai) return
-    const f = (e: KeyboardEvent) => { if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return; if (e.key === 'ArrowRight') tombol.current.maju(); if (e.key === 'ArrowLeft' && bisaMundur) tombol.current.mundur() }
-    addEventListener('keydown', f); return () => removeEventListener('keydown', f)
-  }, [cek, warna, selesai, bisaMundur])
+  const diam = cek || !!warna || selesai; usePanah(diam ? null : maju, diam || !bisaMundur ? null : mundur)
   useEffect(() => { if (!warna && gerak && document.activeElement === document.body) isi.current?.focus({ preventScroll: true }) }, [no, warna])
 
   if (selesai) return <Feierabend u={u} game="kenal" score={1} baru={0} />
   const meja = { sky: u.level, title: langkah.name, back: u.id }
   if (warna) return <Meja {...meja} sub="Sebelum mulai"><Warna label={warna === 'awal' ? 'Mulai' : 'Lanjut'} mulai={() => { tandaiTutor('warna'); setWarna('') }} /></Meja>
   const sudah = p.kel * PER + Math.min(p.i, kelompok.length)
-  return <TutorCtx.Provider value={() => setWarna('lagi')}><Meja {...meja} sub={cek ? 'Cek sebentar' : undefined} left={W.length - sudah + +cek} total={W.length} ulang={awal && !gerak ? () => { buang(id); setP(AWAL); setGerak(true); setNo(no + 1) } : undefined}>
+  return <TutorCtx.Provider value={() => setWarna('lagi')}><Meja {...meja} mundur={bisaMundur ? mundur : undefined} sub={cek ? 'Cek sebentar' : undefined} left={W.length - sudah + +cek} total={W.length} ulang={awal && !gerak ? () => { buang(id); setP(AWAL); setGerak(true); setNo(no + 1) } : undefined}>
     <div class="kn" ref={isi} tabIndex={-1} role="group" aria-label={cek ? 'Cek sebentar' : `Kata ${sudah + 1}`}>
       {cek ? <Cek key={no} w={kata} kelompok={kelompok} unit={u.id} beres={beres} /> : <><Kartu key={kata.de} w={kata} unit={u.id} />
-        <footer class="kn-kaki">{bisaMundur && <button class="btn alt kn-balik" aria-label="Kata sebelumnya" onClick={mundur}><Kiri /></button>}<TombolTanya kelas="btn alt kn-balik" level={u.level} bahas={bahasKata(kata)} /><button class="btn" onClick={maju}>{p.i === kelompok.length - 1 && p.kel >= p.lulus ? `Cek ${kelompok.length} kata ini` : 'Lanjut'}<Maju /></button></footer></>}
+        <footer class="kn-kaki"><TombolTanya kelas="btn alt kn-balik" level={u.level} bahas={bahasKata(kata)} /><button class="btn" onClick={maju}>{p.i === kelompok.length - 1 && p.kel >= p.lulus ? 'Cek dulu' : 'Lanjut'}<Maju /></button></footer></>}
     </div>
   </Meja></TutorCtx.Provider>
 }

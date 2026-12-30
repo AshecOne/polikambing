@@ -29,6 +29,12 @@ export interface Kalimat {
   s: 'hsa' | 'tat' | 'sus'; // sumber: hsk-sentences-audio | Tatoeba | disusun untuk aplikasi ini
 }
 export interface Sumber { nama: string; url: string }
+/** Contoh pola: `c` = yang perlu diperhatikan di contoh ini, `s` = kata polanya, untuk distabilo. */
+export interface ContohPola extends Baris { c?: string; s?: string[] }
+/** Satu contoh dipotong menurut slot polanya. `ke` = nomor contohnya; `n` = nama slot, `g` = tugasnya di kalimat itu. */
+export interface Urai { ke: number; b: { t: Token[]; n: string; g: string }[] }
+/** Kesalahan yang sering terjadi: `s` kalimat yang salah, `b` yang benar, `a` artinya, `k` mengapa. `t` = bagian yang salah dan penggantinya; kosong = tidak ada yang ditandai. */
+export interface Kasus { s: Token[]; b: Token[]; a: string; k: string; t?: [salah: string, benar: string]; au?: Kalimat['au']; sin?: 1 }
 export interface Pola {
   id: string;
   l: Level;
@@ -39,7 +45,9 @@ export interface Pola {
   awasDari?: 'penyusun' | Sumber;   // asal catatan `awas`; tidak ada = tidak ditampilkan
   level2025?: number;               // tempat pola ini di silabus HSK 2025, hanya kalau berbeda dari `l`
   catatanLevel?: string;            // kalimat siap tampil tentang perbedaan itu
-  contoh: Baris[];
+  contoh: ContohPola[];
+  urai?: Urai;
+  kasus?: Kasus;                    // kalau ada, menggantikan `awas` di halaman "Hati-hati"
   sumber: Sumber[];
 }
 export interface Cerita {

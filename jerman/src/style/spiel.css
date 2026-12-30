@@ -25,10 +25,13 @@ button.pc.big:active{translate:0 6px;box-shadow:inset 0 3px 0 #ffffff59,0 3px 0 
 .meja{--kaki:0px;--px:16px;--py:18px;position:relative;isolation:isolate;min-height:100dvh;display:flex;flex-direction:column;background:var(--sky);color:var(--onsky)}
 .meja>*,.soal>*,.duo>*{flex:none}.soal,.tempat{flex:1 0 auto;display:flex;flex-direction:column;outline:none}
 .mtop{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:0 10px;min-height:60px;padding:calc(6px + var(--atas)) 12px 6px 6px}
+.mtop-k{display:flex;align-items:center}.mtop-k .icon{margin-right:-6px}
 .mtop :focus-visible,.lanjutan :focus-visible,.foot.dua :focus-visible{outline-color:currentColor}
 .mjd{display:grid;gap:6px}.mjd p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;line-height:1.2}
 .mjd b{font:800 18px/1.2 var(--disp);font-stretch:104%}.mjd span{font-size:15px}.mjd small{display:none;font-size:15px}.mjd em,.mjd .cacah{margin-left:auto;font:650 15px/1.2 var(--text);font-variant-numeric:tabular-nums}
 /* satu bilah utuh, bukan deretan kotak: tiap soal satu ruas */
+/* HP sempit: judul dan hitungan tetap sebaris walau kepalanya berisi panah, kambing, dan silang */
+@media(max-width:379px){.mtop{column-gap:8px}.mjd p{column-gap:8px}.mjd b{font-size:16px;font-stretch:100%}.mjd em,.mjd .cacah{font-size:14px}}
 .prog{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden}.prog i{flex:1 1 0;background:color-mix(in srgb,var(--onsky) 20%,transparent);transition:background .3s}.prog i.kini{background:color-mix(in srgb,var(--onsky) 46%,transparent)}.prog i.on{background:var(--onsky)}
 .lanjutan{padding:0 16px;font-size:15px;text-align:center}.lanjutan button{min-height:44px;text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .perintah{padding:4px 18px 12px;font:800 20px/1.2 var(--disp);font-stretch:96%;color:var(--onsky)}
@@ -169,7 +172,7 @@ input.line{width:100%;min-height:62px;padding:8px 14px;border:2px solid var(--is
 .obrol .board,.obrol .tray{flex:none}.obrol .board{gap:12px}.obrol .rail{min-height:76px}
 .papan>.foot{margin:auto calc(var(--px)*-1) 0}
 
-/* ---- bacaan, aturan, tulisan ---- */
+/* ---- bacaan, tulisan ---- */
 .sheet{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;font-size:17px;line-height:1.65}.sheet h3{font-size:23px;line-height:1.15}
 .alinea{overflow-wrap:break-word}
 .sent{cursor:pointer;border-radius:5px;text-decoration:underline dotted var(--samar) 2px;text-underline-offset:6px}@media(hover:hover){.sent:hover{background:var(--alur)}}
@@ -180,12 +183,6 @@ summary{cursor:pointer;font-weight:600;min-height:32px}dl{margin:6px 0 0;display
 .q{display:grid;gap:2px;padding:0 16px}.q small{font-size:14px;color:var(--soft)}.q p{font-size:17px;line-height:1.35}.q p b{font-weight:600}.q span{display:block;font-size:15px;color:var(--soft)}
 .q .none{min-height:54px;margin:10px 0 5px;padding:8px 12px;border-radius:var(--r);background:var(--isi);font-weight:600;font-size:16px;line-height:1.2;box-shadow:inset 0 0 0 2px var(--isi-tepi),0 5px 0 var(--isi-tepi)}.q .none[aria-pressed=true]{background:var(--ink);color:var(--kertas);box-shadow:0 5px 0 var(--samar)}
 .q+.lembar{margin-top:10px}
-.langkah{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:lk;line-height:1.5}.langkah li{position:relative;padding:3px 0 0 44px;min-height:32px;counter-increment:lk}.langkah li::before{content:counter(lk);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:9px;background:var(--ink);color:var(--kertas);font:800 17px/31px var(--disp);text-align:center}
-.bukti,.show{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}.show>div{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 12px;padding:11px 14px 12px;border-radius:var(--r);background:var(--isi);box-shadow:inset 0 0 0 2px var(--isi-tepi)}.show .say{grid-row:span 2}
-.show p{font:600 19px/1.35 var(--disp);font-stretch:92%}.show small{grid-column:2;font-size:15px;line-height:1.35;color:var(--soft)}.show .say small{grid-column:auto;font-size:13px}
-.sheet mark{padding:.04em .28em .1em;border-radius:6px;background:var(--ink);color:var(--kertas);box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.scroll{overflow-x:auto;border-radius:var(--r);background:var(--isi);box-shadow:inset 0 0 0 2px var(--isi-tepi)}.sheet table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.35}.sheet th{text-align:left;font:700 15px/1.3 var(--disp);padding:10px 12px;background:color-mix(in srgb,var(--isi-tepi) 45%,transparent)}.sheet td{padding:9px 12px;border-top:1px solid var(--line)}
-.trap{padding:13px 16px 14px;border-radius:var(--r);background:var(--hangat);line-height:1.5}.trap b{font:800 18px/1.3 var(--disp);color:var(--hangat-teks)}
 .tugas,.buku{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}.brief{font:600 19px/1.4 var(--text)}
 .diary ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;line-height:1.4}.diary li{position:relative;padding-left:22px}.diary li::before{content:"";position:absolute;left:2px;top:.45em;width:9px;height:9px;border-radius:3px;background:var(--ink)}.diary li:has(label){padding:0}.diary li:has(label)::before{display:none}
 .diary label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.diary input{width:24px;height:24px;accent-color:var(--ink);flex:none;margin:0}
@@ -238,7 +235,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}dl{margin:6px 0 0;display
 /* ==== layar lebar ==== papan di tengah, tombol tepat di bawahnya, umpan balik naik menutup tombol itu */
 @media(min-width:700px){
   .meja{--kaki:156px;--px:40px;--py:32px}
-  .mtop{grid-template-columns:1fr minmax(0,820px) 1fr;gap:0 16px;min-height:76px;padding-inline:14px}.mtop>.tkb{justify-self:end}.mjd small{display:inline}.mjd b{font-size:20px}
+  .mtop{grid-template-columns:1fr minmax(0,820px) 1fr;gap:0 16px;min-height:76px;padding-inline:14px}.mtop-k{justify-self:end}.mjd small{display:inline}.mjd b{font-size:20px}
   .prog{height:12px;border-radius:6px;gap:3px}
   .tempat{width:min(100% - 48px,820px);margin-inline:auto;justify-content:center}.tempat.lebar{width:min(100% - 48px,1080px)}
   .perintah{padding:6px 12px 16px;font-size:25px;text-align:center}
@@ -262,10 +259,9 @@ summary{cursor:pointer;font-weight:600;min-height:32px}dl{margin:6px 0 0;display
   .scene{grid-template-columns:auto minmax(0,1fr) auto;padding-block:14px;border-radius:24px 24px 0 0}.avatar{grid-row:auto;width:64px;height:64px}.siapa b{font-size:20px}.siapa small{font-size:15px}.sapaan{margin:0;padding:6px 14px 7px;font-size:15px}
   .log .line{max-width:72%}.papan>.foot{border-radius:0 0 24px 24px}.papan>.foot .lembar{padding-inline:var(--px)}.papan>.foot:not(.try) .lembar{border-radius:20px 20px 24px 24px}
 
-  /* halaman panjang (aturan, tulisan): kertasnya boleh lebih tinggi dari layar, jadi tombolnya duduk di bilah sewarna langit */
+  /* halaman panjang (tulisan): kertasnya boleh lebih tinggi dari layar, jadi tombolnya duduk di bilah sewarna langit */
   .meja>.lebar+.foot{width:100%;height:auto;background:var(--sky)}.meja>.lebar+.foot .lembar{padding:14px 24px 16px;align-items:center}.lebar+.foot.try .note{color:var(--onsky)}
-  .rule,.diary{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;row-gap:20px}.rule h3,.rule>.from{grid-column:1/-1}.rule .bukti{grid-column:2;grid-row:2/4}.rule .langkah,.rule .trap{grid-column:1}.rule{grid-template-rows:auto auto 1fr auto}.rule .trap{align-self:start}.rule h3{font-size:28px}
-  .diary{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.diary textarea{min-height:286px}
+  .diary{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:40px;row-gap:20px}.diary textarea{min-height:286px}
 
   .duo>.foot{width:min(100% - 48px,820px);margin-inline:auto;padding:16px 0 0;border-radius:24px 24px 0 0}.duo .q{padding-inline:28px}.duo .q .none{justify-self:start;padding-inline:18px}
   .soal.cari{flex:0 0 auto;width:min(100% - 48px,820px);min-height:min(540px,calc(100dvh - 110px));margin:auto;padding:32px 40px 0;border-radius:24px;box-shadow:0 8px 0 var(--kertas-tepi)}

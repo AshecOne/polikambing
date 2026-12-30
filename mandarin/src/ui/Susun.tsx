@@ -17,6 +17,6 @@ export function Susun({ potong, benar, juga, saatJawab, tes, awal }: { potong: s
   return <div class="ssn">
     <div class="atas" role="group" aria-label="Kalimatmu. Ketuk potongan untuk mengembalikannya" lang="zh-CN">{ambil.map((i, u) => <button key={i} class="kp" onClick={() => nilai === null && setA(ambil.filter((_, x) => x !== u))}>{potong[i]}</button>)}
       {nilai !== null && <Tanda jenis={nilai ? 'centang' : 'silang'} />}</div>
-    <div class="bawah" role="group" aria-label="Potongan kalimat" lang="zh-CN">{potong.map((p, i) => <button key={i} class="kp" disabled={ambil.includes(i)} onClick={() => taruh(i)}>{p}</button>)}</div>
+    {nilai === null && <div class="bawah" role="group" aria-label="Potongan kalimat" lang="zh-CN">{potong.map((p, i) => <button key={i} class="kp" disabled={ambil.includes(i)} onClick={() => taruh(i)}>{p}</button>)}</div>}
   </div>;
 }

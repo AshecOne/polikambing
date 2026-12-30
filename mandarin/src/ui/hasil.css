@@ -9,7 +9,7 @@
 .hsl section{clear:both;padding-top:var(--u)}
 .dk{list-style:none;margin:0;padding:0;background:var(--kertas)}
 .dk li{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 0;box-shadow:0 1px 0 var(--garis);line-height:1.35}
-.dk .h{font-size:28px;line-height:1.3;position:relative;padding:2px 8px;white-space:nowrap}
+.dk .h{flex:none;font-size:28px;line-height:1.3;position:relative;padding:2px 8px;white-space:nowrap}
 .dk .h .td{position:absolute;inset:-4px -4px;width:calc(100% + 8px);height:calc(100% + 8px)}
 .dk .h .td{stroke-width:2.6}
 .hsl .ok{display:flex;flex-wrap:wrap;gap:0 calc(var(--u)*.5);font-size:calc(var(--u)*.66);line-height:var(--u);color:var(--tin)}

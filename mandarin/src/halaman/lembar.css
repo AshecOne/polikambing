@@ -24,18 +24,63 @@
 .dfk .dk .h{color:var(--pucat);min-width:2.6em;padding:2px 4px}.dfk .dk .s1{color:var(--tin)}.dfk .dk .s2{color:var(--teks)}
 @media(min-width:760px){.dfk{width:calc(var(--u)*16)}}
 
-/* pola */
-.pol{padding-top:calc(var(--u)*.5)}
-.pol h1{font-size:calc(var(--u)*.8);line-height:calc(var(--u)*1.25);padding:6px 0;background:var(--kertas)}
-.pol .slot{margin:calc(var(--u)*.5) 0}.pol .slot span{min-height:calc(var(--u)*1.5);font-size:16px;padding:0 14px;color:var(--teks)}.pol .slot .zh{font-size:calc(var(--u)*.95);color:var(--tin)}
-.pol .inti{font-size:18px;background:var(--kertas);padding:8px 0;max-width:34em}
-.pol .awas{color:var(--merah);background:var(--kertas);padding:4px 0 10px;max-width:34em;display:flex;gap:10px}
-.pol .ctl{color:var(--redup);font-size:14px;line-height:1.5;padding-top:12px;background:var(--kertas)}
-.pol .awas .dr{display:block;color:var(--redup);font-size:14px;padding-top:2px}.pol .awas .dr a{color:inherit}
-.pol .awas svg{width:22px;height:34px;flex:none;position:static}
-.pol h2{padding-top:calc(var(--u)*.5);line-height:calc(var(--u)*1.25)}
-.pol .sbr{font-size:14px;color:var(--redup);background:var(--kertas);padding:8px 0;margin-top:var(--u)}
-@media(min-width:760px){.pol{max-width:calc(var(--u)*16);margin-inline:auto}}
+/* pola: satu hal per halaman. --pas = besar huruf dan jaraknya, dipasang LembarPola supaya isinya mengisi satu layar tanpa menggulir. --pk = sama, tetapi tidak pernah lebih dari 1 */
+/* selama diukur, ukuran hurufnya berganti seketika */
+.ukur *{transition:none!important}
+.pol,.lmb>.kuis{--pk:min(1,var(--pas,1));padding-top:calc(var(--u)*(2*var(--pk) - 1))}
+.pol{display:flex;flex-direction:column}
+.lmb>.kuis .ssn{--pk:var(--pas,1)}
+.kuis .lagi[open]~.kaki{background:linear-gradient(transparent,var(--kertas) 12px)}   /* polanya dibuka lagi: tulisannya tidak mengintip di belakang tombol */
+.pol h1{background:var(--kertas);line-height:max(28px,var(--u)*var(--pk))}
+.pol .ctt,.pol .inti,.aws p{font-size:clamp(15px,17px*var(--pas),20px);line-height:1.42;background:var(--kertas)}
+/* rumusnya mengisi selebar kertas */
+.p-rumus h1{font-size:calc(var(--u)*.8*var(--pk));line-height:1.35}
+.p-rumus .slot{flex:1;padding:calc(12px*var(--pk)) 0;gap:calc(8px*var(--pk))}
+.p-rumus .slot span{flex:0 1 auto;min-width:calc(var(--u)*1.7);min-height:calc(var(--u)*1.7*var(--pas));font-size:clamp(15px,17px*var(--pas),19px);padding:0 10px;color:var(--teks)}
+.p-rumus .slot span:not(.zh){flex-grow:1}.p-rumus .slot .zh{font-size:calc(var(--u)*var(--pas));color:var(--tin)}
+.pol .ctl,.pol .dr,.pol .sbr{color:var(--redup);font-size:14px;line-height:1.4;background:var(--kertas)}.pol .ctl{padding-top:6px}.pol .dr{padding-top:calc(8px*var(--pk))}.pol .dr a{color:inherit}
+.pol .lagi{margin:0}.pol .sbr{padding-bottom:8px}
+/* satu contoh, bagian demi bagian: slot yang sama dengan rumusnya, sekarang terisi */
+.utuh{display:flex;align-items:center;gap:8px;padding:0 0 calc(8px*var(--pk));background:var(--kertas)}
+.utuh .han{font-size:min(var(--u)*.74*var(--pas),max(var(--u)*.58,var(--u)*6.6/var(--h)));line-height:1.25}.utuh p+p{color:var(--redup);font-size:clamp(14px,16px*var(--pas),18px);line-height:1.3}
+.uri{flex:1 1 auto;max-height:calc(var(--b)*var(--u)*3.4);display:grid;grid-template-columns:fit-content(45%) 1fr;list-style:none;margin:auto 0;padding:1px 0 0;background:var(--kertas)}
+.uri li{display:grid;grid-column:1/-1;grid-template-columns:40% 1fr;grid-template-columns:subgrid;align-items:center;box-shadow:0 1px 0 var(--garis)}
+.uri .kal{align-self:stretch;align-content:center;justify-content:center;padding:calc(4px*var(--pk)) 8px;margin-top:-1.5px;border:1.5px dashed var(--jiplak);font-size:clamp(20px,(var(--u)*3.6 - 19px)/(var(--m) + .4),var(--u)*.9*var(--pas));line-height:1.2;row-gap:0}
+.uri .kal .tk small{line-height:16px}
+.uri .zh .kal{position:relative;border:1.5px solid var(--tin)}
+.uri li>p{padding:calc(4px*var(--pk)) 0 calc(4px*var(--pk)) 12px;font-size:clamp(14px,16px*var(--pas),17px);line-height:1.28;overflow-wrap:break-word}
+.uri b{display:block;font:500 clamp(17px,20px*var(--pas),24px)/1.2 var(--kai);color:var(--tin)}
+/* bagiannya banyak: nama slot sebaris dengan tugasnya; kalau masih kurang, kalimat utuhnya dilepas karena sudah terbaca dari atas ke bawah */
+:is([data-rapat='1'],[data-rapat='2']) .uri b{display:inline;margin-right:4px}:is([data-rapat='1'],[data-rapat='2']) :is(.uri li>p,.utuh p+p){line-height:1.22}:is([data-rapat='1'],[data-rapat='2']) .uri .kal{padding-block:1px}
+[data-rapat='2'] .utuh .han{display:none}[data-rapat='2'] .uri{grid-template-columns:fit-content(50%) 1fr}
+@media(max-width:339px){.uri{grid-template-columns:fit-content(40%) 1fr}}
+@media(prefers-reduced-motion:no-preference){
+  .uri li>*{animation:kbl-muncul .3s ease-out backwards;animation-delay:calc(var(--i)*.3s + .15s)}
+}
+/* kalimat besar */
+.kmt{flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(10px*var(--pk));padding:calc(8px*var(--pk)) 0}
+.kmt>*{background:var(--kertas)}
+.kmt .kal,.tls{font-size:max(20px,var(--u)*var(--k)*var(--pk))}
+.kmt .kal{line-height:1.2;row-gap:calc(4px*var(--pk))}.kmt .kal .tk small{font-size:clamp(14px,.4em,19px);line-height:1.25}
+.kmt .kal button.tk:hover,.kmt .kal .tk.nyala{background:none}.kmt .kal .tk.nyala{color:var(--tin);box-shadow:0 3px 0 var(--tin)}
+.arh{display:flex;align-items:flex-start;gap:8px}.arh>div{flex:1;padding-top:9px}.arh p:first-child{font-size:clamp(16px,18px*var(--pas),20px);line-height:1.35}
+.kmt .gl{font-size:15px;line-height:1.35;color:var(--redup)}.kmt .gl.ada{color:var(--tin)}
+.p-contoh>.slot{padding:8px 0}
+@media(max-height:719px){.p-contoh>.slot{display:none}}
+/* hati-hati: pena merah guru */
+.mau{font-size:clamp(16px,18px*var(--pas),20px);line-height:1.3;background:var(--kertas)}.mau b{font-weight:600}
+.prb>div{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:0 8px}.prb .td{width:32px;height:32px;margin:0 6px;display:block}
+.tls{font-family:var(--kai);font-weight:500;line-height:1.3;color:var(--redup)}
+.crk{color:var(--merah);background:linear-gradient(178.6deg,transparent calc(50% - 1.5px),var(--merah) 0 calc(50% + 1.5px),transparent 0) 0 0/100% 100% no-repeat}
+.ssp{position:relative}.prb .ssp .td{position:absolute;left:-.3em;top:.95em;width:.6em;height:.6em;margin:0;stroke-width:7}
+.bnr .kal .srt{background:linear-gradient(transparent calc(100% - 3px),var(--hijau) 0) 0 0/100% 100% no-repeat}
+.aws{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*.6)}.aws p{color:var(--merah);font-size:clamp(17px,22px*var(--pas),26px)}
+/* gurunya menyilang, mencoret, lalu membetulkan */
+@media(prefers-reduced-motion:no-preference){
+  .crk{animation:coret .35s .35s ease-out backwards}.ssp .td path{animation-delay:.4s}.bnr .td path{animation-delay:.8s}.bnr .srt{animation:coret .3s 1.1s ease-out backwards}
+}
+@keyframes coret{from{background-size:0 100%}}
+@media(min-width:760px){.pol{width:min(100%,calc(var(--u)*14));margin-inline:auto}}
 
 /* bacaan di kertas karangan 作文纸 */
 .crt{padding-top:calc(var(--u)*.5)}

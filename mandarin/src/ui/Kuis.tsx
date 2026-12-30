@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Soal } from '../inti/soal';
 import { catat, catatJurus } from '../inti/simpan';
 import { sfx } from '../inti/bunyi';
+import { TANDA } from '../inti/util';
 import { Dengar, fokuskan, Kaki, KalimatKetuk, Pilihan } from './Dasar';
 import { Susun } from './Susun';
 import { Hanzi } from './Hanzi';
 
 /** Teks soal: kata tunggal ditulis besar, kalimat mengalir, bagian kosong jadi petak. */
-const TANDA = /^[，。！？；：、）》”’…]+$/;   // ikut kata di depannya, supaya tidak jatuh sendirian ke baris baru
 export function TeksSoal({ s, isi }: { s: Extract<Soal, { teks?: unknown }>; isi?: string }) {
   const t = s.teks; if (!t) return null;
   if (t.length === 1) return <p class="besar han" lang="zh-CN">{t[0].h}</p>;
@@ -44,7 +44,7 @@ export function KuisSoal({ s, saat, jawab, catatan = true, children }: { s: Soal
     {s.j === 'tulis' && <div class="ptulis" style={{ '--s': 'calc(var(--u)*6)' }}><Hanzi c={s.aksara} mode="kuis" jiplak={false} bantuan={3} saatSelesai={m => nilai(m <= 3)} /></div>}
     {n !== null && <div class="bahas">
       {s.j === 'pilih' && s.bukti && <p class="kecil">Buktinya di bacaan:</p>}
-      {s.bahas && (n === false || s.j !== 'pilih' || s.suara || s.bukti) ? <><KalimatKetuk t={s.bahas.t} pinyin /><p>{s.bahas.a}</p></>
+      {s.bahas && (n === false || s.j !== 'pilih' || s.suara || s.bukti) ? <><KalimatKetuk t={s.bahas.t} pinyin />{s.j !== 'susun' && <p>{s.bahas.a}</p>}</>
         : k && <p><span class="han" lang="zh-CN">{k.h}</span> <span class="py">{k.p}</span> · {k.a}</p>}
     </div>}
     {children}

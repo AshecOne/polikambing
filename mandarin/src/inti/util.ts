@@ -11,6 +11,8 @@ export const satu = <T,>(a: readonly T[]): T => a[Math.floor(Math.random() * a.l
 export const jepit = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));
 export const tunggu = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 export const HAN = /[\u4e00-\u9fff]/;
+/** Tanda baca yang ikut kata di depannya, dan yang ikut kata di belakangnya. */
+export const TANDA = /^[，。！？；：、）》”’…]+$/, BUKA = /^[（《“‘]+$/;
 export const hanSaja = (s: string) => [...s].filter(c => HAN.test(c));
 export const angka = (n: number) => n.toLocaleString('id-ID');
 export const minimGerak = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

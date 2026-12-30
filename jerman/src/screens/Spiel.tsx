@@ -11,7 +11,7 @@ import { lanjutkan, tasksOf, type Awal, type Task } from '../games/ronde'
 import { Gespraech, type Posisi as Giliran } from '../games/Gespraech'
 import { Lesen, type Posisi as Baca } from '../games/Lesen'
 import { Schreiben } from '../games/Schreiben'
-import { Regel } from '../games/Regel'
+import { Regel, type Posisi as Halaman } from '../games/Regel'
 import { Gagal } from '../ui/bits'
 import { Pemandu } from '../ui/Pemandu'
 import { langkahTerbuka } from '../lib/jalur'
@@ -36,7 +36,7 @@ export function Spiel({ unit, game }: { unit: string; game: GameId | 'regel' }) 
   const end = (s: number) => { hush(); buang(id); finish(unit, game, s); sfx('win'); setScore(s) }
   const meja = { sky: u.level, title: w.name, sub: w.fn, back: unit }
   if (score !== null && game !== 'regel') return <Feierabend u={u} game={game} score={score} baru={tercat(u) - cat} />
-  if (game === 'regel') return <Meja {...meja}><Regel r={u.rule} unit={unit} done={() => { finish(unit, 'regel', 1); go(unit) }} /></Meja>
+  if (game === 'regel') { const p = m.posisi as Halaman | null, ok = p && p.i > 0 ? p : null; return <Regel key={putaran} r={u.rule} unit={unit} meja={{ sky: u.level, title: w.name, ket: w.fn, back: unit }} awal={ok} simpan={ingat} ulang={ok && !maju ? awal : undefined} done={() => { buang(id); finish(unit, 'regel', 1); go(unit) }} /> }
   if (game === 'gespraech') { const p = m.posisi as Giliran | null, ok = p && p.i <= u.gespraech.turns.length ? p : null; return <Pemandu langkah="gespraech"><Meja {...meja} ulang={ok && !maju ? awal : undefined}><Gespraech key={putaran} g={u.gespraech} unit={unit} awal={ok} simpan={ingat} done={end} /></Meja></Pemandu> }
   if (game === 'lesen') { const p = m.posisi as Baca | null, ok = p && p.q <= u.lesen.qs.length ? p : null; return <Pemandu langkah="lesen"><Meja {...meja} ulang={ok && !maju ? awal : undefined}><Lesen key={putaran} l={u.lesen} unit={unit} awal={ok} simpan={ingat} done={end} /></Meja></Pemandu> }
   if (game === 'schreiben') return <Pemandu langkah="schreiben"><Meja {...meja}><Schreiben s={u.schreiben} unit={unit} done={end} /></Meja></Pemandu>

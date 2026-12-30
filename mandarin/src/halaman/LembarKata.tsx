@@ -68,7 +68,7 @@ export function LembarKata({ bab, keluar, lanjut }: { bab: Bab; keluar: () => vo
   if (h) {
     const sisa = kata.filter(k => !tinta(k.i)).length;
     if (!sisa) return <Hasil h={h} selesai={keluar} kambing kaki={<KakiSambung lanjut={lanjut} level={bab.l} keluar={keluar} />}><p class="lgi"><button class="taut" onClick={mulai}>Uji lagi</button></p></Hasil>;
-    return <Hasil h={h} selesai={keluar} ulangi={mulai} labelUlang={`Lanjut ${jatah(sisa)} kata lagi`} labelSelesai="Cukup dulu">
+    return <Hasil h={h} selesai={keluar} ulangi={mulai} labelUlang="Lanjut" labelSelesai="Cukup dulu">
       <div class="cat"><p>{kata.length - sisa} dari {kata.length} kata di bab ini sudah dipelajari. Boleh berhenti di sini; lanjutannya menunggu di Belajar.</p>
         <span class="refil"><i style={{ width: `calc((100% - 6px)*${(kata.length - sisa) / kata.length})` }} /></span></div>
     </Hasil>;

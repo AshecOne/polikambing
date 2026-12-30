@@ -41,7 +41,7 @@ const CONTOH = [300, 200, 499, 992, 1584, 1743];   // batas bawah, supaya cakupa
 periksa('cakupan kalimat contoh', L.map((d, i) => [d.kata.filter(k => k.c?.length).length, CONTOH[i], d.l]).filter(([a, b]) => a < b).map(([a, b, l]) => `HSK ${l}: ${a}, sedikitnya ${b}`));
 
 // ── potongan kata yang bisa diketuk ──
-const semuaT = [...kalimat.map(s => [s.i, s.t]), ...pola.flatMap(p => p.contoh.map(c => [p.id, c.t])), ...cerita.flatMap(c => c.k.map(k => [c.id, k.t])), ...dialog.flatMap(d => [...d.k, d.q].map(x => [d.i, x.t]))];
+const semuaT = [...kalimat.map(s => [s.i, s.t]), ...pola.flatMap(p => [...p.contoh.map(c => c.t), ...(p.kasus ? [p.kasus.b] : [])].map(t => [p.id, t])), ...cerita.flatMap(c => c.k.map(k => [c.id, k.t])), ...dialog.flatMap(d => [...d.k, d.q].map(x => [d.i, x.t]))];
 periksa('tiap potongan kata punya arti sendiri', semuaT.flatMap(([i, T]) => T.filter(t => HAN.test(t.h) && !hanzi.has(t.h) && !glos[t.h]?.trim()).map(t => `${t.h} di ${i}`)));
 periksa('tiap potongan kata punya pinyin', semuaT.flatMap(([i, T]) => T.filter(t => HAN.test(t.h) && !t.p?.trim()).map(t => `${t.h} di ${i}`)));
 
@@ -83,7 +83,7 @@ const lamaMp3 = f => {   // jumlah bingkai x lama bingkai (MPEG-1/2/2.5 Layer II
 };
 const berkas = readdirSync(A).filter(f => f.endsWith('.mp3')), lama = new Map(berkas.map(f => [f.slice(0, -4), lamaMp3(A + f)]));
 /* Suara sintetis (paket x*) diperiksa dari petanya, karena yang kalah oleh rekaman tidak ikut ke data. Petanya boleh belum ada. */
-const bersuara = new Map([...kata.map(k => ['kata:' + k.i, k]), ...kalimat.map(s => ['kal:' + s.i, s]), ...cerita.flatMap(c => c.k.map((k, n) => [`cerita:${c.id}:${n}`, k])), ...pola.flatMap(p => p.contoh.map((c, n) => [`pola:${p.id}:${n}`, c])), ...dialog.flatMap(d => [...d.k.map((x, n) => [`dialog:${d.i}:${n}`, x]), [`dialog:${d.i}:t`, d.q]])]);
+const bersuara = new Map([...kata.map(k => ['kata:' + k.i, k]), ...kalimat.map(s => ['kal:' + s.i, s]), ...cerita.flatMap(c => c.k.map((k, n) => [`cerita:${c.id}:${n}`, k])), ...pola.flatMap(p => [...p.contoh.map((c, n) => [`pola:${p.id}:${n}`, c]), ...(p.kasus ? [[`pola:${p.id}:kasus`, p.kasus]] : [])]), ...dialog.flatMap(d => [...d.k.map((x, n) => [`dialog:${d.i}:${n}`, x]), [`dialog:${d.i}:t`, d.q]])]);
 const sin = Object.entries(existsSync(M + 'suara-sintetis.json') ? json(M + 'suara-sintetis.json') : {}).map(([k, v]) => [k.replace(/^pola:p?/, "pola:p"), v.slice(0, 3)]), petaSin = new Map(sin);
 const potong = [...[...bersuara].filter(([k, x]) => x.au && !x.sin && !k.startsWith('pola:')), ...sin, ...Object.entries(json(D + 'suku.json')).map(([n, p]) => ['suku ' + n, p])].map(([n, x]) => [n, x.au ?? x]);
 periksa('tiap potongan audio menunjuk berkas yang ada', potong.filter(([, p]) => !lama.has(p[0])).map(([n, p]) => `${n} -> ${p[0]}`));
@@ -97,6 +97,7 @@ periksa(`suara sintetis menunjuk isi yang masih ada (${sin.length})`, sin.filter
 periksa('suara sintetis terpasang hanya pada yang tanpa rekaman', [...sin.filter(([k]) => bersuara.has(k) && !bersuara.get(k).au).map(([k]) => k + ' belum dipasang'), ...[...bersuara].filter(([k, x]) => x.au && (!!x.sin !== (x.au[0][0] === 'x') || (x.sin && x.au.join() !== petaSin.get(k)?.join()))).map(([k, x]) => `${k}: ${x.au} sin ${x.sin}`)]);
 const auKal = new Map(kalimat.filter(s => s.au && !s.sin).map(s => [teks(s.t), s.au.join()]));
 periksa('contoh pola yang bersuara memakai audio kalimat yang sama', pola.flatMap(p => p.contoh.filter(c => c.au && !c.sin && auKal.get(teks(c.t)) !== c.au.join()).map(c => `${p.id}: ${teks(c.t)}`)));
+periksa('kalimat benar di Hati-hati semuanya bersuara', pola.filter(p => p.kasus && !p.kasus.au && !p.contoh.some(c => c.au && teks(c.t) === teks(p.kasus.b))).map(p => p.id));
 periksa('kalimat hsk-sentences-audio semuanya bersuara', kalimat.filter(s => s.s === 'hsa' && (!s.au || s.sin)).map(s => s.i));
 for (const [nama, x, batas] of [['rekaman', false, 55], ['suara sintetis', true, 35]]) {
   const mb = berkas.filter(f => (f[0] === 'x') === x).reduce((n, f) => n + statSync(A + f).size, 0) / 1e6;
@@ -168,6 +169,10 @@ const tato = new Map(json(M + 'tatoeba.json').filter(r => !r.buang).map(r => ['t
 periksa('kalimat Tatoeba di data sama dengan tatoeba.json, hanzinya tidak disunting', [...[...tato].filter(([i, r]) => kal.get(i)?.a !== r.id.trim() || teks(kal.get(i)?.t ?? []).replace(/\p{P}|\s/gu, '') !== r.zh.replace(/\p{P}|\s/gu, '')).map(([i]) => i), ...kalimat.filter(s => s.s === 'tat' && !tato.has(s.i)).map(s => s.i)]);
 const mp = new Map(['pola-1.json', 'pola-2.json'].flatMap(f => existsSync(M + f) ? json(M + f) : []).map(g => ['p' + g.id, g]));
 periksa('pola di data sama dengan materi', [...mp].filter(([i, g]) => { const p = pola.find(x => x.id === i); return !p || p.inti !== g.inti || (p.awas ?? '') !== (g.awas ?? '') || JSON.stringify(p.awasDari ?? null) !== JSON.stringify(g.awasDari ?? null) || (p.catatanLevel ?? '') !== (g.catatanLevel ?? '') || p.contoh.length !== g.contoh.length; }).map(([i]) => i));
+const U = Object.assign({}, ...[1, 2, 3, 4, 5, 6].map(l => json(`${M}urai-pola/${l}.json`))), polos = t => t.replace(/\P{L}/gu, '');
+periksa('tiap pola punya halaman urai, catatan contoh, dan sorotannya', pola.filter(p => { const b = p.urai?.b, c = p.contoh[p.urai?.ke]; return !b || !c || polos(b.map(x => teks(x.t)).join('')) !== polos(teks(c.t)) || p.contoh.some((x, i) => !x.s?.length || x.s.some(h => !teks(x.t).includes(h)) || (i !== p.urai.ke && !x.c)); }).map(p => p.id));
+periksa('tiap kata di kasus salah dan benar punya arti', pola.flatMap(p => p.kasus ? [...p.kasus.s, ...p.kasus.b].filter(t => HAN.test(t.h) && !hanzi.has(t.h) && !glos[t.h]?.trim()).map(t => `${t.h} di ${p.id}`) : []));
+periksa('halaman pola di data sama dengan urai-pola', [...pola.filter(p => { const u = U[p.id.slice(1)], k = u?.kasus; return !u || u.contoh !== p.urai?.ke || u.bagian.some((b, i) => p.urai.b[i]?.n !== b.nama || p.urai.b[i].g !== b.guna) || u.catat.some((c, i) => (p.contoh[i].c ?? '') !== c) || (k?.kenapa ?? '') !== (p.kasus?.k ?? '') || polos(k?.salah ?? '') !== polos(teks(p.kasus?.s ?? [])) || polos(k?.benar ?? '') !== polos(teks(p.kasus?.b ?? [])); }).map(p => p.id), ...Object.keys(U).filter(i => !mp.has('p' + i)).map(i => i + ' bukan pola')]);
 
 console.log(`\n${lulus} lulus, ${gagal.length} gagal. Contoh per level: ${L.map(d => d.kata.filter(k => k.c?.length).length + '/' + d.kata.length).join(', ')}`);
 process.exit(gagal.length ? 1 : 0);

@@ -1,0 +1,45 @@
+/* ---- aturan ---- satu langkah satu halaman, kartunya sama dengan kenalan kata (kenal.css): kertas untuk penjelasan, langit untuk buktinya.
+   --k = pengecil huruf dan sela dari Regel.tsx, 1 sampai .55, supaya tiap halaman muat di layar; --t = pengecil tambahan untuk tabel yang lebar. */
+.rg{--k:1;--t:1;--teks:18px;--sela:20px;--galat:light-dark(#c22a12,#ff9c88);--galat-latar:light-dark(#fce3dc,#4a2720)}
+.rg-teks,.rg-bukti{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:calc(12px*var(--k));padding:calc(var(--sela)*var(--k)) var(--sela)}
+.rg-teks{font-size:max(15px,calc(var(--teks)*var(--k)));line-height:1.45}.rg-teks h1,.rg-bukti h1{font-size:max(20px,calc(27px*var(--k)));font-stretch:104%;line-height:1.12;overflow-wrap:break-word}
+.rg-bukti{background:color-mix(in srgb,var(--sky) 42%,var(--kertas))}
+/* kalimat = selembar kertas; hurufnya mengikuti panjangnya */
+.rg-kal{position:relative;display:grid;gap:calc(8px*var(--k));padding:calc(15px*var(--k)) 16px calc(14px*var(--k));border-radius:14px;background:var(--isi);box-shadow:inset 0 0 0 2px var(--isi-tepi),0 5px 0 var(--isi-tepi)}
+.rg-kal>p{font:650 max(18px,calc(clamp(21px,34px - var(--n)*.16px,var(--maks,30px))*var(--k)))/1.36 var(--disp);font-stretch:92%}
+.rg-kal mark{padding:0 .22em .05em;border-radius:.26em;background:var(--ink);color:var(--kertas);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rg-arti{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:max(15px,calc(17px*var(--k)));line-height:1.35}.rg-arti>span:last-child{flex:1 1 60%}.rg-arti .say{flex-wrap:wrap}
+.rg-kal .say .icon{width:40px;height:40px;margin:0;border-radius:10px;background:light-dark(#efe6d8,#43454f)}.rg-kal .say .icon::after{inset:-2px}.rg-kal.benar .say .icon{width:36px;height:36px;margin-block:-5px}.rg-kal.benar .say .icon::after{inset:-4px}.rg-kal .say small{font:400 13px/1.3 var(--text)}
+/* tabel: sela kiri kanannya lebih tipis supaya kolomnya lega */
+.rg-bukti:has(.rg-tabel){padding-inline:calc(var(--sela)*.6)}
+.rg-tabel{overflow-x:auto;border-radius:14px;background:var(--isi);box-shadow:inset 0 0 0 2px var(--isi-tepi),0 5px 0 var(--isi-tepi)}
+.rg-tabel table{border-collapse:collapse;width:100%;font-size:max(13px,calc(17px*var(--k)*var(--t)));line-height:1.3}
+.rg-tabel th{text-align:left;vertical-align:bottom;font:700 max(13px,calc(15px*var(--k)*var(--t)))/1.25 var(--disp);font-stretch:88%;padding:calc(10px*var(--k)) calc(8px*var(--t));background:color-mix(in srgb,var(--isi-tepi) 45%,transparent)}
+.rg-tabel td{padding:calc(9px*var(--k)) calc(8px*var(--t));border-top:1px solid var(--line)}.rg-tabel tr>:first-child{padding-left:14px}.rg-tabel td:first-child{font-weight:600}
+/* tanpa contoh: kertasnya menjadi balon ucapan kambing */
+.rg-bicara .rg-teks{position:relative;z-index:1;font-size:max(16px,calc(21px*var(--k)));line-height:1.45}.rg-bicara .rg-teks::after{content:"";position:absolute;left:50%;bottom:-11px;width:26px;height:26px;margin-left:-13px;rotate:45deg;border-radius:4px;background:var(--kertas)}
+.rg-bicara .rg-bukti{justify-items:center;padding-top:34px}
+/* yang keliru, lalu yang tepat. Merah juga warna die, jadi yang keliru selalu dicoret dan bertanda silang */
+.rg-mau{font-size:max(15px,calc(18px*var(--k)));line-height:1.35}.rg-mau b{font-weight:600}
+.rg-kal.salah{background:var(--galat-latar);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--galat) 45%,transparent)}
+.rg-kal s{text-decoration:line-through 2px color-mix(in srgb,var(--galat) 75%,transparent)}.rg-kal.salah mark{background:color-mix(in srgb,var(--galat) 26%,transparent);color:inherit}
+.rg-kal.benar mark{background:var(--baik);color:var(--baik-teks)}
+.rg-hati{--maks:24px}.rg-kal.salah,.rg-kal.benar{grid-template-columns:auto minmax(0,1fr);column-gap:11px}
+.rg-kal>i{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--baik-teks)}.rg-kal>i svg{width:16px;height:16px;fill:none;stroke:var(--isi);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}.rg-kal.salah>i{background:var(--galat)}.rg-kal.salah>i svg{stroke:var(--galat-latar)}
+.rg-kal>small{align-self:center;font:700 16px/1.2 var(--text);color:var(--baik-teks)}.rg-kal.salah>small{color:var(--galat)}.rg-kal>small+p{grid-column:2}
+.rg-judul{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-block:-6px calc(-6px*var(--k))}
+.rg-alasan{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:14px}
+.rg-asal{display:grid;gap:8px;padding-top:6px}.rg-asal h3:not(:first-child){margin-top:14px}.rg-asal .from{font-size:15px;opacity:1;color:var(--soft);line-height:1.5}.rg-asal p b{font-weight:600}
+/* HP: kertas dan langitnya membagi sisa ruang berdua */
+@media(max-width:859px){.rg-teks{flex:1 0 auto}.rg-bukti{flex:1.1 0 auto}.rg-lembar .rg-teks{flex:none}.rg-lagi{display:none}}
+@media(max-width:859px) and (min-height:740px){
+  .rg{--teks:20px;--sela:22px;--maks:34px}.rg-hati{--maks:26px}.rg-teks h1,.rg-bukti h1{font-size:max(20px,calc(31px*var(--k)))}.rg-bicara .rg-teks{font-size:max(16px,calc(24px*var(--k)))}.rg-bicara .kmb svg{width:158px;height:168px}
+  .rg-kal{padding-block:calc(20px*var(--k)) calc(18px*var(--k))}.rg-arti{font-size:max(15px,calc(18px*var(--k)))}.rg-mau{font-size:max(15px,calc(20px*var(--k)))}.rg-teks,.rg-bukti{gap:calc(16px*var(--k))}
+}
+/* HP pendek: "Bukan begini" dan "Begini" cukup diwakili tandanya, dan tetap dibacakan */
+@media(max-width:859px) and (max-height:739px){.rg-kal>small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.rg-kal>small+p{grid-row:1}}
+@media(min-width:860px){
+  .rg{--teks:20px;--sela:34px;--maks:36px}.rg-hati{--maks:30px}.rg-mau{font-size:20px}.rg-tabel table{font-size:calc(18px*var(--k)*var(--t))}.rg .kn-kartu{grid-template-columns:1fr 1.15fr}.rg .rg-hati{grid-template-columns:1.15fr 1fr}
+  .rg-teks h1,.rg-bukti h1{font-size:max(26px,calc(34px*var(--k)))}.rg-bicara .rg-teks{font-size:calc(23px*var(--k))}.rg-bukti{gap:20px}
+  .rg-bicara .rg-teks::after{left:auto;right:-12px;bottom:calc(50% - 13px)}.rg-bicara .rg-bukti{padding-top:var(--sela)}.rg-bicara .kmb svg{width:170px;height:181px}
+}

@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact'
 import { useContext, useEffect, useRef, useState } from 'preact/hooks'
 import type { Level } from '../lib/types'
-import { Close } from '../ui/icons'
+import { Close, Kiri } from '../ui/icons'
 import { Pemandu } from '../ui/Pemandu'
 import { TombolTutor, TutorCtx } from '../ui/Kambing'
 import { hush } from '../lib/audio'
@@ -15,14 +15,16 @@ import { Hoeren, Satz, Werk } from './Rail'
 import { catat, simpanRonde, type Awal, type Task } from './ronde'
 
 /** Ruang main: kepala dengan kemajuan, lalu papan kertas di atas langit level.
+ * `mundur` = ada halaman sebelumnya: panahnya di kiri, tombol tutupnya pindah ke kanan.
  * `sub` = keterangan penting; di HP menggantikan judul bila ada hitungan soal, dan kalau isinya sendiri hitungan ("Kata 3 dari 16") menjadi hitungannya. `ket` = tambahan yang hanya tampil di layar lebar. */
-export function Meja({ sky, title, sub, ket, back, left, total, ulang, children }: { sky: Level; title: string; sub?: string; ket?: string; back: string; left?: number; total?: number; ulang?: () => void; children: ComponentChildren }) {
+export function Meja({ sky, title, sub, ket, back, mundur, left, total, ulang, children }: { sky: Level; title: string; sub?: string; ket?: string; back: string; mundur?: () => void; left?: number; total?: number; ulang?: () => void; children: ComponentChildren }) {
   const tutor = useContext(TutorCtx), sudah = total ? total - (left ?? 0) : 0, kini = Math.min(total ?? 0, sudah + 1), cacah = /\d dari \d/.test(sub ?? '')
+  const tutup = <button key="tutup" type="button" class="icon" aria-label="Tutup" onClick={() => go(back)}><Close /></button>
   return <main class="meja" data-sky={sky}>
-    <header class="mtop"><button type="button" class="icon" aria-label="Tutup" onClick={() => go(back)}><Close /></button>
+    <header class="mtop">{mundur ? <button key="mundur" type="button" class="icon balik" aria-label="Halaman sebelumnya" onClick={mundur}><Kiri /></button> : tutup}
       <div class="mjd"><p>{title && <b class={sub && total && !cacah ? 'ganti' : ''}>{title}</b>}{sub && <span class={cacah ? 'cacah' : ''}>{sub}</span>}{ket && <small>{ket}</small>}{total && !cacah ? <em aria-hidden="true">{kini} dari {total}</em> : null}</p>
         {total ? <div class="prog" role="img" aria-label={`Soal ${kini} dari ${total}, ${sudah} sudah selesai`}>{Array.from({ length: total }, (_, i) => <i key={i} class={i < sudah ? 'on' : i === sudah ? 'kini' : ''} />)}</div> : null}</div>
-      {tutor && <TombolTutor saat={tutor} />}</header>
+      {(tutor || mundur) && <div class="mtop-k">{tutor && <TombolTutor saat={tutor} />}{mundur && tutup}</div>}</header>
     {ulang && <p class="lanjutan">Dilanjutkan dari tadi. <button type="button" onClick={ulang}>Mulai dari awal</button></p>}
     {children}
   </main>

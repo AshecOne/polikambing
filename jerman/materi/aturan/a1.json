@@ -1,0 +1,82 @@
+{
+ "a1-1": {
+  "pasang": [["tabel"], [0], [1], [2]],
+  "kasus": {
+   "salah": "Ich Lehrer.",
+   "benar": "Ich bin Lehrer.",
+   "id": "Saya guru.",
+   "tanda": ["", "bin"],
+   "kenapa": "Dalam bahasa Indonesia \"Saya guru\" sudah lengkap tanpa kata kerja. Dalam bahasa Jerman kalimat itu bolong: harus ada bentuk sein."
+  }
+ },
+ "a1-2": {
+  "pasang": [[0], [1, 2], [], ["tabel"]],
+  "kasus": {
+   "salah": "Die Kaffee ist heiß.",
+   "benar": "Der Kaffee ist heiß.",
+   "id": "Kopinya panas.",
+   "tanda": ["Die", "Der"],
+   "kenapa": "Die bukan \"the\" untuk semua benda. Kaffee itu maskulin, jadi artikelnya der. Hafalkan sebagai satu paket: der Kaffee."
+  }
+ },
+ "a1-3": {
+  "pasang": [[0], [1], [2, "tabel"], []],
+  "kasus": {
+   "salah": "Ich brauche ein Schlüssel.",
+   "benar": "Ich brauche einen Schlüssel.",
+   "id": "Aku butuh kunci.",
+   "tanda": ["ein", "einen"],
+   "kenapa": "Bahasa Indonesia tidak mengubah kata di depan bendanya, jadi ekor -en sering lupa. Schlüssel memakai der, dan di sini ia yang dibutuhkan (Akkusativ), jadi ein menjadi einen."
+  }
+ },
+ "a1-4": {
+  "pasang": [[0], [1], [2, "tabel"], []],
+  "kasus": {
+   "salah": "Ich aufstehe um sieben Uhr.",
+   "benar": "Ich stehe um sieben Uhr auf.",
+   "id": "Aku bangun pukul tujuh.",
+   "tanda": ["aufstehe", "stehe um sieben Uhr auf"],
+   "kenapa": "Awalannya jangan dibiarkan menempel. Di kalimat seperti ini, stehe tetap di tempat kedua dan auf pindah ke ujung."
+  }
+ },
+ "a1-5": {
+  "pasang": [[0], ["tabel"], [1, 2], []],
+  "kasus": {
+   "salah": "Ich fahre mit Bus.",
+   "benar": "Ich fahre mit dem Bus.",
+   "id": "Aku naik bus.",
+   "tanda": ["", "dem"],
+   "kenapa": "Kita bilang \"naik bus\" tanpa artikel. Dalam bahasa Jerman, nama kendaraan sesudah mit butuh artikel, dan bentuknya Dativ: der Bus jadi dem Bus."
+  }
+ },
+ "a1-6": {
+  "pasang": [[0, 1], [], [2, "tabel"], []],
+  "kasus": {
+   "salah": "Das ist mehr billig.",
+   "benar": "Das ist billiger.",
+   "id": "Itu lebih murah.",
+   "tanda": ["mehr billig", "billiger"],
+   "kenapa": "\"Lebih murah\" dua kata, tapi dalam bahasa Jerman hanya satu. Tempelkan -er pada kata sifatnya, tanpa mehr."
+  }
+ },
+ "a1-7": {
+  "pasang": [[0], [1], ["tabel"], [2]],
+  "kasus": {
+   "salah": "Gestern ich gehe ins Kino.",
+   "benar": "Gestern bin ich ins Kino gegangen.",
+   "id": "Kemarin aku pergi ke bioskop.",
+   "tanda": ["ich gehe", "bin ich ins Kino gegangen"],
+   "kenapa": "Kata \"kemarin\" saja tidak cukup, kata kerjanya juga harus berubah: bin di tempat kedua, gegangen di ujung. Pelakunya, ich, pindah ke belakang bin."
+  }
+ },
+ "a1-8": {
+  "pasang": [[0, "tabel"], [2, 1], [], []],
+  "kasus": {
+   "salah": "Hilf mich bitte!",
+   "benar": "Hilf mir bitte!",
+   "id": "Tolong bantu aku!",
+   "tanda": ["mich", "mir"],
+   "kenapa": "\"Bantu aku\" terasa seperti memakai mich, tapi helfen selalu memakai Dativ. Jadi \"aku\" di sini mir."
+  }
+ }
+}

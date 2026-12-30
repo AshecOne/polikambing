@@ -6,7 +6,7 @@ export type Sisi = 'h' | 'a' | 's';
 /** Satu langkah di sesi Ulang. `t` = keterampilan yang sedang ditanya. */
 export type Langkah =
   | { j: 'jodoh'; t: Terampil; kata: Kata[]; pola: [Sisi, Sisi] }   // mengenali: jodohkan, dua sampai lima kata sehalaman
-  | { j: 'ingat'; t: 'arti'; k: Kata }                              // mengingat: lihat arti, ingat hanzinya, baru dibuka
+  | { j: 'ingat'; t: 'arti'; k: Kata; susul?: boolean }             // mengingat: lihat arti, ingat hanzinya, baru dibuka. `susul` = tadi meleset, ditanya sekali lagi
   | { j: 'dengar'; t: 'bunyi'; k: Kata; titip?: boolean }           // dengar, lalu pilih artinya
   | { j: 'tulis'; t: 'tulisan'; k: Kata; ke: number };              // tulis satu aksaranya
 

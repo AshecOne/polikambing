@@ -11,10 +11,10 @@ const Nilai = ({ saat }: { saat: (ok: boolean) => void }) => <Kaki><div class="d
   <button class="tbl garis" onClick={() => { sfx.salah(); saat(false); }}>Lupa</button><button class="tbl" ref={fokuskan} onClick={() => { sfx.benar(); saat(true); }}>Ingat</button></div></Kaki>;
 
 /** Mengingat: hanya artinya yang terlihat. Pengguna mengingat hanzi dan bunyinya, membuka, lalu menilai dirinya sendiri. */
-export function Ingat({ k, saat }: { k: Kata; saat: (ok: boolean) => void }) {
+export function Ingat({ k, susul, saat }: { k: Kata; susul?: boolean; saat: (ok: boolean) => void }) {
   const [buka, setB] = useState(false), n = [...k.h].length;
   return <main class="kertas lmb"><div class="kuis igt2">
-    <h1 class="t2" tabIndex={-1} ref={fokuskan}>Ingat hanzinya, lalu buka</h1>
+    <h1 class="t2" tabIndex={-1} ref={fokuskan}>{susul ? 'Yang tadi, sekali lagi' : 'Ingat hanzinya, lalu buka'}</h1>
     <p class="art">{k.a}<small>{k.k && `${k.k}, `}{n} aksara</small></p>
     <div class="ptk" role="status">{buka ? <><span class="sr" lang="zh-CN">{k.h}</span><span aria-hidden="true" lang="zh-CN"><Petak h={k.h} p={k.p} s={sisi(n)} /></span><div class="dgr"><Dengar kata={k} otomatis /></div></>
       : <Petak h={' '.repeat(n)} s={sisi(n)} class="kosong2" />}</div>

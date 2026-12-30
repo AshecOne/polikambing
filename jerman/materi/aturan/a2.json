@@ -1,0 +1,82 @@
+{
+ "a2-1": {
+  "pasang": [[0], [1], ["tabel"], [2]],
+  "kasus": {
+   "salah": "Das war seit einem Jahr.",
+   "benar": "Das war vor einem Jahr.",
+   "id": "Itu setahun yang lalu.",
+   "tanda": ["seit", "vor"],
+   "kenapa": "Bahasa Indonesia memakai \"sudah\" untuk keduanya, jadi vor dan seit sering tertukar. Di sini maksudnya \"yang lalu\" dan sudah selesai, jadi vor. Kalau masih berlangsung, baru seit."
+  }
+ },
+ "a2-2": {
+  "pasang": [["tabel"], [0, 1], [], [2]],
+  "kasus": {
+   "salah": "Legen Sie es auf dem Tisch!",
+   "benar": "Legen Sie es auf den Tisch!",
+   "id": "Taruh itu di atas meja!",
+   "tanda": ["dem", "den"],
+   "kenapa": "Bahasa Indonesia sering memakai \"di atas meja\" untuk posisi dan gerakan. Dalam bahasa Jerman, menaruh itu gerakan (wohin?), jadi pakai Akkusativ: den Tisch."
+  }
+ },
+ "a2-3": {
+  "pasang": [["tabel"], [0, 1], [2], []],
+  "kasus": {
+   "salah": "Weißt du, wo ist meine Uhr?",
+   "benar": "Weißt du, wo meine Uhr ist?",
+   "id": "Kamu tahu di mana jam tanganku?",
+   "tanda": ["ist meine Uhr", "meine Uhr ist"],
+   "kenapa": "Dalam bahasa Indonesia urutan katanya tetap sama: \"Di mana jam tanganku?\" dan \"Aku tidak tahu di mana jam tanganku.\" Dalam bahasa Jerman berubah: di anak kalimat, verbanya pindah ke paling akhir."
+  }
+ },
+ "a2-4": {
+  "pasang": [[], [0], [1], [2, "tabel"]],
+  "kasus": {
+   "salah": "Der Bus ankommt.",
+   "benar": "Der Bus kommt an.",
+   "id": "Busnya tiba.",
+   "tanda": ["ankommt", "kommt an"],
+   "kenapa": "Awalan Indonesia tidak pernah lepas dari kata kerjanya, jadi awalan Jerman gampang ketinggalan di depan. Dalam kalimat biasa, an pergi ke paling akhir."
+  }
+ },
+ "a2-5": {
+  "pasang": [["tabel"], [], [0], [1, 2]],
+  "kasus": {
+   "salah": "Ich interessiere für Filme.",
+   "benar": "Ich interessiere mich für Filme.",
+   "id": "Aku tertarik pada film.",
+   "tanda": ["", "mich"],
+   "kenapa": "\"Aku tertarik\" tidak butuh kata \"diri\", jadi mich sering terlupa. Verbanya sich interessieren, dan pendamping untuk ich adalah mich."
+  }
+ },
+ "a2-6": {
+  "pasang": [[0], ["tabel"], [1], [2]],
+  "kasus": {
+   "salah": "Das ist der Mann, der ich gestern gesehen habe.",
+   "benar": "Das ist der Mann, den ich gestern gesehen habe.",
+   "id": "Itu laki-laki yang kulihat kemarin.",
+   "tanda": ["der ich", "den ich"],
+   "kenapa": "\"Yang\" di Indonesia tidak pernah berubah, jadi godaannya memakai satu kata untuk semua. Di anak kalimat ini \"yang\" adalah objek, yaitu orang yang dilihat, jadi der menjadi den."
+  }
+ },
+ "a2-7": {
+  "pasang": [[0], [1], ["tabel"], [2]],
+  "kasus": {
+   "salah": "Konnten Sie mir bitte helfen?",
+   "benar": "Könnten Sie mir bitte helfen?",
+   "id": "Bisakah Anda membantu saya?",
+   "tanda": ["Konnten", "Könnten"],
+   "kenapa": "Konnten terdengar seperti menanyakan masa lalu. Dua titik di atas o itu penting: dengan ö, kalimatnya jadi permintaan yang sopan. Latih bunyinya, bibir maju untuk ö."
+  }
+ },
+ "a2-8": {
+  "pasang": [["tabel"], [0, 1], [2], []],
+  "kasus": {
+   "salah": "Ich bin hier, für Urlaub zu machen.",
+   "benar": "Ich bin hier, um Urlaub zu machen.",
+   "id": "Aku di sini untuk berlibur.",
+   "tanda": ["für", "um"],
+   "kenapa": "\"Untuk\" sering diterjemahkan jadi für, padahal für hanya untuk benda atau orang (für dich). Kalau diikuti kata kerja, pakai um ... zu."
+  }
+ }
+}

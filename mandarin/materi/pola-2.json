@@ -200,7 +200,7 @@
    "Kata kerja"
   ],
   "inti": "Menyebut jumlah terkecil, yaitu satu, lalu menyangkalnya berarti sama sekali tidak ada. Pola ini memberi tekanan kuat: \"satu pun tidak\".",
-  "awas": "Susunan \"satu buku pun\" diletakkan sebelum kata kerja, dan 也 atau 都 tidak boleh dihilangkan.",
+  "awas": "Susunan \"satu buku pun\" diletakkan sebelum kata kerja, lalu disusul 也 atau 都.",
   "awasDari": {
    "nama": "Chinese Grammar Wiki: Expressing \"not even one\"",
    "url": "https://resources.allsetlearning.com/chinese/grammar/ASGUQ861"
@@ -348,7 +348,7 @@
    },
    {
     "zh": "这不是我的书，而是他的。",
-    "id": "Ini bukan buku saya, melainkan bukunya."
+    "id": "Ini bukan buku saya, melainkan buku dia."
    }
   ],
   "sumber": [
@@ -482,7 +482,7 @@
    "Kekurangannya"
   ],
   "inti": "Mengakui satu hal, lalu menyebut kekurangannya. Kata yang sama diulang di kiri dan kanan 是. Untuk yang sudah terjadi sering ditambah 了: 去是去了.",
-  "awas": "Kedua X harus kata yang sama: 好看是好看, bukan 好看是漂亮. Bagian kedua berlawanan arah, jadi pakai 就是 atau 不过, bukan 而且.",
+  "awas": "Kedua X harus kata yang sama: 好看是好看, bukan 好看是漂亮. Bagian kedua berlawanan arah, jadi pakai 就是, 不过, atau 但, bukan 而且.",
   "awasDari": {
    "nama": "Mandarin Temple: X是X，就是/不过……",
    "url": "https://mandarintemple.com/chinese-grammar/hsk-4/x-shi-x-jiushi"
@@ -525,8 +525,8 @@
    "，其次",
    "Hal kedua"
   ],
-  "inti": "Mengurutkan langkah atau alasan: 首先 untuk yang pertama, 其次 untuk yang berikutnya. Cocok untuk penjelasan yang teratur.",
-  "awas": "其次 menyusun hal atau alasan. Untuk langkah yang berurutan waktunya, pasangan 首先 yang lazim adalah 然后.",
+  "inti": "Mengurutkan hal, tugas, atau alasan: 首先 untuk yang pertama, 其次 untuk yang berikutnya. Cocok untuk penjelasan yang teratur.",
+  "awas": "其次 berarti \"kedua\" dan mengurutkan isi daftar: hal, tugas, atau alasan. Kalau yang ditekankan urutan waktunya, 首先……然后…… lebih lazim.",
   "awasDari": {
    "nama": "Mandarin Temple: 首先……，其次……",
    "url": "https://mandarintemple.com/chinese-grammar/hsk-4/shouxian-qici"
@@ -538,7 +538,7 @@
    },
    {
     "zh": "我们球队问题很多，首先是队员不够团结，其次是训练时间很短。",
-    "id": "Tim kami punya banyak masalah: pertama anggotanya kurang kompak, kedua waktu latihannya terlalu singkat."
+    "id": "Tim kami punya banyak masalah: pertama, anggotanya kurang kompak; kedua, waktu latihannya sangat singkat."
    }
   ],
   "sumber": [
@@ -1172,10 +1172,9 @@
    "把",
    "Objek",
    "Keterangan",
-   "Kata kerja",
-   "Unsur tambahan"
+   "Kata kerja"
   ],
-  "inti": "Pola 把 tingkat lanjut: di antara objek dan kata kerja bisa ada keterangan seperti 到处 atau 往回, untuk menjelaskan bagaimana objek diperlakukan.",
+  "inti": "Pola 把 tingkat lanjut: di antara objek dan kata kerja ada keterangan seperti 到处 atau 往回, untuk menjelaskan bagaimana objek diperlakukan. Dengan keterangan seperti ini, kata kerjanya boleh tanpa unsur tambahan.",
   "awas": "Keterangan tindakan seperti 到处 diletakkan setelah objek 把, sebelum kata kerja.",
   "awasDari": {
    "nama": "Mandarin Temple: 把 with an adverbial",
@@ -2054,7 +2053,7 @@
    },
    {
     "zh": "这事不是你想做就能做的，还是要听听老板的意见。",
-    "id": "Hal ini bukan bisa kamu lakukan sesukamu, tetap harus mendengar pendapat bos."
+    "id": "Hal ini tidak bisa kamu lakukan sesukamu, tetap harus mendengar pendapat bos."
    }
   ],
   "sumber": [
@@ -2306,7 +2305,7 @@
    },
    {
     "zh": "就是你想马上瘦下来也不能每天不吃饭。",
-    "id": "Sekalipun kamu ingin cepat kurus, tidak bisa dengan tidak makan setiap hari."
+    "id": "Sekalipun kamu ingin cepat kurus, kamu tidak boleh setiap hari tidak makan."
    }
   ],
   "sumber": [
@@ -2448,7 +2447,7 @@
    },
    {
     "zh": "还有这么长准备时间呢，你非要现在写完不可吗？",
-    "id": "Waktu persiapannya masih panjang, haruskah kamu menulisnya sekarang juga?"
+    "id": "Waktu persiapannya masih panjang, haruskah kamu menyelesaikan tulisannya sekarang juga?"
    }
   ],
   "sumber": [
@@ -2560,8 +2559,8 @@
    "吧/了",
    "，Alasan menerima"
   ],
-  "inti": "Kata yang sama diulang untuk menerima keadaan. X就X吧: pasrah karena tidak ada pilihan lain. X了就X了: sudah terjadi, tidak perlu dipersoalkan.",
-  "awas": "X就X吧 untuk hal yang masih akan dijalani; X了就X了 untuk hal yang sudah terjadi.",
+  "inti": "Kata yang sama diulang untuk menerima keadaan. X就X吧: kurang ideal, tetapi diterima saja. X了就X了: sudah terjadi, tidak perlu dipersoalkan.",
+  "awas": "X就X吧 menerima keadaan yang kurang ideal, baik yang masih akan dijalani (等等就等等吧) maupun yang sudah begitu (少点儿就少点儿吧). X了就X了 untuk hal yang sudah telanjur terjadi: 坏了就坏了.",
   "awasDari": {
    "nama": "Mandarin Temple: X了就X了",
    "url": "https://mandarintemple.com/chinese-grammar/hsk-6/x-le-jiu-x-le"
@@ -2629,7 +2628,7 @@
   "contoh": [
    {
     "zh": "不管我们怎么争来争去，都是没有用的。",
-    "id": "Sebagaimanapun kita berdebat, tidak ada gunanya."
+    "id": "Bagaimanapun kita berdebat, tidak ada gunanya."
    },
    {
     "zh": "说来说去，就是没有统一的意见。",

@@ -1,0 +1,82 @@
+{
+ "c2-1": {
+  "pasang": [[0], [], [1, 2], ["tabel"]],
+  "kasus": {
+   "salah": "Er sollte gestern höflicher sein.",
+   "benar": "Er hätte gestern höflicher sein sollen.",
+   "id": "Kemarin dia seharusnya lebih sopan.",
+   "tanda": ["sollte gestern höflicher sein", "hätte gestern höflicher sein sollen"],
+   "kenapa": "Kata \"seharusnya\" tidak berubah untuk masa lalu. Kritik atas hal yang sudah terjadi butuh Konjunktiv II masa lampau: \"hätte\" di posisi 2 dan \"sollen\" di ujung, bukan \"gesollt\"."
+  }
+ },
+ "c2-2": {
+  "pasang": [["tabel", 0], [2], [1], []],
+  "kasus": {
+   "salah": "Obwohl es regnete, aber wir gingen spazieren.",
+   "benar": "Obwohl es regnete, gingen wir spazieren.",
+   "id": "Meskipun hujan, kami tetap jalan-jalan.",
+   "tanda": ["aber wir gingen", "gingen wir"],
+   "kenapa": "Dalam bahasa Indonesia \"meskipun … tetapi …\" sering dipasangkan. Dalam bahasa Jerman cukup satu kata sambung, lalu verbanya langsung menyusul setelah koma."
+  }
+ },
+ "c2-3": {
+  "pasang": [[0], ["tabel"], [1], [2]],
+  "kasus": {
+   "salah": "Wir müssen heute eine Entscheidung nehmen.",
+   "benar": "Wir müssen heute eine Entscheidung treffen.",
+   "id": "Kita harus mengambil keputusan hari ini.",
+   "tanda": ["nehmen", "treffen"],
+   "kenapa": "\"Mengambil keputusan\" sering diterjemahkan kata demi kata. Hafalkan kata benda bersama verbanya, seperti menghafal artikel."
+  }
+ },
+ "c2-4": {
+  "pasang": [[0], [1, 2], ["tabel"], []],
+  "kasus": {
+   "salah": "das Buch benötigt von den Kindern",
+   "benar": "das von den Kindern benötigte Buch",
+   "id": "buku yang dibutuhkan anak-anak",
+   "tanda": ["Buch benötigt von den Kindern", "von den Kindern benötigte Buch"],
+   "kenapa": "Dalam bahasa Indonesia keterangan selalu menyusul kata bendanya. Bentuk padat bahasa Jerman masuk di antara artikel dan kata benda, dan partisipnya berakhiran."
+  }
+ },
+ "c2-5": {
+  "pasang": [[0], [1], [2], ["tabel"]],
+  "kasus": {
+   "salah": "Die Theorie ist schwer verstanden.",
+   "benar": "Die Theorie ist schwer zu verstehen.",
+   "id": "Teori itu sulit dipahami.",
+   "tanda": ["verstanden", "zu verstehen"],
+   "kenapa": "\"Dipahami\" sering langsung dijadikan Partizip II. Untuk \"sulit di-\", bahasa Jerman memakai sein + zu + infinitif."
+  }
+ },
+ "c2-6": {
+  "pasang": [["tabel"], [2], [1], [0]],
+  "kasus": {
+   "salah": "Er will es gesehen haben.",
+   "benar": "Er will es sehen.",
+   "id": "Dia mau melihatnya.",
+   "tanda": ["gesehen haben", "sehen"],
+   "kenapa": "Kalimat yang dicoret berarti \"ngakunya dia sudah melihatnya\". Begitu ada Partizip II + haben di belakangnya, \"wollen\" biasanya berarti \"mengaku\". Untuk \"mau\", pakai infinitif biasa."
+  }
+ },
+ "c2-7": {
+  "pasang": [["tabel"], [0], [1], [2]],
+  "kasus": {
+   "salah": "Ich bin bewusst über die Gefahr.",
+   "benar": "Ich bin mir der Gefahr bewusst.",
+   "id": "Aku sadar akan bahaya itu.",
+   "tanda": ["bewusst über die Gefahr", "mir der Gefahr bewusst"],
+   "kenapa": "\"Akan\" tidak ikut diterjemahkan, karena di sini tidak ada preposisi. Pelengkapnya Genitiv, dan kata ganti sich ikut hadir. Untuk \"ich\" bentuknya \"mir\"."
+  }
+ },
+ "c2-8": {
+  "pasang": [[1], ["tabel", 0], [2], []],
+  "kasus": {
+   "salah": "Wir handeln gemäß mit den Vorschriften.",
+   "benar": "Wir handeln gemäß den Vorschriften.",
+   "id": "Kami bertindak sesuai dengan peraturan.",
+   "tanda": ["mit", ""],
+   "kenapa": "\"Sesuai dengan\" terdiri dari dua kata, jadi \"mit\" sering terbawa. Kata \"dengan\" sudah termasuk di dalam \"gemäß\", dan Dativ langsung mengikutinya."
+  }
+ }
+}

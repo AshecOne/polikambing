@@ -1,0 +1,82 @@
+{
+ "c1-1": {
+  "pasang": [["tabel"], [0], [1], [2]],
+  "kasus": {
+   "salah": "Nachdem Ankunft rief er an.",
+   "benar": "Nachdem er angekommen war, rief er an.",
+   "id": "Setelah tiba, dia menelepon.",
+   "tanda": ["Ankunft", "er angekommen war,"],
+   "kenapa": "\"Setelah\" dan \"karena\" bisa diikuti kata benda atau kalimat. \"Nachdem\" hanya bisa diikuti kalimat. Kalau mau memakai kata benda, pilih \"nach\": Nach seiner Ankunft rief er an."
+  }
+ },
+ "c1-2": {
+  "pasang": [["tabel"], [0, 1], [2], []],
+  "kasus": {
+   "salah": "Ich bin stolz mit dir.",
+   "benar": "Ich bin stolz auf dich.",
+   "id": "Aku bangga padamu.",
+   "tanda": ["mit dir", "auf dich"],
+   "kenapa": "Bahasa Indonesia memakai \"dengan\" atau \"pada\" untuk hampir semua perasaan: bangga dengan, kecewa dengan, takut pada. Jangan diterjemahkan langsung. Pasangan \"stolz\" adalah auf + Akkusativ."
+  }
+ },
+ "c1-3": {
+  "pasang": [[0], ["tabel"], [1, 2], []],
+  "kasus": {
+   "salah": "Er muss nicht gelogen haben.",
+   "benar": "Er kann nicht gelogen haben.",
+   "id": "Tidak mungkin dia berbohong waktu itu.",
+   "tanda": ["muss", "kann"],
+   "kenapa": "\"Tidak mungkin\" jangan diterjemahkan menjadi \"muss nicht\". \"Muss nicht\" hanya berarti \"belum tentu\" atau \"tidak harus\". Untuk hal yang mustahil, pakai \"kann nicht\"."
+  }
+ },
+ "c1-4": {
+  "pasang": [[0], [2], ["tabel"], [1]],
+  "kasus": {
+   "salah": "ein Neffe in Boston wohnender",
+   "benar": "ein in Boston wohnender Neffe",
+   "id": "seorang keponakan yang tinggal di Boston",
+   "tanda": ["Neffe in Boston wohnender", "in Boston wohnender Neffe"],
+   "kenapa": "Urutan bahasa Indonesia sering terbawa: kata benda dulu, baru keterangannya. Urutan Jerman: artikel, keterangan, partisip, baru kata benda."
+  }
+ },
+ "c1-5": {
+  "pasang": [[0], [1, 2], ["tabel"], []],
+  "kasus": {
+   "salah": "Ich bin arm, während meine Brüder sind reich.",
+   "benar": "Ich bin arm, während meine Brüder reich sind.",
+   "id": "Aku miskin, sedangkan saudara-saudaraku kaya.",
+   "tanda": ["sind reich", "reich sind"],
+   "kenapa": "\"Sedangkan\" dalam bahasa Indonesia tidak mengubah urutan kata. \"Während\" mengubahnya: verbanya pindah ke ujung anak kalimat."
+  }
+ },
+ "c1-6": {
+  "pasang": [["tabel"], [1], [0], [2]],
+  "kasus": {
+   "salah": "Das Parlament muss eine Entscheidung nehmen.",
+   "benar": "Das Parlament muss eine Entscheidung treffen.",
+   "id": "Parlemen harus mengambil keputusan.",
+   "tanda": ["nehmen", "treffen"],
+   "kenapa": "Pasangan kata benda + verba tidak bisa diterjemahkan kata demi kata. Begitu juga \"memberi perlawanan\": Widerstand leisten, bukan Widerstand geben."
+  }
+ },
+ "c1-7": {
+  "pasang": [[0], [1], ["tabel"], [2]],
+  "kasus": {
+   "salah": "die Veröffentlichung Artikel",
+   "benar": "die Veröffentlichung des Artikels",
+   "id": "penerbitan artikel itu",
+   "tanda": ["Artikel", "des Artikels"],
+   "kenapa": "Dalam bahasa Indonesia dua kata cukup dijejerkan. Dalam bahasa Jerman hubungannya harus terlihat, di sini lewat Genitiv: der Artikel menjadi \"des Artikels\", dengan -s di ujung."
+  }
+ },
+ "c1-8": {
+  "pasang": [[0], ["tabel", 1], [2], []],
+  "kasus": {
+   "salah": "Nach ich bestanden hatte, feierten wir.",
+   "benar": "Nachdem ich bestanden hatte, feierten wir.",
+   "id": "Setelah aku lulus, kami merayakannya.",
+   "tanda": ["Nach", "Nachdem"],
+   "kenapa": "\"Setelah\" cocok untuk kalimat dan kata benda. Di Jerman bedanya jelas: \"nachdem\" untuk kalimat, \"nach\" untuk kata benda, misalnya nach der Prüfung (setelah ujian)."
+  }
+ }
+}

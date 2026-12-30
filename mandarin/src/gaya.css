@@ -124,7 +124,7 @@ input,textarea{font:inherit;color:inherit}
 .bilah{position:sticky;top:0;z-index:20;margin:calc(var(--atas)*-1) calc(var(--kanan)*-1) 0 calc(var(--kiri)*-1);padding:var(--atas) var(--kanan) 0 var(--kiri);background:var(--kertas);box-shadow:0 1px 0 var(--garis)}
 .bilah>div{width:calc(var(--u)*var(--n));margin:auto;height:calc(var(--u)*1.5);display:flex;align-items:center;gap:12px;padding:0 12px 0 4px}
 .bilah .x{width:44px;height:44px;display:grid;place-items:center;flex:none}
-.bilah .x svg{width:22px;stroke:var(--teks);stroke-width:2.6;stroke-linecap:round}
+.bilah .x svg{width:22px;stroke:var(--teks);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.bilah .x:last-child{margin-right:-8px}
 .refil{flex:1;height:14px;border-radius:3px 7px 7px 3px;position:relative;background:color-mix(in srgb,var(--teks) 9%,var(--kertas))}
 .refil::after{content:'';position:absolute;right:-9px;top:4px;width:9px;height:6px;background:var(--redup);clip-path:polygon(0 0,60% 20%,100% 50%,60% 80%,0 100%)}
 .refil i{position:absolute;inset:3px auto 3px 3px;border-radius:2px;background:var(--tin);transition:width .3s}
@@ -162,6 +162,8 @@ input,textarea{font:inherit;color:inherit}
 .kal .tk{display:inline-flex;flex-direction:column;align-items:center;padding:0 2px}
 .kal .tk small{font:500 14px/18px var(--kai);color:var(--redup)}
 .kal .tk.nyala small{color:var(--teks)}
+.kal .rp{display:inline-flex;align-items:flex-end}
+.kal .srt{margin:0 -2px;padding:0 2px;background:linear-gradient(var(--stabilo),var(--stabilo)) 0 100%/100% 80% no-repeat}
 .kal button.tk:hover,.kal .tk.nyala{background:linear-gradient(var(--stabilo),var(--stabilo)) 0 100%/100% 62% no-repeat}
 
 /* kaki tetap untuk tombol utama saat latihan */

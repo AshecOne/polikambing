@@ -166,6 +166,20 @@ export async function siapkan(base) {
     }
     throw new Error('kenalan kata tidak pernah selesai')
   }
+  const suara = l => (suara[l] ??= ambil('suara-' + l))
+  /** Aturan, satu hal per halaman: semua langkah, contoh, dan tabelnya tampil tepat sekali, halaman terakhir berisi kalimat yang keliru dan yang tepat, dan tiap halaman pas di layar. Mengembalikan jumlah halamannya. */
+  async function regel(o, u) {
+    const r = u.rule, k = r.kasus, langkah = [], contoh = []; let tabel = 0
+    for (let n = 1; n < 20; n++) {
+      await o.ada('.rg'); await o.tenang(); await o.pas(`aturan halaman ${n}`)
+      const x = await o.p.evaluate(() => { const T = s => [...document.querySelectorAll(s)].map(e => e.textContent.trim()); return { judul: T('.rg h1')[0], teks: T('.rg-teks > p:not(.rg-lagi)'), dengar: !!document.querySelector('.benar .say'), contoh: T('.rg-kal:not(.salah,.benar) > p'), sel: T('.rg-tabel th,.rg-tabel td'), sempit: [...document.querySelectorAll('.rg-tabel')].some(e => e.scrollWidth > e.clientWidth + 1), salah: T('.salah s')[0], benar: T('.benar > p')[0], mau: T('.rg-mau')[0], cacah: T('.mjd em')[0], tombol: T('.kn-kaki .btn').at(-1), baris: Math.max(...[...document.querySelectorAll('.kn-kaki .btn')].map(e => e.offsetHeight)) } })
+      harus(x.cacah.startsWith(`${n} dari `), `${o.nama} aturan: halaman ${n} tertulis "${x.cacah}"`); harus(x.baris <= 58, `${o.nama} aturan halaman ${n}: tombol kakinya ${x.baris}px`); harus(!x.sempit, `${o.nama} aturan halaman ${n}: tabelnya melebar`); if (n === 1) harus(x.judul === r.title, `${o.nama} aturan: judulnya "${x.judul}"`)
+      if (x.tombol !== 'Paham') { langkah.push(...x.teks); contoh.push(...x.contoh); if (x.sel.length) { tabel++; harus(x.sel.join('|') === [r.table.head, ...r.table.rows].flat().join('|'), `${o.nama} aturan: isi tabelnya berbeda`) } await o.ketuk('.kn-kaki .btn', -1); continue }
+      harus(x.cacah === `${n} dari ${n}`, `${o.nama} aturan: halaman terakhir tertulis "${x.cacah}"`); harus(langkah.join('|') === r.say.join('|'), `${o.nama} aturan: langkahnya ${langkah.length} dari ${r.say.length}`); harus([...contoh].sort().join('|') === r.show.map(x => x.de).sort().join('|'), `${o.nama} aturan: contohnya ${contoh.length} dari ${r.show.length}`); harus(tabel === +!!r.table, `${o.nama} aturan: tabelnya tampil ${tabel} kali`)
+      harus(k ? x.salah === k.salah && x.benar === k.benar && x.mau.endsWith(k.id) && x.teks[0] === k.kenapa : x.teks[0] === r.trap, `${o.nama} aturan: isi halaman "Hati-hati" keliru`); if (k && (await suara(u.level))[u.id]?.[k.benar]) harus(x.dengar, `${o.nama} aturan: kalimat yang tepat punya rekaman tetapi tidak ada tombolnya`); await o.ketuk('.kn-kaki .btn', -1); return n
+    }
+    throw new Error('aturan tidak pernah sampai di halaman terakhir')
+  }
   /** Obrolan sampai selesai. Lawan bicara menunggu balasan pemain selesai diucapkan, jadi tombolnya ditunggu aktif. */
   async function ngobrol(o, u, dari = 0) {
     const T = u.gespraech.turns
@@ -196,5 +210,5 @@ export async function siapkan(base) {
     throw new Error('tes tidak pernah selesai')
   }
   const tutup = async () => { await b.close(); if (b3) await (await b3).close() }
-  return { b, pack, units, bad, hitung, lapor, harus, buka, bagian, soal, ronde, kenal, ngobrol, butir, tesLompat, akar, ambil, tutup }
+  return { b, pack, units, bad, hitung, lapor, harus, buka, bagian, soal, ronde, kenal, regel, ngobrol, butir, tesLompat, akar, ambil, tutup }
 }

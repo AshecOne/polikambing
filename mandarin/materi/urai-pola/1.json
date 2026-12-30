@@ -1,0 +1,387 @@
+{
+ "1-36": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "他", "nama": "Subjek", "guna": "siapa atau apa yang dibicarakan: \"dia\""},
+   {"zh": "是", "nama": "是", "guna": "penyambungnya, seperti \"adalah\""},
+   {"zh": "我的老师", "nama": "Kata benda", "guna": "siapa dia itu: \"guru saya\""}
+  ],
+  "catat": ["", "Subjeknya boleh benda: 这 \"ini\". Sesudah 是 tetap kata benda: 他的书 \"bukunya\"."],
+  "sorot": [["是"], ["是"]],
+  "kasus": {
+   "salah": "房间是干净。",
+   "benar": "房间很干净。",
+   "arti": "Kamar itu bersih.",
+   "tanda": ["是", "很"],
+   "kenapa": "干净 \"bersih\" itu kata sifat, bukan kata benda. Di depan kata sifat, 是 tidak dipakai; yang menyambung adalah 很."
+  }
+ },
+ "1-09": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "房间", "nama": "Subjek", "guna": "yang diberi sifat: \"kamar\""},
+   {"zh": "很", "nama": "很", "guna": "penyambungnya, tidak perlu diterjemahkan"},
+   {"zh": "干净", "nama": "Kata sifat", "guna": "sifatnya: \"bersih\""}
+  ],
+  "catat": ["", "Polanya sama walau subjeknya panjang: 那个本子 \"buku tulis itu\" tetap satu subjek.", "太 menggantikan 很 untuk \"terlalu\" atau \"sekali\", dan 了 menutup kalimatnya.", "真 menggantikan 很 untuk berseru dengan sungguh-sungguh: \"benar-benar enak\"."],
+  "sorot": [["很"], ["很"], ["太", "了"], ["真"]],
+  "kasus": {
+   "salah": "今天是热。",
+   "benar": "今天很热。",
+   "arti": "Hari ini panas.",
+   "tanda": ["是", "很"],
+   "kenapa": "Sebelum kata sifat pakai 很, bukan 是. 很 di sini hanya menyambung dan sering tidak berarti \"sangat\". Kalau maksudnya memang \"sangat\", pakai 非常."
+  }
+ },
+ "1-14": {
+  "contoh": 1,
+  "bagian": [
+   {"zh": "我", "nama": "Subjek", "guna": "yang tidak melakukannya: \"saya\""},
+   {"zh": "没", "nama": "没", "guna": "menyangkal kejadian yang sudah lewat: \"tidak\""},
+   {"zh": "买", "nama": "Kata kerja", "guna": "kegiatannya: \"membeli\""},
+   {"zh": "面包", "nama": "Objek", "guna": "yang dibeli: \"roti\""}
+  ],
+  "catat": ["Ini keadaan sekarang, jadi pakai 不. Sesudahnya kata sifat, 热 \"panas\", dan tidak ada objek.", ""],
+  "sorot": [["不"], ["没"]],
+  "kasus": {
+   "salah": "我不有面包。",
+   "benar": "我没有面包。",
+   "arti": "Saya tidak punya roti.",
+   "tanda": ["不", "没"],
+   "kenapa": "\"Tidak\" tidak selalu 不. Khusus 有 \"punya\", penyangkalnya 没, jadi \"tidak punya\" adalah 没有."
+  }
+ },
+ "1-37": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "我", "nama": "Subjek", "guna": "yang memiliki: \"saya\""},
+   {"zh": "有", "nama": "有", "guna": "menyatakan milik: \"punya\""},
+   {"zh": "很多书", "nama": "Objek", "guna": "yang dimiliki: \"banyak buku\""}
+  ],
+  "catat": ["", "没 di depan 有 membuatnya jadi sangkalan: 没有 \"tidak punya\"."],
+  "sorot": [["有"], ["没有"]],
+  "kasus": {
+   "salah": "他不有哥哥。",
+   "benar": "他没有哥哥。",
+   "arti": "Dia tidak punya kakak laki-laki.",
+   "tanda": ["不", "没"],
+   "kenapa": "有 selalu disangkal dengan 没, tidak pernah dengan 不. Ini berlaku untuk \"tidak punya\" dan juga \"tidak ada\"."
+  }
+ },
+ "1-20": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "你", "nama": "Pemilik", "guna": "yang punya: \"kamu\""},
+   {"zh": "的", "nama": "的", "guna": "menyambungkan pemilik dengan bendanya"},
+   {"zh": "衣服", "nama": "Kata benda", "guna": "benda miliknya: \"baju\""},
+   {"zh": "很好看", "nama": "Keterangan", "guna": "bagaimana bajunya: \"bagus\""}
+  ],
+  "catat": ["", "新 \"baru\" hanya satu suku kata, jadi biasanya menempel langsung pada 书包 \"tas sekolah\", tanpa 的.", "中文 \"bahasa Mandarin\" menunjukkan jenis bukunya, jadi langsung menempel pada 书 \"buku\", tanpa 的."],
+  "sorot": [["的"], ["新书包"], ["中文书"]],
+  "kasus": {
+   "salah": "衣服你很好看。",
+   "benar": "你的衣服很好看。",
+   "arti": "Bajumu bagus.",
+   "tanda": ["衣服你", "你的衣服"],
+   "kenapa": "Urutannya terbalik dari bahasa Indonesia. Pemiliknya dulu, lalu 的, baru bendanya."
+  }
+ },
+ "1-45": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "他", "nama": "Subjek", "guna": "yang ditanyakan: \"dia\""},
+   {"zh": "是", "nama": "Kata kerja", "guna": "penyambungnya, seperti \"adalah\""},
+   {"zh": "老师", "nama": "Objek", "guna": "siapa dia itu: \"guru\""},
+   {"zh": "吗", "nama": "吗", "guna": "mengubah kalimatnya jadi pertanyaan: \"apakah\""}
+  ],
+  "catat": ["", "好吃 \"enak\" itu kata sifat, jadi tidak memakai 是. Waktu bertanya, 很 juga tidak perlu.", "现在 \"sekarang\" masuk sesudah 那儿 \"di sana\". 吗 tetap paling akhir."],
+  "sorot": [["吗"], ["吗"], ["吗"]],
+  "kasus": {
+   "salah": "吗他是老师？",
+   "benar": "他是老师吗？",
+   "arti": "Apakah dia guru?",
+   "tanda": ["", ""],
+   "kenapa": "\"Apakah\" ada di awal kalimat, tetapi 吗 selalu di akhir. Urutan kata yang lain tidak berubah."
+  }
+ },
+ "1-46": {
+  "contoh": 2,
+  "bagian": [
+   {"zh": "你们班", "nama": "Subjek", "guna": "yang ditanyakan: \"kelas kalian\""},
+   {"zh": "有", "nama": "Kata kerja", "guna": "\"punya\" atau \"ada\""},
+   {"zh": "多少", "nama": "Kata tanya", "guna": "\"berapa\", di tempat angka jawabannya"},
+   {"zh": "个", "nama": "Kata bantu bilangan", "guna": "penghitungnya, dipakai sebelum benda"},
+   {"zh": "学生", "nama": "Kata benda", "guna": "yang dihitung: \"murid\""}
+  ],
+  "catat": ["Tidak ada kata kerja. 多大 \"berapa umurnya\" langsung sesudah subjek, di tempat jawabannya nanti.", "Kalimat ini dimulai dengan tempat: 车上 \"di dalam mobil\". 多少 tetap di tempat angkanya.", ""],
+  "sorot": [["多大"], ["多少"], ["多少"]],
+  "kasus": {
+   "salah": "什么你买？",
+   "benar": "你买什么？",
+   "arti": "Apa yang kamu beli?",
+   "tanda": ["", ""],
+   "kenapa": "Dalam bahasa Indonesia \"apa\" boleh di depan. Dalam bahasa Mandarin 什么 \"apa\" tetap di belakang 买 \"membeli\", di tempat jawabannya, dan tanpa 吗."
+  }
+ },
+ "25-22": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "我是中国人", "nama": "Kalimat pembuka", "guna": "keterangan tentang diri sendiri: \"aku orang Tiongkok\""},
+   {"zh": "你", "nama": "Orang", "guna": "yang ditanya balik: \"kamu\""},
+   {"zh": "呢", "nama": "呢", "guna": "menanyakan hal yang sama: \"kalau ...?\""}
+  ],
+  "catat": ["", "Isi pertanyaannya ikut kalimat di depannya. Di sini 你呢 menanyakan ke mana kamu pergi.", "Yang ditanyakan benda: 笔 \"pulpen\". Di sini 笔呢 berarti \"pulpennya di mana?\"."],
+  "sorot": [["呢"], ["呢"], ["呢"]],
+  "kasus": {
+   "salah": "我是中国人，你吗？",
+   "benar": "我是中国人，你呢？",
+   "arti": "Aku orang Tiongkok, kalau kamu?",
+   "tanda": ["吗", "呢"],
+   "kenapa": "Untuk bertanya balik pakai 呢. Sebelum 吗 harus ada pernyataan yang lengkap: 你是中国人吗？ \"apakah kamu orang Tiongkok?\""
+  }
+ },
+ "1-08": {
+  "contoh": 1,
+  "bagian": [
+   {"zh": "我", "nama": "Subjek", "guna": "yang membeli: \"saya\""},
+   {"zh": "买", "nama": "Kata kerja", "guna": "kegiatannya: \"membeli\""},
+   {"zh": "一", "nama": "Angka", "guna": "jumlahnya: \"satu\""},
+   {"zh": "个", "nama": "个", "guna": "penghitungnya, wajib ada, mirip \"buah\" pada \"sebuah\""},
+   {"zh": "面包", "nama": "Kata benda", "guna": "yang dihitung: \"roti\""}
+  ],
+  "catat": ["\"Dua\" di depan 个 adalah 两, bukan 二. 本 di sini bagian dari kata 本子 \"buku tulis\", bukan penghitung.", ""],
+  "sorot": [["个"], ["个"]],
+  "kasus": {
+   "salah": "我买两书。",
+   "benar": "我买两本书。",
+   "arti": "Saya membeli dua buku.",
+   "tanda": ["", "本"],
+   "kenapa": "Bahasa Indonesia boleh berkata \"dua buku\". Dalam bahasa Mandarin, kata bantu bilangan tidak boleh dilewatkan. Pasangan untuk buku adalah 本."
+  }
+ },
+ "25-21": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "我", "nama": "Subjek", "guna": "yang bangun: \"aku\""},
+   {"zh": "早上七点", "nama": "Waktu", "guna": "kapan: 早上 \"pagi\" dulu, baru 七点 \"pukul tujuh\""},
+   {"zh": "起床", "nama": "Kata kerja", "guna": "kegiatannya: \"bangun tidur\""}
+  ],
+  "catat": ["", "Waktunya 明天 \"besok\". Kegiatannya baru menyusul: 坐飞机 \"naik pesawat\", lalu 去北京 \"pergi ke Beijing\".", "昨天 \"kemarin\" ada di awal kalimat, sebelum subjek. Ini juga benar, karena tetap sebelum kata kerja."],
+  "sorot": [["早上七点"], ["明天"], ["昨天"]],
+  "kasus": {
+   "salah": "我去明天。",
+   "benar": "我明天去。",
+   "arti": "Aku pergi besok.",
+   "tanda": ["", ""],
+   "kenapa": "Kata waktu untuk \"kapan\" tidak boleh sesudah kata kerja. Tempatnya sesudah subjek, atau di awal kalimat: 明天我去."
+  }
+ },
+ "1-16": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "哥哥", "nama": "Subjek", "guna": "yang belajar: \"kakak laki-laki\""},
+   {"zh": "在", "nama": "在", "guna": "penanda tempat, seperti \"di\""},
+   {"zh": "北京", "nama": "Tempat", "guna": "tempat kegiatannya: \"Beijing\""},
+   {"zh": "学", "nama": "Kata kerja", "guna": "kegiatannya: \"belajar\""},
+   {"zh": "中文", "nama": "Objek", "guna": "yang dipelajari: \"bahasa Mandarin\""}
+  ],
+  "catat": ["", "上 menempel di belakang bendanya: 在手机上 \"di ponsel\". Semuanya tetap sebelum kata kerja 看 \"menonton\"."],
+  "sorot": [["在"], ["在"]],
+  "kasus": {
+   "salah": "哥哥学中文在北京。",
+   "benar": "哥哥在北京学中文。",
+   "arti": "Kakak laki-laki belajar bahasa Mandarin di Beijing.",
+   "tanda": ["", ""],
+   "kenapa": "Dalam bahasa Indonesia \"di Beijing\" ada di belakang. Dalam bahasa Mandarin tempatnya dulu, 在北京, baru kata kerjanya."
+  }
+ },
+ "1-02": {
+  "contoh": 2,
+  "bagian": [
+   {"zh": "我", "nama": "Subjek", "guna": "yang punya keinginan: \"saya\""},
+   {"zh": "想", "nama": "想", "guna": "menyatakan keinginan dengan halus: \"ingin\""},
+   {"zh": "学", "nama": "Kata kerja", "guna": "yang ingin dilakukan: \"belajar\""},
+   {"zh": "中文", "nama": "Objek", "guna": "yang dipelajari: \"bahasa Mandarin\""}
+  ],
+  "catat": ["会 berarti \"bisa\" karena sudah belajar, misalnya bahasa. 不 ada di depannya: 不会 \"tidak bisa\".", "能 berarti \"bisa\" karena mampu atau sempat. Kata kerjanya 来 \"datang\", dan 吗 membuatnya jadi pertanyaan.", "", "要 \"mau\" atau \"akan\" lebih tegas daripada 想. Letaknya sama, di depan kata kerja 去 \"pergi\"."],
+  "sorot": [["会"], ["能"], ["想"], ["要"]],
+  "kasus": {
+   "salah": "这儿会吃饭吗？",
+   "benar": "这儿能吃饭吗？",
+   "arti": "Apakah di sini bisa makan?",
+   "tanda": ["会", "能"],
+   "kenapa": "\"Bisa\" terbagi dua. 会 karena sudah belajar, seperti berbahasa Mandarin. 能 karena mampu atau ada kesempatan. Makan di suatu tempat soal kesempatan, bukan keterampilan."
+  }
+ },
+ "25-05": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "他", "nama": "Subjek", "guna": "yang pergi: \"dia\""},
+   {"zh": "去", "nama": "去", "guna": "disebut lebih dulu: \"pergi ke\""},
+   {"zh": "超市", "nama": "Tempat", "guna": "tempat yang dituju: \"supermarket\""},
+   {"zh": "买", "nama": "Kata kerja", "guna": "untuk apa ke sana: \"membeli\""},
+   {"zh": "水果", "nama": "Objek", "guna": "yang dibeli: \"buah\""}
+  ],
+  "catat": ["", "每天 \"setiap hari\" ada di depan 去. Kegiatannya 学习 \"belajar\", tanpa objek.", "来 \"datang\" menggantikan 去. Tempatnya tidak disebut karena sudah jelas. 看 di sini berarti \"menjenguk\"."],
+  "sorot": [["去"], ["去"], ["来"]],
+  "kasus": {
+   "salah": "我去不看电影。",
+   "benar": "我不去看电影。",
+   "arti": "Aku tidak pergi menonton film.",
+   "tanda": ["", ""],
+   "kenapa": "不 ada di depan 去 atau 来, bukan di antara kedua kata kerja. Kata \"untuk\" juga tidak diselipkan di situ: 去看 sudah berarti \"pergi untuk menonton\"."
+  }
+ },
+ "25-23": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "我们走", "nama": "Kalimat", "guna": "kegiatannya: \"kita pergi\""},
+   {"zh": "吧", "nama": "吧", "guna": "mengubahnya jadi ajakan: \"ayo\""}
+  ],
+  "catat": ["", "Kalimatnya lebih panjang, dengan 一起 \"bersama-sama\", tetapi 吧 tetap paling akhir.", "Ini saran, bukan ajakan. 吧 membuatnya terdengar halus, dan \"kamu\" tidak perlu disebut."],
+  "sorot": [["吧"], ["吧"], ["吧"]],
+  "kasus": {
+   "salah": "吧我们走。",
+   "benar": "我们走吧。",
+   "arti": "Ayo kita pergi.",
+   "tanda": ["", ""],
+   "kenapa": "\"Ayo\" ada di awal, tetapi 吧 selalu paling belakang. Jangan tertukar dengan 吗, yang untuk bertanya: 我们走吗？ \"apakah kita pergi?\""
+  }
+ },
+ "1-13": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "他是学生", "nama": "Kalimat pembuka", "guna": "orang lain disebut dulu: \"dia pelajar\""},
+   {"zh": "我", "nama": "Subjek", "guna": "yang sekarang dibicarakan: \"saya\""},
+   {"zh": "也", "nama": "也", "guna": "\"juga\", tepat sesudah subjek"},
+   {"zh": "是", "nama": "Kata kerja", "guna": "penyambungnya, seperti \"adalah\""},
+   {"zh": "学生", "nama": "Objek", "guna": "siapa saya itu: \"pelajar\""}
+  ],
+  "catat": ["", "都 \"semua\" letaknya sama, sesudah subjek. Di belakangnya boleh kata sifat: 很认真 \"sungguh-sungguh\"."],
+  "sorot": [["也"], ["都"]],
+  "kasus": {
+   "salah": "我喜欢也。",
+   "benar": "我也喜欢。",
+   "arti": "Saya suka juga.",
+   "tanda": ["", ""],
+   "kenapa": "\"Juga\" boleh di akhir kalimat, tetapi 也 tidak pernah. Tempatnya sesudah subjek dan sebelum kata kerja."
+  }
+ },
+ "25-24": {
+  "contoh": 1,
+  "bagian": [
+   {"zh": "这件大衣", "nama": "Subjek", "guna": "yang dinilai: \"mantel ini\""},
+   {"zh": "有点儿", "nama": "有点儿", "guna": "\"agak\", untuk hal yang kurang disukai"},
+   {"zh": "贵", "nama": "Kata sifat", "guna": "sifatnya: \"mahal\""}
+  ],
+  "catat": ["Di sini tertulis 有一点儿. Artinya sama dengan 有点儿, jadi boleh pakai yang mana saja.", "", "Yang dinilai cara berjalannya: 走得. 有点儿 tetap tepat di depan kata sifatnya, 快 \"cepat\"."],
+  "sorot": [["有一点儿"], ["有点儿"], ["有点儿"]],
+  "kasus": {
+   "salah": "这件大衣一点儿贵。",
+   "benar": "这件大衣有点儿贵。",
+   "arti": "Mantel ini agak mahal.",
+   "tanda": ["一点儿", "有点儿"],
+   "kenapa": "Di depan kata sifat, \"agak\" adalah 有点儿, bukan 一点儿. Pakai untuk hal yang kurang disukai. Untuk memuji pakai 很 atau 非常."
+  }
+ },
+ "1-48": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "这本书", "nama": "Subjek", "guna": "yang ditanyakan: \"buku ini\""},
+   {"zh": "贵", "nama": "Kata sifat", "guna": "sifat yang ditanyakan: \"mahal\""},
+   {"zh": "不", "nama": "不", "guna": "\"tidak\", diapit dua kata yang sama"},
+   {"zh": "贵", "nama": "Kata sifat", "guna": "kata yang sama diulang: \"mahal\""}
+  ],
+  "catat": ["", "Kata sifatnya dua suku kata: 好看 \"bagus\". Kata itu diulang utuh, dengan 不 di tengah."],
+  "sorot": [["贵不贵"], ["好看不好看"]],
+  "kasus": {
+   "salah": "这本书贵不贵吗？",
+   "benar": "这本书贵不贵？",
+   "arti": "Buku ini mahal tidak?",
+   "tanda": ["吗", ""],
+   "kenapa": "贵不贵 sudah pertanyaan, jadi tidak perlu 吗. Pilih salah satu: 贵不贵 atau 贵吗."
+  }
+ },
+ "1-47": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "你", "nama": "Subjek", "guna": "yang ditanya: \"kamu\""},
+   {"zh": "喝茶", "nama": "Pilihan A", "guna": "pilihan pertama: \"minum teh\""},
+   {"zh": "还是", "nama": "还是", "guna": "\"atau\", khusus untuk bertanya"},
+   {"zh": "喝水", "nama": "Pilihan B", "guna": "pilihan kedua: \"minum air\""}
+  ],
+  "catat": ["", "Pilihannya kata benda: 老师 \"guru\" dan 医生 \"dokter\". 是 \"adalah\" cukup sekali, sebelum pilihan pertama."],
+  "sorot": [["还是"], ["还是"]],
+  "kasus": {
+   "salah": "我每天早上喝茶还是喝水。",
+   "benar": "我每天早上喝茶或者喝水。",
+   "arti": "Setiap pagi saya minum teh atau air.",
+   "tanda": ["还是", "或者"],
+   "kenapa": "Ini kalimat berita, jadi \"atau\" adalah 或者. 还是 yang berarti \"atau\" hanya untuk bertanya: kamu meminta orang lain memilih."
+  }
+ },
+ "1-42": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "外边", "nama": "Subjek", "guna": "tempat yang dibicarakan: \"di luar\""},
+   {"zh": "正在", "nama": "正在", "guna": "\"sedang\", tepat pada saat ini"},
+   {"zh": "下雨", "nama": "Kata kerja", "guna": "yang sedang terjadi: \"hujan\""}
+  ],
+  "catat": ["", "在 saja juga berarti \"sedang\", asal langsung diikuti kata kerja. Di sini 睡觉 \"tidur\"."],
+  "sorot": [["正在"], ["在"]],
+  "kasus": null
+ },
+ "1-21": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "他", "nama": "Subjek", "guna": "yang membeli: \"dia\""},
+   {"zh": "买", "nama": "Kata kerja", "guna": "tindakannya: \"membeli\""},
+   {"zh": "了", "nama": "了", "guna": "tanda bahwa tindakannya sudah selesai"},
+   {"zh": "两个", "nama": "Angka", "guna": "jumlahnya: \"dua\", dengan kata bantu bilangan 个"},
+   {"zh": "面包", "nama": "Objek", "guna": "yang dibeli: \"roti\""}
+  ],
+  "catat": ["", "Ini sangkalannya: 没 di depan kata kerja, dan 了 hilang.", "Kata kerjanya 写 \"menulis\". 了 tetap tepat di belakangnya, sebelum angka."],
+  "sorot": [["了"], ["没"], ["了"]],
+  "kasus": {
+   "salah": "昨天是了星期一。",
+   "benar": "昨天是星期一。",
+   "arti": "Kemarin hari Senin.",
+   "tanda": ["了", ""],
+   "kenapa": "了 menandai tindakan yang selesai, bukan waktu lampau. 是 \"adalah\" bukan tindakan, jadi tanpa 了 walau tentang kemarin. Kalimat tentang besok pun bisa memakai 了."
+  }
+ },
+ "25-01": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "她病", "nama": "Kalimat", "guna": "yang terjadi: \"dia sakit\""},
+   {"zh": "了", "nama": "了", "guna": "keadaannya baru: tadinya tidak sakit"}
+  ],
+  "catat": ["", "Keadaannya kata sifat: 小 \"kecil\". Tadinya hujannya lebih deras.", "Ada 不 \"tidak\" sebelum 来 \"datang\", jadi artinya \"tidak jadi datang\". Tadinya guru akan datang."],
+  "sorot": [["了"], ["了"], ["不", "了"]],
+  "kasus": {
+   "salah": "现在了八点。",
+   "benar": "现在八点了。",
+   "arti": "Sekarang sudah jam delapan.",
+   "tanda": ["", ""],
+   "kenapa": "了 tidak menempel pada 现在 \"sekarang\". Taruh 了 paling akhir, juga sesudah angka."
+  }
+ },
+ "1-18": {
+  "contoh": 0,
+  "bagian": [
+   {"zh": "哥哥", "nama": "A", "guna": "yang lebih tinggi: \"kakak laki-laki\""},
+   {"zh": "比", "nama": "比", "guna": "tanda perbandingan, seperti \"daripada\""},
+   {"zh": "弟弟", "nama": "B", "guna": "pembandingnya: \"adik laki-laki\""},
+   {"zh": "高", "nama": "Kata sifat", "guna": "yang dibandingkan: \"tinggi\""}
+  ],
+  "catat": ["", "Cukup 那个 \"yang itu\". Kata 手机 \"ponsel\" tidak perlu diulang."],
+  "sorot": [["比"], ["比"]],
+  "kasus": {
+   "salah": "哥哥比弟弟很高。",
+   "benar": "哥哥比弟弟高。",
+   "arti": "Kakak laki-laki lebih tinggi daripada adik laki-laki.",
+   "tanda": ["很", ""],
+   "kenapa": "Dalam kalimat 比, jangan pakai 很 di depan kata sifat. Urutannya juga tetap: 比 dan pembandingnya dulu, baru kata sifatnya."
+  }
+ }
+}

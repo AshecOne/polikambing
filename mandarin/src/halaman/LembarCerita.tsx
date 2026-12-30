@@ -84,6 +84,6 @@ function Lembar({ cerita, keluar, lanjut }: PropsCerita) {
     <div class="pita"><div aria-live="polite">{pil && kalimat ? <><div class="br"><p class="g"><span class="han" lang="zh-CN">{kalimat.t[pil.t].h}</span> <span class="py">{kalimat.t[pil.t].p}</span> · {pil.a}</p></div>
       <div class="br"><Dengar kalimat={kalimat} label="Dengarkan kalimat ini" /><p>{kalimat.a}</p></div></>
       : kalimat ? <p>{kalimat.a}</p> : <p class="kecil">Ketuk kata mana pun untuk melihat arti dan terjemahan kalimatnya.</p>}</div>
-      <button class="tbl penuh" style={{ marginTop: 8 }} disabled={!soal.length || paham === null} onClick={() => { henti(); scrollTo(0, 0); setU(0); }}>{paham?.length ? 'Jawab soal isi bacaan' : 'Uji pemahaman'}, {soal.length} soal</button></div>
+      <button class="tbl penuh" style={{ marginTop: 8 }} disabled={!soal.length || paham === null} onClick={() => { henti(); scrollTo(0, 0); setU(0); }}>Jawab soal</button></div>
   </main></>;
 }

@@ -45,6 +45,15 @@ export function useFlip<T extends HTMLElement>(dep: unknown, dari?: { current: L
   return ref
 }
 
+/** Panah kiri dan kanan di papan ketik membalik halaman; null = sedang tidak bisa. Enter sudah dipegang tombol emasnya. */
+export function usePanah(maju: (() => void) | null, mundur: (() => void) | null) {
+  const r = useRef({ maju, mundur }); r.current = { maju, mundur }
+  useEffect(() => {
+    const f = (e: KeyboardEvent) => { if (e.altKey || e.ctrlKey || e.metaKey || e.repeat || document.querySelector('dialog[open]')) return; if (e.key === 'ArrowRight') r.current.maju?.(); if (e.key === 'ArrowLeft') r.current.mundur?.() }
+    addEventListener('keydown', f); return () => removeEventListener('keydown', f)
+  }, [])
+}
+
 /** Tombol dengar + lambat. Memberi tahu jika perangkat tidak punya suara Jerman. `otomatis` = diucapkan sendiri sekian milidetik setelah tampil. */
 export function Say({ de, unit, big, otomatis }: { de: string; unit?: string; big?: boolean; otomatis?: number }) {
   const s = useSave(), [st, set] = useState<Said | 'on' | null>(null)

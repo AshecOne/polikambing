@@ -31,7 +31,7 @@ export function Ulang() {
               <ul class="ulg-kata" aria-label="Kata yang ditanyakan">{tempo.slice(0, sekali).map(k => <li key={k} lang="de">{k.slice(k.indexOf('/') + 1)}</li>)}{n > sekali && <li class="sisa">dan {n - sekali} lagi</li>}</ul>
               <button class="btn" onClick={() => go('perbaiki')}>{lanjut ? 'Lanjutkan ulangan tadi' : `Ulang ${sekali} kata`}</button></>}
       </section>
-      {!!semua.length && <section class="kartu"><h2>Kapan ditanya lagi</h2><p class="hal-ket">{semua.length} kata sudah kamu kenal. Makin sering tepat, makin jarang ditanya.</p>
+      {!!semua.length && <section class="kartu"><h2>Jadwal ulangan</h2><p class="hal-ket">{semua.length} kata sudah kamu kenal. Makin sering tepat, makin jarang ditanya.</p>
         <ol class="jdw">{jadwal.map((x, d) => <li key={d} class={x ? (d ? '' : 'kini') : 'nol'} style={`--t:${x / puncak}`} aria-label={`${hari(d)}: ${x} kata`}><b aria-hidden="true">{x}</b><i aria-hidden="true" /><small aria-hidden="true">{hari(d)}</small></li>)}</ol></section>}
     </div>
   </main>

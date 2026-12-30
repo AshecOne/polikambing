@@ -23,11 +23,11 @@ import { Awal, useRuang } from './Awal'
 export const slotsOf = (u: Brief, s: Save): Slot[] => u.words.map(w => { const b = s.bricks[`${u.id}/${w.de}`]; return { k: w.k, b: b?.b ?? 0, due: !!b && b.due <= Date.now(), label: `${full(w)}, ${w.id}, ${kuatOf(b)}` } })
 
 /** Satu hal yang sebaiknya dikerjakan sekarang di sebuah gedung: alamatnya dan tulisan tombolnya. */
-export function tujuanOf(s: Save, u: Brief): { ke: string; label: string } {
+export function tujuanOf(s: Save, u: Brief): { ke: string; label: string; langkah?: string } {
   const t = berikutnya(s, u)
   if (t.j === 'tes') return { ke: `${u.id}-tes`, label: 'Tes gedung ini' }
   if (t.j === 'beres') return { ke: u.id, label: 'Lihat isinya' }
-  const ke = `${u.id}-${t.id}`; return { ke, label: kemajuan(s, u).n || terpotong(ke) ? `Lanjut: ${t.name}` : 'Mulai' }
+  const ke = `${u.id}-${t.id}`; return kemajuan(s, u).n || terpotong(ke) ? { ke, label: `Lanjut: ${t.name}`, langkah: t.name } : { ke, label: 'Mulai' }
 }
 /** Beranda. Yang belum menjawab "sudah pernah belajar?" ditanya dulu, lewat alamat mana pun ia masuk. tes = gedung tesnya yang dipilih. */
 export function Stadt({ level, tes }: { level?: Level; tes?: boolean }) {
@@ -40,7 +40,8 @@ function pertama(lv: Level): number {
   const s = get(), a = s.last && /-[1-8]$/.test(s.last) && s.last.startsWith(lv) && !lolos(s, s.last) ? s.last : gedungKini(s, lv)
   return a ? nomorOf(a) - 1 : jalanTerbuka(s, lv) ? GEDUNG : 0
 }
-type Aksi = [string, () => void]
+/** Tulisan tombolnya, yang dikerjakannya, dan nama lengkapnya untuk pembaca layar bila tulisannya dipendekkan. */
+type Aksi = [string, () => void, string?]
 
 function Jalan({ lv, tes }: { lv: Level; tes?: boolean }) {
   const s = useSave(), [ix, err, ulangi] = useLoad(loadIndex, 0), [akar, ruang] = useRuang('.lvl', '.now')
@@ -59,19 +60,19 @@ function Jalan({ lv, tes }: { lv: Level; tes?: boolean }) {
   const id = i < GEDUNG ? idOf(lv, i + 1) : null, u = ix?.find(x => x.id === id), sudah = !!id && lolos(s, id), boleh = id ? gedungTerbuka(s, id) : terbuka
   /** Isi panel menurut keadaan gedungnya: keterangan, satu tombol emas, dan satu pilihan lain. */
   const isi = (): { ket: ComponentChildren; utama: Aksi; kedua?: Aksi } => {
-    if (!boleh && !terbuka) { const x = syaratLevel(lv, s.buka); return { ket: <p><b>{x.judul}.</b> {x.teks}</p>, utama: [x.tes, () => go(x.ke)], kedua: [x.kembali, () => go(s.buka)] } }
+    if (!boleh && !terbuka) { const x = syaratLevel(lv, s.buka); return { ket: <p><b>{x.judul}.</b> {x.teks}</p>, utama: [x.tes, () => go(x.ke)], kedua: ['Kembali', () => go(s.buka), x.kembali] } }
     if (!id) {
-      const sela = !!ambil(`tes-${lv}`), balik: Aksi | undefined = kini ? [`Kembali ke gedung ${nomorOf(kini)}`, keGedung(kini)] : undefined, bagian = 'Contoh ujian: membaca, mendengar, tata bahasa, menulis, dan berbicara.'
+      const sela = !!ambil(`tes-${lv}`), balik: Aksi | undefined = kini ? ['Kembali', keGedung(kini), `Kembali ke gedung ${nomorOf(kini)}`] : undefined, bagian = 'Contoh ujian: membaca, mendengar, tata bahasa, menulis, dan berbicara.'
       if (sela) return { ket: <p>Tesnya belum selesai. Jawaban dan sisa waktumu masih tersimpan.</p>, utama: ['Lanjutkan tes', () => go(`tes-${lv}`)], kedua: balik }
       if (lulus) return { ket: <><p>{bagian}</p><p class="ttd"><Centang />Lulus dengan nilai {Math.round(nilai! * 100)} dari 100</p></>, utama: naik ? [`Lanjut ke ${naik.toUpperCase()}`, () => go(naik)] : ['Ulang kata', () => go('ulang')], kedua: ['Ulangi tes', () => go(`tes-${lv}`)] }
       return { ket: <p>{bagian} Lulus mulai dari nilai 60{naik && lv === s.buka ? `, dan ${naik.toUpperCase()} langsung terbuka` : ''}.{nilai !== undefined && ` Nilai terbaikmu ${Math.round(nilai * 100)}.`}</p>, utama: ['Buka tesnya', () => go(`tes-${lv}`)], kedua: balik }
     }
     const lihat = () => go(id)
-    if (!boleh) { const k = ix?.find(x => x.id === kini); return { ket: <p><b>Masih terkunci.</b> Selesaikan {k ? <b>{k.idn}</b> : 'gedung sebelumnya'} dulu, atau buktikan kamu sudah bisa.</p>, utama: ['Tes untuk lompat ke sini', () => go(`lompat-${id}`)], kedua: kini ? [`Kembali ke gedung ${nomorOf(kini)}`, keGedung(kini)] : undefined } }
+    if (!boleh) { const k = ix?.find(x => x.id === kini); return { ket: <p><b>Masih terkunci.</b> Selesaikan {k ? <b>{k.idn}</b> : 'gedung sebelumnya'} dulu, atau buktikan kamu sudah bisa.</p>, utama: ['Ambil tesnya', () => go(`lompat-${id}`), 'Ambil tes untuk lompat ke sini'], kedua: kini ? ['Kembali', keGedung(kini), `Kembali ke gedung ${nomorOf(kini)}`] : undefined } }
     if (sudah) return { ket: <><p>{u!.goal}</p><p class="ttd"><Centang />{s.lolos[id] === 1 ? 'Selesai, tes gedungnya lulus' : 'Dilewati, karena kamu lulus tesnya'}</p></>, kedua: ['Buka lagi', lihat],
       utama: kini ? ['Ke gedung berikutnya', keGedung(kini)] : naik ? [`Lanjut ke ${naik.toUpperCase()}`, () => go(naik)] : [`Tes level ${L}`, () => { sfx('tap'); geser(GEDUNG, true) }] }
     const { n, dari } = kemajuan(s, u!), t = tujuanOf(s, u!)
-    return { ket: <><p>{u!.goal}</p><div class="jl-maju"><span>{n < dari ? `${n} dari ${dari} langkah` : 'Semua langkah selesai, tinggal tesnya'}</span><i aria-hidden="true"><b style={`width:${(n / dari) * 100}%`} /></i></div></>, utama: [t.label, () => go(t.ke)], kedua: ['Lihat isinya', lihat] }
+    return { ket: <><p>{u!.goal}</p><div class="jl-maju"><span>{n < dari ? `${n} dari ${dari} langkah` : 'Semua langkah selesai, tinggal tesnya'}{t.langkah && <em>Berikutnya: {t.langkah}</em>}</span><i aria-hidden="true"><b style={`width:${(n / dari) * 100}%`} /></i></div></>, utama: t.langkah ? ['Lanjut', () => go(t.ke), t.label] : [t.label, () => go(t.ke)], kedua: ['Lihat isinya', lihat] }
   }
   const p = id && !u ? null : isi(), nama = gedung[i].nama, tunjuk = !!id && boleh && !sudah && !sudahTutor('belajar')
 
@@ -90,7 +91,7 @@ function Jalan({ lv, tes }: { lv: Level; tes?: boolean }) {
         {p ? <><h1 ref={judul} tabIndex={-1}>{u?.idn ?? `Tes level ${L}`}</h1>{u && <p class="jl-de" lang="de">{u.de}</p>}
           {id && !boleh && <p class="lbr">{u!.goal}</p>}{p.ket}
           {id && !boleh && <a class="quiet" href={'#' + id}>Lihat isinya</a>}
-          <div class="jl-aksi"><button class="btn" onClick={() => { tandaiTutor('belajar'); p.utama[1]() }}>{p.utama[0]}{tunjuk && <Tunjuk />}</button>{p.kedua && <button class="btn alt" onClick={p.kedua[1]}>{p.kedua[0]}</button>}</div></>
+          <div class="jl-aksi"><button class="btn" onClick={() => { tandaiTutor('belajar'); p.utama[1]() }} aria-label={p.utama[2]}>{p.utama[0]}{tunjuk && <Tunjuk />}</button>{p.kedua && <button class="btn alt" onClick={p.kedua[1]} aria-label={p.kedua[2]}>{p.kedua[0]}</button>}</div></>
           : err ? <Gagal ulang={ulangi} /> : <p class="sr">Memuat</p>}
       </div>
     </section>

@@ -48,7 +48,7 @@ export function Lompat({ bahan, tujuan }: { bahan: string[]; tujuan: string | nu
   if (!jalan) return <Meja {...meja} sub={tes ? nama(bahan[0]) : undefined}><div class="kn">
     <div class="kn-buka"><div class="kn-bicara"><Kambing lebar={104} /><div class="kartu"><h1>{tujuan && !gedungTerbuka(get(), tujuan) ? `${n} soal untuk membuka “${nama(tujuan)}”` : `${n} soal dari “${nama(sisa[0])}”`}</h1>
       <ul class="lp-aturan"><li>Lulus mulai {syarat(n)} jawaban tepat.</li>{sisa.length > 1 && <li>Soalnya dari {sisa.length} gedung sebelum itu. Yang sudah kamu kuasai tetap dihitung.</li>}<li>Belum tahu? Lewati saja, tidak perlu menebak.</li><li>Jawabannya dibahas di akhir.</li></ul></div></div></div>
-    <footer class="kn-kaki">{p && !!p.ok.length && <button class="btn alt" onClick={() => mulai(true)}>Dari awal</button>}<button class="btn" onClick={() => mulai(false)}>{p?.ok.length ? `Lanjutkan soal ${p.ok.length + 1}` : 'Mulai tes'}<Maju /></button></footer></div></Meja>
+    <footer class="kn-kaki">{p && !!p.ok.length && <button class="btn alt" onClick={() => mulai(true)}>Dari awal</button>}<button class="btn" onClick={() => mulai(false)}>{p?.ok.length ? 'Lanjutkan' : 'Mulai tes'}<Maju /></button></footer></div></Meja>
   if (!p || !butir) return <Meja {...meja}><div /></Meja>
 
   const no = p.ok.length, s = butir[no].s, ubah = (x: Posisi) => { simpan(id, x); setP(x); scrollTo(0, 0) }

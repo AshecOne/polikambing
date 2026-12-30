@@ -1,0 +1,82 @@
+{
+ "b1-1": {
+  "pasang": [[0], [1], [2], ["tabel"]],
+  "kasus": {
+   "salah": "Wenn ich du bin, ich werde gehen.",
+   "benar": "Wenn ich du wäre, würde ich gehen.",
+   "id": "Kalau aku jadi kamu, aku akan pergi.",
+   "tanda": ["bin, ich werde", "wäre, würde ich"],
+   "kenapa": "Bahasa Indonesia tidak mengubah kata kerjanya. Bahasa Jerman menandai pengandaian di situ: bin jadi wäre, werde jadi würde. Setelah koma, kata kerja datang duluan."
+  }
+ },
+ "b1-2": {
+  "pasang": [[0], ["tabel"], [1], [2]],
+  "kasus": {
+   "salah": "Letzten Sonntag gehe ich in den Park.",
+   "benar": "Letzten Sonntag ging ich in den Park.",
+   "id": "Hari Minggu lalu aku pergi ke taman.",
+   "tanda": ["gehe", "ging"],
+   "kenapa": "Bahasa Indonesia cukup menambah kata waktu, kata kerjanya tidak berubah. Dalam bahasa Jerman kata kerjanya ikut berubah: gehe jadi ging."
+  }
+ },
+ "b1-3": {
+  "pasang": [[0], ["tabel"], [1], [2]],
+  "kasus": {
+   "salah": "Ich arbeite für Geld verdienen.",
+   "benar": "Ich arbeite, um Geld zu verdienen.",
+   "id": "Aku bekerja untuk mencari uang.",
+   "tanda": ["für Geld verdienen", "um Geld zu verdienen"],
+   "kenapa": "\"Untuk\" bisa dipakai di depan benda dan di depan kata kerja. Dalam bahasa Jerman, für hanya di depan benda atau orang. Kalau tujuannya sebuah kegiatan, pakai um ... zu."
+  }
+ },
+ "b1-4": {
+  "pasang": [[0], [1], ["tabel"], [2]],
+  "kasus": {
+   "salah": "Obwohl es regnete, aber ich ging raus.",
+   "benar": "Obwohl es regnete, ging ich raus.",
+   "id": "Meskipun hujan, aku pergi ke luar.",
+   "tanda": ["aber ich ging", "ging ich"],
+   "kenapa": "Kita sering bilang \"Meskipun hujan, tetapi aku pergi\". Dalam bahasa Jerman satu kata sambung sudah cukup: aber dibuang, dan kata kerja langsung menyusul setelah koma."
+  }
+ },
+ "b1-5": {
+  "pasang": [[], [0], [1, "tabel"], [2]],
+  "kasus": {
+   "salah": "Ich warte für dich.",
+   "benar": "Ich warte auf dich.",
+   "id": "Aku menunggumu.",
+   "tanda": ["für", "auf"],
+   "kenapa": "\"Menunggu\" tidak butuh kata depan, dan bahasa Inggris memakai \"for\", jadi für sering terbawa. Pasangan tetapnya warten auf. Hafalkan sekaligus."
+  }
+ },
+ "b1-6": {
+  "pasang": [[0], ["tabel"], [1, 2], []],
+  "kasus": {
+   "salah": "Weil des Regens bleibe ich zu Hause.",
+   "benar": "Wegen des Regens bleibe ich zu Hause.",
+   "id": "Karena hujan, aku di rumah saja.",
+   "tanda": ["Weil", "Wegen"],
+   "kenapa": "\"Karena\" bisa diikuti benda atau kalimat. Dalam bahasa Jerman dipisah: wegen + benda, weil + kalimat (kata kerja di ujung). Jadi \"weil es regnet\" juga benar, tetapi \"weil der Regen\" tidak."
+  }
+ },
+ "b1-7": {
+  "pasang": [[1, "tabel"], [0], [], [2]],
+  "kasus": {
+   "salah": "Ich habe hier für zwei Jahre gewohnt.",
+   "benar": "Ich wohne seit zwei Jahren hier.",
+   "id": "Aku sudah tinggal di sini selama dua tahun.",
+   "tanda": ["habe hier für zwei Jahre gewohnt", "wohne seit zwei Jahren hier"],
+   "kenapa": "Kata \"sudah\" sering membuat kita memilih bentuk lampau. Padahal tinggalnya masih berlangsung, jadi bahasa Jerman memakai Präsens + seit."
+  }
+ },
+ "b1-8": {
+  "pasang": [[0], [1, "tabel"], [2], []],
+  "kasus": {
+   "salah": "Dieses Haus gebaut 1990.",
+   "benar": "Dieses Haus wurde 1990 gebaut.",
+   "id": "Rumah ini dibangun tahun 1990.",
+   "tanda": ["gebaut 1990", "wurde 1990 gebaut"],
+   "kenapa": "\"Dibangun\" itu satu kata, jadi werden sering tertinggal. Dalam bahasa Jerman Passiv selalu terdiri dari dua bagian: di sini wurde di posisi 2 dan gebaut di ujung."
+  }
+ }
+}
